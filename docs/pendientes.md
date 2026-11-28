@@ -7,8 +7,9 @@ este archivo, mirar la fecha: si no podés citar `ruta:linea`, no está implemen
 
 El backlog vivo es `FeatureRequest` (`/feedback`, `/admin/feedback`): al 2026-11-27
 hay 3 OPEN (#181 Reacciones, que ya salió el 2026-11-11 y falta cerrar; #183 error
-"Loading chunk failed" en `/watching`; #184 «Pasar al catálogo», arreglado en este
-cambio), 1 IN_PROGRESS (#147 Propuesta de colaboración), 154 COMPLETED y 9 REJECTED.
+"Loading chunk failed" en `/watching`, que desde `src/lib/chunk-reload.ts` recarga sola;
+#184 «Pasar al catálogo», arreglado el 27/11), 1 IN_PROGRESS (#147 Propuesta de
+colaboración), 154 COMPLETED y 9 REJECTED.
 
 ## Código
 
@@ -22,14 +23,15 @@ cambio), 1 IN_PROGRESS (#147 Propuesta de colaboración), 154 COMPLETED y 9 REJE
 
 ## Contenido y operación (no es código)
 
-- **Claves que faltan en el Worker** (verificado 2026-11-27 en la lista de secrets de `mundobl`):
-  `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_REPLY_TO` (sin correos desde el 10/11), `VAPID_PRIVATE_KEY`
-  (sin push), `GEMINI_API_KEY` (la tarea diaria `news` falla con «GEMINI_API_KEY no esta configurado»
-  desde el 16/11 como mínimo; no entra ninguna noticia desde el 3/11) y `YOUTUBE_API_KEY`. Se cargan
-  como secrets del repo y se aplican con «Deploy producción».
-- **Backups semanales apagados**: `Backup de la base` se saltea cada domingo porque la variable
-  `BACKUPS_ENABLED` no existe; tampoco existe el bucket `mundobl-backups` ni el secret
-  `R2_BACKUP_BUCKET`. Hoy solo cubre Time Travel de D1 (30 días). Pasos en [backups.md](backups.md).
+- **Claves del Worker**: `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_REPLY_TO`, `VAPID_PRIVATE_KEY`,
+  `GEMINI_API_KEY` y `YOUTUBE_API_KEY` se cargaron como secrets del repo el 27/11 (06:39–06:55 UTC)
+  y entraron con el deploy de las 07:04. Falta confirmar en los logs del Worker que salgan correos y
+  push y que la tarea `news` vuelva a traer noticias (no entraba ninguna desde el 3/11).
+- **Backups semanales apagados**: el 27/11 se cargaron `R2_BACKUP_BUCKET` y las claves R2, pero
+  `BACKUPS_ENABLED` quedó como secret y `backup.yml` lee una variable de repo
+  (`vars.BACKUPS_ENABLED`): la corrida de las 07:09 salió `skipped`. Arreglo:
+  `gh variable set BACKUPS_ENABLED --body true`. Falta confirmar que exista el bucket
+  `mundobl-backups`. Hoy solo cubre Time Travel de D1 (30 días). Pasos en [backups.md](backups.md).
 - **Imágenes en Supabase**: 17 series siguen con `imageUrl`/`imageThumbUrl` en Supabase Storage;
   pasarlas a R2 con `scripts/migrate-images-to-r2.ts` cuando Supabase vuelva a servir (17/12).
 - **Limpieza de Cloudflare/Vercel**: el Worker conserva secrets que ya no usa (`DATABASE_URL`,

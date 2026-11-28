@@ -1,5 +1,11 @@
 'use client';
 
+import { useEffect } from 'react';
+import {
+  reloadForChunkError,
+  shouldReloadForChunkError,
+} from '@/lib/chunk-reload';
+
 /**
  * Error boundary global de Next.js (catches errors fuera del layout).
  * Renderiza su propio <html><body> y NO puede usar el layout/proveedores
@@ -70,6 +76,19 @@ async function hardReset() {
 }
 
 export default function GlobalError({ error, reset }: GlobalErrorProps) {
+  const staleChunk = shouldReloadForChunkError(error);
+  useEffect(() => {
+    if (staleChunk) reloadForChunkError();
+  }, [staleChunk]);
+
+  if (staleChunk) {
+    return (
+      <html lang="es">
+        <body style={containerStyle} />
+      </html>
+    );
+  }
+
   return (
     <html lang="es">
       <body style={containerStyle}>
