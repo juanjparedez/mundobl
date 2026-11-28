@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { startTransition, useCallback, useEffect, useState } from 'react';
 
 interface StoredPrefs {
   order: string[];
@@ -69,8 +69,19 @@ function persistToStorage(storageKey: string, state: PrefsState) {
  */
 export function useReorderablePrefs(storageKey: string, poolIds: string[]) {
   const [state, setState] = useState<PrefsState>(() =>
-    reconcile(readStored(storageKey), poolIds)
+    reconcile(null, poolIds)
   );
+  // SSR y el primer render cliente comparten el orden por defecto. Leer
+  // localStorage antes de hidratar cambiaba filas/atajos del HTML servido.
+  // AdminShortcuts recrea poolIds al renderizar: depender del contenido evita
+  // volver a cargar las preferencias con cada cambio de estado.
+  const serializedPoolIds = JSON.stringify(poolIds);
+  useEffect(() => {
+    const currentPoolIds = JSON.parse(serializedPoolIds) as string[];
+    startTransition(() => {
+      setState(reconcile(readStored(storageKey), currentPoolIds));
+    });
+  }, [storageKey, serializedPoolIds]);
 
   const reorder = useCallback(
     (newOrder: string[]) => {

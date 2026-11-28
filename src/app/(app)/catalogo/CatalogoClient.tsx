@@ -11,6 +11,7 @@ import {
   useDeferredValue,
   useRef,
   type ComponentType,
+  type ReactNode,
 } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
@@ -24,7 +25,7 @@ import {
   Pagination,
   Tooltip,
   Drawer,
-  Space,
+  Segmented,
 } from 'antd';
 import {
   SearchOutlined,
@@ -82,6 +83,7 @@ import {
 import {
   EmptyState,
   MediaCard,
+  PanelCard,
   SectionHeader,
   useQuickPreviewController,
 } from '@/components/design-system';
@@ -103,8 +105,6 @@ import { CATALOG_CAROUSEL_CATEGORIES } from './carousel/catalogCarouselCategorie
 
 import { unpackCatalog, type CatalogPayload } from './catalogTransport';
 import { CatalogSynopsis } from '@/components/series/CatalogSynopsis/CatalogSynopsis';
-
-const { Option } = Select;
 
 interface CatalogoClientProps {
   payload: CatalogPayload;
@@ -146,24 +146,6 @@ const QUICK_FILTER_CHIPS: {
 const CATALOG_CAROUSEL_CATEGORY_IDS = CATALOG_CAROUSEL_CATEGORIES.map(
   (c) => c.id
 );
-
-const getGradientByType = (tipo: string): string => {
-  const gradients: Record<string, string> = {
-    serie:
-      'linear-gradient(135deg, rgba(169, 115, 164, 0.76) 0%, rgba(112, 87, 168, 0.86) 100%)',
-    pelicula:
-      'linear-gradient(135deg, rgba(212, 112, 150, 0.74) 0%, rgba(171, 82, 128, 0.86) 100%)',
-    corto:
-      'linear-gradient(135deg, rgba(233, 144, 106, 0.74) 0%, rgba(183, 102, 146, 0.82) 100%)',
-    especial:
-      'linear-gradient(135deg, rgba(227, 167, 92, 0.76) 0%, rgba(209, 112, 108, 0.86) 100%)',
-    anime:
-      'linear-gradient(135deg, rgba(212, 97, 151, 0.74) 0%, rgba(198, 95, 179, 0.86) 100%)',
-    reality:
-      'linear-gradient(135deg, rgba(226, 165, 93, 0.74) 0%, rgba(191, 126, 80, 0.86) 100%)',
-  };
-  return gradients[tipo] || gradients['serie'];
-};
 
 const getColorByType = (tipo: string) => {
   const colorMap: Record<string, string> = {
@@ -424,6 +406,23 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [series]);
 
+  const detailFilterOptions = useMemo(() => {
+    const unique = (values: Array<string | null | undefined>) =>
+      Array.from(
+        new Set(values.filter((value): value is string => Boolean(value)))
+      )
+        .sort((a, b) => a.localeCompare(b))
+        .map((value) => ({ value, label: value }));
+    return {
+      formats: unique(series.map((item) => item.formato)),
+      genres: unique(series.flatMap((item) => item.genres ?? [])),
+      languages: unique(series.map((item) => item.originalLanguage)),
+      companies: unique(series.map((item) => item.productionCompany)),
+      directors: unique(series.flatMap((item) => item.directors ?? [])),
+      actors: unique(series.flatMap((item) => item.actors ?? [])),
+    };
+  }, [series]);
+
   const yearBounds = useMemo(() => {
     const years = series.map((s) => s.anio).filter((y) => y > 0);
     return {
@@ -458,6 +457,7 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
     selectedPlatform ||
     selectedViewed ||
     selectedFavorite ||
+    selectedQuickFilter ||
     selectedTags.length > 0 ||
     selectedLetter ||
     minRating > 0 ||
@@ -1272,10 +1272,11 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
         {isExpanded && (
           <div className="universe-expand-panel">
             {group.series.map((serie) => (
-              <div
+              <Link
                 key={serie.id}
                 className="universe-expand-entry"
-                onClick={() => handleCardClick(serie.id, serie.titulo)}
+                href={getSeriesUrl(serie.id, serie.titulo)}
+                prefetch={false}
               >
                 <span className="universe-expand-entry-title">
                   {serie.titulo}
@@ -1294,8 +1295,8 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
                     </Tag>
                   )}
                 </div>
-                <RightOutlined style={{ color: 'var(--text-tertiary)' }} />
-              </div>
+                <RightOutlined />
+              </Link>
             ))}
           </div>
         )}
@@ -1315,6 +1316,7 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
         aria-label={serie.titulo}
         onClick={() => handleCardClick(serie.id, serie.titulo)}
         onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             handleCardClick(serie.id, serie.titulo);
@@ -1337,10 +1339,7 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
               }}
             />
           ) : (
-            <div
-              className="catalogo-fallback-cover"
-              style={{ background: getGradientByType(serie.tipo) }}
-            />
+            <div className="catalogo-fallback-cover" />
           )}
         </div>
         <div className="serie-list-item-content">
@@ -1418,6 +1417,7 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
               aria-label={serie.titulo}
               onClick={() => handleCardClick(serie.id, serie.titulo)}
               onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   handleCardClick(serie.id, serie.titulo);
@@ -1440,10 +1440,7 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
                     }}
                   />
                 ) : (
-                  <div
-                    className="catalogo-fallback-cover"
-                    style={{ background: getGradientByType(serie.tipo) }}
-                  />
+                  <div className="catalogo-fallback-cover" />
                 )}
               </div>
               <div className="serie-list-item-content">
@@ -1468,7 +1465,14 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
                 </div>
               </div>
               <button
+                type="button"
                 className={`serie-list-item-fav ${isFavorite(serie.id) ? 'favorite-active' : ''}`}
+                aria-label={
+                  isFavorite(serie.id)
+                    ? t('catalogo.removeFavorite')
+                    : t('catalogo.addFavorite')
+                }
+                aria-pressed={isFavorite(serie.id)}
                 onClick={(e) => toggleFavorite(serie.id, e)}
               >
                 {isFavorite(serie.id) ? <StarFilled /> : <StarOutlined />}
@@ -1479,204 +1483,395 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
     );
   };
 
-  const filtersContent = (
-    <Row gutter={[8, 8]} align="middle">
-      <Col xs={12} sm={6} md={4} lg={3}>
-        <Select
-          size="small"
-          placeholder={t('catalogo.filterCountry')}
-          style={{ width: '100%' }}
-          value={selectedCountry}
-          onChange={(value) => {
-            setSelectedCountry(value);
-            handleFilterChange();
-          }}
-          allowClear
-        >
-          {countries.map((country) => (
-            <Option key={country} value={country}>
-              {country}
-            </Option>
-          ))}
-        </Select>
-      </Col>
-
-      <Col xs={12} sm={6} md={4} lg={3}>
-        <Select
-          size="small"
-          placeholder={t('catalogo.filterType')}
-          style={{ width: '100%' }}
-          value={selectedType}
-          onChange={(value) => {
-            setSelectedType(value);
-            handleFilterChange();
-          }}
-          allowClear
-        >
-          <Option value="serie">{t('seriesHeader.typeSerie')}</Option>
-          <Option value="pelicula">{t('seriesHeader.typePelicula')}</Option>
-          <Option value="corto">{t('seriesHeader.typeCorto')}</Option>
-          <Option value="especial">{t('seriesHeader.typeEspecial')}</Option>
-          <Option value="anime">{t('seriesHeader.typeAnime')}</Option>
-          <Option value="reality">{t('seriesHeader.typeReality')}</Option>
-        </Select>
-      </Col>
-
-      <Col xs={12} sm={6} md={4} lg={3}>
-        <Select
-          size="small"
-          placeholder={t('catalogo.filterStatus')}
-          style={{ width: '100%' }}
-          value={selectedViewed}
-          onChange={(value) => {
-            setSelectedViewed(value);
-            handleFilterChange();
-          }}
-          allowClear
-        >
-          <Option value="QUIERO_VER">{t('tracking.filterWantList')}</Option>
-          <Option value="VIENDO">{t('viewStatusToggle.viendo')}</Option>
-          <Option value="watched">{t('catalogo.statusWatched')}</Option>
-          <Option value="unwatched">{t('catalogo.statusUnwatched')}</Option>
-          <Option value="RETOMAR">{t('viewStatusToggle.retomar')}</Option>
-          <Option value="ABANDONADA">{t('profile.statAbandoned')}</Option>
-        </Select>
-      </Col>
-
-      <Col xs={12} sm={6} md={4} lg={2}>
-        <Select
-          size="small"
-          placeholder={t('catalogo.filterFavorites')}
-          style={{ width: '100%' }}
-          value={selectedFavorite}
-          onChange={(value) => {
-            setSelectedFavorite(value);
-            handleFilterChange();
-          }}
-          allowClear
-        >
-          <Option value="favorites">{t('catalogo.favoritesOnly')}</Option>
-        </Select>
-      </Col>
-
-      {availablePlatforms.length > 0 && (
-        <Col xs={12} sm={6} md={4} lg={3}>
-          <Select
-            size="small"
-            placeholder={t('contenidoPage.filterPlatform')}
-            style={{ width: '100%' }}
-            value={selectedPlatform}
-            onChange={(value) => {
-              setSelectedPlatform(value);
-              handleFilterChange();
-            }}
-            allowClear
-            showSearch
-            options={availablePlatforms.map((p) => ({ value: p, label: p }))}
-          />
-        </Col>
-      )}
-
-      <Col xs={24} sm={12} md={8} lg={6}>
-        <Select
-          size="small"
-          mode="multiple"
-          placeholder={t('catalogo.filterTags')}
-          style={{ width: '100%' }}
-          value={selectedTags}
-          onChange={(value) => {
-            setSelectedTags(value);
-            handleFilterChange();
-          }}
-          allowClear
-          showSearch
-          maxTagCount="responsive"
-          filterOption={(input, option) =>
-            (option?.label as string)
-              ?.toLowerCase()
-              .includes(input.toLowerCase()) ?? false
-          }
-          options={availableTags.map((t) => ({
-            value: t.id,
-            label: t.name,
-          }))}
-        />
-      </Col>
-
-      <Col xs={12} sm={6} md={4} lg={3}>
-        <Select
-          size="small"
-          placeholder={t('catalogo.filterMinRating')}
-          style={{ width: '100%' }}
-          value={minRating > 0 ? minRating : undefined}
-          onChange={(value) => {
-            setMinRating(value || 0);
-            handleFilterChange();
-          }}
-          allowClear
-        >
-          {[5, 6, 7, 8, 9, 10].map((rating) => (
-            <Option key={rating} value={rating}>
-              {rating}+
-            </Option>
-          ))}
-        </Select>
-      </Col>
-
-      <Col xs={12} sm={6} md={3} lg={2}>
-        <Select
-          size="small"
-          placeholder={t('catalogo.filterFrom')}
-          style={{ width: '100%' }}
-          value={yearFrom}
-          onChange={(value) => {
-            setYearFrom(value);
-            handleFilterChange();
-          }}
-          allowClear
-        >
-          {yearOptions.map((year) => (
-            <Option key={year} value={year}>
-              {year}
-            </Option>
-          ))}
-        </Select>
-      </Col>
-
-      <Col xs={12} sm={6} md={3} lg={2}>
-        <Select
-          size="small"
-          placeholder={t('catalogo.filterTo')}
-          style={{ width: '100%' }}
-          value={yearTo}
-          onChange={(value) => {
-            setYearTo(value);
-            handleFilterChange();
-          }}
-          allowClear
-        >
-          {yearOptions.map((year) => (
-            <Option key={year} value={year}>
-              {year}
-            </Option>
-          ))}
-        </Select>
-      </Col>
-
-      {hasActiveFilters && (
-        <Col xs={12} sm={6} md={3} lg={2}>
-          <Button
-            size="small"
-            icon={<FilterOutlined />}
-            onClick={clearFilters}
-            block
-          >
-            {t('catalogo.filterClear')}
-          </Button>
-        </Col>
-      )}
-    </Row>
+  const renderFilterField = (id: string, label: string, control: ReactNode) => (
+    <div className="catalogo-filter-field" key={id}>
+      <label htmlFor={id}>{label}</label>
+      {control}
+    </div>
   );
+
+  const renderDetailFilter = (
+    id: string,
+    label: string,
+    value: string | undefined,
+    onChange: (value: string | undefined) => void,
+    options: Array<{ value: string; label: string }>
+  ) =>
+    options.length > 0 &&
+    renderFilterField(
+      id,
+      label,
+      <Select
+        id={id}
+        placeholder={label}
+        value={value}
+        onChange={(next) => {
+          onChange(next);
+          handleFilterChange();
+        }}
+        allowClear
+        showSearch
+        optionFilterProp="label"
+        options={options}
+      />
+    );
+
+  const typeLabels: Record<string, string> = {
+    serie: t('seriesHeader.typeSerie'),
+    pelicula: t('seriesHeader.typePelicula'),
+    corto: t('seriesHeader.typeCorto'),
+    especial: t('seriesHeader.typeEspecial'),
+    anime: t('seriesHeader.typeAnime'),
+    reality: t('seriesHeader.typeReality'),
+  };
+  const formatLabels: Record<string, string> = {
+    regular: t('seriesInfo.formatRegular'),
+    vertical: t('seriesInfo.formatVertical'),
+  };
+
+  const filtersContent = (
+    <div className="catalogo-filter-groups" id="catalogo-filter-fields">
+      <fieldset className="catalogo-filter-group">
+        <legend>{t('discovery.workFilters')}</legend>
+        <div className="catalogo-filter-fields">
+          {renderFilterField(
+            'catalogo-country',
+            t('catalogo.filterCountry'),
+            <Select
+              id="catalogo-country"
+              placeholder={t('catalogo.filterCountry')}
+              value={selectedCountry}
+              onChange={(value) => {
+                setSelectedCountry(value);
+                handleFilterChange();
+              }}
+              allowClear
+              showSearch
+              options={countries.map((value) => ({ value, label: value }))}
+            />
+          )}
+          {renderFilterField(
+            'catalogo-type',
+            t('catalogo.filterType'),
+            <Select
+              id="catalogo-type"
+              placeholder={t('catalogo.filterType')}
+              value={selectedType}
+              onChange={(value) => {
+                setSelectedType(value);
+                handleFilterChange();
+              }}
+              allowClear
+              options={Object.entries(typeLabels).map(([value, label]) => ({
+                value,
+                label,
+              }))}
+            />
+          )}
+          {renderDetailFilter(
+            'catalogo-format',
+            t('seriesInfo.fieldFormat'),
+            selectedFormat,
+            setSelectedFormat,
+            detailFilterOptions.formats.map(({ value, label }) => ({
+              value,
+              label: formatLabels[value] ?? label,
+            }))
+          )}
+          {renderDetailFilter(
+            'catalogo-genre',
+            t('quickPreview.genres'),
+            selectedGenre,
+            setSelectedGenre,
+            detailFilterOptions.genres
+          )}
+          {renderDetailFilter(
+            'catalogo-language',
+            t('quickPreview.language'),
+            selectedLanguage,
+            setSelectedLanguage,
+            detailFilterOptions.languages
+          )}
+          {renderDetailFilter(
+            'catalogo-company',
+            t('quickPreview.company'),
+            selectedProductionCompany,
+            setSelectedProductionCompany,
+            detailFilterOptions.companies
+          )}
+          {renderDetailFilter(
+            'catalogo-director',
+            t('quickPreview.directors'),
+            selectedDirector,
+            setSelectedDirector,
+            detailFilterOptions.directors
+          )}
+          {renderDetailFilter(
+            'catalogo-actor',
+            t('quickPreview.cast'),
+            selectedActor,
+            setSelectedActor,
+            detailFilterOptions.actors
+          )}
+        </div>
+      </fieldset>
+      <fieldset className="catalogo-filter-group">
+        <legend>{t('discovery.libraryFilters')}</legend>
+        <div className="catalogo-filter-fields">
+          {renderFilterField(
+            'catalogo-status',
+            t('catalogo.filterStatus'),
+            <Select
+              id="catalogo-status"
+              placeholder={t('catalogo.filterStatus')}
+              value={selectedViewed}
+              onChange={(value) => {
+                setSelectedViewed(value);
+                handleFilterChange();
+              }}
+              allowClear
+              options={[
+                { value: 'QUIERO_VER', label: t('tracking.filterWantList') },
+                { value: 'VIENDO', label: t('viewStatusToggle.viendo') },
+                { value: 'watched', label: t('catalogo.statusWatched') },
+                { value: 'unwatched', label: t('catalogo.statusUnwatched') },
+                { value: 'RETOMAR', label: t('viewStatusToggle.retomar') },
+                { value: 'ABANDONADA', label: t('profile.statAbandoned') },
+              ]}
+            />
+          )}
+          {renderFilterField(
+            'catalogo-favorites',
+            t('catalogo.filterFavorites'),
+            <Select
+              id="catalogo-favorites"
+              placeholder={t('catalogo.filterFavorites')}
+              value={selectedFavorite}
+              onChange={(value) => {
+                setSelectedFavorite(value);
+                handleFilterChange();
+              }}
+              allowClear
+              options={[
+                { value: 'favorites', label: t('catalogo.favoritesOnly') },
+              ]}
+            />
+          )}
+        </div>
+      </fieldset>
+      <fieldset className="catalogo-filter-group">
+        <legend>{t('discovery.detailFilters')}</legend>
+        <div className="catalogo-filter-fields">
+          {renderDetailFilter(
+            'catalogo-platform',
+            t('contenidoPage.filterPlatform'),
+            selectedPlatform,
+            setSelectedPlatform,
+            availablePlatforms.map((value) => ({ value, label: value }))
+          )}
+          {renderFilterField(
+            'catalogo-tags',
+            t('catalogo.filterTags'),
+            <Select
+              id="catalogo-tags"
+              mode="multiple"
+              placeholder={t('catalogo.filterTags')}
+              value={selectedTags}
+              onChange={(value) => {
+                setSelectedTags(value);
+                handleFilterChange();
+              }}
+              allowClear
+              showSearch
+              maxTagCount="responsive"
+              optionFilterProp="label"
+              options={availableTags.map((tag) => ({
+                value: tag.id,
+                label: tag.name,
+              }))}
+            />
+          )}
+          {renderFilterField(
+            'catalogo-rating',
+            t('catalogo.filterMinRating'),
+            <Select
+              id="catalogo-rating"
+              placeholder={t('catalogo.filterMinRating')}
+              value={minRating > 0 ? minRating : undefined}
+              onChange={(value) => {
+                setMinRating(value || 0);
+                handleFilterChange();
+              }}
+              allowClear
+              options={[5, 6, 7, 8, 9, 10].map((value) => ({
+                value,
+                label: `${value}+`,
+              }))}
+            />
+          )}
+          {renderFilterField(
+            'catalogo-year-from',
+            t('catalogo.filterFrom'),
+            <Select
+              id="catalogo-year-from"
+              placeholder={t('catalogo.filterFrom')}
+              value={yearFrom}
+              onChange={(value) => {
+                setYearFrom(value);
+                handleFilterChange();
+              }}
+              allowClear
+              options={yearOptions.map((value) => ({ value, label: value }))}
+            />
+          )}
+          {renderFilterField(
+            'catalogo-year-to',
+            t('catalogo.filterTo'),
+            <Select
+              id="catalogo-year-to"
+              placeholder={t('catalogo.filterTo')}
+              value={yearTo}
+              onChange={(value) => {
+                setYearTo(value);
+                handleFilterChange();
+              }}
+              allowClear
+              options={yearOptions.map((value) => ({ value, label: value }))}
+            />
+          )}
+        </div>
+      </fieldset>
+    </div>
+  );
+
+  const activeFilterChips: Array<{
+    key: string;
+    label: string;
+    clear: () => void;
+  }> = [];
+  const addFilterChip = (
+    key: string,
+    value: string | number | null | undefined,
+    label: string,
+    clear: () => void
+  ) => {
+    if (value) activeFilterChips.push({ key, label, clear });
+  };
+  addFilterChip('search', searchTerm, searchTerm, () => setSearchTerm(''));
+  addFilterChip(
+    'country',
+    selectedCountry,
+    t('catalogo.filterCountryLabel', { value: selectedCountry ?? '' }),
+    () => setSelectedCountry(undefined)
+  );
+  addFilterChip(
+    'type',
+    selectedType,
+    t('catalogo.filterTypeLabel', {
+      value: typeLabels[selectedType ?? ''] ?? selectedType ?? '',
+    }),
+    () => setSelectedType(undefined)
+  );
+  addFilterChip(
+    'format',
+    selectedFormat,
+    t('catalogo.filterFormatLabel', {
+      value: formatLabels[selectedFormat ?? ''] ?? selectedFormat ?? '',
+    }),
+    () => setSelectedFormat(undefined)
+  );
+  addFilterChip(
+    'genre',
+    selectedGenre,
+    t('catalogo.filterGenreLabel', { value: selectedGenre ?? '' }),
+    () => setSelectedGenre(undefined)
+  );
+  addFilterChip(
+    'language',
+    selectedLanguage,
+    t('catalogo.filterLanguageLabel', { value: selectedLanguage ?? '' }),
+    () => setSelectedLanguage(undefined)
+  );
+  addFilterChip(
+    'company',
+    selectedProductionCompany,
+    t('catalogo.filterProductionLabel', {
+      value: selectedProductionCompany ?? '',
+    }),
+    () => setSelectedProductionCompany(undefined)
+  );
+  addFilterChip(
+    'director',
+    selectedDirector,
+    t('catalogo.filterDirectorLabel', { value: selectedDirector ?? '' }),
+    () => setSelectedDirector(undefined)
+  );
+  addFilterChip(
+    'actor',
+    selectedActor,
+    t('catalogo.filterActorLabel', { value: selectedActor ?? '' }),
+    () => setSelectedActor(undefined)
+  );
+  addFilterChip(
+    'platform',
+    selectedPlatform,
+    `${t('contenidoPage.filterPlatform')}: ${selectedPlatform ?? ''}`,
+    () => setSelectedPlatform(undefined)
+  );
+  const statusLabels: Record<string, string> = {
+    QUIERO_VER: t('tracking.filterWantList'),
+    VIENDO: t('viewStatusToggle.viendo'),
+    watched: t('catalogo.statusWatched'),
+    unwatched: t('catalogo.statusUnwatched'),
+    RETOMAR: t('viewStatusToggle.retomar'),
+    ABANDONADA: t('profile.statAbandoned'),
+  };
+  addFilterChip(
+    'status',
+    selectedViewed,
+    statusLabels[selectedViewed ?? ''] ?? selectedViewed ?? '',
+    () => setSelectedViewed(undefined)
+  );
+  addFilterChip('favorite', selectedFavorite, t('catalogo.favoritesOnly'), () =>
+    setSelectedFavorite(undefined)
+  );
+  const quickFilter = QUICK_FILTER_CHIPS.find(
+    (item) => item.value === selectedQuickFilter
+  );
+  if (quickFilter)
+    addFilterChip('quick', selectedQuickFilter, t(quickFilter.labelKey), () =>
+      setSelectedQuickFilter(null)
+    );
+  addFilterChip('letter', selectedLetter, `A–Z: ${selectedLetter ?? ''}`, () =>
+    setSelectedLetter(null)
+  );
+  addFilterChip(
+    'rating',
+    minRating,
+    `${t('catalogo.filterMinRating')}: ${minRating}+`,
+    () => setMinRating(0)
+  );
+  addFilterChip(
+    'from',
+    yearFrom,
+    `${t('catalogo.filterFrom')}: ${yearFrom ?? ''}`,
+    () => setYearFrom(undefined)
+  );
+  addFilterChip(
+    'to',
+    yearTo,
+    `${t('catalogo.filterTo')}: ${yearTo ?? ''}`,
+    () => setYearTo(undefined)
+  );
+  selectedTags.forEach((tagId) => {
+    const tag = availableTags.find((item) => item.id === tagId);
+    addFilterChip(
+      `tag-${tagId}`,
+      tagId,
+      t('catalogo.filterTagLabel', { name: tag?.name ?? String(tagId) }),
+      () => setSelectedTags((previous) => previous.filter((id) => id !== tagId))
+    );
+  });
 
   return (
     <>
@@ -1687,357 +1882,251 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
         subtitle={t('catalogo.pageSubtitle')}
       />
       <AboutContentNotice />
-      {/* Toolbar: búsqueda + acciones */}
-      <div className="catalogo-toolbar">
-        <div className="catalogo-toolbar-left">
-          <Input
-            placeholder={t('catalogo.searchPlaceholder')}
-            aria-label={t('catalogo.searchPlaceholder')}
-            prefix={
-              <SearchOutlined style={{ color: 'var(--text-tertiary)' }} />
-            }
-            value={searchTerm}
-            onChange={(e) => {
-              setSearchTerm(e.target.value);
-              handleFilterChange();
-            }}
-            allowClear
-            className="catalogo-search"
-          />
-          <Button
-            icon={filtersVisible ? <UpOutlined /> : <DownOutlined />}
-            onClick={() => setFiltersVisible(!filtersVisible)}
-            className={hasActiveFilters ? 'catalogo-filter-btn-active' : ''}
-          >
-            {t('catalogo.filtersButton')}
-            {hasActiveFilters ? ` (${filteredSeries.length})` : ''}
-          </Button>
-          {viewMode !== 'carousel' && (
-            <Tooltip title={t('catalogo.alphaFilterTooltip')}>
-              <Button
-                icon={<SortAscendingOutlined />}
-                onClick={() => {
-                  setShowAlphaIndex(!showAlphaIndex);
-                  if (showAlphaIndex) {
-                    setSelectedLetter(null);
-                    handleFilterChange();
-                  }
-                }}
-                className={selectedLetter ? 'catalogo-filter-btn-active' : ''}
-                type={showAlphaIndex ? 'primary' : 'default'}
-              />
-            </Tooltip>
-          )}
+      <PanelCard className="catalogo-discovery" padding="md" variant="flat">
+        <div className="catalogo-discovery-heading">
+          <h2>{t('discovery.filtersTitle')}</h2>
+          <p>{t('discovery.filtersHint')}</p>
         </div>
-        <div className="catalogo-toolbar-right">
-          <span className="catalogo-count">
-            {filteredSeries.length === series.length
-              ? interpolateMessage(t('catalogo.titlesCount'), {
-                  n: String(series.length),
-                })
-              : interpolateMessage(t('catalogo.filteredCount'), {
-                  from: String(filteredSeries.length),
-                  total: String(series.length),
-                })}
-          </span>
-          {viewMode !== 'carousel' && (
-            <Select
-              value={sortBy}
-              onChange={(v) => setSortBy(v as SortKey)}
-              size={isMobile ? 'small' : 'middle'}
-              className="catalogo-sort-select"
-              options={[
-                { value: 'az', label: t('catalogo.sortAZ') },
-                { value: 'za', label: t('catalogo.sortZA') },
-                { value: 'year-desc', label: t('catalogo.sortYearNew') },
-                { value: 'year-asc', label: t('catalogo.sortYearOld') },
-                { value: 'rating-desc', label: t('catalogo.sortRatingDesc') },
-              ]}
-              popupMatchSelectWidth={false}
-            />
-          )}
-          <Space.Compact>
-            <Button
-              icon={<AppstoreOutlined />}
-              type={viewMode === 'grid' ? 'primary' : 'default'}
-              onClick={() => setViewMode('grid')}
-              size={isMobile ? 'small' : 'middle'}
+        {/* Toolbar: búsqueda + acciones */}
+        <div className="catalogo-toolbar">
+          <div className="catalogo-toolbar-left">
+            <Input
+              placeholder={t('catalogo.searchPlaceholder')}
+              aria-label={t('catalogo.searchPlaceholder')}
+              prefix={<SearchOutlined />}
+              value={searchTerm}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                handleFilterChange();
+              }}
+              allowClear
+              className="catalogo-search"
             />
             <Button
-              icon={<UnorderedListOutlined />}
-              type={viewMode === 'list' ? 'primary' : 'default'}
-              onClick={() => setViewMode('list')}
-              size={isMobile ? 'small' : 'middle'}
-            />
-            <Tooltip title={t('catalogCarousel.viewToggleLabel')}>
-              <Button
-                icon={<BarsOutlined />}
-                type={viewMode === 'carousel' ? 'primary' : 'default'}
-                onClick={() => setViewMode('carousel')}
-                size={isMobile ? 'small' : 'middle'}
-                aria-label={t('catalogCarousel.viewToggleLabel')}
-              />
-            </Tooltip>
-          </Space.Compact>
-          {viewMode === 'carousel' && (
-            <Tooltip title={t('catalogCarousel.configureButton')}>
-              <Button
-                icon={<SettingOutlined />}
-                onClick={() => setCarouselConfigOpen(true)}
-                size={isMobile ? 'small' : 'middle'}
-                aria-label={t('catalogCarousel.configureButton')}
-              />
-            </Tooltip>
-          )}
-          <Tooltip title={t('catalogoDashboard.fromClassicLink')}>
-            <Button
-              icon={<DashboardOutlined />}
-              onClick={() => router.push('/catalogo/dashboard')}
-              size={isMobile ? 'small' : 'middle'}
-              aria-label={t('catalogoDashboard.fromClassicLink')}
-            />
-          </Tooltip>
-          {canEdit && (
-            <Button
-              type="primary"
-              icon={<PlusOutlined />}
-              onClick={() => router.push('/admin/series/nueva')}
-              size={isMobile ? 'small' : 'middle'}
-              aria-label={t('catalogo.newButton')}
+              icon={<FilterOutlined />}
+              aria-expanded={filtersVisible}
+              aria-controls="catalogo-filter-fields"
+              onClick={() => setFiltersVisible(!filtersVisible)}
+              className={hasActiveFilters ? 'catalogo-filter-btn-active' : ''}
             >
-              {/* En mobile el texto desbordaba el viewport (reportado por
-               * Flor en feedback #99). Dejamos solo el icono para que la
-               * toolbar entre en una sola fila. aria-label preserva
-               * accesibilidad. */}
-              {!isMobile && t('catalogo.newButton')}
+              {t('catalogo.filtersButton')}
+              {activeFilterChips.length > 0
+                ? ` (${activeFilterChips.length})`
+                : ''}
             </Button>
-          )}
-        </div>
-      </div>
-
-      {viewMode !== 'carousel' && (
-        <div
-          className="catalogo-quick-filters"
-          role="group"
-          aria-label={t('catalogo.quickFiltersLabel')}
-        >
-          {QUICK_FILTER_CHIPS.map(({ value, icon: Icon, labelKey }) => (
-            <button
-              key={value}
-              type="button"
-              className={`catalogo-quick-chip catalogo-quick-chip--${value}${selectedQuickFilter === value ? ' catalogo-quick-chip--active' : ''}`}
-              aria-pressed={selectedQuickFilter === value}
-              onClick={() => {
-                setSelectedQuickFilter((prev) =>
-                  prev === value ? null : value
-                );
-                handleFilterChange();
-              }}
-            >
-              <Icon /> {t(labelKey)}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Filtros activos (deep-links del detalle) */}
-      {(selectedCountry ||
-        selectedType ||
-        selectedFormat ||
-        selectedGenre ||
-        selectedLanguage ||
-        selectedProductionCompany ||
-        selectedDirector ||
-        selectedActor ||
-        selectedQuickFilter ||
-        (yearFrom && yearTo && yearFrom === yearTo) ||
-        selectedTags.length > 0) && (
-        <div className="catalogo-active-filters">
-          <span className="catalogo-active-filters-label">
-            {t('catalogo.filteringBy')}
-          </span>
-          {selectedCountry && (
-            <Tag
-              closable
-              onClose={() => {
-                setSelectedCountry(undefined);
-                handleFilterChange();
-              }}
-            >
-              {interpolateMessage(t('catalogo.filterCountryLabel'), {
-                value: selectedCountry,
-              })}
-            </Tag>
-          )}
-          {selectedType && (
-            <Tag
-              closable
-              onClose={() => {
-                setSelectedType(undefined);
-                handleFilterChange();
-              }}
-            >
-              {interpolateMessage(t('catalogo.filterTypeLabel'), {
-                value: selectedType,
-              })}
-            </Tag>
-          )}
-          {selectedFormat && (
-            <Tag
-              closable
-              onClose={() => {
-                setSelectedFormat(undefined);
-                handleFilterChange();
-              }}
-            >
-              {interpolateMessage(t('catalogo.filterFormatLabel'), {
-                value: selectedFormat,
-              })}
-            </Tag>
-          )}
-          {selectedGenre && (
-            <Tag
-              closable
-              onClose={() => {
-                setSelectedGenre(undefined);
-                handleFilterChange();
-              }}
-            >
-              {interpolateMessage(t('catalogo.filterGenreLabel'), {
-                value: selectedGenre,
-              })}
-            </Tag>
-          )}
-          {selectedLanguage && (
-            <Tag
-              closable
-              onClose={() => {
-                setSelectedLanguage(undefined);
-                handleFilterChange();
-              }}
-            >
-              {interpolateMessage(t('catalogo.filterLanguageLabel'), {
-                value: selectedLanguage,
-              })}
-            </Tag>
-          )}
-          {selectedProductionCompany && (
-            <Tag
-              closable
-              onClose={() => {
-                setSelectedProductionCompany(undefined);
-                handleFilterChange();
-              }}
-            >
-              {interpolateMessage(t('catalogo.filterProductionLabel'), {
-                value: selectedProductionCompany,
-              })}
-            </Tag>
-          )}
-          {selectedDirector && (
-            <Tag
-              closable
-              onClose={() => {
-                setSelectedDirector(undefined);
-                handleFilterChange();
-              }}
-            >
-              {interpolateMessage(t('catalogo.filterDirectorLabel'), {
-                value: selectedDirector,
-              })}
-            </Tag>
-          )}
-          {selectedActor && (
-            <Tag
-              closable
-              onClose={() => {
-                setSelectedActor(undefined);
-                handleFilterChange();
-              }}
-            >
-              {interpolateMessage(t('catalogo.filterActorLabel'), {
-                value: selectedActor,
-              })}
-            </Tag>
-          )}
-          {yearFrom && yearTo && yearFrom === yearTo && (
-            <Tag
-              closable
-              onClose={() => {
-                setYearFrom(undefined);
-                setYearTo(undefined);
-                handleFilterChange();
-              }}
-            >
-              {interpolateMessage(t('catalogo.filterYearLabel'), {
-                year: String(yearFrom),
-              })}
-            </Tag>
-          )}
-          {selectedTags.length > 0 &&
-            selectedTags.map((tagId) => {
-              const tag = availableTags.find((t) => t.id === tagId);
-              if (!tag) return null;
-              return (
-                <Tag
-                  key={tagId}
-                  closable
-                  onClose={() => {
-                    setSelectedTags((prev) =>
-                      prev.filter((id) => id !== tagId)
-                    );
-                    handleFilterChange();
+            {viewMode !== 'carousel' && (
+              <Tooltip title={t('catalogo.alphaFilterTooltip')}>
+                <Button
+                  icon={<SortAscendingOutlined />}
+                  aria-label={t('catalogo.alphaFilterTooltip')}
+                  aria-pressed={showAlphaIndex}
+                  onClick={() => {
+                    setShowAlphaIndex(!showAlphaIndex);
+                    if (showAlphaIndex) {
+                      setSelectedLetter(null);
+                      handleFilterChange();
+                    }
                   }}
-                >
-                  {interpolateMessage(t('catalogo.filterTagLabel'), {
-                    name: tag.name,
-                  })}
-                </Tag>
-              );
-            })}
+                  className={selectedLetter ? 'catalogo-filter-btn-active' : ''}
+                  type={showAlphaIndex ? 'primary' : 'default'}
+                />
+              </Tooltip>
+            )}
+          </div>
         </div>
-      )}
 
-      {/* Panel de filtros colapsable */}
-      {isMobile ? (
-        <Drawer
-          title={t('catalogo.drawerTitle')}
-          placement="bottom"
-          open={filtersVisible}
-          onClose={() => setFiltersVisible(false)}
-          size="default"
-          className="catalogo-filters-drawer"
-        >
-          {filtersContent}
-        </Drawer>
-      ) : (
-        filtersVisible && (
-          <div className="catalogo-filters">{filtersContent}</div>
-        )
-      )}
-
-      {/* Índice alfabético */}
-      {showAlphaIndex && viewMode !== 'carousel' && (
-        <div className="catalogo-alpha-index">
-          {ALPHABET.map((letter) => {
-            const isAvailable = availableLetters.has(letter);
-            const isActive = selectedLetter === letter;
-            return (
+        {viewMode !== 'carousel' && (
+          <div
+            className="catalogo-quick-filters"
+            role="group"
+            aria-label={t('catalogo.quickFiltersLabel')}
+          >
+            {QUICK_FILTER_CHIPS.map(({ value, icon: Icon, labelKey }) => (
               <button
-                key={letter}
-                className={`catalogo-alpha-btn${isActive ? ' catalogo-alpha-btn--active' : ''}${!isAvailable ? ' catalogo-alpha-btn--disabled' : ''}`}
-                disabled={!isAvailable}
+                key={value}
+                type="button"
+                className={`catalogo-quick-chip catalogo-quick-chip--${value}${selectedQuickFilter === value ? ' catalogo-quick-chip--active' : ''}`}
+                aria-pressed={selectedQuickFilter === value}
                 onClick={() => {
-                  setSelectedLetter(isActive ? null : letter);
+                  setSelectedQuickFilter((prev) =>
+                    prev === value ? null : value
+                  );
                   handleFilterChange();
                 }}
               >
-                {letter}
+                <Icon /> {t(labelKey)}
               </button>
-            );
-          })}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
+
+        {activeFilterChips.length > 0 && (
+          <div
+            className="catalogo-active-filters"
+            aria-label={t('catalogo.filteringBy')}
+          >
+            <span className="catalogo-active-filters-label">
+              {t('catalogo.filteringBy')}
+            </span>
+            {activeFilterChips.map((chip) => (
+              <Tag
+                key={chip.key}
+                closable
+                onClose={() => {
+                  chip.clear();
+                  handleFilterChange();
+                }}
+              >
+                {chip.label}
+              </Tag>
+            ))}
+            <Button type="link" size="small" onClick={clearFilters}>
+              {t('catalogo.clearAllFilters')}
+            </Button>
+          </div>
+        )}
+
+        {/* Panel de filtros colapsable */}
+        {isMobile ? (
+          <Drawer
+            title={t('catalogo.drawerTitle')}
+            placement="bottom"
+            open={filtersVisible}
+            onClose={() => setFiltersVisible(false)}
+            size="default"
+            className="catalogo-filters-drawer"
+            footer={
+              <div className="catalogo-filter-footer">
+                <Button onClick={clearFilters} disabled={!hasActiveFilters}>
+                  {t('catalogo.filterClear')}
+                </Button>
+                <Button type="primary" onClick={() => setFiltersVisible(false)}>
+                  {t('quickPreview.close')}
+                </Button>
+              </div>
+            }
+          >
+            {filtersContent}
+          </Drawer>
+        ) : (
+          filtersVisible && (
+            <div className="catalogo-filters">{filtersContent}</div>
+          )
+        )}
+
+        {/* Índice alfabético */}
+        {showAlphaIndex && viewMode !== 'carousel' && (
+          <div
+            className="catalogo-alpha-index"
+            role="group"
+            aria-label={t('catalogo.alphaFilterTooltip')}
+          >
+            {ALPHABET.map((letter) => {
+              const isAvailable = availableLetters.has(letter);
+              const isActive = selectedLetter === letter;
+              return (
+                <button
+                  key={letter}
+                  className={`catalogo-alpha-btn${isActive ? ' catalogo-alpha-btn--active' : ''}${!isAvailable ? ' catalogo-alpha-btn--disabled' : ''}`}
+                  disabled={!isAvailable}
+                  aria-pressed={isActive}
+                  type="button"
+                  onClick={() => {
+                    setSelectedLetter(isActive ? null : letter);
+                    handleFilterChange();
+                  }}
+                >
+                  {letter}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </PanelCard>
+
+      <div className="catalogo-results-toolbar">
+        <span className="catalogo-count" role="status" aria-live="polite">
+          {filteredSeries.length === series.length
+            ? interpolateMessage(t('catalogo.titlesCount'), {
+                n: String(series.length),
+              })
+            : interpolateMessage(t('catalogo.filteredCount'), {
+                from: String(filteredSeries.length),
+                total: String(series.length),
+              })}
+        </span>
+        {viewMode !== 'carousel' && (
+          <Select
+            value={sortBy}
+            onChange={(v) => setSortBy(v as SortKey)}
+            aria-label={t('catalogo.sortLabel')}
+            className="catalogo-sort-select"
+            options={[
+              { value: 'az', label: t('catalogo.sortAZ') },
+              { value: 'za', label: t('catalogo.sortZA') },
+              { value: 'year-desc', label: t('catalogo.sortYearNew') },
+              { value: 'year-asc', label: t('catalogo.sortYearOld') },
+              { value: 'rating-desc', label: t('catalogo.sortRatingDesc') },
+            ]}
+            popupMatchSelectWidth={false}
+          />
+        )}
+        <Segmented
+          aria-label={t('discovery.viewLabel')}
+          value={viewMode}
+          onChange={(value) => setViewMode(value as ViewMode)}
+          options={[
+            {
+              value: 'grid',
+              label: t('ver.viewGrid'),
+              icon: <AppstoreOutlined />,
+            },
+            {
+              value: 'list',
+              label: t('discovery.viewList'),
+              icon: <UnorderedListOutlined />,
+            },
+            {
+              value: 'carousel',
+              label: t('ver.viewStreaming'),
+              icon: <BarsOutlined />,
+            },
+          ]}
+        />
+        {viewMode === 'carousel' && (
+          <Tooltip title={t('catalogCarousel.configureButton')}>
+            <Button
+              icon={<SettingOutlined />}
+              onClick={() => setCarouselConfigOpen(true)}
+              size={isMobile ? 'small' : 'middle'}
+              aria-label={t('catalogCarousel.configureButton')}
+            />
+          </Tooltip>
+        )}
+        <Tooltip title={t('catalogoDashboard.fromClassicLink')}>
+          <Button
+            icon={<DashboardOutlined />}
+            onClick={() => router.push('/catalogo/dashboard')}
+            size={isMobile ? 'small' : 'middle'}
+            aria-label={t('catalogoDashboard.fromClassicLink')}
+          />
+        </Tooltip>
+        {canEdit && (
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            onClick={() => router.push('/admin/series/nueva')}
+            size={isMobile ? 'small' : 'middle'}
+            aria-label={t('catalogo.newButton')}
+          >
+            {/* En mobile el texto desbordaba el viewport (reportado por
+             * Flor en feedback #99). Dejamos solo el icono para que la
+             * toolbar entre en una sola fila. aria-label preserva
+             * accesibilidad. */}
+            {!isMobile && t('catalogo.newButton')}
+          </Button>
+        )}
+      </div>
 
       {/* Carrusel: no pagina (scrollea por fila), curado por categoria en
        *  vez de por pagina/orden global — se salta todo el bloque de

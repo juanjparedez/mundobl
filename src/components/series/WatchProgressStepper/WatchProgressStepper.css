@@ -51,14 +51,17 @@
 .watch-progress-stepper__label {
   flex: 1 1 auto;
   min-width: 0;
-  height: 44px;
+  min-height: 52px;
+  height: auto;
   padding: 0 var(--spacing-xs);
   border: none;
   background: transparent;
   color: var(--text-primary);
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 3px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -99,6 +102,23 @@
   color: var(--text-secondary);
 }
 
+.watch-progress-stepper__label-arrow {
+  margin-inline-start: var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.watch-progress-stepper__label-action {
+  font-size: var(--font-size-xs);
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.watch-progress-stepper :is(button, .ant-select):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
 .watch-progress-stepper__picker {
   flex: 1 1 auto;
   min-width: 0;
@@ -119,9 +139,8 @@
 
 .watch-progress-stepper__next-text {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .watch-progress-stepper__next-title {
@@ -140,6 +159,11 @@
 
 .watch-progress-stepper--compact .watch-progress-stepper__label {
   height: 36px;
+  min-height: 36px;
+}
+
+.watch-progress-stepper--compact .watch-progress-stepper__label-action {
+  display: none;
 }
 
 .watch-progress-stepper--compact .watch-progress-stepper__label-current {

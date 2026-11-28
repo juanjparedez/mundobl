@@ -7,6 +7,7 @@ import {
   PlusOutlined,
   PlayCircleOutlined,
   CheckCircleFilled,
+  DownOutlined,
 } from '@ant-design/icons';
 import { useLocale } from '@/lib/providers/LocaleProvider';
 import { interpolateMessage } from '@/lib/i18n-format';
@@ -279,6 +280,7 @@ export function WatchProgressStepper({
             open
             size="small"
             className="watch-progress-stepper__picker"
+            aria-label={t('progressStepper.changeChapter')}
             value={index}
             options={jumpOptions}
             onChange={(value: number) => {
@@ -296,7 +298,7 @@ export function WatchProgressStepper({
               className="watch-progress-stepper__label"
               onClick={() => setPicking(true)}
               disabled={pending || total === 0}
-              aria-label={longLabel}
+              aria-label={`${t('progressStepper.changeChapter')}: ${longLabel}`}
             >
               <span className="watch-progress-stepper__label-text">
                 <span className="watch-progress-stepper__label-prefix">
@@ -308,6 +310,13 @@ export function WatchProgressStepper({
                 <span className="watch-progress-stepper__label-total">
                   / {total}
                 </span>
+                <DownOutlined
+                  className="watch-progress-stepper__label-arrow"
+                  aria-hidden
+                />
+              </span>
+              <span className="watch-progress-stepper__label-action">
+                {t('progressStepper.changeChapter')}
               </span>
             </button>
           </Tooltip>

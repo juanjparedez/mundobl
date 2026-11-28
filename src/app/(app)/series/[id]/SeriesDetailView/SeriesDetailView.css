@@ -12,8 +12,7 @@
    * de 56px + margin. */
   padding-bottom: 100px;
   border-radius: var(--border-radius-lg);
-  background: var(--bg-container);
-  border: 1px solid var(--border-color-secondary);
+  background: transparent;
 }
 
 /* FAB "Editar serie" admin: lo dejamos un poco mas transparente cuando
@@ -82,53 +81,13 @@
 .series-detail-sections {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.series-detail-sections__nav {
-  position: sticky;
-  /* Pegar JUSTO debajo del TopBar (sticky a top:0 con altura --header-height).
-   * Antes era top:8px → la nav quedaba tapada por el TopBar al scrollear. */
-  top: var(--header-height);
-  z-index: 4;
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-  padding: 4px;
-  border: 1px solid var(--border-color-secondary);
-  border-radius: var(--border-radius-lg);
-  background: color-mix(in srgb, var(--bg-container) 92%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.series-detail-sections__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: 11px;
-  font-weight: 500;
-  border: 1px solid transparent;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.series-detail-sections__link:hover {
-  color: var(--primary-color);
-  border-color: color-mix(in srgb, var(--primary-color) 35%, transparent);
-  background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+  gap: var(--spacing-sm);
 }
 
 .series-detail-sections__content {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--spacing-sm);
 }
 
 /* Seccion: chrome plano consistente con el resto de la app. Sin
@@ -141,7 +100,7 @@
   isolation: isolate;
   border: 1px solid var(--border-color-secondary);
   border-radius: var(--border-radius-lg);
-  padding: 10px 12px;
+  padding: var(--spacing-sm) var(--spacing-md);
   background: var(--bg-container);
   animation: tab-fade-in 0.24s ease;
   content-visibility: auto;
@@ -152,20 +111,19 @@
 .series-detail-section__header {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 8px;
-  padding-bottom: 6px;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+  padding-bottom: var(--spacing-xs);
   border-bottom: 1px solid var(--border-color-secondary);
   color: var(--primary-color);
 }
 
 .series-detail-section__title {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   color: var(--text-primary);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: -0.01em;
 }
 
 .series-detail-section__body {
@@ -193,6 +151,7 @@
 @media (max-width: 768px) {
   .series-detail-page {
     padding: var(--spacing-xs);
+    padding-bottom: calc(var(--bottom-nav-total-height) + var(--spacing-lg));
   }
 
   .series-actions {
@@ -201,30 +160,6 @@
 
   .series-detail-sections {
     gap: var(--spacing-sm);
-  }
-
-  .series-detail-sections__nav {
-    /* Mismo principio que desktop: pegado debajo del TopBar mobile. */
-    top: var(--header-height);
-    gap: 6px;
-    padding: 6px;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .series-detail-sections__nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .series-detail-sections__link {
-    white-space: nowrap;
-    font-size: 13px;
-    min-height: 38px;
-    padding: 8px 12px;
-    scroll-snap-align: start;
   }
 
   .series-detail-section {
@@ -270,4 +205,14 @@
   flex-wrap: wrap;
   gap: var(--spacing-sm);
   margin: var(--spacing-sm) 0 var(--spacing-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .series-detail-section,
+  .series-info-tab,
+  .seasons-tab,
+  .ratings-tab,
+  .comments-tab {
+    animation: none;
+  }
 }

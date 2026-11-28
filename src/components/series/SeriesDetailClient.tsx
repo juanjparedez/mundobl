@@ -10,6 +10,7 @@ import {
   ReadOutlined,
 } from '@ant-design/icons';
 import { useLocale } from '@/lib/providers/LocaleProvider';
+import { TitleSectionNav } from './TitleSectionNav/TitleSectionNav';
 
 interface SeriesDetailClientProps {
   seriesId: number;
@@ -84,20 +85,14 @@ export function SeriesDetailClient({
 
   return (
     <div className="series-detail-sections">
-      <nav
-        className="series-detail-sections__nav"
-        aria-label={t('seriesDetail.seriesSectionsAriaLabel')}
-      >
-        {sectionItems.map((section) => (
-          <a
-            key={section.key}
-            href={`#series-section-${section.key}`}
-            className="series-detail-sections__link"
-          >
-            {section.icon} <span>{section.label}</span>
-          </a>
-        ))}
-      </nav>
+      <TitleSectionNav
+        label={t('seriesDetail.seriesSectionsAriaLabel')}
+        items={sectionItems.map((section) => ({
+          id: `series-section-${section.key}`,
+          label: section.label,
+          icon: section.icon,
+        }))}
+      />
 
       <div className="series-detail-sections__content">
         {sectionItems.map((section) => (

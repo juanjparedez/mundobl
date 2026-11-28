@@ -9,6 +9,10 @@ export interface SeriesFactsView {
   facts: ResolvedFacts;
   /** Votos de quien pide (vacio sin sesion). */
   mine: Partial<Record<SeriesFactKey, string>>;
+  /** Totales por respuesta; permite confirmar o discrepar sin pisar la curaduria. */
+  answers: Partial<
+    Record<SeriesFactKey, Array<{ value: string; count: number }>>
+  >;
 }
 
 export async function getSeriesFacts(
@@ -40,7 +44,14 @@ export async function getSeriesFacts(
   for (const row of own) {
     if (row.fact in facts) mine[row.fact as SeriesFactKey] = row.value;
   }
-  return { facts, mine };
+  const answers: SeriesFactsView['answers'] = {};
+  for (const row of groups) {
+    if (row.fact in facts) {
+      const key = row.fact as SeriesFactKey;
+      (answers[key] ??= []).push({ value: row.value, count: row._count._all });
+    }
+  }
+  return { facts, mine, answers };
 }
 
 /** Voto de una cuenta; value null lo borra. */

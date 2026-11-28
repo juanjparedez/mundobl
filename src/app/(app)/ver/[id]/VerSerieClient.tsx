@@ -1,7 +1,13 @@
 'use client';
 import { CommunityWorkLink } from '@/components/community/CommunityWorkLink/CommunityWorkLink';
 
-import { useEffect, useMemo, useState } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button, Tag, Tooltip, Alert, Empty, Avatar, Segmented } from 'antd';
@@ -23,12 +29,15 @@ import {
   CommentOutlined,
   FileTextOutlined,
   EditOutlined,
+  EyeOutlined,
+  PushpinOutlined,
 } from '@ant-design/icons';
 import { signIn, useSession } from 'next-auth/react';
 import { EmbedPlayer } from '@/components/common/EmbedPlayer/EmbedPlayer';
 import { PlayerRecovery } from '@/components/common/PlayerRecovery/PlayerRecovery';
 import { useSeriesUserStatus } from '@/components/series/SeriesUserStatusProvider';
 import { useMarkEpisodes } from '@/hooks/useMarkEpisodes';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useViewerCountry } from '@/hooks/useViewerCountry';
 import { availabilityOf, type Availability } from '@/lib/availability';
 import type { PlaybackStatus } from '@/lib/playability';
@@ -36,13 +45,13 @@ import type { TranslationKey } from '@/i18n/messages';
 import { groupIntoChapters } from '@/lib/tracking-core';
 import { EmbedAttribution } from '@/components/common/EmbedAttribution/EmbedAttribution';
 import { CountryFlag } from '@/components/common/CountryFlag/CountryFlag';
-import { SeriesShareButton } from '@/components/common/SeriesShareButton/SeriesShareButton';
 import { getVerUrl, getSeriesUrl } from '@/lib/slug';
-import { SeriesSubscribeButton } from '@/components/series/SeriesSubscribeButton/SeriesSubscribeButton';
+import { isDirectServedImageUrl } from '@/lib/image-helpers';
 import { AiringAlertCta } from '@/components/series/AiringAlertCta/AiringAlertCta';
-import { FavoriteButton } from '@/components/series/FavoriteButton/FavoriteButton';
 import { SeriesReactions } from '@/components/series/SeriesReactions/SeriesReactions';
 import { SeriesFacts } from '@/components/series/SeriesFacts/SeriesFacts';
+import { TitleSectionNav } from '@/components/series/TitleSectionNav/TitleSectionNav';
+import { TitleActions } from '@/components/series/TitleActions/TitleActions';
 import { TrackingPanel } from '@/components/series/TrackingPanel/TrackingPanel';
 import { WatchedToggle } from '@/components/series/WatchedToggle/WatchedToggle';
 import { ActivityPulse } from '@/components/series/ActivityPulse/ActivityPulse';
@@ -342,6 +351,42 @@ function getYouTubeThumbnail(
   return `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
 }
 
+const PLAYER_PIN_KEY = 'mundobl.playerPinned';
+const PLAYER_PIN_EVENT = 'mundobl:player-pin-changed';
+let inMemoryPlayerPin: boolean | undefined;
+
+function readPlayerPin(): boolean | null {
+  if (inMemoryPlayerPin !== undefined) return inMemoryPlayerPin;
+  try {
+    const stored = window.localStorage.getItem(PLAYER_PIN_KEY);
+    return stored === 'true' ? true : stored === 'false' ? false : null;
+  } catch {
+    return null;
+  }
+}
+
+const serverPlayerPin = (): null => null;
+
+function subscribePlayerPin(onChange: () => void): () => void {
+  window.addEventListener('storage', onChange);
+  window.addEventListener(PLAYER_PIN_EVENT, onChange);
+  return () => {
+    window.removeEventListener('storage', onChange);
+    window.removeEventListener(PLAYER_PIN_EVENT, onChange);
+  };
+}
+
+function savePlayerPin(pinned: boolean): void {
+  try {
+    window.localStorage.setItem(PLAYER_PIN_KEY, String(pinned));
+    inMemoryPlayerPin = undefined;
+  } catch {
+    // Sin storage, la eleccion sigue funcionando durante esta sesion.
+    inMemoryPlayerPin = pinned;
+  }
+  window.dispatchEvent(new Event(PLAYER_PIN_EVENT));
+}
+
 export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
   const { t } = useLocale();
   const { data: session, status } = useSession();
@@ -352,6 +397,16 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
   const { episodeStatus } = useSeriesUserStatus();
   const { setWatched, pendingKey, ready } = useMarkEpisodes();
   const country = useViewerCountry();
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  const playerPinPreference = useSyncExternalStore(
+    subscribePlayerPin,
+    readPlayerPin,
+    serverPlayerPin
+  );
+  const pinnedPlayer = playerPinPreference ?? isMobile;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<HTMLDivElement>(null);
+  const initialAnchorAligned = useRef(false);
   const isWatched = (episodeId: number) => episodeStatus[episodeId] === 'VISTA';
 
   const flatEpisodes = useMemo(() => {
@@ -414,6 +469,48 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
   const [movingScope, setMovingScope] = useState(false);
 
   const active = flatEpisodes[activeIdx];
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const navigation = root.querySelector('.title-section-nav');
+    const player = playerRef.current;
+    const measure = () => {
+      const navigationHeight = navigation?.getBoundingClientRect().height ?? 0;
+      const playerIsSticky =
+        pinnedPlayer ||
+        (player && getComputedStyle(player).position === 'sticky');
+      const playerHeight = playerIsSticky
+        ? (player?.getBoundingClientRect().height ?? 0)
+        : 0;
+      root.style.setProperty(
+        '--ver-section-nav-height',
+        `${navigationHeight}px`
+      );
+      root.style.setProperty('--ver-pinned-player-height', `${playerHeight}px`);
+    };
+    const observer = new ResizeObserver(measure);
+    if (navigation) observer.observe(navigation);
+    if (player) observer.observe(player);
+    measure();
+    const frame = requestAnimationFrame(() => {
+      if (initialAnchorAligned.current) return;
+      initialAnchorAligned.current = true;
+      const id = window.location.hash.slice(1);
+      if (!id.startsWith('series-section-')) return;
+      const target = document.getElementById(id);
+      if (!target || !root.contains(target)) return;
+      const offset = Number.parseFloat(
+        getComputedStyle(target).scrollMarginTop
+      );
+      if (target.getBoundingClientRect().top < offset)
+        target.scrollIntoView({ block: 'start' });
+    });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [pinnedPlayer, active?.id]);
 
   // Mismo shape que espera TrackingPanel (id/episodeNumber/title por
   // temporada), separado de `seasons` para no arrastrarle los campos de
@@ -585,29 +682,49 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
   const mainEpisodesCount = chapterGroups.length;
 
   return (
-    <div className="ver-serie">
+    <div
+      className="ver-serie"
+      ref={rootRef}
+      data-player-pinned={playerPinPreference ?? undefined}
+    >
       {/* Cabecera de la serie */}
       <header className="ver-serie__header">
-        <div className="ver-serie__title-wrap">
-          <h1 className="ver-serie__title">
-            {series.country?.code && <CountryFlag code={series.country.code} />}{' '}
-            {series.title}
-            {series.year && (
-              <span className="ver-serie__year">({series.year})</span>
+        <div className="ver-serie__identity">
+          {series.imageUrl && (
+            <Image
+              className="ver-serie__poster"
+              src={series.imageUrl}
+              alt={series.title}
+              width={80}
+              height={120}
+              unoptimized={isDirectServedImageUrl(series.imageUrl)}
+            />
+          )}
+          <div className="ver-serie__title-wrap">
+            <h1 className="ver-serie__title">
+              {series.country?.code && (
+                <CountryFlag code={series.country.code} />
+              )}{' '}
+              {series.title}
+              {series.year && (
+                <span className="ver-serie__year">({series.year})</span>
+              )}
+            </h1>
+            {series.originalTitle && (
+              <p className="ver-serie__original-title">
+                {series.originalTitle}
+              </p>
             )}
-          </h1>
-          {series.originalTitle && (
-            <p className="ver-serie__original-title">{series.originalTitle}</p>
-          )}
-          {series.productionCompanyName && (
-            <Tag
-              icon={<BankOutlined />}
-              color="cyan"
-              className="ver-serie__company-tag"
-            >
-              {series.productionCompanyName}
-            </Tag>
-          )}
+            {series.productionCompanyName && (
+              <Tag
+                icon={<BankOutlined />}
+                color="cyan"
+                className="ver-serie__company-tag"
+              >
+                {series.productionCompanyName}
+              </Tag>
+            )}
+          </div>
         </div>
         <div className="ver-serie__header-actions">
           {isUserEmbed ? (
@@ -674,15 +791,53 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
               <Button>Linkear con curada (admin)</Button>
             </Link>
           )}
-          <SeriesShareButton
-            seriesId={series.id}
-            title={series.title}
-            path={getVerUrl(series.id, series.title)}
-          />
-          <SeriesSubscribeButton seriesId={series.id} />
-          <FavoriteButton />
         </div>
+        <TitleActions
+          seriesId={series.id}
+          title={series.title}
+          path={getVerUrl(series.id, series.title)}
+        />
       </header>
+      <TitleSectionNav
+        label={t('seriesDetail.seriesSectionsAriaLabel')}
+        items={[
+          {
+            id: 'series-section-player',
+            label: t('titleExperience.watch'),
+            icon: <PlayCircleOutlined />,
+          },
+          {
+            id: 'series-section-tracking',
+            label: t('trackingPanel.title'),
+            icon: <EyeOutlined />,
+          },
+          {
+            id: 'series-section-info',
+            label: t('titleExperience.about'),
+            icon: <InfoCircleOutlined />,
+          },
+          {
+            id: 'series-section-episodes',
+            label: t('verSerie.episodesTitle'),
+            icon: <VideoCameraOutlined />,
+          },
+          {
+            id: 'series-section-ratings',
+            label: t('seriesDetail.tabRatings'),
+            icon: <StarOutlined />,
+          },
+          {
+            id: 'series-section-reviews',
+            label: t('seriesDetail.tabReviews'),
+            icon: <EditOutlined />,
+          },
+          {
+            id: 'series-section-comments',
+            label: t('seriesDetail.tabComments'),
+            icon: <CommentOutlined />,
+          },
+        ]}
+      />
 
       {/* Quien llega desde Google no sabe que aca se mira gratis y sin
        *  cuenta: se dice una vez, arriba del reproductor. */}
@@ -698,6 +853,11 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
       )}
 
       {/* Reproductor grande */}
+      <span
+        id="series-section-player"
+        className="ver-serie__player-anchor"
+        aria-hidden="true"
+      />
       {activeAvailability !== 'ok' && (
         <Alert
           type={activeAvailability === 'blocked_somewhere' ? 'info' : 'warning'}
@@ -743,7 +903,10 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
       )}
 
       {!ageGated && (
-        <div className="ver-serie__player-wrap">
+        <div
+          ref={playerRef}
+          className={`ver-serie__player-wrap${pinnedPlayer ? ' ver-serie__player-wrap--pinned' : ''}`}
+        >
           <EmbedPlayer
             openLabel={t('episodeSource.openOn', {
               platform: active.embedPlatform || 'YouTube',
@@ -792,6 +955,19 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
 
       {/* Lo que se hace al terminar un video, pegado al reproductor. */}
       <div className="ver-serie__nav">
+        {!ageGated && (
+          <Button
+            icon={<PushpinOutlined />}
+            aria-pressed={pinnedPlayer}
+            onClick={() => savePlayerPin(!pinnedPlayer)}
+          >
+            {t(
+              pinnedPlayer
+                ? 'titleExperience.unpinPlayer'
+                : 'titleExperience.pinPlayer'
+            )}
+          </Button>
+        )}
         <Button
           className="ver-serie__nav-prev"
           icon={<ArrowLeftOutlined />}
@@ -869,6 +1045,18 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
           }
         />
       )}
+
+      {/* Tracking: mismo mecanismo que la ficha del catalogo (ViewStatus),
+       * para que mirar una serie desde /ver la sume a "Viendo ahora" y a
+       * las estadisticas del usuario aunque sea WATCHABLE_ONLY. */}
+      <div id="series-section-tracking" className="ver-serie__tracking">
+        <TrackingPanel
+          seriesId={series.id}
+          seriesTitle={series.title}
+          seasons={trackingSeasons}
+          airing={series.airing}
+        />
+      </div>
 
       {/* Conversar sobre el capitulo queda junto al reproductor: al pie de
        *  la lista, en el celu, habia que pasar todas las partes para verlo. */}
@@ -992,18 +1180,6 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
 
       <AiringAlertCta seriesId={series.id} airWeekdays={series.airWeekdays} />
 
-      {/* Tracking: mismo mecanismo que la ficha del catalogo (ViewStatus),
-       * para que mirar una serie desde /ver la sume a "Viendo ahora" y a
-       * las estadisticas del usuario aunque sea WATCHABLE_ONLY. */}
-      <div className="ver-serie__tracking">
-        <TrackingPanel
-          seriesId={series.id}
-          seriesTitle={series.title}
-          seasons={trackingSeasons}
-          airing={series.airing}
-        />
-      </div>
-
       <DismissibleNotice
         id="ver-subtitles"
         icon={<span>💬</span>}
@@ -1086,11 +1262,20 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
       )}
 
       {/* Sinopsis general & Reparto */}
-      <div className="ver-serie__info-grid">
-        {series.synopsis && (
+      <div id="series-section-info" className="ver-serie__info-grid">
+        {(series.synopsis ||
+          series.genres.length > 0 ||
+          series.tags.length > 0 ||
+          series.directors.length > 0) && (
           <div className="ver-serie__series-synopsis">
             <h3>{t('verSerie.aboutTheSeriesTitle')}</h3>
-            <p>{series.synopsis}</p>
+            {series.synopsis && <p>{series.synopsis}</p>}
+            {series.directors.length > 0 && (
+              <p className="ver-serie__directors">
+                <strong>{t('seriesHeader.directorPlural')}:</strong>{' '}
+                {series.directors.join(' · ')}
+              </p>
+            )}
             {(series.genres.length > 0 || series.tags.length > 0) && (
               <div className="ver-serie__chips">
                 {series.genres.map((g) => (
@@ -1108,7 +1293,7 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
 
         {series.actors && series.actors.length > 0 && (
           <div className="ver-serie__cast-card">
-            <h3>Reparto</h3>
+            <h3>{t('seriesHeader.cast')}</h3>
             <div className="ver-serie__cast-list">
               {series.actors.map((a) => (
                 <Link
@@ -1137,7 +1322,7 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
       </div>
 
       {/* Lista de episodios enriquecida con Miniaturas y Capítulos */}
-      <div className="ver-serie__episodes">
+      <div id="series-section-episodes" className="ver-serie__episodes">
         <div className="ver-serie__episodes-header">
           <h2>
             {t('verSerie.episodesTitle')} ({mainEpisodesCount})
@@ -1175,6 +1360,7 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
               );
               const isMultiPart = items.length > 1;
               const firstEpisode = items[0]?.episode;
+              const Thumbnail = isMultiPart ? 'div' : 'button';
               const isChapterWatched = items.every((item) =>
                 isWatched(item.episode.id)
               );
@@ -1188,10 +1374,18 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
                 >
                   {/* Preview de miniatura */}
                   {thumbnail && (
-                    <div
+                    <Thumbnail
                       className="ver-serie__chapter-thumb-wrap"
-                      onClick={() =>
-                        !isMultiPart && selectEpisode(items[0].flatIndex)
+                      type={isMultiPart ? undefined : 'button'}
+                      aria-label={
+                        isMultiPart
+                          ? undefined
+                          : `${t('verSerie.play')} · ${t('verSerie.chapterTitle', { n: chapterNumber })}`
+                      }
+                      onClick={
+                        isMultiPart
+                          ? undefined
+                          : () => selectEpisode(items[0].flatIndex)
                       }
                     >
                       {/* thumbnail = thumb de YouTube (whitelisteado) o fallback
@@ -1218,7 +1412,7 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
                           </span>
                         )}
                       </div>
-                    </div>
+                    </Thumbnail>
                   )}
 
                   <div className="ver-serie__chapter-body">

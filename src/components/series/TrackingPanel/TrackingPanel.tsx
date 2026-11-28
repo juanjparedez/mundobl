@@ -11,7 +11,7 @@ import {
   FileTextFilled,
   FileTextOutlined,
   BulbOutlined,
-  MoreOutlined,
+  DownOutlined,
   PlayCircleOutlined,
   BookOutlined,
   PauseCircleOutlined,
@@ -349,7 +349,12 @@ export function TrackingPanel({
       status === 'VISTA');
 
   return (
-    <section className="tracking-panel" aria-label={t('trackingPanel.title')}>
+    <section
+      className="tracking-panel"
+      aria-label={t('trackingPanel.title')}
+      aria-busy={!loaded || isUpdating}
+      data-status={status}
+    >
       <header className="tracking-panel__header">
         <span className="tracking-panel__heading">
           <EyeOutlined aria-hidden />
@@ -363,12 +368,13 @@ export function TrackingPanel({
           disabled={isUpdating || !loaded}
         >
           <Button
-            type="text"
-            size="small"
-            icon={<MoreOutlined />}
-            aria-label={t('tracking.moreOptions')}
-            className="tracking-panel__more"
-          />
+            icon={<DownOutlined />}
+            iconPlacement="end"
+            aria-label={`${t('trackingPanel.changeStatus')}: ${statusLabels[status]}`}
+            className="tracking-panel__status"
+          >
+            {statusLabels[status]}
+          </Button>
         </Dropdown>
       </header>
 
@@ -427,15 +433,46 @@ export function TrackingPanel({
       )}
 
       {showStepper && (
-        <WatchProgressStepper
-          seriesId={seriesId}
-          seriesTitle={seriesTitle}
-          chapters={chapters}
-          airing={airing}
-          localOnly={local}
-          openPicker={choosingEpisode && !hasProgress}
-          onChapterAdvanced={(chapter) => setRecentChapter(chapter)}
-        />
+        <div className="tracking-panel__progress">
+          <span className="tracking-panel__section-label">
+            {t('trackingPanel.progressTitle')}
+          </span>
+          <WatchProgressStepper
+            seriesId={seriesId}
+            seriesTitle={seriesTitle}
+            chapters={chapters}
+            airing={airing}
+            localOnly={local}
+            openPicker={choosingEpisode && !hasProgress}
+            onChapterAdvanced={(chapter) => setRecentChapter(chapter)}
+          />
+        </div>
+      )}
+
+      {(status === 'RETOMAR' || status === 'ABANDONADA') && (
+        <Button
+          icon={<PlayCircleOutlined />}
+          disabled={isUpdating || !loaded}
+          className="tracking-panel__resume-button"
+          onClick={() => {
+            if (!hasProgress && hasEpisodes) setChoosingEpisode(true);
+            void saveStatus(hasProgress ? 'VIENDO' : 'SIN_VER');
+          }}
+        >
+          {t('trackingPanel.resume')}
+        </Button>
+      )}
+
+      {status === 'VIENDO' && hasProgress && (
+        <Button
+          type="text"
+          icon={<PauseCircleOutlined />}
+          disabled={isUpdating || !loaded}
+          className="tracking-panel__pause-button"
+          onClick={() => void saveStatus('RETOMAR')}
+        >
+          {t('tracking.pause')}
+        </Button>
       )}
 
       {recentChapter && status !== 'VISTA' && (
@@ -570,6 +607,23 @@ export function TrackingPanel({
         />
       )}
 
+      {lastWatched && (
+        <div className="tracking-panel__community">
+          <Button
+            icon={<CommentOutlined />}
+            onClick={() => setCommentChapter(lastWatched)}
+            className="tracking-panel__comment-button"
+          >
+            {t('postViewing.chapterCommentAction', {
+              code: chapterShort(lastWatched),
+            })}
+          </Button>
+          <p className="tracking-panel__hint">
+            {t('trackingPanel.publicCommentHint')}
+          </p>
+        </div>
+      )}
+
       {local ? (
         <p className="tracking-panel__local-note">
           {t('tracking.localFooter')}{' '}
@@ -592,32 +646,21 @@ export function TrackingPanel({
           </span>
           <div className="tracking-panel__notes-row">
             {lastWatched && (
-              <>
-                <Button
-                  className="tracking-panel__note-btn"
-                  icon={<CommentOutlined />}
-                  onClick={() => setCommentChapter(lastWatched)}
-                >
-                  {t('postViewing.chapterCommentAction', {
-                    code: chapterShort(lastWatched),
-                  })}
-                </Button>
-                <Button
-                  className="tracking-panel__note-btn"
-                  icon={
-                    episodesWithNotes.has(lastWatched.episodeIds[0]) ? (
-                      <FileTextFilled />
-                    ) : (
-                      <FileTextOutlined />
-                    )
-                  }
-                  onClick={() => setNoteChapter(lastWatched)}
-                >
-                  {t('trackingPanel.episodeNote', {
-                    code: chapterShort(lastWatched),
-                  })}
-                </Button>
-              </>
+              <Button
+                className="tracking-panel__note-btn"
+                icon={
+                  episodesWithNotes.has(lastWatched.episodeIds[0]) ? (
+                    <FileTextFilled />
+                  ) : (
+                    <FileTextOutlined />
+                  )
+                }
+                onClick={() => setNoteChapter(lastWatched)}
+              >
+                {t('trackingPanel.episodeNote', {
+                  code: chapterShort(lastWatched),
+                })}
+              </Button>
             )}
             <Button
               className="tracking-panel__note-btn"

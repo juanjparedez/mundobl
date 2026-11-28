@@ -1,6 +1,26 @@
 import type { SupportedLocale } from './config';
 
 export type TranslationShape = {
+  discovery: {
+    viewLabel: string;
+    viewList: string;
+    filtersTitle: string;
+    filtersHint: string;
+    workFilters: string;
+    libraryFilters: string;
+    detailFilters: string;
+  };
+  titleExperience: {
+    readSynopsis: string;
+    watch: string;
+    about: string;
+    alerts: string;
+    favorite: string;
+    suggest: string;
+    quickActions: string;
+    pinPlayer: string;
+    unpinPlayer: string;
+  };
   reportStatus: {
     error: string;
     generated: string;
@@ -3357,6 +3377,7 @@ export type TranslationShape = {
     ariaNext: string;
     ariaPrev: string;
     milestone: string;
+    changeChapter: string;
   };
   trackCta: {
     applied: string;
@@ -3376,6 +3397,10 @@ export type TranslationShape = {
     localImportOffer: string;
     localImportButton: string;
     localImportSuccess: string;
+    changeStatus: string;
+    progressTitle: string;
+    resume: string;
+    publicCommentHint: string;
   };
   posterPlaceholder: {
     noImage: string;
@@ -4194,12 +4219,15 @@ export type TranslationShape = {
       smirk: string;
       kiss: string;
     };
+    choose: string;
+    hint: string;
+    emptyHint: string;
+    saveError: string;
   };
   seriesFacts: {
     title: string;
     subtitle: string;
     empty: string;
-    revealSpoiler: string;
     staffSource: string;
     communitySource: string;
     contribute: string;
@@ -4228,10 +4256,33 @@ export type TranslationShape = {
       sidecouple: { yes: string; no: string };
       triangle: { yes: string; no: string };
     };
+    spoilerWarning: string;
+    communityAnswers: string;
+    clearOfficial: string;
   };
 };
 
 const es: TranslationShape = {
+  discovery: {
+    viewLabel: 'Cómo querés explorar',
+    viewList: 'Lista',
+    filtersTitle: 'Encontrá tu próxima historia',
+    filtersHint: 'Combiná filtros y ajustalos cuando quieras.',
+    workFilters: 'La historia',
+    libraryFilters: 'Tu biblioteca',
+    detailFilters: 'Afinar la búsqueda',
+  },
+  titleExperience: {
+    readSynopsis: 'Leer sinopsis completa',
+    watch: 'Mirar',
+    about: 'Sobre esta historia',
+    alerts: 'Avisos',
+    favorite: 'Favorito',
+    suggest: 'Sugerir una corrección',
+    quickActions: 'Acciones del título',
+    pinPlayer: 'Fijar reproductor',
+    unpinPlayer: 'Soltar reproductor',
+  },
   reportStatus: {
     error: 'No se pudo cargar el informe. Reintentá la consulta.',
     generated: 'Consultado:',
@@ -7860,6 +7911,7 @@ const es: TranslationShape = {
     ariaNext: 'Marcar el siguiente capítulo como visto',
     ariaPrev: 'Desmarcar el último capítulo visto',
     milestone: '¡Ya viste el {percent}% de {title}!',
+    changeChapter: 'Cambiar capítulo',
   },
   trackCta: {
     applied: 'Listo, ya estás siguiendo {title}',
@@ -7881,6 +7933,10 @@ const es: TranslationShape = {
       'No pudimos pasar {n} series a tu cuenta. Siguen en este navegador.',
     localImportButton: 'Reintentar',
     localImportSuccess: 'Pasamos {n} series de este navegador a tu cuenta.',
+    changeStatus: 'Cambiar estado',
+    progressTitle: 'Tu progreso',
+    resume: 'Retomar seguimiento',
+    publicCommentHint: 'Los comentarios se comparten con la comunidad.',
   },
   posterPlaceholder: {
     noImage: 'Sin imagen',
@@ -8763,12 +8819,15 @@ const es: TranslationShape = {
       smirk: 'Pícaro',
       kiss: 'Beso',
     },
+    choose: 'Elegir reacciones',
+    hint: '¿Qué te dejó esta historia? Podés elegir más de una reacción y cambiarlas cuando quieras.',
+    emptyHint: 'Todavía no hay reacciones. Podés dejar la primera.',
+    saveError: 'No se pudo guardar tu reacción. Volvé a intentarlo.',
   },
   seriesFacts: {
     title: 'Datos de la serie',
     subtitle: 'Lo que cuenta la comunidad antes de que la empieces.',
     empty: 'Sin datos todavía',
-    revealSpoiler: 'Ver spoiler',
     staffSource: 'Dato confirmado por el equipo',
     communitySource: 'Votado por {n} personas',
     contribute: 'Completar datos',
@@ -8778,7 +8837,7 @@ const es: TranslationShape = {
     unknown: 'No sé',
     official: 'Guardar como dato oficial',
     officialHint:
-      'Pisa los votos de la comunidad. Elegí «No sé» para volver al voto.',
+      'Se publica de inmediato y tiene prioridad sobre el consenso. La comunidad puede confirmar o aportar otra respuesta.',
     done: 'Listo',
     saveError: 'No se pudo guardar. Probá de nuevo.',
     facts: {
@@ -8825,10 +8884,34 @@ const es: TranslationShape = {
         no: 'No',
       },
     },
+    spoilerWarning:
+      'Puede contener spoilers sobre la historia y su final. Vos elegís si querés verlos.',
+    communityAnswers: 'Respuestas de la comunidad',
+    clearOfficial: 'Quitar dato curado y usar consenso',
   },
 };
 
 const en: TranslationShape = {
+  discovery: {
+    viewLabel: 'How you want to explore',
+    viewList: 'List',
+    filtersTitle: 'Find your next story',
+    filtersHint: 'Combine filters and adjust them whenever you like.',
+    workFilters: 'The story',
+    libraryFilters: 'Your library',
+    detailFilters: 'Refine your search',
+  },
+  titleExperience: {
+    readSynopsis: 'Read full synopsis',
+    watch: 'Watch',
+    about: 'About this story',
+    alerts: 'Notifications',
+    favorite: 'Favorite',
+    suggest: 'Suggest a correction',
+    quickActions: 'Title actions',
+    pinPlayer: 'Pin player',
+    unpinPlayer: 'Unpin player',
+  },
   reportStatus: {
     error: 'The report could not be loaded. Retry the request.',
     generated: 'Fetched:',
@@ -12428,6 +12511,7 @@ const en: TranslationShape = {
     ariaNext: 'Mark next episode as watched',
     ariaPrev: 'Unmark last watched episode',
     milestone: "You're {percent}% through {title}!",
+    changeChapter: 'Change chapter',
   },
   trackCta: {
     applied: "You're all set, now tracking {title}",
@@ -12449,6 +12533,10 @@ const en: TranslationShape = {
       "We couldn't move {n} series to your account. They're still in this browser.",
     localImportButton: 'Try again',
     localImportSuccess: 'Moved {n} series from this browser to your account.',
+    changeStatus: 'Change status',
+    progressTitle: 'Your progress',
+    resume: 'Resume tracking',
+    publicCommentHint: 'Comments are shared with the community.',
   },
   posterPlaceholder: {
     noImage: 'No image',
@@ -13330,12 +13418,15 @@ const en: TranslationShape = {
       smirk: 'Smirk',
       kiss: 'Kiss',
     },
+    choose: 'Choose reactions',
+    hint: 'How did this story make you feel? You can choose more than one reaction and change them whenever you like.',
+    emptyHint: 'No reactions yet. You can leave the first one.',
+    saveError: 'Your reaction could not be saved. Please try again.',
   },
   seriesFacts: {
     title: 'Series facts',
     subtitle: 'What the community says before you start it.',
     empty: 'No data yet',
-    revealSpoiler: 'Show spoiler',
     staffSource: 'Confirmed by the team',
     communitySource: 'Voted by {n} people',
     contribute: 'Add facts',
@@ -13345,7 +13436,7 @@ const en: TranslationShape = {
     unknown: "Don't know",
     official: 'Save as official fact',
     officialHint:
-      'Overrides community votes. Pick "Don\'t know" to go back to the vote.',
+      'Published immediately and takes priority over the consensus. The community can confirm it or contribute another answer.',
     done: 'Done',
     saveError: "Couldn't save. Try again.",
     facts: {
@@ -13392,6 +13483,10 @@ const en: TranslationShape = {
         no: 'No',
       },
     },
+    spoilerWarning:
+      'May contain spoilers about the story and its ending. You choose whether to see them.',
+    communityAnswers: 'Community answers',
+    clearOfficial: 'Remove curated fact and use consensus',
   },
 };
 

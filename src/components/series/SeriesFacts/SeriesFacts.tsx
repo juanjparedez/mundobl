@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Button, Modal, Segmented, Switch, Tooltip } from 'antd';
-import { CheckCircleFilled, EyeOutlined } from '@ant-design/icons';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Button, Modal, Select, Switch, Tooltip } from 'antd';
+import { CheckCircleFilled } from '@ant-design/icons';
 import { signIn, useSession } from 'next-auth/react';
 import { PanelCard, SectionHeader } from '@/components/design-system';
+import { SpoilerGate } from '@/components/common/SpoilerGate/SpoilerGate';
 import { useLocale } from '@/lib/providers/LocaleProvider';
 import { useMessage } from '@/hooks/useMessage';
 import {
@@ -27,28 +28,33 @@ const UNKNOWN = '__unknown';
 
 function parseView(data: unknown): FactsState | null {
   if (!data || typeof data !== 'object') return null;
-  const { facts, mine, canEdit } = data as Record<string, unknown>;
+  const { facts, mine, answers, canEdit } = data as Record<string, unknown>;
   if (!facts || typeof facts !== 'object') return null;
   return {
     facts: facts as ResolvedFacts,
     mine: (mine && typeof mine === 'object' ? mine : {}) as FactsState['mine'],
+    answers: (answers && typeof answers === 'object'
+      ? answers
+      : {}) as FactsState['answers'],
     canEdit: canEdit === true,
   };
 }
 
 /**
  * "Datos de la serie": ¿se besan?, ¿escenas intimas?, final... con emoji.
- * Votan las cuentas; se muestra el valor del equipo o el consenso.
+ * Votan las cuentas; se muestra el valor del equipo o el consenso. Con el
+ * modo sin spoilers activo, los datos quedan detras del cartel de SpoilerGate.
  */
 export function SeriesFacts({ seriesId }: SeriesFactsProps) {
   const { t } = useLocale();
   const message = useMessage();
   const { status } = useSession();
+  const fieldId = useId();
+  const pendingSave = useRef(false);
   const [state, setState] = useState<{
     seriesId: number;
     view: FactsState;
   } | null>(null);
-  const [revealed, setRevealed] = useState<SeriesFactKey[]>([]);
   const [open, setOpen] = useState(false);
   const [official, setOfficial] = useState(false);
   const [saving, setSaving] = useState<SeriesFactKey | null>(null);
@@ -60,7 +66,7 @@ export function SeriesFacts({ seriesId }: SeriesFactsProps) {
       .then((response) => (response.ok ? response.json() : null))
       .then((data: unknown) => {
         const view = parseView(data);
-        if (view) setState({ seriesId, view });
+        if (view && !controller.signal.aborted) setState({ seriesId, view });
       })
       .catch(() => null);
     return () => controller.abort();
@@ -72,7 +78,33 @@ export function SeriesFacts({ seriesId }: SeriesFactsProps) {
   const valueLabel = (key: SeriesFactKey, value: string) =>
     t(`seriesFacts.values.${key}.${value}` as Parameters<typeof t>[0]);
 
-  const save = async (key: SeriesFactKey, choice: string) => {
+  const sourceDetail = (key: SeriesFactKey) => {
+    const fact = view.facts[key];
+    const source =
+      fact.source === 'staff'
+        ? t('seriesFacts.staffSource')
+        : t('seriesFacts.communitySource', { n: fact.votes });
+    const answers = view.answers[key] ?? [];
+    if (answers.length === 0) return source;
+    return (
+      <>
+        {source}
+        <br />
+        {t('seriesFacts.communityAnswers')}:{' '}
+        {answers
+          .map((answer) => `${valueLabel(key, answer.value)} (${answer.count})`)
+          .join(' · ')}
+      </>
+    );
+  };
+
+  const save = async (
+    key: SeriesFactKey,
+    choice: string,
+    asOfficial: boolean
+  ) => {
+    if (pendingSave.current) return;
+    pendingSave.current = true;
     setSaving(key);
     try {
       const response = await fetch(`/api/series/${seriesId}/facts`, {
@@ -81,7 +113,7 @@ export function SeriesFacts({ seriesId }: SeriesFactsProps) {
         body: JSON.stringify({
           fact: key,
           value: choice === UNKNOWN ? null : choice,
-          official: official && view.canEdit,
+          official: asOfficial && view.canEdit,
         }),
       });
       const next = response.ok ? parseView(await response.json()) : null;
@@ -90,6 +122,7 @@ export function SeriesFacts({ seriesId }: SeriesFactsProps) {
     } catch {
       void message.error(t('seriesFacts.saveError'));
     } finally {
+      pendingSave.current = false;
       setSaving(null);
     }
   };
@@ -101,8 +134,11 @@ export function SeriesFacts({ seriesId }: SeriesFactsProps) {
       });
       return;
     }
+    setOfficial(view.canEdit);
     setOpen(true);
   };
+
+  const hasValues = SERIES_FACTS.some(({ key }) => view.facts[key].value);
 
   return (
     <PanelCard
@@ -120,53 +156,44 @@ export function SeriesFacts({ seriesId }: SeriesFactsProps) {
         />
       }
     >
-      <ul className="series-facts__list">
-        {SERIES_FACTS.map(({ key, emoji, spoiler }) => {
-          const fact = view.facts[key];
-          const hidden = spoiler && fact.value && !revealed.includes(key);
-          return (
-            <li key={key} className="series-facts__item">
-              <span className="series-facts__emoji" aria-hidden>
-                {emoji}
-              </span>
-              <span className="series-facts__label">
-                {t(`seriesFacts.facts.${key}`)}
-              </span>
-              {!fact.value ? (
-                <span className="series-facts__empty">
-                  {t('seriesFacts.empty')}
+      <SpoilerGate
+        hide={hasValues}
+        cacheKey={`series-facts-${seriesId}`}
+        reason={t('seriesFacts.spoilerWarning')}
+      >
+        <ul className="series-facts__list">
+          {SERIES_FACTS.map(({ key, emoji }) => {
+            const fact = view.facts[key];
+            return (
+              <li key={key} className="series-facts__item">
+                <span className="series-facts__emoji" aria-hidden>
+                  {emoji}
                 </span>
-              ) : hidden ? (
-                <button
-                  type="button"
-                  className="series-facts__spoiler"
-                  onClick={() => setRevealed((prev) => [...prev, key])}
-                >
-                  <EyeOutlined aria-hidden /> {t('seriesFacts.revealSpoiler')}
-                </button>
-              ) : (
-                <Tooltip
-                  title={
-                    fact.source === 'staff'
-                      ? t('seriesFacts.staffSource')
-                      : t('seriesFacts.communitySource', { n: fact.votes })
-                  }
-                >
-                  <span className="series-facts__value">
-                    {valueLabel(key, fact.value)}
-                    {fact.source === 'staff' && (
-                      <CheckCircleFilled
-                        className="series-facts__verified"
-                        aria-label={t('seriesFacts.staffSource')}
-                      />
-                    )}
+                <span className="series-facts__label">
+                  {t(`seriesFacts.facts.${key}`)}
+                </span>
+                {fact.value ? (
+                  <Tooltip title={sourceDetail(key)}>
+                    <span className="series-facts__value" tabIndex={0}>
+                      {valueLabel(key, fact.value)}
+                      {fact.source === 'staff' && (
+                        <CheckCircleFilled
+                          className="series-facts__verified"
+                          aria-label={t('seriesFacts.staffSource')}
+                        />
+                      )}
+                    </span>
+                  </Tooltip>
+                ) : (
+                  <span className="series-facts__empty">
+                    {t('seriesFacts.empty')}
                   </span>
-                </Tooltip>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </SpoilerGate>
 
       <Modal
         open={open}
@@ -182,7 +209,12 @@ export function SeriesFacts({ seriesId }: SeriesFactsProps) {
         <p className="series-facts__hint">{t('seriesFacts.modalHint')}</p>
         {view.canEdit && (
           <label className="series-facts__official">
-            <Switch size="small" checked={official} onChange={setOfficial} />
+            <Switch
+              size="small"
+              checked={official}
+              disabled={!!saving}
+              onChange={setOfficial}
+            />
             <span>
               {t('seriesFacts.official')}
               <span className="series-facts__official-hint">
@@ -200,22 +232,32 @@ export function SeriesFacts({ seriesId }: SeriesFactsProps) {
               : (view.mine[key] ?? UNKNOWN);
             return (
               <div key={key} className="series-facts__field">
-                <span className="series-facts__field-label">
+                <label
+                  htmlFor={`${fieldId}-${key}`}
+                  className="series-facts__field-label"
+                >
                   <span aria-hidden>{emoji}</span>{' '}
                   {t(`seriesFacts.facts.${key}`)}
-                </span>
-                <Segmented
-                  block
-                  size="small"
+                </label>
+                <Select
+                  id={`${fieldId}-${key}`}
                   value={current}
-                  disabled={saving === key}
-                  onChange={(choice) => void save(key, String(choice))}
+                  disabled={!!saving}
+                  loading={saving === key}
+                  onChange={(choice) => void save(key, choice, official)}
                   options={[
                     ...values.map((value) => ({
                       value,
                       label: valueLabel(key, value),
                     })),
-                    { value: UNKNOWN, label: t('seriesFacts.unknown') },
+                    {
+                      value: UNKNOWN,
+                      label: t(
+                        official
+                          ? 'seriesFacts.clearOfficial'
+                          : 'seriesFacts.unknown'
+                      ),
+                    },
                   ]}
                 />
               </div>

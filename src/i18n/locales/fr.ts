@@ -10,6 +10,26 @@
 import type { TranslationShape } from '../messages';
 
 const fr = {
+  discovery: {
+    viewLabel: "Comment veux-tu explorer ?",
+    viewList: "Liste",
+    filtersTitle: "Trouve ta prochaine histoire",
+    filtersHint: "Combine les filtres et ajuste-les quand tu veux.",
+    workFilters: "L’histoire",
+    libraryFilters: "Ta bibliothèque",
+    detailFilters: "Affiner la recherche",
+  },
+  titleExperience: {
+    readSynopsis: "Lire le synopsis complet",
+    watch: "Regarder",
+    about: "À propos de cette histoire",
+    alerts: "Notifications",
+    favorite: "Favori",
+    suggest: "Suggérer une correction",
+    quickActions: "Actions sur le titre",
+    pinPlayer: "Épingler le lecteur",
+    unpinPlayer: "Détacher le lecteur",
+  },
   reportStatus: {
     error: "Impossible de charger le rapport. Réessayez.",
     generated: "Consulté :",
@@ -3377,7 +3397,8 @@ const fr = {
     "notYet": "Pas encore",
     "ariaNext": "Marquer l'épisode suivant comme vu",
     "ariaPrev": "Démarquer le dernier épisode vu",
-    "milestone": "Vous avez déjà vu {percent} % de {title} !"
+    "milestone": "Vous avez déjà vu {percent} % de {title} !",
+    changeChapter: "Changer d’épisode",
   },
   "trackCta": {
     "applied": "C'est parti, vous suivez maintenant {title}",
@@ -3397,6 +3418,10 @@ const fr = {
     localImportOffer: "Nous n'avons pas pu transférer {n} séries vers ton compte. Elles restent dans ce navigateur.",
     localImportButton: "Réessayer",
     localImportSuccess: "{n} séries de ce navigateur ont été transférées vers ton compte.",
+    changeStatus: "Changer le statut",
+    progressTitle: "Ta progression",
+    resume: "Reprendre le suivi",
+    publicCommentHint: "Les commentaires sont partagés avec la communauté.",
   },
   "posterPlaceholder": {
     "noImage": "Aucune image"
@@ -4219,12 +4244,15 @@ const fr = {
       smirk: "Coquin",
       kiss: "Bisou",
     },
+    choose: "Choisir des réactions",
+    hint: "Qu’as-tu ressenti devant cette histoire ? Tu peux choisir plusieurs réactions et les modifier quand tu veux.",
+    emptyHint: "Pas encore de réactions. Tu peux laisser la première.",
+    saveError: "Ta réaction n’a pas pu être enregistrée. Réessaie.",
   },
   seriesFacts: {
     title: "Infos sur la série",
     subtitle: "Ce que dit la communauté avant que tu commences.",
     empty: "Pas encore de données",
-    revealSpoiler: "Voir le spoiler",
     staffSource: "Confirmé par l'équipe",
     communitySource: "Voté par {n} personnes",
     contribute: "Compléter les infos",
@@ -4232,7 +4260,7 @@ const fr = {
     modalHint: "Vote seulement pour ce que tu sais. Une info apparaît quand au moins 3 personnes sont d'accord.",
     unknown: "Je ne sais pas",
     official: "Enregistrer comme info officielle",
-    officialHint: "Remplace les votes de la communauté. Choisis « Je ne sais pas » pour revenir au vote.",
+    officialHint: "Publiée immédiatement, elle est prioritaire sur le consensus. La communauté peut la confirmer ou proposer une autre réponse.",
     done: "Terminé",
     saveError: "Impossible d'enregistrer. Réessaie.",
     facts: {
@@ -4279,6 +4307,9 @@ const fr = {
         no: "Non",
       },
     },
+    spoilerWarning: "Peut contenir des spoilers sur l’histoire et sa fin. À toi de choisir si tu veux les voir.",
+    communityAnswers: "Réponses de la communauté",
+    clearOfficial: "Retirer l’info de l’équipe et utiliser le consensus",
   },
 } satisfies TranslationShape;
 

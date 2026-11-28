@@ -1,0 +1,40 @@
+.title-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.title-actions .ant-btn,
+.title-actions .mb-icon-toggle,
+.title-actions__link {
+  height: auto;
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-sm);
+  white-space: normal;
+}
+
+.title-actions__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--border-color-secondary);
+  background: var(--bg-container);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.title-actions__link:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.title-actions__link:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

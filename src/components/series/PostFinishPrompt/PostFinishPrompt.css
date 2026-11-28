@@ -4,12 +4,13 @@
   gap: var(--spacing-xs);
   padding: var(--spacing-sm);
   border-radius: var(--border-radius);
-  background: color-mix(in srgb, var(--warning-color) 8%, var(--bg-elevated));
-  border: 1px solid color-mix(in srgb, var(--warning-color) 28%, transparent);
+  background: color-mix(in srgb, var(--primary-color) 6%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, var(--primary-color) 22%, transparent);
 }
 
 .post-finish-prompt__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--spacing-xs);
@@ -25,7 +26,7 @@
 .post-finish-prompt__subtitle {
   margin: 2px 0 0 0;
   font-size: var(--font-size-xs);
-  line-height: 1.35;
+  line-height: 1.5;
   color: var(--text-secondary);
 }
 
@@ -48,7 +49,9 @@
 
 .post-finish-prompt__btn.ant-btn {
   flex: 1 1 auto;
-  min-height: 38px;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
   font-weight: 600;
 }
 
@@ -56,7 +59,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 38px;
+  justify-content: center;
+  min-height: 44px;
   padding: 0 var(--spacing-xs);
   font-size: var(--font-size-xs);
   font-weight: 600;
@@ -72,4 +76,15 @@
   margin: 0;
   font-size: var(--font-size-xs);
   color: var(--text-tertiary);
+}
+
+.post-finish-prompt :is(button, a):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-finish-prompt__rater {
+    transition: none;
+  }
 }

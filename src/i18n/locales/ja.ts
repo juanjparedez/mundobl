@@ -10,6 +10,26 @@
 import type { TranslationShape } from '../messages';
 
 const ja = {
+  discovery: {
+    viewLabel: "表示方法",
+    viewList: "リスト",
+    filtersTitle: "次に観たい物語を見つけよう",
+    filtersHint: "フィルターを組み合わせて、いつでも調整できます。",
+    workFilters: "作品の条件",
+    libraryFilters: "マイライブラリ",
+    detailFilters: "さらに絞り込む",
+  },
+  titleExperience: {
+    readSynopsis: "あらすじをすべて読む",
+    watch: "観る",
+    about: "この物語について",
+    alerts: "通知",
+    favorite: "お気に入り",
+    suggest: "修正を提案",
+    quickActions: "作品の操作",
+    pinPlayer: "プレーヤーを固定",
+    unpinPlayer: "プレーヤーの固定を解除",
+  },
   reportStatus: {
     error: "レポートを読み込めませんでした。再試行してください。",
     generated: "取得日時：",
@@ -3374,7 +3394,8 @@ const ja = {
     "notYet": "まだです",
     "ariaNext": "次のエピソードを視聴済みにする",
     "ariaPrev": "最後に視聴したエピソードのマークを外す",
-    "milestone": "{title}を{percent}%まで視聴しました！"
+    "milestone": "{title}を{percent}%まで視聴しました！",
+    changeChapter: "話数を変更",
   },
   "trackCta": {
     "applied": "設定完了、{title}をトラッキング中",
@@ -3394,6 +3415,10 @@ const ja = {
     localImportOffer: "{n}作品をアカウントに移せませんでした。このブラウザに残っています。",
     localImportButton: "再試行",
     localImportSuccess: "このブラウザの{n}作品をアカウントに移しました。",
+    changeStatus: "視聴状況を変更",
+    progressTitle: "視聴の進み具合",
+    resume: "視聴記録を再開",
+    publicCommentHint: "コメントはコミュニティに公開されます。",
   },
   "posterPlaceholder": {
     "noImage": "画像なし"
@@ -4216,12 +4241,15 @@ const ja = {
       smirk: "ニヤリ",
       kiss: "キス",
     },
+    choose: "リアクションを選ぶ",
+    hint: "この物語を観てどう感じましたか？複数のリアクションを選べて、いつでも変更できます。",
+    emptyHint: "まだリアクションはありません。最初のリアクションを残してみませんか。",
+    saveError: "リアクションを保存できませんでした。もう一度お試しください。",
   },
   seriesFacts: {
     title: "作品データ",
     subtitle: "見始める前にコミュニティが教えてくれること。",
     empty: "まだデータがありません",
-    revealSpoiler: "ネタバレを表示",
     staffSource: "チームが確認済み",
     communitySource: "{n}人が投票",
     contribute: "データを追加",
@@ -4229,7 +4257,7 @@ const ja = {
     modalHint: "知っていることだけ投票してください。3人以上が一致すると表示されます。",
     unknown: "わからない",
     official: "公式データとして保存",
-    officialHint: "コミュニティの投票より優先されます。「わからない」を選ぶと投票に戻ります。",
+    officialHint: "すぐに公開され、コミュニティの総意より優先されます。コミュニティは内容を確認したり、別の回答を追加したりできます。",
     done: "完了",
     saveError: "保存できませんでした。もう一度お試しください。",
     facts: {
@@ -4276,6 +4304,9 @@ const ja = {
         no: "なし",
       },
     },
+    spoilerWarning: "物語や結末のネタバレが含まれる場合があります。表示するかどうかは自分で選べます。",
+    communityAnswers: "コミュニティの回答",
+    clearOfficial: "運営の情報を解除してコミュニティの総意を使用",
   },
 } satisfies TranslationShape;
 
