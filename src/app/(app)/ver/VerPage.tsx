@@ -10,12 +10,12 @@ import { useRouter } from 'next/navigation';
 import {
   Button,
   Checkbox,
-  Empty,
   Input,
   Select,
   Popconfirm,
   Segmented,
   Tooltip,
+  Tag,
 } from 'antd';
 import {
   PlayCircleFilled,
@@ -30,6 +30,8 @@ import {
 import { CountryFlag } from '@/components/common/CountryFlag/CountryFlag';
 import {
   MediaCard,
+  PanelCard,
+  EmptyState,
   SectionHeader,
   useQuickPreviewController,
 } from '@/components/design-system';
@@ -51,6 +53,32 @@ import { ReorderConfigDrawer } from '@/components/carousel/ReorderConfigDrawer/R
 import { VER_CAROUSEL_CATEGORIES } from './carousel/verCarouselCategories';
 
 const VER_CAROUSEL_CATEGORY_IDS = VER_CAROUSEL_CATEGORIES.map((c) => c.id);
+
+function useStoredBoolean(key: string, defaultValue: boolean) {
+  const [value, setValue] = useState(defaultValue);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(key);
+      const restored = raw === null ? defaultValue : raw === 'true';
+      startTransition(() => setValue(restored));
+    } catch {
+      // Las preferencias siguen funcionando durante esta visita sin storage.
+    }
+  }, [key, defaultValue]);
+
+  const toggle = () => {
+    const next = !value;
+    setValue(next);
+    try {
+      window.localStorage.setItem(key, String(next));
+    } catch {
+      // No se pierde la eleccion actual si el navegador bloquea el guardado.
+    }
+  };
+
+  return [value, toggle] as const;
+}
 
 interface VerItem extends CarouselMediaItem {
   catalogScope: string;
@@ -180,25 +208,11 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [carouselConfigOpen, setCarouselConfigOpen] = useState(false);
 
-  const [heroCollapsed, setHeroCollapsed] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return window.localStorage.getItem('ver-hero-collapsed') === 'true';
-  });
-  const [searchOpen, setSearchOpen] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    const raw = window.localStorage.getItem('ver-search-open');
-    return raw === null ? true : raw === 'true';
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    window.localStorage.setItem('ver-hero-collapsed', String(heroCollapsed));
-  }, [heroCollapsed]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    window.localStorage.setItem('ver-search-open', String(searchOpen));
-  }, [searchOpen]);
+  const [heroCollapsed, toggleHero] = useStoredBoolean(
+    'ver-hero-collapsed',
+    false
+  );
+  const [searchOpen, toggleSearch] = useStoredBoolean('ver-search-open', true);
 
   const carouselPrefs = useReorderablePrefs(
     'ver-carousel-prefs',
@@ -240,9 +254,22 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
   }, [items]);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const normalize = (value: string) =>
+      value
+        .normalize('NFKD')
+        .replace(/\p{Diacritic}/gu, '')
+        .toLowerCase();
+    const q = normalize(search.trim());
     return items.filter((i) => {
-      if (q && !i.title.toLowerCase().includes(q)) return false;
+      if (
+        q &&
+        !normalize(
+          [i.title, ...i.channels, ...i.platforms, i.country?.name ?? ''].join(
+            ' '
+          )
+        ).includes(q)
+      )
+        return false;
       if (country && i.country?.name !== country) return false;
       if (platform && !i.platforms.includes(platform)) return false;
       if (onlyCurated && i.origin !== 'CURATED') return false;
@@ -288,6 +315,12 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
   }, [items, carouselPrefs.orderedVisibleIds]);
 
   const isFiltering = Boolean(search || country || platform || onlyCurated);
+  const clearFilters = () => {
+    setSearch('');
+    setCountry(null);
+    setPlatform(null);
+    setOnlyCurated(false);
+  };
 
   // ─── Vista rapida ──────────────────────────────────────────────────
   // Misma mecanica que en /catalogo: sinopsis, plataformas y datos sin
@@ -414,14 +447,173 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
         size="lg"
         title={t('ver.pageTitle')}
         subtitle={t('ver.pageSubtitle')}
+        actions={
+          isAuthenticated && (
+            <Link href="/ver/agregar" prefetch={false}>
+              <Button type="primary" icon={<PlusOutlined />}>
+                {t('ver.contributeButton')}
+              </Button>
+            </Link>
+          )
+        }
       />
       <AboutContentNotice />
+      <PanelCard className="ver-discovery" padding="md" variant="flat">
+        <SectionHeader
+          as="h2"
+          size="sm"
+          title={t('discovery.filtersTitle')}
+          subtitle={t('discovery.filtersHint')}
+          actions={
+            <Tooltip
+              title={
+                searchOpen
+                  ? t('ver.searchHideTooltip')
+                  : t('ver.searchShowTooltip')
+              }
+            >
+              <Button
+                icon={<SearchOutlined />}
+                type={searchOpen ? 'primary' : 'default'}
+                onClick={toggleSearch}
+                aria-expanded={searchOpen}
+                aria-controls="ver-search"
+                aria-label={
+                  searchOpen
+                    ? t('ver.searchHideTooltip')
+                    : t('ver.searchShowTooltip')
+                }
+              />
+            </Tooltip>
+          }
+        />
+        <div className="ver-control-bar">
+          {searchOpen && (
+            <Input
+              id="ver-search"
+              prefix={<SearchOutlined />}
+              placeholder={t('ver.searchPlaceholder')}
+              aria-label={t('ver.searchPlaceholder')}
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              allowClear
+              size="large"
+              className="ver-control-bar__search"
+            />
+          )}
+          <div className="ver-control-bar__filters">
+            <div className="ver-filter-field">
+              <label htmlFor="ver-country">{t('quickPreview.country')}</label>
+              <Select
+                id="ver-country"
+                allowClear
+                showSearch
+                placeholder={t('ver.countryPlaceholder')}
+                value={country}
+                onChange={setCountry}
+                className="ver-filter-select"
+                options={countries.map((value) => ({ label: value, value }))}
+              />
+            </div>
+            <div className="ver-filter-field">
+              <label htmlFor="ver-platform">
+                {t('quickPreview.platforms')}
+              </label>
+              <Select
+                id="ver-platform"
+                allowClear
+                placeholder={t('ver.platformPlaceholder')}
+                value={platform}
+                onChange={setPlatform}
+                className="ver-filter-select"
+                options={platforms.map((value) => ({ label: value, value }))}
+              />
+            </div>
+            <Checkbox
+              className="ver-curated-filter"
+              checked={onlyCurated}
+              onChange={(event) => setOnlyCurated(event.target.checked)}
+            >
+              {t('ver.onlyCuratedLabel')}
+            </Checkbox>
+          </div>
+        </div>
+        {isFiltering && (
+          <div
+            className="ver-active-filters"
+            aria-label={t('catalogo.filteringBy')}
+          >
+            <span>{t('catalogo.filteringBy')}</span>
+            {search && (
+              <Tag closable onClose={() => setSearch('')}>
+                {search}
+              </Tag>
+            )}
+            {country && (
+              <Tag closable onClose={() => setCountry(null)}>
+                {country}
+              </Tag>
+            )}
+            {platform && (
+              <Tag closable onClose={() => setPlatform(null)}>
+                {platform}
+              </Tag>
+            )}
+            {onlyCurated && (
+              <Tag closable onClose={() => setOnlyCurated(false)}>
+                {t('ver.onlyCuratedLabel')}
+              </Tag>
+            )}
+            <Button type="link" size="small" onClick={clearFilters}>
+              {t('ver.clearFilters')}
+            </Button>
+          </div>
+        )}
+      </PanelCard>
+
+      <div className="ver-results-toolbar">
+        <span className="ver-results-count" role="status" aria-live="polite">
+          {isFiltering
+            ? t('catalogo.filteredCount', {
+                from: filtered.length,
+                total: items.length,
+              })
+            : t('catalogo.titlesCount', { n: items.length })}
+        </span>
+        <Segmented
+          aria-label={t('discovery.viewLabel')}
+          value={viewMode}
+          onChange={(value) => setViewMode(value as 'streaming' | 'grid')}
+          options={[
+            {
+              label: t('ver.viewStreaming'),
+              value: 'streaming',
+              icon: <BarsOutlined />,
+            },
+            {
+              label: t('ver.viewGrid'),
+              value: 'grid',
+              icon: <AppstoreOutlined />,
+            },
+          ]}
+        />
+        {viewMode === 'streaming' && !isFiltering && (
+          <Tooltip title={t('ver.configureButton')}>
+            <Button
+              icon={<SettingOutlined />}
+              onClick={() => setCarouselConfigOpen(true)}
+              aria-label={t('ver.configureButton')}
+            />
+          </Tooltip>
+        )}
+      </div>
+
       {/* Hero Billboard Principal (cuando no hay filtro activo y en modo streaming) */}
       {!isFiltering && viewMode === 'streaming' && featured && (
         <HeroBillboard
           featured={featured}
           collapsed={heroCollapsed}
-          onToggleCollapse={() => setHeroCollapsed((v) => !v)}
+          onToggleCollapse={toggleHero}
           spotlightBadgeLabel={t('ver.heroSpotlightBadge')}
           youtubeTagLabel={t('ver.heroYoutubeTag')}
           vimeoTagLabel={t('ver.heroVimeoTag')}
@@ -439,108 +631,6 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
           }
         />
       )}
-
-      {/* Barra de Control, Búsqueda y Filtros de Streaming */}
-      <div className="ver-control-bar">
-        {searchOpen && (
-          <div className="ver-control-bar__search-wrap">
-            <Input
-              prefix={
-                <SearchOutlined style={{ color: 'var(--text-secondary)' }} />
-              }
-              placeholder={t('ver.searchPlaceholder')}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              allowClear
-              size="large"
-              className="ver-control-bar__search"
-            />
-          </div>
-        )}
-
-        <div className="ver-control-bar__filters">
-          <Tooltip
-            title={
-              searchOpen
-                ? t('ver.searchHideTooltip')
-                : t('ver.searchShowTooltip')
-            }
-          >
-            <Button
-              icon={<SearchOutlined />}
-              type={searchOpen ? 'primary' : 'default'}
-              onClick={() => setSearchOpen((v) => !v)}
-              aria-label={
-                searchOpen
-                  ? t('ver.searchHideTooltip')
-                  : t('ver.searchShowTooltip')
-              }
-            />
-          </Tooltip>
-
-          <Select
-            allowClear
-            placeholder={t('ver.countryPlaceholder')}
-            value={country}
-            onChange={setCountry}
-            className="ver-filter-select"
-            size="middle"
-            options={countries.map((c) => ({ label: c, value: c }))}
-          />
-
-          <Select
-            allowClear
-            placeholder={t('ver.platformPlaceholder')}
-            value={platform}
-            onChange={setPlatform}
-            className="ver-filter-select"
-            size="middle"
-            options={platforms.map((p) => ({ label: p, value: p }))}
-          />
-
-          <Checkbox
-            checked={onlyCurated}
-            onChange={(e) => setOnlyCurated(e.target.checked)}
-          >
-            {t('ver.onlyCuratedLabel')}
-          </Checkbox>
-
-          <Segmented
-            value={viewMode}
-            onChange={(v) => setViewMode(v as 'streaming' | 'grid')}
-            options={[
-              {
-                label: t('ver.viewStreaming'),
-                value: 'streaming',
-                icon: <BarsOutlined />,
-              },
-              {
-                label: t('ver.viewGrid'),
-                value: 'grid',
-                icon: <AppstoreOutlined />,
-              },
-            ]}
-          />
-
-          {viewMode === 'streaming' && !isFiltering && (
-            <Tooltip title={t('ver.configureButton')}>
-              <Button
-                icon={<SettingOutlined />}
-                onClick={() => setCarouselConfigOpen(true)}
-                aria-label={t('ver.configureButton')}
-              />
-            </Tooltip>
-          )}
-
-          {isAuthenticated && (
-            <Link href="/ver/agregar" prefetch={false}>
-              <Button type="primary" icon={<PlusOutlined />}>
-                {t('ver.contributeButton')}
-              </Button>
-            </Link>
-          )}
-        </div>
-      </div>
 
       <ReorderConfigDrawer
         open={carouselConfigOpen}
@@ -592,25 +682,20 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
               {isFiltering ? t('ver.resultsTitle') : t('ver.allWatchableTitle')}{' '}
               ({filtered.length})
             </h2>
-            {isFiltering && (
-              <Button
-                type="link"
-                onClick={() => {
-                  setSearch('');
-                  setCountry(null);
-                  setPlatform(null);
-                  setOnlyCurated(false);
-                }}
-              >
-                {t('ver.clearFilters')}
-              </Button>
-            )}
           </div>
 
           {filtered.length === 0 ? (
-            <Empty
-              description={t('ver.emptyDescription')}
-              className="ver-empty"
+            <EmptyState
+              icon={<SearchOutlined />}
+              title={t('ver.emptyDescription')}
+              variant="soft"
+              action={
+                isFiltering && (
+                  <Button type="primary" onClick={clearFilters}>
+                    {t('ver.clearFilters')}
+                  </Button>
+                )
+              }
             />
           ) : (
             <div className="ver-grid">

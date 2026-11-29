@@ -23,7 +23,10 @@ export function restoreLocal(dumpFile, targetFile) {
   if (!fullDump) migrateLocal(targetFile);
   const db = new Database(targetFile);
   try {
-    db.pragma('foreign_keys = ON');
+    // El volcado de D1 no crea las tablas madre antes que las hijas: con
+    // foreign_keys prendido, el primer INSERT en una hija falla con "no such
+    // table: main.Series". Se carga sin chequear y foreign_key_check verifica.
+    db.pragma('foreign_keys = OFF');
     db.transaction(() => db.exec(sql))();
     const problems = db.pragma('foreign_key_check');
     if (problems.length)

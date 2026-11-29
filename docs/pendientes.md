@@ -7,8 +7,9 @@ este archivo, mirar la fecha: si no podés citar `ruta:linea`, no está implemen
 
 El backlog vivo es `FeatureRequest` (`/feedback`, `/admin/feedback`): al 2026-11-27
 hay 3 OPEN (#181 Reacciones, que ya salió el 2026-11-11 y falta cerrar; #183 error
-"Loading chunk failed" en `/watching`; #184 «Pasar al catálogo», arreglado en este
-cambio), 1 IN_PROGRESS (#147 Propuesta de colaboración), 154 COMPLETED y 9 REJECTED.
+"Loading chunk failed" en `/watching`, que desde `src/lib/chunk-reload.ts` recarga sola;
+#184 «Pasar al catálogo», arreglado el 27/11), 1 IN_PROGRESS (#147 Propuesta de
+colaboración), 154 COMPLETED y 9 REJECTED.
 
 ## Código
 
@@ -22,14 +23,15 @@ cambio), 1 IN_PROGRESS (#147 Propuesta de colaboración), 154 COMPLETED y 9 REJE
 
 ## Contenido y operación (no es código)
 
-- **Claves que faltan en el Worker** (verificado 2026-11-27 en la lista de secrets de `mundobl`):
-  `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_REPLY_TO` (sin correos desde el 10/11), `VAPID_PRIVATE_KEY`
-  (sin push), `GEMINI_API_KEY` (la tarea diaria `news` falla con «GEMINI_API_KEY no esta configurado»
-  desde el 16/11 como mínimo; no entra ninguna noticia desde el 3/11) y `YOUTUBE_API_KEY`. Se cargan
-  como secrets del repo y se aplican con «Deploy producción».
-- **Backups semanales apagados**: `Backup de la base` se saltea cada domingo porque la variable
-  `BACKUPS_ENABLED` no existe; tampoco existe el bucket `mundobl-backups` ni el secret
-  `R2_BACKUP_BUCKET`. Hoy solo cubre Time Travel de D1 (30 días). Pasos en [backups.md](backups.md).
+- **Claves del Worker**: `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_REPLY_TO`, `VAPID_PRIVATE_KEY`,
+  `GEMINI_API_KEY` y `YOUTUBE_API_KEY` se cargaron como secrets del repo el 27/11 (06:39–06:55 UTC)
+  y entraron con el deploy de las 07:04. Falta confirmar en los logs del Worker que salgan correos y
+  push y que la tarea `news` vuelva a traer noticias (no entraba ninguna desde el 3/11).
+- **Backups semanales**: activos desde el 29/11 (variable `BACKUPS_ENABLED`). La primera
+  corrida subió `mundobl_2026-11-29_0609.sql.gz` (2,1 MB) a `mundobl-backups`, pero el ensayo
+  de restauración falló (`no such table: main.Series`) y el `| tail` lo tapó. Arreglado en
+  `restore-local.mjs` y `backup.yml`; falta que una corrida después del merge lo confirme.
+  Pasos en [backups.md](backups.md).
 - **Imágenes en Supabase**: 17 series siguen con `imageUrl`/`imageThumbUrl` en Supabase Storage;
   pasarlas a R2 con `scripts/migrate-images-to-r2.ts` cuando Supabase vuelva a servir (17/12).
 - **Limpieza de Cloudflare/Vercel**: el Worker conserva secrets que ya no usa (`DATABASE_URL`,

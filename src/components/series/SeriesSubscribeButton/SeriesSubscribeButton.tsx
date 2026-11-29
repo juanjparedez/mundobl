@@ -10,12 +10,14 @@ import { useSeriesUserStatus } from '../SeriesUserStatusProvider';
 
 interface SeriesSubscribeButtonProps {
   seriesId: number;
+  showLabel?: boolean;
 }
 
 // El estado de suscripcion se hidrata via SeriesUserStatusProvider, que
 // montan la ficha y /ver/[id] (ninguna de las dos llama `await auth()`).
 export function SeriesSubscribeButton({
   seriesId,
+  showLabel = false,
 }: SeriesSubscribeButtonProps) {
   const { t } = useLocale();
   const { status } = useSession();
@@ -36,6 +38,7 @@ export function SeriesSubscribeButton({
   if (status !== 'authenticated') {
     return (
       <IconToggle
+        text={showLabel ? t('titleExperience.alerts') : undefined}
         label={t('seriesSubscribeButton.signInTooltip')}
         icon={<BellOutlined />}
         onClick={() =>
@@ -77,6 +80,7 @@ export function SeriesSubscribeButton({
 
   return (
     <IconToggle
+      text={showLabel ? t('titleExperience.alerts') : undefined}
       label={tooltip}
       icon={subscribed ? <BellFilled /> : <BellOutlined />}
       pressed={subscribed}

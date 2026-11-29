@@ -12,6 +12,10 @@ import {
 } from '@ant-design/icons';
 import { signOut } from 'next-auth/react';
 import { resetServiceWorker, resetClientState } from '@/lib/reset-recovery';
+import {
+  reloadForChunkError,
+  shouldReloadForChunkError,
+} from '@/lib/chunk-reload';
 import './error.css';
 
 // Todo el reporte viaja como query param hacia /feedback, asi que el stack
@@ -28,12 +32,17 @@ interface ErrorPageProps {
 export default function ErrorPage({ error, reset }: ErrorPageProps) {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
+  const staleChunk = shouldReloadForChunkError(error);
 
   useEffect(() => {
+    if (staleChunk) {
+      reloadForChunkError();
+      return;
+    }
     if (typeof console !== 'undefined') {
       console.error('App error boundary caught:', error);
     }
-  }, [error]);
+  }, [error, staleChunk]);
 
   const handleReportBug = () => {
     const title = `Error en la app${error.digest ? ` (${error.digest})` : ''}`;
@@ -75,6 +84,9 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
     setBusy('signout');
     await signOut({ callbackUrl: '/' });
   };
+
+  // Se recarga sola con la version nueva: no mostrar un error que no es.
+  if (staleChunk) return null;
 
   return (
     <div className="error-page">

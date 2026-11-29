@@ -10,6 +10,26 @@
 import type { TranslationShape } from '../messages';
 
 const ko = {
+  discovery: {
+    viewLabel: "탐색 방식",
+    viewList: "목록",
+    filtersTitle: "다음에 볼 이야기를 찾아보세요",
+    filtersHint: "필터를 조합하고 언제든 조정할 수 있어요.",
+    workFilters: "작품 조건",
+    libraryFilters: "내 라이브러리",
+    detailFilters: "검색 조건 좁히기",
+  },
+  titleExperience: {
+    readSynopsis: "전체 줄거리 읽기",
+    watch: "시청",
+    about: "이 이야기 소개",
+    alerts: "알림",
+    favorite: "즐겨찾기",
+    suggest: "수정 제안",
+    quickActions: "작품 메뉴",
+    pinPlayer: "플레이어 고정",
+    unpinPlayer: "플레이어 고정 해제",
+  },
   reportStatus: {
     error: "보고서를 불러오지 못했습니다. 다시 시도하세요.",
     generated: "조회 시각:",
@@ -3373,7 +3393,8 @@ const ko = {
     "notYet": "아직이요",
     "ariaNext": "다음 에피소드를 시청 완료로 표시",
     "ariaPrev": "마지막으로 시청한 에피소드 표시 해제",
-    "milestone": "{title}의 {percent}%를 봤어요!"
+    "milestone": "{title}의 {percent}%를 봤어요!",
+    changeChapter: "회차 변경",
   },
   "trackCta": {
     "applied": "모든 준비가 완료되었습니다. 이제 {title}을(를) 추적합니다.",
@@ -3393,6 +3414,10 @@ const ko = {
     localImportOffer: "{n}개 작품을 계정으로 옮기지 못했어요. 이 브라우저에 그대로 있어요.",
     localImportButton: "다시 시도",
     localImportSuccess: "이 브라우저의 {n}개 작품을 계정으로 옮겼어요.",
+    changeStatus: "시청 상태 변경",
+    progressTitle: "내 시청 진행 상황",
+    resume: "시청 기록 재개",
+    publicCommentHint: "댓글은 커뮤니티에 공개됩니다.",
   },
   "posterPlaceholder": {
     "noImage": "이미지 없음"
@@ -4215,12 +4240,15 @@ const ko = {
       smirk: "능글",
       kiss: "키스",
     },
+    choose: "반응 선택",
+    hint: "이 이야기를 보고 어떤 기분이 들었나요? 반응을 여러 개 선택하고 언제든 바꿀 수 있어요.",
+    emptyHint: "아직 반응이 없어요. 첫 반응을 남겨보세요.",
+    saveError: "반응을 저장하지 못했어요. 다시 시도해 주세요.",
   },
   seriesFacts: {
     title: "작품 정보",
     subtitle: "시작하기 전에 커뮤니티가 알려주는 정보.",
     empty: "아직 정보 없음",
-    revealSpoiler: "스포일러 보기",
     staffSource: "팀이 확인함",
     communitySource: "{n}명이 투표",
     contribute: "정보 추가",
@@ -4228,7 +4256,7 @@ const ko = {
     modalHint: "아는 것만 투표하세요. 3명 이상 일치하면 표시돼요.",
     unknown: "모르겠어요",
     official: "공식 정보로 저장",
-    officialHint: "커뮤니티 투표보다 우선해요. \"모르겠어요\"를 고르면 투표로 돌아가요.",
+    officialHint: "즉시 공개되며 커뮤니티의 공통 의견보다 우선해요. 커뮤니티는 내용을 확인하거나 다른 답변을 추가할 수 있어요.",
     done: "완료",
     saveError: "저장하지 못했어요. 다시 시도해 주세요.",
     facts: {
@@ -4275,6 +4303,9 @@ const ko = {
         no: "없음",
       },
     },
+    spoilerWarning: "이야기와 결말에 대한 스포일러가 포함될 수 있어요. 확인할지 직접 선택할 수 있어요.",
+    communityAnswers: "커뮤니티 답변",
+    clearOfficial: "운영팀 정보를 해제하고 커뮤니티 의견 사용",
   },
 } satisfies TranslationShape;
 

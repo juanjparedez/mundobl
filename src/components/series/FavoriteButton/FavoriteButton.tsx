@@ -13,7 +13,7 @@ import { useSeriesUserStatus } from '../SeriesUserStatusProvider';
  * Estrella de favorito para la ficha y /ver: lo mismo que la del catalogo,
  * con el estado que ya trae SeriesUserStatusProvider (sin pedido extra).
  */
-export function FavoriteButton() {
+export function FavoriteButton({ showLabel = false }: { showLabel?: boolean }) {
   const { t } = useLocale();
   const router = useRouter();
   const { status } = useSession();
@@ -66,6 +66,7 @@ export function FavoriteButton() {
 
   return (
     <IconToggle
+      text={showLabel ? t('titleExperience.favorite') : undefined}
       label={
         favorite ? t('catalogo.removeFavorite') : t('catalogo.addFavorite')
       }

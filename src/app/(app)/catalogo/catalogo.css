@@ -1,69 +1,82 @@
 .catalogo-page {
   width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
 }
 
-.catalogo-active-filters {
+.catalogo-discovery {
+  margin-block: var(--spacing-md);
+}
+
+.catalogo-discovery > .mb-panel-card__body {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 0;
-  margin-bottom: 6px;
+  flex-direction: column;
+  gap: var(--spacing-sm);
 }
 
-.catalogo-active-filters-label {
-  font-size: 11px;
-  color: var(--text-tertiary);
-  margin-right: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.catalogo-discovery-heading h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  font-weight: 650;
 }
 
-/* ==========================================
-   Toolbar: búsqueda + acciones
-   ========================================== */
-.catalogo-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-  padding: 8px 10px;
-  border: 1px solid var(--border-color-secondary);
-  border-radius: var(--border-radius-lg);
-  background: var(--bg-container);
+.catalogo-discovery-heading p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
 }
 
+.catalogo-toolbar,
 .catalogo-toolbar-left {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex: 1;
+  gap: var(--spacing-sm);
   min-width: 0;
 }
 
-.catalogo-toolbar-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
+.catalogo-toolbar-left {
+  flex: 1;
 }
 
 .catalogo-search {
-  width: min(320px, 100%);
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+}
+
+.catalogo-search .anticon,
+.universe-expand-entry > .anticon {
+  color: var(--text-tertiary);
+}
+
+.catalogo-toolbar .ant-btn {
+  min-height: 40px;
+}
+
+.catalogo-results-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding-block: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.catalogo-results-toolbar .ant-segmented-item-label {
+  min-height: 36px;
+  line-height: 36px;
 }
 
 .catalogo-count {
-  font-size: 10px;
-  color: var(--text-tertiary);
-  white-space: nowrap;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  margin-right: auto;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
 }
 
 .catalogo-sort-select {
-  min-width: 120px;
+  min-width: 145px;
 }
 
 .catalogo-filter-btn-active {
@@ -74,27 +87,29 @@
 .catalogo-quick-filters {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-bottom: 8px;
   flex-wrap: wrap;
+  gap: var(--spacing-xs);
 }
 
 .catalogo-quick-chip {
-  border: 1px solid var(--border-color-secondary);
-  border-radius: 999px;
-  padding: 3px 10px;
-  background: var(--bg-spotlight);
-  color: var(--text-secondary);
-  font-size: 11px;
-  font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--spacing-xs);
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-color-secondary);
+  border-radius: var(--border-radius-lg);
+  background: var(--bg-spotlight);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
   cursor: pointer;
   transition: var(--transition-fast);
 }
 
-.catalogo-quick-chip:hover {
+.catalogo-quick-chip:hover,
+.catalogo-quick-chip:focus-visible {
   border-color: var(--primary-color);
   color: var(--primary-color);
 }
@@ -105,8 +120,6 @@
   color: var(--primary-color);
 }
 
-/* "Destacadas" es curaduria editorial (la elige Flor), no un heuristico
- * como los otros 3 chips — acento gold para que se lea distinto. */
 .catalogo-quick-chip--featured:hover {
   border-color: var(--warning-color);
   color: var(--warning-color);
@@ -118,39 +131,102 @@
   color: var(--warning-color);
 }
 
-/* ==========================================
-   Filtros colapsables
-   ========================================== */
-.catalogo-filters {
-  padding: 8px 12px;
-  margin-bottom: 8px;
-  background: var(--bg-container);
-  border: 1px solid var(--border-color-secondary);
-  border-radius: var(--border-radius-lg);
+.catalogo-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--border-color-secondary);
 }
 
-/* ==========================================
-   Índice alfabético
-   ========================================== */
+.catalogo-active-filters .ant-tag {
+  max-width: 100%;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.catalogo-active-filters-label {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.catalogo-filters {
+  border-top: 1px solid var(--border-color-secondary);
+  padding-top: var(--spacing-md);
+}
+
+.catalogo-filter-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+.catalogo-filter-group {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.catalogo-filter-group legend {
+  padding: 0;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.catalogo-filter-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.catalogo-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.catalogo-filter-field label {
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.catalogo-filter-field .ant-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.catalogo-filter-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
 .catalogo-alpha-index {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px;
-  margin-bottom: 8px;
-  padding: 0;
+  gap: 4px;
 }
 
 .catalogo-alpha-btn {
-  width: 26px;
-  height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border: 1px solid var(--border-color-secondary);
   border-radius: var(--border-radius-sm);
   background: var(--bg-spotlight);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition-fast);
@@ -164,7 +240,7 @@
 
 .catalogo-alpha-btn--active {
   background: var(--primary-color) !important;
-  color: #fff !important;
+  color: var(--text-on-primary) !important;
   border-color: var(--primary-color) !important;
 }
 
@@ -186,6 +262,19 @@
 .catalogo-fallback-cover {
   width: 100%;
   height: 100%;
+  background: linear-gradient(
+    135deg,
+    color-mix(
+      in srgb,
+      var(--catalogo-type-color, var(--primary-color)) 76%,
+      var(--bg-container)
+    ),
+    color-mix(
+      in srgb,
+      var(--catalogo-type-color, var(--primary-color)) 86%,
+      var(--bg-elevated)
+    )
+  );
 }
 
 /* ==========================================
@@ -399,16 +488,27 @@
 }
 
 .serie-list-item--serie {
-  border-left-color: rgba(47, 84, 235, 0.6);
+  --catalogo-type-color: var(--info-color);
 }
 .serie-list-item--pelicula {
-  border-left-color: rgba(235, 47, 150, 0.6);
+  --catalogo-type-color: var(--error-color);
 }
 .serie-list-item--corto {
-  border-left-color: rgba(19, 194, 194, 0.6);
+  --catalogo-type-color: var(--success-color);
 }
 .serie-list-item--especial {
-  border-left-color: rgba(250, 140, 22, 0.6);
+  --catalogo-type-color: var(--warning-color);
+}
+
+.serie-list-item--serie,
+.serie-list-item--pelicula,
+.serie-list-item--corto,
+.serie-list-item--especial {
+  border-left-color: color-mix(
+    in srgb,
+    var(--catalogo-type-color) 60%,
+    transparent
+  );
 }
 
 .serie-list-item:hover {
@@ -507,6 +607,11 @@
    Responsive - Tablet
    ========================================== */
 @media (max-width: 768px) {
+  .catalogo-grid-fade {
+    /* El margen de Row no debe superar el padding del layout móvil. */
+    margin-inline: calc(-1 * var(--spacing-xs)) !important;
+  }
+
   .catalogo-toolbar {
     flex-direction: column;
     align-items: stretch;
@@ -514,9 +619,34 @@
   }
 
   .catalogo-toolbar-left {
-    flex-direction: column;
-    align-items: stretch;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .catalogo-search {
+    grid-column: 1 / -1;
+  }
+
+  .catalogo-filter-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catalogo-results-toolbar {
+    gap: var(--spacing-xs);
+  }
+
+  .catalogo-count {
+    flex-basis: 100%;
+  }
+
+  .catalogo-results-toolbar .ant-segmented {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .catalogo-results-toolbar .ant-btn,
+  .catalogo-sort-select {
+    min-height: 40px;
   }
 
   .catalogo-search {
@@ -571,11 +701,6 @@
     scroll-snap-align: start;
   }
 
-  .catalogo-toolbar-right {
-    justify-content: space-between;
-    width: 100%;
-  }
-
   .catalogo-pagination {
     margin-top: var(--spacing-md);
   }
@@ -626,11 +751,11 @@
  * card mas alto. Sin overlap visual. */
 .universe-expand-panel {
   background: var(--bg-container);
-  border: 1px solid rgba(130, 87, 229, 0.3);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 30%, transparent);
   border-top: none;
   border-radius: 0 0 8px 8px;
   overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--box-shadow-card);
 }
 
 .universe-expand-entry {
@@ -639,6 +764,8 @@
   gap: var(--spacing-sm);
   padding: 8px 12px;
   cursor: pointer;
+  text-decoration: none;
+  color: var(--text-primary);
   transition: background 0.15s ease;
   border-bottom: 1px solid var(--border-color-secondary);
 }
@@ -682,7 +809,7 @@
    Universe List View (grouped)
    ========================================== */
 .universe-list-group {
-  border: 1px solid rgba(130, 87, 229, 0.3);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 30%, transparent);
   border-radius: var(--border-radius-sm);
   overflow: hidden;
   margin-bottom: 2px;
@@ -695,13 +822,14 @@
   padding: var(--spacing-xs) var(--spacing-sm);
   background: linear-gradient(
     135deg,
-    rgba(130, 87, 229, 0.1) 0%,
-    rgba(82, 73, 200, 0.06) 100%
+    color-mix(in srgb, var(--primary-color) 10%, transparent) 0%,
+    color-mix(in srgb, var(--primary-color) 6%, transparent) 100%
   );
   color: var(--text-primary);
   font-weight: 600;
   font-size: 13px;
-  border-bottom: 1px solid rgba(130, 87, 229, 0.15);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--primary-color) 15%, transparent);
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -709,25 +837,29 @@
 .universe-list-header:hover {
   background: linear-gradient(
     135deg,
-    rgba(130, 87, 229, 0.18) 0%,
-    rgba(82, 73, 200, 0.1) 100%
+    color-mix(in srgb, var(--primary-color) 18%, transparent) 0%,
+    color-mix(in srgb, var(--primary-color) 10%, transparent) 100%
   );
 }
 
 [data-theme='dark'] .universe-list-header {
   background: linear-gradient(
     135deg,
-    rgba(130, 87, 229, 0.15) 0%,
-    rgba(82, 73, 200, 0.08) 100%
+    color-mix(in srgb, var(--primary-color) 15%, transparent) 0%,
+    color-mix(in srgb, var(--primary-color) 8%, transparent) 100%
   );
 }
 
 .universe-list-header .anticon {
-  color: rgba(130, 87, 229, 0.8);
+  color: color-mix(in srgb, var(--primary-color) 80%, transparent);
 }
 
 .serie-list-item--universe {
-  border-left-color: rgba(130, 87, 229, 0.4) !important;
+  border-left-color: color-mix(
+    in srgb,
+    var(--primary-color) 40%,
+    transparent
+  ) !important;
   border-radius: 0;
   border-top: none;
   border-right: none;
@@ -748,5 +880,25 @@
 
   .catalogo-quick-filters {
     margin-bottom: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .catalogo-results-toolbar .ant-segmented {
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .catalogo-results-toolbar .ant-segmented-group {
+    display: flex;
+    width: 100%;
+  }
+
+  .catalogo-results-toolbar .ant-segmented-item {
+    flex: 1;
+  }
+
+  .catalogo-filter-field .ant-select {
+    min-height: 40px;
   }
 }

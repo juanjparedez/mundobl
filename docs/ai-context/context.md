@@ -2,6 +2,18 @@
 
 Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-stack para gestionar, calificar y hacer seguimiento de series, peliculas, cortos y especiales.
 
+## Tests (2026-11-28)
+
+- Decision del propietario: un test nuevo se agrega solo si hace falta de verdad (un bug que ya paso y puede volver, datos de produccion en juego), diciendo por que. No se suma un script `test-*` por feature ni se corre la suite completa por defecto: alcanza con tipos, lint y una mirada en el navegador si es UI.
+
+## Experiencia de titulos (lote del 11-12/11, entra el 28/11)
+
+- Catalogo y `/ver`: busqueda, filtros y vistas en grupos propios; los filtros activos se ven y se quitan. Se conservan grilla, lista, carruseles y su personalizacion. Las preferencias de `/ver` y `useReorderablePrefs` se aplican despues de hidratar.
+- Fichas: acciones con texto (`TitleActions`), navegacion de secciones que marca la actual (`TitleSectionNav`) y sinopsis corta en la cabecera. Reacciones, datos, actividad, link a la comunidad, noticias y creditos siguen arriba de las secciones: el 12/11 se revirtio un cambio que los bajaba a una seccion y se sentia como info perdida.
+- `/ver/[id]`: seguimiento junto al reproductor, opcion de fijar el reproductor, sinopsis y reparto antes de los capitulos. `TrackingPanel` muestra el estado, pausar/retomar y separa comentarios publicos de notas privadas.
+- «Datos de la serie» se ve directo; con el modo sin spoilers queda detras de `SpoilerGate` («Mostrar igual»). El tooltip muestra la fuente y los conteos por respuesta (`answers` de `getSeriesFacts`). GET de obras ocultas devuelve 404.
+- Chunks viejos: `src/lib/chunk-reload.ts` hace que `error.tsx` y `global-error.tsx` recarguen solos ante "Loading chunk failed" (pestaña abierta de antes de un deploy), una vez por minuto como mucho (#183 de `/feedback`).
+
 ## Base en Cloudflare D1 (2026-11-26)
 
 - La base pasó de Supabase Postgres (egress bloqueado hasta el 17/12) a la D1 `mundobl` (id `7846511e-b152-4380-945d-e1a285ce2759`). Reglas en "Base de Datos (Prisma + D1)" → "Reglas de D1". Deploy: [deploy-cloudflare.md](../deploy-cloudflare.md) ("Base de datos (D1)" y "Paso de Supabase a D1").

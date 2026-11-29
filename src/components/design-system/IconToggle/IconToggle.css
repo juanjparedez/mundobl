@@ -34,3 +34,18 @@
   background: color-mix(in srgb, var(--primary-color) 12%, var(--bg-container));
   color: var(--primary-color);
 }
+
+.mb-icon-toggle--labeled {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-sm);
+}
+
+.mb-icon-toggle:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

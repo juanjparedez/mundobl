@@ -30,6 +30,8 @@ yarn-error.log*
 # env files
 .env
 .env*.local
+# Variables bajadas con nombre propio (produccion.env de `vercel env pull`, etc.)
+/*.env
 
 # vercel
 .vercel

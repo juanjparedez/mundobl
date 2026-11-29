@@ -3,7 +3,7 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--border-radius-lg);
-  margin-bottom: 10px;
+  margin-bottom: var(--spacing-sm);
 }
 
 .series-hero__backdrop {
@@ -178,16 +178,25 @@
 
 /* ─── Synopsis ─────────────────────────────────────────────────────────────── */
 .series-header__synopsis {
-  padding: var(--spacing-md);
-  background: color-mix(in srgb, var(--bg-base) 80%, transparent);
-  border-radius: var(--border-radius-sm);
-  border: 1px solid color-mix(in srgb, var(--primary-color) 28%, transparent);
+  max-width: var(--reading-max-width);
 }
 
 .series-header__synopsis p {
   margin: 0;
   color: var(--text-primary);
   line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.series-header__synopsis a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--primary-color);
+  font-size: var(--font-size-sm);
 }
 
 /* ─── Quick cast ───────────────────────────────────────────────────────────── */
@@ -293,9 +302,8 @@
   border-color: color-mix(in srgb, var(--primary-color) 40%, transparent);
 }
 
-/* Ancho medio: estado | progreso lado a lado (son las dos acciones
- * principales) y las notas abajo, en una fila liviana a todo el ancho. Antes
- * las notas ocupaban media columna y dejaban filas vacias debajo. */
+/* Ancho medio: progreso y notas comparten fila cuando hay espacio;
+ * los estados y sus acciones conservan todo el ancho. */
 @container series-page (min-width: 700px) and (max-width: 1079px) {
   .series-header__actions .tracking-panel {
     display: grid;
@@ -307,12 +315,11 @@
     grid-column: 1 / -1;
     min-width: 0;
   }
-  .series-header__actions .tracking-panel > .tracking-panel__select {
+  .series-header__actions .tracking-panel > .tracking-panel__progress {
     grid-column: 1;
   }
-  .series-header__actions .tracking-panel > .watch-progress-stepper {
+  .series-header__actions .tracking-panel > .tracking-panel__notes {
     grid-column: 2;
-    grid-row: 2;
   }
   .series-header__actions .tracking-panel__notes {
     flex-direction: row;

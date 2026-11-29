@@ -10,6 +10,26 @@
 import type { TranslationShape } from '../messages';
 
 const zhCN = {
+  discovery: {
+    viewLabel: "浏览方式",
+    viewList: "列表",
+    filtersTitle: "寻找下一部想看的故事",
+    filtersHint: "组合筛选条件，随时调整。",
+    workFilters: "作品条件",
+    libraryFilters: "你的片库",
+    detailFilters: "细化搜索",
+  },
+  titleExperience: {
+    readSynopsis: "阅读完整简介",
+    watch: "观看",
+    about: "关于这个故事",
+    alerts: "通知",
+    favorite: "收藏",
+    suggest: "建议更正",
+    quickActions: "作品操作",
+    pinPlayer: "固定播放器",
+    unpinPlayer: "取消固定播放器",
+  },
   reportStatus: {
     error: "无法加载报告，请重试。",
     generated: "查询时间：",
@@ -3367,7 +3387,8 @@ const zhCN = {
     "notYet": "还没有",
     "ariaNext": "标记下一集为已看",
     "ariaPrev": "取消标记上一集",
-    "milestone": "《{title}》已看完 {percent}%！"
+    "milestone": "《{title}》已看完 {percent}%！",
+    changeChapter: "更改集数",
   },
   "trackCta": {
     "applied": "一切就绪，正在追踪《{title}》",
@@ -3387,6 +3408,10 @@ const zhCN = {
     localImportOffer: "有 {n} 部剧没能转到你的账号，仍保存在这个浏览器中。",
     localImportButton: "重试",
     localImportSuccess: "已将这个浏览器中的 {n} 部剧转到你的账号。",
+    changeStatus: "更改观看状态",
+    progressTitle: "你的观看进度",
+    resume: "继续记录进度",
+    publicCommentHint: "评论将向社区公开。",
   },
   "posterPlaceholder": {
     "noImage": "无图片"
@@ -4209,12 +4234,15 @@ const zhCN = {
       smirk: "坏笑",
       kiss: "亲亲",
     },
+    choose: "选择反应",
+    hint: "这个故事带给你什么感受？你可以选择多个反应，也可以随时更改。",
+    emptyHint: "还没有人留下反应。你可以成为第一个。",
+    saveError: "无法保存你的反应，请重试。",
   },
   seriesFacts: {
     title: "剧集信息",
     subtitle: "开始看之前，看看社区怎么说。",
     empty: "暂无信息",
-    revealSpoiler: "显示剧透",
     staffSource: "团队已确认",
     communitySource: "{n} 人投票",
     contribute: "补充信息",
@@ -4222,7 +4250,7 @@ const zhCN = {
     modalHint: "只投你知道的。至少 3 人一致时才会显示。",
     unknown: "不知道",
     official: "保存为官方信息",
-    officialHint: "覆盖社区投票。选“不知道”可恢复为投票结果。",
+    officialHint: "立即发布，并优先于社区共识。社区成员可以确认或提供其他回答。",
     done: "完成",
     saveError: "保存失败，请重试。",
     facts: {
@@ -4269,6 +4297,9 @@ const zhCN = {
         no: "没有",
       },
     },
+    spoilerWarning: "可能包含故事及结局的剧透。你可以自行选择是否查看。",
+    communityAnswers: "社区回答",
+    clearOfficial: "移除团队信息并采用社区共识",
   },
 } satisfies TranslationShape;
 

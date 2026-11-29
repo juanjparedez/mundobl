@@ -114,6 +114,12 @@ const hidden = await prisma.series.create({
 try {
   session = null;
   assert.equal(
+    (await route.GET(new Request('http://localhost'), params(hidden.id)))
+      .status,
+    404,
+    'Facts of hidden works are not public'
+  );
+  assert.equal(
     (await post(series.id, { fact: 'kiss', value: 'yes' })).status,
     401
   );
@@ -201,6 +207,31 @@ try {
     votes: 0,
   });
   assert.equal(view.mine.ending, undefined, 'Official is not a personal vote');
+  as(users[0]);
+  await post(series.id, { fact: 'ending', value: 'happy' });
+  as(users[1]);
+  await post(series.id, { fact: 'ending', value: 'sad' });
+  view = await get(series.id);
+  assert.equal(
+    view.facts.ending.value,
+    'happy',
+    'Community answers preserve the curated fact'
+  );
+  assert.equal(view.facts.ending.source, 'staff');
+  assert.equal(
+    view.mine.ending,
+    'sad',
+    'A different answer is preserved for its author'
+  );
+  assert.deepEqual(
+    [...view.answers.ending].sort((a, b) => a.value.localeCompare(b.value)),
+    [
+      { value: 'happy', count: 1 },
+      { value: 'sad', count: 1 },
+    ],
+    'Confirmations and alternative answers are counted separately'
+  );
+  as(users[3], 'COLLABORATOR');
   await post(series.id, { fact: 'ending', value: null, official: true });
   assert.equal((await get(series.id)).facts.ending.value, null);
   console.log('series facts routes ok');

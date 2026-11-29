@@ -1,26 +1,88 @@
-.series-reactions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs);
+.series-reactions__hint,
+.series-reactions__empty {
+  margin: 0 0 var(--spacing-md);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
 }
 
-.series-reactions__chip {
-  min-height: 32px;
+.series-reactions__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.series-reactions__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--border-color-secondary);
+  border-radius: var(--border-radius);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
 }
 
+.series-reactions__badge--mine {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.series-reactions__choose.ant-btn {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+}
+
+.series-reactions__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+}
+
+.series-reactions__option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: var(--bg-container);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+.series-reactions__option strong {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.series-reactions__option:hover,
+.series-reactions__option[aria-pressed='true'] {
+  border-color: var(--primary-color);
+  background: color-mix(in srgb, var(--primary-color) 12%, var(--bg-container));
+}
+
+.series-reactions__option:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.series-reactions__option:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
 .series-reactions__emoji {
-  font-size: var(--font-size-lg);
+  font-size: calc(var(--font-size-lg) * 1.25);
   line-height: 1;
-  transition: transform 0.15s ease;
-}
-
-.series-reactions__chip.mb-chip--interactive:hover .series-reactions__emoji {
-  transform: scale(1.15);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .series-reactions__emoji {
-    transition: none;
-  }
 }

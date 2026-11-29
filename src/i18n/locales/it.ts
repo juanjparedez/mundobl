@@ -10,6 +10,26 @@
 import type { TranslationShape } from '../messages';
 
 const it = {
+  discovery: {
+    viewLabel: "Come vuoi esplorare",
+    viewList: "Elenco",
+    filtersTitle: "Trova la tua prossima storia",
+    filtersHint: "Combina i filtri e modificali quando vuoi.",
+    workFilters: "La storia",
+    libraryFilters: "La tua libreria",
+    detailFilters: "Affina la ricerca",
+  },
+  titleExperience: {
+    readSynopsis: "Leggi la sinossi completa",
+    watch: "Guarda",
+    about: "Su questa storia",
+    alerts: "Notifiche",
+    favorite: "Preferito",
+    suggest: "Suggerisci una correzione",
+    quickActions: "Azioni sul titolo",
+    pinPlayer: "Fissa il lettore",
+    unpinPlayer: "Sblocca il lettore",
+  },
   reportStatus: {
     error: "Impossibile caricare il rapporto. Riprova.",
     generated: "Consultato:",
@@ -3376,7 +3396,8 @@ const it = {
     "notYet": "Non ancora",
     "ariaNext": "Segna prossimo episodio come visto",
     "ariaPrev": "Deseleziona ultimo episodio visto",
-    "milestone": "Hai già visto il {percent}% di {title}!"
+    "milestone": "Hai già visto il {percent}% di {title}!",
+    changeChapter: "Cambia episodio",
   },
   "trackCta": {
     "applied": "Tutto pronto, ora stai seguendo {title}",
@@ -3396,6 +3417,10 @@ const it = {
     localImportOffer: "Non siamo riusciti a spostare {n} serie nel tuo account. Restano in questo browser.",
     localImportButton: "Riprova",
     localImportSuccess: "Abbiamo spostato {n} serie da questo browser al tuo account.",
+    changeStatus: "Cambia stato",
+    progressTitle: "I tuoi progressi",
+    resume: "Riprendi il monitoraggio",
+    publicCommentHint: "I commenti sono condivisi con la community.",
   },
   "posterPlaceholder": {
     "noImage": "Nessuna immagine"
@@ -4218,12 +4243,15 @@ const it = {
       smirk: "Malizioso",
       kiss: "Bacio",
     },
+    choose: "Scegli le reazioni",
+    hint: "Cosa ti ha lasciato questa storia? Puoi scegliere più di una reazione e cambiarle quando vuoi.",
+    emptyHint: "Non ci sono ancora reazioni. Puoi lasciare la prima.",
+    saveError: "Impossibile salvare la tua reazione. Riprova.",
   },
   seriesFacts: {
     title: "Dati della serie",
     subtitle: "Cosa dice la community prima che tu la inizi.",
     empty: "Ancora nessun dato",
-    revealSpoiler: "Mostra spoiler",
     staffSource: "Confermato dal team",
     communitySource: "Votato da {n} persone",
     contribute: "Aggiungi dati",
@@ -4231,7 +4259,7 @@ const it = {
     modalHint: "Vota solo ciò che sai. Un dato appare quando almeno 3 persone sono d'accordo.",
     unknown: "Non so",
     official: "Salva come dato ufficiale",
-    officialHint: "Sostituisce i voti della community. Scegli «Non so» per tornare al voto.",
+    officialHint: "Viene pubblicato subito e ha la precedenza sul consenso. La community può confermarlo o aggiungere un’altra risposta.",
     done: "Fatto",
     saveError: "Impossibile salvare. Riprova.",
     facts: {
@@ -4278,6 +4306,9 @@ const it = {
         no: "No",
       },
     },
+    spoilerWarning: "Potrebbero esserci spoiler sulla storia e sul finale. Scegli tu se visualizzarli.",
+    communityAnswers: "Risposte della community",
+    clearOfficial: "Rimuovi il dato del team e usa il consenso",
   },
 } satisfies TranslationShape;
 

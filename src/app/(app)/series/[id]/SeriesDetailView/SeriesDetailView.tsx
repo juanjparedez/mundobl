@@ -2,7 +2,6 @@ import { getPublicFavoriteCount } from '@/lib/database';
 import { ContentGate } from '@/components/content/ContentGate/ContentGate';
 import { ContentNotice } from '@/components/content/ContentNotice/ContentNotice';
 import { hasContentConsent } from '@/lib/content-consent';
-import { CommunityWorkLink } from '@/components/community/CommunityWorkLink/CommunityWorkLink';
 import { countPublishedReviews, getPublicWriterCredits } from '@/lib/database';
 import { WriterCredits } from '@/components/series/WriterCredits/WriterCredits';
 import { getPublicUniverseSeries, getSimilarSeries } from '@/lib/database';
@@ -24,14 +23,10 @@ import { shouldShowSeasons, getContentTypeConfig } from '@/types/content';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { BackToCatalogButton } from '@/components/series/BackToCatalogButton/BackToCatalogButton';
-import { SeriesShareButton } from '@/components/common/SeriesShareButton/SeriesShareButton';
 import { WhereToWatch } from '@/components/common/WhereToWatch/WhereToWatch';
-import { SeriesSubscribeButton } from '@/components/series/SeriesSubscribeButton/SeriesSubscribeButton';
-import { FavoriteButton } from '@/components/series/FavoriteButton/FavoriteButton';
 import { WhereToWatchEmpty } from '@/components/series/WhereToWatchEmpty/WhereToWatchEmpty';
 import { SeriesNews } from '@/components/series/SeriesNews/SeriesNews';
 import { SimilarSeries } from '@/components/series/SimilarSeries/SimilarSeries';
-import { SeriesSuggestionButton } from '@/components/series/SuggestionModal/SeriesSuggestionButton';
 import { SeriesUserStatusProvider } from '@/components/series/SeriesUserStatusProvider';
 import { PendingTrackApplier } from '@/components/series/PendingTrackApplier/PendingTrackApplier';
 import { EditSeriesFab } from '../EditSeriesFab/EditSeriesFab';
@@ -41,11 +36,12 @@ import { AiringAlertCta } from '@/components/series/AiringAlertCta/AiringAlertCt
 import { countChapters } from '@/lib/tracking-core';
 import { isWatchableEpisode } from '@/lib/watchable';
 import { WatchHereBanner } from '@/components/series/WatchHereBanner/WatchHereBanner';
+import { CommunityWorkLink } from '@/components/community/CommunityWorkLink/CommunityWorkLink';
 import { ActivityPulse } from '@/components/series/ActivityPulse/ActivityPulse';
 import { SeriesReactions } from '@/components/series/SeriesReactions/SeriesReactions';
 import { SeriesFacts } from '@/components/series/SeriesFacts/SeriesFacts';
+import { TitleActions } from '@/components/series/TitleActions/TitleActions';
 import type { TVSeries } from 'schema-dts';
-import { ReadOutlined, CommentOutlined } from '@/lib/client-icons';
 import './SeriesDetailView.css';
 
 interface SeriesDetailViewProps {
@@ -255,38 +251,11 @@ export async function SeriesDetailView({
                   airing={airing}
                   hasSimilar={similarSeries.length > 0}
                 />
-                <div
-                  className="series-quick-actions"
-                  aria-label="Acciones rápidas"
-                >
-                  <SeriesShareButton
-                    seriesId={serie.id}
-                    title={serie.title}
-                    path={getSeriesUrl(serie.id, serie.title)}
-                  />
-                  <SeriesSubscribeButton seriesId={serie.id} />
-                  <FavoriteButton />
-                  <SeriesSuggestionButton
-                    seriesId={serie.id}
-                    seriesTitle={serie.title}
-                  />
-                  <a
-                    href="#series-section-reviews"
-                    className="series-quick-actions__item"
-                    title="Reseñas"
-                    aria-label="Ir a reseñas"
-                  >
-                    <ReadOutlined />
-                  </a>
-                  <a
-                    href="#series-section-comments"
-                    className="series-quick-actions__item"
-                    title="Comentarios"
-                    aria-label="Ir a comentarios"
-                  >
-                    <CommentOutlined />
-                  </a>
-                </div>
+                <TitleActions
+                  seriesId={serie.id}
+                  title={serie.title}
+                  path={getSeriesUrl(serie.id, serie.title)}
+                />
               </>
             }
           />

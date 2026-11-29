@@ -58,6 +58,7 @@ export function PostFinishPrompt({ seriesId, local }: PostFinishPromptProps) {
   }, [seriesId, refetch]);
 
   const handleRateChange = async (value: number) => {
+    if (saving) return;
     if (local) {
       void signIn('google', {
         callbackUrl: window.location.pathname + window.location.search,
@@ -122,11 +123,12 @@ export function PostFinishPrompt({ seriesId, local }: PostFinishPromptProps) {
             {t('postViewing.finishSubtitle')}
           </p>
         </div>
-        <FavoriteButton />
+        <FavoriteButton showLabel />
       </div>
 
       <div
         className={`post-finish-prompt__rater${saving ? ' post-finish-prompt__rater--saving' : ''}`}
+        aria-busy={saving}
       >
         <CategoryRater
           label={
@@ -135,7 +137,8 @@ export function PostFinishPrompt({ seriesId, local }: PostFinishPromptProps) {
           icon={<StarFilled />}
           value={score}
           onChange={(v) => void handleRateChange(v)}
-          tone="gold"
+          tone="primary"
+          readonly={saving}
         />
       </div>
 

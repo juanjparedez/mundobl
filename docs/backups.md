@@ -23,8 +23,9 @@ Domingos 07:00 UTC (04:00 Argentina). Pasos:
 2. Ensayo de restauración: el volcado se carga en una SQLite vacía con
    `scripts/db/restore-local.mjs`, que corre `foreign_key_check` y cuenta filas.
    Un volcado que no carga no se sube.
-3. Se comprime y se sube al bucket privado `mundobl-backups`; se borran las copias
-   de más de 14 días.
+3. Se comprime (~2 MB) y se sube al bucket privado `mundobl-backups`; se borran las
+   copias de más de 90 días. El bucket no tiene regla de lifecycle a propósito: si el
+   workflow dejara de correr, una regla por edad borraría las últimas copias buenas.
 
 Nunca se guarda como artifact de Actions: el repo es público y el volcado tiene
 mails y sesiones.

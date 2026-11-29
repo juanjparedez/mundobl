@@ -30,6 +30,12 @@ export async function GET(_request: Request, { params }: RouteParams) {
   const seriesId = parseId((await params).id);
   if (!seriesId) return NextResponse.json({}, { status: 400 });
   try {
+    const series = await prisma.series.findUnique({
+      where: { id: seriesId },
+      select: { visibility: true },
+    });
+    if (!series || series.visibility !== 'VISIBLE')
+      return NextResponse.json({}, { status: 404, headers: noStore });
     const session = await auth();
     const userId = session?.user?.id ?? null;
     const view = await getSeriesFacts(seriesId, userId);

@@ -1,6 +1,6 @@
 .series-facts__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: var(--spacing-sm) var(--spacing-lg);
   margin: 0;
   padding: 0;
@@ -42,26 +42,6 @@
   color: var(--text-tertiary);
 }
 
-.series-facts__spoiler {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  margin-left: auto;
-  padding: 2px var(--spacing-sm);
-  border: 1px dashed var(--border-color);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: var(--font-size-xs);
-  cursor: pointer;
-}
-
-.series-facts__spoiler:hover {
-  border-color: var(--primary-color);
-  color: var(--primary-color);
-}
-
 .series-facts__hint {
   margin: 0 0 var(--spacing-md);
   color: var(--text-secondary);
@@ -79,8 +59,8 @@
 
 .series-facts__official-hint {
   display: block;
-  color: var(--text-tertiary);
-  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
 }
 
 .series-facts__form {
