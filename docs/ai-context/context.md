@@ -6,6 +6,14 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 
 - Decision del propietario: un test nuevo se agrega solo si hace falta de verdad (un bug que ya paso y puede volver, datos de produccion en juego), diciendo por que. No se suma un script `test-*` por feature ni se corre la suite completa por defecto: alcanza con tipos, lint y una mirada en el navegador si es UI.
 
+## `/ver` virtualizado (2026-11-29)
+
+- Flor reporto `/ver` muy lento. Medido con datos sinteticos a escala de produccion (83 titulos, ~2.400 embeds), celular simulado (CPU x4, 4G): el cuello era el render en el navegador, no D1 ni el payload (RSC ~100 KB). Se renderizaban 129 cards (la fila "Recien agregadas" las tiene todas) y cada `SeriesStats` creaba un `Intl.NumberFormat` y un `Tooltip` de antd.
+- `MediaCarousel` monta solo las cards visibles de cada fila (`useVirtualTrack`, `@tanstack/react-virtual` horizontal) y reserva el ancho del resto: flechas, snap y drag siguen iguales. La grilla usa `VirtualGrid` (design-system): filas virtualizadas contra el scroll de la ventana, cada fila es `subgrid` de la clase de la pagina, asi las columnas siguen en CSS.
+- Busqueda con `useDeferredValue`; filas `memo` con props estables (un hover ya no re-renderiza todas).
+- Resultado (mediana de 5): HTML 795 -> 370 KB, DOM 4.890 -> 1.260 nodos, hilo bloqueado 2,7 -> 1,5 s (piso del sitio en `/privacidad`: 1,1 s), cada tecla en el buscador 620 -> 180 ms.
+- El piso de 1,1 s es JS comun a todo el sitio (~2,3 MB sin comprimir en cada pagina): es lo siguiente para bajar si hace falta.
+
 ## Experiencia de titulos (lote del 11-12/11, entra el 28/11)
 
 - Catalogo y `/ver`: busqueda, filtros y vistas en grupos propios; los filtros activos se ven y se quitan. Se conservan grilla, lista, carruseles y su personalizacion. Las preferencias de `/ver` y `useReorderablePrefs` se aplican despues de hidratar.

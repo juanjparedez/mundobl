@@ -80,7 +80,6 @@
 
 .media-carousel__track {
   display: flex;
-  gap: var(--spacing-md);
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x proximity;
@@ -92,6 +91,18 @@
 
 .media-carousel__track::-webkit-scrollbar {
   display: none; /* Chrome/Safari */
+}
+
+/* Fila virtualizada (useVirtualTrack): mide lo que mediria la fila
+ * completa, pero solo contiene las cards visibles. El padding inicial
+ * ocupa el lugar de las que quedaron atras. */
+.media-carousel__lane {
+  display: flex;
+  flex: none;
+  gap: var(--spacing-md);
+  box-sizing: border-box;
+  width: var(--media-carousel-lane-width);
+  padding-inline-start: var(--media-carousel-lane-offset);
 }
 
 /* ─── Card de Serie ─────────────────────────────────────────────── */
