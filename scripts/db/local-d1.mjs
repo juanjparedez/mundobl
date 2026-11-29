@@ -9,6 +9,10 @@
 //
 // Tambien aplica los limites de D1 que mas se pisan: 100 parametros por
 // consulta y foreign keys siempre activas.
+//
+// Y cuenta `meta.changes` como D1: suma las filas que escriben los triggers
+// y los ON DELETE CASCADE (SQLite solo cuenta las de la sentencia). Un
+// `updateMany` sobre ViewStatus que dispara el historial devuelve count 2.
 
 import Database from 'better-sqlite3';
 
@@ -53,6 +57,10 @@ class LocalD1Statement {
     return this.db.prepare(this.sql);
   }
 
+  totalChanges() {
+    return this.db.prepare('SELECT total_changes()').pluck().get();
+  }
+
   execute() {
     const stmt = this.prepared();
     if (stmt.reader) {
@@ -67,12 +75,13 @@ class LocalD1Statement {
         meta: { changes: 0, last_row_id: 0, rows_read: rows.length },
       };
     }
+    const before = this.totalChanges();
     const info = stmt.run(...this.args);
     return {
       success: true,
       results: [],
       meta: {
-        changes: info.changes,
+        changes: this.totalChanges() - before,
         last_row_id: Number(info.lastInsertRowid),
       },
     };

@@ -15,7 +15,9 @@ export function isUniqueViolation(error: unknown): boolean {
  * soporta. Inserta en tandas que entran en una sola sentencia (una sentencia
  * de SQLite es atomica); si una tanda choca con un unique, esa tanda se
  * reintenta fila por fila salteando las repetidas. El conteo es exacto: solo
- * cuenta filas que se insertaron de verdad.
+ * cuenta filas que se insertaron de verdad. No usa el `count` de Prisma: en
+ * D1 suma tambien las filas que escriben los triggers (ViewStatus anota su
+ * historial), asi que una tanda que entra cuenta sus filas, no las de D1.
  */
 export async function createManySkippingDuplicates<Row extends object>(
   rows: readonly Row[],
@@ -29,14 +31,16 @@ export async function createManySkippingDuplicates<Row extends object>(
   for (let i = 0; i < rows.length; i += perStatement) {
     const chunk = rows.slice(i, i + perStatement);
     try {
-      count += (await createMany(chunk)).count;
+      await createMany(chunk);
+      count += chunk.length;
     } catch (error) {
       if (!isUniqueViolation(error)) throw error;
       // Una sola fila: ya se sabe que esta repetida, no hace falta reintentar.
       if (chunk.length === 1) continue;
       for (const row of chunk) {
         try {
-          count += (await createMany([row])).count;
+          await createMany([row]);
+          count += 1;
         } catch (rowError) {
           if (!isUniqueViolation(rowError)) throw rowError;
         }

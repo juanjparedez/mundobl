@@ -66,6 +66,7 @@ import { unstable_cache } from 'next/cache';
 import { Prisma } from '@prisma/client';
 import { inSequence, prisma, type AppTransactionClient } from './prisma-client';
 import { withLease } from './lease';
+import { mapWithConcurrency } from './concurrency';
 import { playableCountIn, summarizePlayability } from './availability';
 import { airingSeriesWhere } from './airing-schedule';
 import { normalizeBasedOn, type BasedOnEntry } from './based-on';
@@ -2452,7 +2453,10 @@ export async function getCommunityReviews(
   };
 }
 
-/** Compare-and-set protects a concurrent mark/unmark or correction from stale UI. */
+/** Compare-and-set protects a concurrent mark/unmark or correction from stale UI.
+ *  `count` is not "rows matched": D1 adds the TrackingEvent row the history
+ *  trigger writes (count 2 when the date changes). The unique (userId,
+ *  target) means at most one ViewStatus matches, so any write is the save. */
 export async function correctWatchDate(
   userId: string,
   target: WatchDateTarget,
@@ -2463,7 +2467,7 @@ export async function correctWatchDate(
     where: { userId, ...target, status: 'VISTA', watchedDate: expectedDate },
     data: { watchedDate },
   });
-  return result.count === 1;
+  return result.count > 0;
 }
 
 export async function getWatchDate(userId: string, target: WatchDateTarget) {
@@ -2473,60 +2477,83 @@ export async function getWatchDate(userId: string, target: WatchDateTarget) {
   });
 }
 
-/** Series fields a personal tracking card needs. Never the editorial
- *  review/observations (may be private) or unrelated metadata. */
-function watchingSeriesSelect(userId: string) {
-  return {
-    id: true,
-    title: true,
-    originalTitle: true,
-    origin: true,
-    catalogScope: true,
-    linkedSeriesId: true,
-    year: true,
-    imageUrl: true,
-    imageThumbUrl: true,
-    airDays: true,
-    // isAiringNow lo necesita: sin el, una serie en emision ofrece "terminarla".
-    createdAt: true,
-    country: { select: { name: true } },
-    watchLinks: {
-      where: { official: true },
-      select: { id: true, platform: true, url: true },
-      orderBy: { id: 'asc' },
-    },
-    seasons: {
-      select: {
-        id: true,
-        seasonNumber: true,
-        episodeCount: true,
-        episodes: {
-          select: {
-            id: true,
-            episodeNumber: true,
-            title: true,
-            embedUrl: true,
-            durationSeconds: true,
-            // Solo el viewStatus del usuario autenticado: sin el filtro,
-            // viewStatus[0] podía ser de otro user y corrompía el
-            // progreso/proximo episodio de cada card.
-            viewStatus: {
-              where: { userId },
-              select: { status: true },
-            },
-          },
-          orderBy: { episodeNumber: 'asc' },
-        },
-      },
-      orderBy: { seasonNumber: 'asc' },
-    },
-  } satisfies Prisma.SeriesSelect;
+/** Every chapter the user marked watched, in one query. Asking for each
+ *  episode's viewStatus inside the series select made Prisma split the
+ *  episode ids into ~100-id queries: ~70 extra D1 round trips for a library
+ *  with 7,000 chapters, the bulk of /api/user/library's 17 s. */
+async function watchedEpisodeIds(userId: string): Promise<Set<number>> {
+  const rows = await prisma.viewStatus.findMany({
+    where: { userId, status: 'VISTA', episodeId: { not: null } },
+    select: { episodeId: true },
+  });
+  return new Set(
+    rows.flatMap((row) => (row.episodeId === null ? [] : [row.episodeId]))
+  );
 }
+
+/** Seasons in the shape computeWatchingProgress reads, from watchedEpisodeIds. */
+function withWatchedEpisodes<
+  Season extends { episodes: Array<{ id: number }> },
+>(seasons: Season[], watched: ReadonlySet<number>) {
+  return seasons.map((season) => ({
+    ...season,
+    episodes: season.episodes.map((episode) => ({
+      ...episode,
+      viewStatus: watched.has(episode.id) ? [{ status: 'VISTA' }] : [],
+    })),
+  }));
+}
+
+/** Series fields a personal tracking card needs. Never the editorial
+ *  review/observations (may be private) or unrelated metadata. The user's
+ *  progress comes from watchedEpisodeIds, not from here. */
+const WATCHING_SERIES_SELECT = {
+  id: true,
+  title: true,
+  originalTitle: true,
+  origin: true,
+  catalogScope: true,
+  linkedSeriesId: true,
+  year: true,
+  imageUrl: true,
+  imageThumbUrl: true,
+  airDays: true,
+  // isAiringNow lo necesita: sin el, una serie en emision ofrece "terminarla".
+  createdAt: true,
+  country: { select: { name: true } },
+  watchLinks: {
+    where: { official: true },
+    select: { id: true, platform: true, url: true },
+    orderBy: { id: 'asc' },
+  },
+  seasons: {
+    select: {
+      id: true,
+      seasonNumber: true,
+      episodeCount: true,
+      episodes: {
+        select: {
+          id: true,
+          episodeNumber: true,
+          title: true,
+          embedUrl: true,
+          durationSeconds: true,
+        },
+        orderBy: { episodeNumber: 'asc' },
+      },
+    },
+    orderBy: { seasonNumber: 'asc' },
+  },
+} satisfies Prisma.SeriesSelect;
 
 /** Series per query: bounds the Worker's peak memory (128 MB per isolate)
  *  for libraries with hundreds of series and thousands of episodes, and
  *  keeps each `in` list under D1's parameter limit (see d1-lists.ts). */
 const WATCHING_SERIES_BATCH = D1_LIST_CHUNK;
+/** Batches in flight: each is ~5 sequential D1 round trips, so a library of
+ *  hundreds of series waits for a third of them. Only the summary of a batch
+ *  stays in memory, so peak memory is this many batches, not the library. */
+const WATCHING_BATCHES_AT_ONCE = 3;
 
 /** Personal library; only explicit series tracking records belong here. */
 export async function getWatchingLibrary(
@@ -2562,12 +2589,16 @@ export async function getWatchingLibrary(
     row.seriesId === null ? [] : [row.seriesId]
   );
   const summaries = new Map<number, WatchingItem['series']>();
-  for (const batch of await watchingBatches(seriesIds)) {
+  const [batches, watched] = await Promise.all([
+    watchingBatches(seriesIds),
+    watchedEpisodeIds(userId),
+  ]);
+  await mapWithConcurrency(batches, WATCHING_BATCHES_AT_ONCE, async (batch) => {
     const found = new Map(
       (
         await prisma.series.findMany({
           where: { id: { in: batch } },
-          select: watchingSeriesSelect(userId),
+          select: WATCHING_SERIES_SELECT,
         })
       ).map((series) => [series.id, series])
     );
@@ -2595,10 +2626,12 @@ export async function getWatchingLibrary(
       const { seasons, ...summary } = series;
       summaries.set(series.id, {
         ...summary,
-        progress: computeWatchingProgress({ seasons }),
+        progress: computeWatchingProgress({
+          seasons: withWatchedEpisodes(seasons, watched),
+        }),
       });
     }
-  }
+  });
 
   return rows.flatMap(({ seriesId, ...item }) => {
     const series = seriesId === null ? undefined : summaries.get(seriesId);
@@ -2677,6 +2710,9 @@ export async function getWatchingNow(userId: string) {
     row.seriesId === null ? [] : [row.seriesId]
   );
   const progress = new Map<number, WatchingProgress>();
+  const watched = seriesIds.length
+    ? await watchedEpisodeIds(userId)
+    : new Set<number>();
   for (let i = 0; i < seriesIds.length; i += WATCHING_SERIES_BATCH) {
     const batch = seriesIds.slice(i, i + WATCHING_SERIES_BATCH);
     const seasons = await prisma.season.findMany({
@@ -2691,7 +2727,6 @@ export async function getWatchingNow(userId: string) {
             id: true,
             episodeNumber: true,
             title: true,
-            viewStatus: { where: { userId }, select: { status: true } },
           },
           orderBy: { episodeNumber: 'asc' },
         },
@@ -2702,7 +2737,10 @@ export async function getWatchingNow(userId: string) {
       progress.set(
         id,
         computeWatchingProgress({
-          seasons: seasons.filter((season) => season.seriesId === id),
+          seasons: withWatchedEpisodes(
+            seasons.filter((season) => season.seriesId === id),
+            watched
+          ),
         })
       );
     }
