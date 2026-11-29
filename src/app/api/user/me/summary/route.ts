@@ -38,11 +38,16 @@ export async function GET() {
         // Una serie puede no tener fila propia y si tener episodios marcados
         // (el caso que T03 vino a corregir hacia adelante, pero que sigue
         // existiendo en filas viejas). Cuenta igual como "seguida".
-        prisma.viewStatus.findMany({
-          where: { userId, status: 'VISTA', episodeId: { not: null } },
-          select: {
-            episode: { select: { season: { select: { seriesId: true } } } },
+        // Filtro por relacion: una sola consulta. Leer episode -> season de
+        // cada capitulo visto partia miles de ids en tandas de ~100 (decenas
+        // de idas a D1 en cada carga de pagina de una biblioteca grande).
+        prisma.season.findMany({
+          where: {
+            episodes: {
+              some: { viewStatus: { some: { userId, status: 'VISTA' } } },
+            },
           },
+          select: { seriesId: true },
         }),
         prisma.user.findUnique({
           where: { id: userId },
@@ -62,9 +67,7 @@ export async function GET() {
     for (const row of trackedSeriesRows) {
       if (row.seriesId !== null) trackedSeriesIds.add(row.seriesId);
     }
-    for (const row of trackedViaEpisodeRows) {
-      if (row.episode) trackedSeriesIds.add(row.episode.season.seriesId);
-    }
+    for (const row of trackedViaEpisodeRows) trackedSeriesIds.add(row.seriesId);
 
     return NextResponse.json({
       viendoCount,
