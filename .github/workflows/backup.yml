@@ -1,4 +1,4 @@
-# Backup diario de la base a Cloudflare R2.
+# Backup semanal de la base a Cloudflare R2.
 #
 # POR QUE NO SE GUARDA COMO ARTIFACT DE ACTIONS:
 # el repo es PUBLICO, y los artifacts de un repo publico los puede descargar
@@ -8,9 +8,10 @@
 # COSTO: $0 mientras se respeten los topes.
 #   - Actions: repo publico => minutos gratis ilimitados.
 #   - R2: 10 GB de storage y 1M de escrituras/mes en la capa gratuita.
-#     El volcado SQL de D1 pesa ~50 MB sin comprimir. Con RETENTION_DAYS=14 el techo es ~1.1 GB, muy
-#     por debajo de los 10 GB. Sin la limpieza, en ~4 meses se pasaria.
-#     Por eso el paso de retencion NO es opcional.
+#     El volcado comprimido pesa ~2 MB (29/11). Una copia por semana con
+#     RETENTION_DAYS=90 son ~13 copias, ~30 MB. Sin regla de lifecycle en el
+#     bucket a proposito: si el workflow dejara de correr, una regla por edad
+#     borraria las ultimas copias buenas.
 #
 # SEGURIDAD: corre SOLO por schedule y a mano. Nunca en pull_request, asi un
 # fork hostil no puede abrir un PR que lea los secrets.
@@ -32,7 +33,7 @@ permissions:
   contents: read
 
 env:
-  RETENTION_DAYS: 14
+  RETENTION_DAYS: 90
 
 jobs:
   backup:
@@ -85,6 +86,8 @@ jobs:
       # SQLite vacia antes de subirlo (solo cuenta filas, no las imprime).
       - name: Ensayo de restauracion
         run: |
+          # Sin pipefail, el `| tail` tapaba un ensayo fallido (29/11).
+          set -o pipefail
           archivo=$(ls -t backups/mundobl_*.sql | head -1)
           node scripts/db/restore-local.mjs "$archivo" "$RUNNER_TEMP/restore.db" | tail -5
           rm -f "$RUNNER_TEMP"/restore.db*

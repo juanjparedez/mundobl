@@ -27,11 +27,11 @@ colaboración), 154 COMPLETED y 9 REJECTED.
   `GEMINI_API_KEY` y `YOUTUBE_API_KEY` se cargaron como secrets del repo el 27/11 (06:39–06:55 UTC)
   y entraron con el deploy de las 07:04. Falta confirmar en los logs del Worker que salgan correos y
   push y que la tarea `news` vuelva a traer noticias (no entraba ninguna desde el 3/11).
-- **Backups semanales apagados**: el 27/11 se cargaron `R2_BACKUP_BUCKET` y las claves R2, pero
-  `BACKUPS_ENABLED` quedó como secret y `backup.yml` lee una variable de repo
-  (`vars.BACKUPS_ENABLED`): la corrida de las 07:09 salió `skipped`. Arreglo:
-  `gh variable set BACKUPS_ENABLED --body true`. Falta confirmar que exista el bucket
-  `mundobl-backups`. Hoy solo cubre Time Travel de D1 (30 días). Pasos en [backups.md](backups.md).
+- **Backups semanales**: activos desde el 29/11 (variable `BACKUPS_ENABLED`). La primera
+  corrida subió `mundobl_2026-11-29_0609.sql.gz` (2,1 MB) a `mundobl-backups`, pero el ensayo
+  de restauración falló (`no such table: main.Series`) y el `| tail` lo tapó. Arreglado en
+  `restore-local.mjs` y `backup.yml`; falta que una corrida después del merge lo confirme.
+  Pasos en [backups.md](backups.md).
 - **Imágenes en Supabase**: 17 series siguen con `imageUrl`/`imageThumbUrl` en Supabase Storage;
   pasarlas a R2 con `scripts/migrate-images-to-r2.ts` cuando Supabase vuelva a servir (17/12).
 - **Limpieza de Cloudflare/Vercel**: el Worker conserva secrets que ya no usa (`DATABASE_URL`,
