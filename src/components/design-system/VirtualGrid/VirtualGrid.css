@@ -1,0 +1,13 @@
+/* Las filas fuera de pantalla no existen: su alto lo reservan estos
+ * paddings, que calcula VirtualGrid. */
+.virtual-grid {
+  padding-block: var(--virtual-grid-before) var(--virtual-grid-after);
+}
+
+/* Cada fila ocupa todo el ancho y hereda las columnas de la grilla. */
+.virtual-grid__row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: inherit;
+}

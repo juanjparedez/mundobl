@@ -3,7 +3,14 @@
 import { updateNavigationUrl } from '@/lib/navigation-history';
 import { useHistoryScroll } from '@/hooks/useHistoryScroll';
 
-import { startTransition, useEffect, useMemo, useState } from 'react';
+import {
+  startTransition,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -33,6 +40,7 @@ import {
   PanelCard,
   EmptyState,
   SectionHeader,
+  VirtualGrid,
   useQuickPreviewController,
 } from '@/components/design-system';
 import { AboutContentNotice } from '@/components/common/AboutContentNotice/AboutContentNotice';
@@ -253,13 +261,16 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
     return Array.from(set).sort();
   }, [items]);
 
+  // El input se actualiza al instante y la grilla se recalcula con
+  // prioridad baja: tipear rapido no espera a que se re-renderice todo.
+  const deferredSearch = useDeferredValue(search);
   const filtered = useMemo(() => {
     const normalize = (value: string) =>
       value
         .normalize('NFKD')
         .replace(/\p{Diacritic}/gu, '')
         .toLowerCase();
-    const q = normalize(search.trim());
+    const q = normalize(deferredSearch.trim());
     return items.filter((i) => {
       if (
         q &&
@@ -275,7 +286,7 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
       if (onlyCurated && i.origin !== 'CURATED') return false;
       return true;
     });
-  }, [items, search, country, platform, onlyCurated]);
+  }, [items, deferredSearch, country, platform, onlyCurated]);
 
   // Serie destacada para el Hero Billboard (ej: 2gether, We Are o la primera
   // con poster). Se excluyen las geo-restringidas: no tiene sentido dedicar
@@ -309,7 +320,10 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
       .map((category) => {
         const rowItems = [...items].filter(category.filter);
         if (category.sort) rowItems.sort(category.sort);
-        return { category, rowItems };
+        const Icon = category.icon;
+        // El elemento se arma aca y no en el render: asi la fila memoizada
+        // (MediaCarousel es memo) no se re-renderiza por un icono "nuevo".
+        return { category, rowItems, icon: <Icon /> };
       })
       .filter((row) => row.rowItems.length > 0);
   }, [items, carouselPrefs.orderedVisibleIds]);
@@ -336,109 +350,122 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
     [t]
   );
 
-  const buildPreview = (item: CarouselMediaItem): QuickPreviewData => ({
-    id: String(item.id),
-    title: item.title,
-    imageUrl: cardImageUrl(item),
-    coverAspect: '16:9',
-    badges: [
-      { key: 'type', label: item.type, color: 'purple' },
-      ...(item.geoRestrictedCore
-        ? [
-            {
-              key: 'geo',
-              label: t('ver.geoRestrictedBadge'),
-              color: 'warning',
-            },
-          ]
-        : []),
-    ],
-    meta: (
-      <>
-        {item.country && (
+  const buildPreview = useCallback(
+    (item: CarouselMediaItem): QuickPreviewData => ({
+      id: String(item.id),
+      title: item.title,
+      imageUrl: cardImageUrl(item),
+      coverAspect: '16:9',
+      badges: [
+        { key: 'type', label: item.type, color: 'purple' },
+        ...(item.geoRestrictedCore
+          ? [
+              {
+                key: 'geo',
+                label: t('ver.geoRestrictedBadge'),
+                color: 'warning',
+              },
+            ]
+          : []),
+      ],
+      meta: (
+        <>
+          {item.country && (
+            <span>
+              {item.country.code && <CountryFlag code={item.country.code} />}{' '}
+              {item.country.name}
+            </span>
+          )}
+          {item.year && <span>{item.year}</span>}
           <span>
-            {item.country.code && <CountryFlag code={item.country.code} />}{' '}
-            {item.country.name}
+            {t('ver.cardEpisodesBadge', { count: item.episodesWithEmbed })}
           </span>
-        )}
-        {item.year && <span>{item.year}</span>}
-        <span>
-          {t('ver.cardEpisodesBadge', { count: item.episodesWithEmbed })}
-        </span>
-      </>
-    ),
-    synopsis: item.synopsis,
-    facts: [
-      ...(item.year
-        ? [{ key: 'year', label: t('quickPreview.year'), value: item.year }]
-        : []),
-      ...(item.channels[0]
-        ? [
-            {
-              key: 'channel',
-              label: t('quickPreview.company'),
-              value: item.channels[0],
-            },
-          ]
-        : []),
-    ],
-    chipGroups: [
-      {
-        key: 'platforms',
-        label: t('quickPreview.platforms'),
-        chips: item.platforms.map((p) => ({
-          key: `platform-${p}`,
-          label: p,
-          onSelect: () => setPlatform(p),
-        })),
-      },
-      ...(item.country
-        ? [
-            {
-              key: 'country',
-              label: t('quickPreview.country'),
-              chips: [
-                {
-                  key: `country-${item.country.name}`,
-                  label: item.country.name,
-                  onSelect: () => setCountry(item.country?.name ?? null),
-                },
-              ],
-            },
-          ]
-        : []),
-    ],
-    actions: [
-      {
-        key: 'watch',
-        label: t('quickPreview.watchNow'),
-        icon: <PlayCircleFilled />,
-        variant: 'primary' as const,
-        href: getVerUrl(item.id, item.title),
-      },
-      // La ficha existe solo para lo que esta en el catalogo.
-      ...(isCatalogItem(item)
-        ? [
-            {
-              key: 'detail',
-              label: t('quickPreview.fullDetail'),
-              icon: <InfoCircleOutlined />,
-              iconOnlyOnHoverCard: true,
-              href: getSeriesUrl(item.id, item.title),
-            },
-          ]
-        : []),
-    ],
-  });
+        </>
+      ),
+      synopsis: item.synopsis,
+      facts: [
+        ...(item.year
+          ? [{ key: 'year', label: t('quickPreview.year'), value: item.year }]
+          : []),
+        ...(item.channels[0]
+          ? [
+              {
+                key: 'channel',
+                label: t('quickPreview.company'),
+                value: item.channels[0],
+              },
+            ]
+          : []),
+      ],
+      chipGroups: [
+        {
+          key: 'platforms',
+          label: t('quickPreview.platforms'),
+          chips: item.platforms.map((p) => ({
+            key: `platform-${p}`,
+            label: p,
+            onSelect: () => setPlatform(p),
+          })),
+        },
+        ...(item.country
+          ? [
+              {
+                key: 'country',
+                label: t('quickPreview.country'),
+                chips: [
+                  {
+                    key: `country-${item.country.name}`,
+                    label: item.country.name,
+                    onSelect: () => setCountry(item.country?.name ?? null),
+                  },
+                ],
+              },
+            ]
+          : []),
+      ],
+      actions: [
+        {
+          key: 'watch',
+          label: t('quickPreview.watchNow'),
+          icon: <PlayCircleFilled />,
+          variant: 'primary' as const,
+          href: getVerUrl(item.id, item.title),
+        },
+        // La ficha existe solo para lo que esta en el catalogo.
+        ...(isCatalogItem(item)
+          ? [
+              {
+                key: 'detail',
+                label: t('quickPreview.fullDetail'),
+                icon: <InfoCircleOutlined />,
+                iconOnlyOnHoverCard: true,
+                href: getSeriesUrl(item.id, item.title),
+              },
+            ]
+          : []),
+      ],
+    }),
+    [t]
+  );
 
   const previewApi = useQuickPreviewController({
     labels: quickPreviewLabels,
   });
-  const previewBinding = {
-    api: previewApi,
-    build: buildPreview,
-    openLabel: t('quickPreview.open'),
-  };
+  // Estable entre renders: abrir o cerrar el hover-preview cambia el estado
+  // de esta pagina, y sin esto cada hover re-renderizaba todas las filas.
+  const { openPreview, previewTriggerProps, hoverCapable } = previewApi;
+  const previewBinding = useMemo(
+    () => ({
+      api: { openPreview, previewTriggerProps, hoverCapable },
+      build: buildPreview,
+      openLabel: t('quickPreview.open'),
+    }),
+    [openPreview, previewTriggerProps, hoverCapable, buildPreview, t]
+  );
+  const episodesBadgeLabel = useCallback(
+    (count: number) => t('ver.cardEpisodesBadge', { count }),
+    [t]
+  );
 
   return (
     <div className="ver-content">
@@ -653,24 +680,19 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
       {/* VISTA 1: MODO STREAMING (Carruseles Temáticos) */}
       {viewMode === 'streaming' && !isFiltering && (
         <div className="ver-streaming-view">
-          {carouselRows.map(({ category, rowItems }) => {
-            const Icon = category.icon;
-            return (
-              <MediaCarousel
-                key={category.id}
-                title={t(category.labelKey)}
-                icon={<Icon />}
-                items={rowItems}
-                scrollPrevLabel={t('ver.scrollPrev')}
-                scrollNextLabel={t('ver.scrollNext')}
-                episodesBadgeLabel={(count) =>
-                  t('ver.cardEpisodesBadge', { count })
-                }
-                geoRestrictedLabel={t('ver.geoRestrictedBadge')}
-                preview={previewBinding}
-              />
-            );
-          })}
+          {carouselRows.map(({ category, rowItems, icon }) => (
+            <MediaCarousel
+              key={category.id}
+              title={t(category.labelKey)}
+              icon={icon}
+              items={rowItems}
+              scrollPrevLabel={t('ver.scrollPrev')}
+              scrollNextLabel={t('ver.scrollNext')}
+              episodesBadgeLabel={episodesBadgeLabel}
+              geoRestrictedLabel={t('ver.geoRestrictedBadge')}
+              preview={previewBinding}
+            />
+          ))}
         </div>
       )}
 
@@ -698,12 +720,14 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
               }
             />
           ) : (
-            <div className="ver-grid">
-              {filtered.map((item) => {
+            <VirtualGrid
+              className="ver-grid"
+              items={filtered}
+              getKey={(item) => item.id}
+              renderItem={(item) => {
                 const isDeleting = deletingId === item.id;
                 return (
                   <MediaCard
-                    key={item.id}
                     href={getVerUrl(item.id, item.title)}
                     imageUrl={cardImageUrl(item)}
                     imageAlt={item.title}
@@ -820,8 +844,8 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
                     }
                   />
                 );
-              })}
-            </div>
+              }}
+            />
           )}
         </div>
       )}

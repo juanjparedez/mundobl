@@ -71,3 +71,6 @@ export type {
   CardPreviewBinding,
   ListPreviewBinding,
 } from './QuickPreview/quickPreviewTypes';
+
+export { VirtualGrid } from './VirtualGrid/VirtualGrid';
+export type { VirtualGridProps } from './VirtualGrid/VirtualGrid';
