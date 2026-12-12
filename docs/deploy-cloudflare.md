@@ -47,22 +47,11 @@ también se cobren como request los archivos estáticos, que hoy son gratis.
    `Account` · `D1` · `Edit`. Copiar el token.
 3. **Account ID.** Cloudflare → Workers & Pages: está en la columna de la
    derecha ("Account ID").
-4. **El `.env` de producción.** En PowerShell, dentro del repo:
-
-   ```powershell
-   npx vercel@62.7.0 login
-   npx vercel@62.7.0 link
-   npx vercel@62.7.0 env pull produccion.env --environment=production
-   ```
-
-   Abrir `produccion.env` y:
-   - Borrar las líneas que empiezan con `VERCEL_` y
-     `NEXT_PUBLIC_VERCEL_ANALYTICS_ENABLED` (Vercel Analytics no funciona
-     fuera de Vercel).
-   - Revisar que ninguna quede vacía (`CLAVE=""`). Vercel no devuelve las
-     marcadas como _sensitive_: esas hay que completarlas a mano.
-   - `AUTH_SECRET` tiene que ser **el mismo**: si cambia, todos quedan
-     deslogueados.
+4. **El `.env` de producción.** Las variables de la app ya están en el secret
+   `MUNDOBL_ENV` y en secrets sueltos del repo. GitHub no deja leer un secret
+   de vuelta: para rearmarlo, partir de `.env.example` y completar los valores
+   desde cada proveedor. `AUTH_SECRET` tiene que ser **el mismo**: si cambia,
+   todos quedan deslogueados.
 
 5. **Secrets de GitHub.** github.com/juanjparedez/mundobl → Settings →
    Secrets and variables → Actions → New repository secret:
@@ -70,7 +59,7 @@ también se cobren como request los archivos estáticos, que hoy son gratis.
    - `CLOUDFLARE_ACCOUNT_ID`: el ID del paso 3.
    - Las variables de la app, de cualquiera de estas dos formas (se pueden
      mezclar; si una está en los dos lados, gana el secret suelto):
-     - `MUNDOBL_ENV`: el contenido completo de `produccion.env`.
+     - `MUNDOBL_ENV`: el contenido completo del `.env` de producción.
      - Un secret por variable, con el mismo nombre (`AUTH_SECRET`,
        `GOOGLE_CLIENT_ID`, `R2_ACCESS_KEY_ID`...).
        El workflow los lee por nombre (lista `APP_KEYS` en
@@ -78,9 +67,8 @@ también se cobren como request los archivos estáticos, que hoy son gratis.
        entorno" en `deploy.yml`). Una variable nueva se agrega en los dos
        lados; si no coinciden, el deploy falla avisando cuál falta.
 
-   Los `[SENSITIVE]` y las líneas `VERCEL_*` se ignoran solas. Si falta algo
-   obligatorio, el deploy lo dice antes de buildear. Después borrar
-   `produccion.env` de la compu.
+   Si falta algo obligatorio, el deploy lo dice antes de buildear. No dejar el
+   `.env` de producción en la compu.
 
 ## Base de datos (D1)
 
@@ -172,23 +160,11 @@ El Worker solo responde en `mundobl.com.ar` (`workers_dev: false` en
 `wrangler.jsonc`). Para probar antes de publicar, usar `npm run cf:preview`
 en local. El login con Google solo acepta `mundobl.com.ar`.
 
-## Pasar el dominio (una sola vez)
+## Dominio
 
-1. Cloudflare → `mundobl.com.ar` → DNS → Records: borrar los registros `A`
-   de `mundobl.com.ar` que apuntan a Vercel (`216.198.79.1` y
-   `64.29.17.1`). Si hay un `CNAME` de `www` a Vercel, borrarlo también.
-2. Workers & Pages → mundobl → Settings → Domains & Routes → Add → Custom
-   domain → `mundobl.com.ar`. Repetir con `www.mundobl.com.ar` si se usa.
-3. Probar: login con Google, ficha de una serie, subir un póster desde
-   /admin, /novedades.
-4. Vercel → proyecto → Settings → pausar o borrar el proyecto, para que sus
-   crons no sigan corriendo. (Las dos tareas son idempotentes, así que una
-   superposición de un día no duplica avisos.)
-
-Entre el paso 1 y el 2 el sitio queda sin responder uno o dos minutos.
-
-**Volver atrás:** borrar el custom domain del Worker y recrear los registros
-`A` a Vercel (si el proyecto de Vercel sigue sin borrar).
+`mundobl.com.ar` y `www.mundobl.com.ar` son custom domains del Worker desde el
+10/11/2026 (Workers & Pages → mundobl → Settings → Domains & Routes). El Worker
+redirige `www` al dominio con 301.
 
 ## Desarrollo local contra workerd
 

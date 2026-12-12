@@ -8,6 +8,22 @@ Todas las versiones notables del proyecto se documentan aqui.
 > (`ChangelogItem`, `/admin/changelog`) quedo como fallback solo si este archivo
 > esta vacio.
 
+## 2026-11-29 — Fichas más claras y /ver más rápido
+
+### Features
+
+- **Catálogo y `/ver`**: la búsqueda, los filtros y la vista tienen cada uno su grupo, y los filtros activos se ven y se quitan con un toque.
+- **Fichas**: las acciones tienen texto, hay una sinopsis corta arriba y una barra para saltar entre secciones.
+- **`/ver/[id]`**: el seguimiento queda al lado del reproductor.
+- **Datos de la serie**: se ven directo; solo quedan tapados con el modo sin spoilers. Al pasar el mouse se ve la fuente y cuántos votaron cada respuesta.
+
+### Fixes
+
+- **`/ver` en el celular**: carga y responde mucho más rápido (la búsqueda reacciona unas 3 veces antes).
+- **Fecha de «terminada»**: al editar la fecha en que terminaste una serie, el diálogo ahora se cierra al guardar.
+- **Bibliotecas grandes**: «Mi seguimiento» y el resumen de cada página cargan más rápido.
+- **«Loading chunk failed»**: una pestaña abierta desde antes de una actualización del sitio se recarga sola en vez de mostrar el error.
+
 ## 2026-11-27 — Bibliotecas grandes después del cambio de base
 
 ### Fixes

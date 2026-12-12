@@ -16,7 +16,7 @@ No hay migraciones ni reclasificación automática masiva. Manga vuelve a ser un
 
 ## Verificación local
 
-- PostgreSQL descartable `127.0.0.1:55433/mundobl_replay`, historial aplicado con `prisma migrate deploy`.
+- Base SQLite local (`npm run local:db`, `DATABASE_URL=file:./local.db`) con las migraciones de `migrations/`.
 - `npx tsx scripts/test-based-on.ts`: fixtures y pruebas de canonización, renombrado, fusión, limpieza, conflictos y concurrencia. Requiere una base nueva para sus recuentos.
 - App local en `localhost:3002`, con esa base y `AUTH_SECRET=based-on-local-test-only`; `node scripts/test-based-on-ui.mjs` prueba 401/403/400 y las operaciones reales en navegador. No usar ese secreto fuera del ensayo local.
 - Las pruebas no modifican producción ni envían notificaciones.

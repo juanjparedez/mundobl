@@ -73,7 +73,7 @@ Casi todo lo de esta lista entró en el [segundo lote](#segundo-lote-2026-10-25-
 
 ```powershell
 # 1. Ensayo local: vuelve a verificar API + páginas y escribe la evidencia
-$env:DATABASE_URL='postgresql://mundobl:mundobl@127.0.0.1:55433/mundobl_ver_expansion'
+$env:DATABASE_URL='file:./local.db'   # npm run local:db la crea
 npx tsx scripts/import-ver-content-batch.ts --batch=2026-10-25
 # 2. Producción, con esa evidencia (menos de una hora)
 node --env-file=.env --import tsx scripts/publish-ver-content-batch.ts --batch=2026-10-25 --evidence=test-results/ver-expansion/playback-FECHA.json

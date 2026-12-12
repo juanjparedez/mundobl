@@ -1,6 +1,6 @@
 # Manual de mantenimiento de MundoBL
 
-Revisión: 10/11/2026. Aplicación: `mundobl.com.ar`, en Cloudflare Workers Paid
+Revisión: 12/12/2026. Aplicación: `mundobl.com.ar`, en Cloudflare Workers Paid
 (USD 5 por mes) desde el 10/11/2026. La base es la D1 `mundobl` y las
 imágenes están en R2. Instalación, deploy y configuración del panel de Cloudflare:
 [deploy-cloudflare.md](deploy-cloudflare.md).
@@ -71,7 +71,7 @@ La limpieza normal de `AccessLog` ya tiene retención de 7 días para ABUSE y 90
 
 Procedimiento detallado: [Backup y recuperación](backups.md). El volcado SQL de la D1 se almacena en el bucket privado `mundobl-backups`; no incluye imágenes ni configuración externa. El workflow solo corre si `BACKUPS_ENABLED=true` y los secrets existen.
 
-Verificar una ejecución **exitosa, no omitida**, el objeto reciente en R2, tamaño no nulo y un ensayo de restauración local. Una programación en Git no demuestra que haya copias. El backup semanal implica una pérdida potencial de aproximadamente siete días desde la última copia válida; una falla puede extenderla. Acordar esa tolerancia antes de reducir frecuencia por costos. Con retención de 14 días quedan pocas copias semanales.
+Verificar una ejecución **exitosa, no omitida**, el objeto reciente en R2, tamaño no nulo y un ensayo de restauración local. Una programación en Git no demuestra que haya copias. El backup semanal implica una pérdida potencial de aproximadamente siete días desde la última copia válida; una falla puede extenderla. Acordar esa tolerancia antes de reducir frecuencia por costos. La retención es de 90 días (~13 copias semanales de ~2 MB).
 
 ```powershell
 # Requiere GitHub CLI autenticado. Solo consulta estado.
@@ -89,9 +89,9 @@ Migraciones: `npm run db:migration <nombre>` genera el SQL en `migrations/` y `n
 
 | Frecuencia / evento         | Trabajo                                                                          | Evidencia de cierre                                |
 | --------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Diaria mientras hay alerta  | Usage de ambos proveedores, pendientes de restricción, incremento y margen       | Valores y período anotados; causa identificada     |
+| Diaria mientras hay alerta  | Billable Usage de Cloudflare, pendientes de restricción, incremento y margen     | Valores y período anotados; causa identificada     |
 | Después de desplegar        | Commit servido, resumen del deploy (migraciones D1), muestra de páginas, errores | SHA correcto, HTTP esperado, sin errores nuevos    |
-| Semanal, después del backup | Workflow, objeto R2, cron de aplicación, crecimiento de DB/Storage               | Copia válida reciente y jobs sin fallas pendientes |
+| Semanal, después del backup | Workflow, objeto R2, cron de aplicación, crecimiento de D1 y R2                  | Copia válida reciente y jobs sin fallas pendientes |
 | Mensual                     | Billable Usage de Cloudflare, objetos huérfanos y prueba de restauración local   | Uso dentro del plan y restauración comprobada      |
 | Antes de borrar o migrar    | Confirmar destino, respaldo y procedimiento de reversión                         | Inventario concreto de recursos afectados          |
 
