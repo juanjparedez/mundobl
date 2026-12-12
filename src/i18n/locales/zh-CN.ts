@@ -167,7 +167,6 @@ const zhCN = {
     consult: '查询价格',
     transparency:
       '链接指向官方来源，尚无已确认的联盟合作。未来赞助将明确标注，不影响编辑选片。',
-    closing: '已宣布关闭',
     reviewed: '查询日期',
     country: '价格适用国家',
     argentina: '阿根廷',
@@ -177,8 +176,6 @@ const zhCN = {
     period: '包含月数：{months}',
     taxNote:
       '参考金额。订阅前请确认税费、续订条件和最终价格。应用商店可能提供不同报价。',
-    vimeoNotice:
-      'Vimeo On Demand将于2026年11月20日关闭。已购内容可在此之前观看；租借可能更早到期。仅创作者允许的内容可下载。',
     unconfirmed: '尚未确认您所在国家的价格。请在官方来源查看价格和条款。',
     source: '查看官方来源',
     availability:
@@ -191,7 +188,7 @@ const zhCN = {
     heavenly: '提供会员和单独购买的BL内容。',
     netflix: '面向阿根廷公布的月度方案。',
     bilibili: '动画和视频；供应内容因地区而异。',
-    vimeo: '现有购买和租借内容说明。',
+    crunchyroll: '动画，包括 BL 作品，提供无广告付费方案。',
   },
   qualitySupport: {
     introLabel: "介绍",

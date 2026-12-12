@@ -8,6 +8,16 @@ Todas las versiones notables del proyecto se documentan aqui.
 > (`ChangelogItem`, `/admin/changelog`) quedo como fallback solo si este archivo
 > esta vacio.
 
+## 2026-12-12 — Precios de plataformas al día
+
+### Features
+
+- **Plataformas**: se suma Crunchyroll, con sus precios en pesos (tiene anime BL del catálogo). Todos los precios se revisaron de nuevo desde Argentina el 12/12.
+
+### Fixes
+
+- **Plataformas**: sale Vimeo On Demand, que cerró el 20/11.
+
 ## 2026-11-29 — Fichas más claras y /ver más rápido
 
 ### Features

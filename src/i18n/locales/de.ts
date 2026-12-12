@@ -171,7 +171,6 @@ const de = {
     consult: 'Preis prüfen',
     transparency:
       'Offizielle Links ohne bestätigte Affiliate-Partnerschaft. Künftiges Sponsoring wird gekennzeichnet und bestimmt nicht die redaktionelle Auswahl.',
-    closing: 'Schließung angekündigt',
     reviewed: 'Quelle geprüft',
     country: 'Land des Preises',
     argentina: 'Argentinien',
@@ -181,8 +180,6 @@ const de = {
     period: 'Enthaltene Monate: {months}',
     taxNote:
       'Richtwert. Steuern, Verlängerung und Endpreis vor Abschluss prüfen. App-Stores können andere Angebote zeigen.',
-    vimeoNotice:
-      'Vimeo On Demand schließt am 20.11.2026. Käufe bleiben bis dahin zugänglich; Leihfristen können früher enden. Downloads nur mit Erlaubnis des Urhebers.',
     unconfirmed:
       'Kein Preis für dein Land bestätigt. Preise und Bedingungen an der Quelle prüfen.',
     source: 'Offizielle Quelle ansehen',
@@ -196,7 +193,7 @@ const de = {
     heavenly: 'BL-Inhalte mit Abos und Einzelkäufen.',
     netflix: 'Für Argentinien veröffentlichte Monatsabos.',
     bilibili: 'Anime und Videos; regional unterschiedliches Angebot.',
-    vimeo: 'Informationen zu bestehenden Käufen und Ausleihen.',
+    crunchyroll: 'Anime, auch BL-Titel, mit werbefreien Bezahlplänen.',
   },
   qualitySupport: {
     introLabel: "Einleitung",

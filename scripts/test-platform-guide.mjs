@@ -66,7 +66,13 @@ try {
     /sin afiliación confirmada/
   );
   await page.locator('label').filter({ hasText: 'Precio observado' }).click();
-  assert.equal(await page.getByRole('article').count(), 3);
+  assert.equal(await page.getByRole('article').count(), 4);
+  const crunchyroll = page.getByRole('article', {
+    name: 'Crunchyroll',
+    exact: true,
+  });
+  assert.match(await crunchyroll.innerText(), /Argentina/);
+  assert.match(await crunchyroll.innerText(), /ARS/);
   const netflix = page.getByRole('article', { name: 'Netflix', exact: true });
   assert.match(await netflix.innerText(), /Argentina/);
   assert.match(await netflix.innerText(), /ARS/);

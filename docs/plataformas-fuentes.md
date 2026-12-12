@@ -1,21 +1,21 @@
 # Fuentes de la guía de plataformas
 
-Revisión editorial: 2026-10-12. Datos en `src/data/streaming-platforms.ts`.
+Revisión editorial: 2026-12-12 (antes 2026-10-12). Navegador desde Argentina, sin sesión. Datos en `src/data/streaming-platforms.ts`.
 Esta guía no es una cotización ni un sistema de precios en tiempo real.
 
-| Plataforma      | Fuente oficial                                    | Resultado observado en web                                                                                                           |
-| --------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| GagaOOLala      | https://www.gagaoolala.com/en/plans               | USD 4,99 / 1 mes; 13,99 / 3; 23,99 / 6; 43,99 / 12. Tarjeta de crédito/débito. País no indicado junto a la oferta.                   |
-| Viki            | https://www.viki.com/pass                         | Standard USD 4,99 mensual / 49,99 anual; Plus USD 9,99 mensual / 99,99 anual. Impuestos aparte. País no confirmado.                  |
-| Netflix         | https://help.netflix.com/es/node/24926            | Selector Argentina: Básico ARS 8.999; Estándar 14.999; Premium 19.999 por mes. Pueden sumarse impuestos.                             |
-| iQIYI           | https://www.iq.com/                               | No se confirmó precio regional.                                                                                                      |
-| WeTV            | https://wetv.vip/                                 | No se confirmó precio regional.                                                                                                      |
-| YouTube         | https://support.google.com/youtube/answer/6304294 | Membresías por canal; precio depende de país y canal de compra. Sin tarifa universal.                                                |
-| Heavenly        | https://heavenly.tv/                              | Membresías y compras individuales. No se confirmó precio comparable para Argentina.                                                  |
-| Bilibili TV     | https://www.bilibili.tv/                          | Oferta regional; no se confirmó precio comparable.                                                                                   |
-| Vimeo On Demand | https://vimeo.com/ondemand/faq/viewers            | Cierre el 20/11/2026. Compras hasta el cierre; alquileres hasta cierre o vencimiento anterior. Descargas solo si el creador permite. |
+| Plataforma  | Fuente oficial                                    | Resultado observado en web                                                                                                                            |
+| ----------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GagaOOLala  | https://www.gagaoolala.com/en/plans               | 12/12: sin cambios. USD 4,99 / 1 mes; 13,99 / 3; 23,99 / 6; 43,99 / 12. Tarjeta de crédito/débito. País no indicado junto a la oferta.                |
+| Viki        | https://www.viki.com/pass                         | 12/12: sin cambios. Standard USD 4,99 mensual / 49,99 anual; Plus USD 9,99 mensual / 99,99 anual. Impuestos aparte. Cobro en USD aun desde AR.        |
+| Netflix     | https://help.netflix.com/es/node/24926            | 12/12: sin cambios. Selector Argentina: Básico ARS 8.999; Estándar 14.999; Premium 19.999 por mes. Miembro extra ARS 5.399. Pueden sumarse impuestos. |
+| iQIYI       | https://www.iq.com/                               | 12/12: la página de compra VIP da 404 sin sesión; precio regional sin confirmar.                                                                      |
+| WeTV        | https://wetv.vip/                                 | 12/12: la página VIP da 404 sin sesión; precio regional sin confirmar.                                                                                |
+| YouTube     | https://support.google.com/youtube/answer/6304294 | Membresías por canal; precio depende de país y canal de compra. Sin tarifa universal.                                                                 |
+| Heavenly    | https://heavenly.tv/                              | 12/12: sin precios visibles sin sesión. Membresías y compras individuales.                                                                            |
+| Bilibili TV | https://www.bilibili.tv/                          | Oferta regional; no se confirmó precio comparable.                                                                                                    |
+| Crunchyroll | https://www.crunchyroll.com/es/premium            | 12/12, AR: Fan ARS 5.199/mes o 37.399/año; Mega Fan ARS 6.099/mes o 43.899/año. Más impuestos. Tiene anime BL del catálogo.                           |
 
-GagaOOLala y Viki se revisaron renderizados en navegador; los resultados de búsqueda y el HTML sin JavaScript mostraban cifras distintas o incompletas. Netflix devolvió euros en un extractor: solo se registró la vista que identificaba explícitamente Argentina. No inferir país por la moneda ni por la ubicación del lector. No hubo compras ni altas de servicios.
+GagaOOLala y Viki se revisaron renderizados en navegador; los resultados de búsqueda y el HTML sin JavaScript mostraban cifras distintas o incompletas. Netflix devolvió euros en un extractor: solo se registró la vista que identificaba explícitamente Argentina. Vimeo On Demand cerró el 20/11/2026 (su FAQ lo confirma) y salió de la guía. Prime Video muestra ARS 7.999/mes en AR, pero no se agregó: no hay series del catálogo con enlace oficial ahí. No inferir país por la moneda ni por la ubicación del lector. No hubo compras ni altas de servicios.
 
 ## Cómo actualizar
 
