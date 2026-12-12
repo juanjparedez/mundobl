@@ -19,7 +19,7 @@ La aplicación registra revisiones y preserva episodios/seguimiento; no envía n
 ## Diagnóstico comprobado
 
 - Consulta remota de solo lectura, forzada mediante `default_transaction_read_only`: 777 fichas, 29 con algún embed, 27 que pasan el filtro de duración de `/ver`. De esas 27, 26 tenían algún video reproducible en AR según el estado guardado; no se volvió a auditar todo el catálogo.
-- `YOUTUBE_API_KEY` local funciona. No se verificó la variable de Vercel ni se cambió configuración remota.
+- `YOUTUBE_API_KEY` local funciona. En producción es un secret del Worker.
 - El barrido y el importador ya existen. Agregar una productora como metadata no habilita sus episodios: el guarda comprueba el ID real del canal contra `src/lib/official-channels.ts`.
 - Se agregaron cinco fuentes nuevas para el sitio: GND STUDIO, Rookie Thailand, Mind Trio, Sukfilm y Wayufilm Production. Identidades contrastadas con sus canales y la Data API. No se afirma que sean empresas recién creadas.
 - La integración local ahora admite YouTube y Vimeo oficiales; Dailymotion queda preparado pero pendiente de Player ID y de obras verificadas. No se encontró una integración pública acreditada para insertar directamente el catálogo completo de Viki, GagaOOLala o iQIYI. Sus links externos y sus publicaciones oficiales en YouTube son caminos distintos.
@@ -74,7 +74,7 @@ Dailymotion necesita `NEXT_PUBLIC_DAILYMOTION_PLAYER_ID` al compilar. `x6gs386` 
 La herramienta **no acepta una base remota** y no carga `DATABASE_URL` desde `.env`. Solo lee las credenciales existentes de YouTube y Vimeo si no están exportadas. Cada ejecución vuelve a verificar los 114 videos de YouTube por API y página pública, y el video de Vimeo por API y oEmbed. Si falla una comprobación o hay membresía, bloqueo o conflicto, aborta antes de persistir. Una respuesta desconocida detiene las consultas de páginas; cada comprobación conserva un archivo con timestamp.
 
 ```powershell
-$env:DATABASE_URL='postgresql://mundobl@127.0.0.1:55433/mundobl_ver_expansion'
+$env:DATABASE_URL='file:./local.db'   # npm run local:db la crea
 npx tsx scripts/import-ver-content-batch.ts          # Simular, sin escrituras
 npx tsx scripts/import-ver-content-batch.ts --apply  # Aplicar solo local
 npx tsx scripts/test-watch-content-batch.ts

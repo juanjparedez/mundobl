@@ -58,7 +58,7 @@ cliente y caché del proveedor) antes del despliegue. El build por sí solo no
 demuestra aislamiento de caché.
 
 Las rutas `/series/[id]` y `/ver/[id]` volvieron a ISR el 2026-10-17: con
-`force-dynamic` cada visita era una función y Vercel avisó otra vez del límite.
+`force-dynamic` cada visita era una función y el hosting de entonces (Vercel) avisó otra vez del límite.
 La ficha cacheada no lee cookies. Si el título es ADULT18, redirige a
 `/series/[id]/adultos` o `/ver/[id]/adultos`, que son dinámicas y muestran la
 compuerta o el contenido según la cookie. Así se evita el `DYNAMIC_SERVER_USAGE`
@@ -124,13 +124,13 @@ locales descartables (`mundobl_pilot` previamente y `mundobl_replay` para prueba
 puerto 55433). No se ejecutó contra producción. `db:check` no detecta diferencias.
 No editar esta migración ya aplicada: cualquier cambio posterior requiere otra.
 
-Pruebas reproducibles (establecer explícitamente `DATABASE_URL` y `DIRECT_URL`
-a `127.0.0.1:55433/mundobl_replay`; jamás cargar credenciales productivas):
+Pruebas reproducibles (corren dentro de `npm run test:all`, sobre SQLite local;
+jamás cargar credenciales productivas):
 
 - `npx tsx scripts/test-editorial-classification.ts`: autoridad, conflictos,
   revisión, preservación de clasificación/progreso/notas/historial, guardas de
   borrado, cookies firmadas y textos de correo en diez idiomas.
-- `npx tsx scripts/test-editorial-routes.mjs`: handlers reales y PostgreSQL;
+- `npx tsx scripts/test-editorial-routes.mjs`: handlers reales y base local;
   sesión/cookies/APIs de invalidación simuladas. Roles, CSRF, consentimiento,
   medios, incrementos atómicos y exclusión del equipo.
 - `npx tsx scripts/test-editorial-ui.mjs`: componentes reales con ThemeProvider,

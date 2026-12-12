@@ -118,10 +118,9 @@ Curado de todo lo de arriba, pensado para un proyecto de código nuevo (reusa lo
 
 ## Infra / capa gratuita (recursos separados de MundoBL)
 
-Mismo stack que ya usa MundoBL, todo con capa gratuita razonable para etapa sandbox:
+Mismo stack que ya usa MundoBL, con recursos propios:
 
-- **Vercel Hobby** — gratis, alcanza para tráfico bajo.
-- **Supabase free tier** — DB + auth + storage gratis; en el plan free el proyecto se pausa tras ~1 semana de inactividad (a tener en cuenta en un "patio de juegos" con tráfico intermitente).
+- **Cloudflare Workers + D1 + R2** — mismo stack que MundoBL; un Worker, una D1 y un bucket propios, con tokens acotados a esos recursos.
 - **Google OAuth** — gratis; solo hace falta un proyecto nuevo en Google Cloud Console con su propio client id/secret (no reusar el de MundoBL).
 - **Gemini free tier** — mismo límite que ya usa MundoBL (15 RPM / 1500 RPD), de sobra para esta etapa.
 

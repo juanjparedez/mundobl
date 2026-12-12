@@ -36,11 +36,11 @@ MundoBL es una plataforma full-stack para descubrir, calificar y organizar produ
 ### Arquitectura y decisiones técnicas
 
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript estricto (0 `any`), Prisma 7, Cloudflare D1 (SQLite) en Workers.
-- **Modelo de datos robusto:** 83 modelos relacionales, migraciones SQL versionadas y control de concurrencia optimista (`editVersion`) con auditoría de revisiones (`SeriesRevision`).
+- **Modelo de datos robusto:** 88 modelos relacionales, migraciones SQL versionadas y control de concurrencia optimista (`editVersion`) con auditoría de revisiones (`SeriesRevision`).
 - **Privacidad por diseño (Privacy by Design):** Telemetría interna agregada en `SiteTrafficDaily` y `SeriesActivityDaily` con claves primarias compuestas por día UTC, sección y país del edge, sin identificadores personales ni almacenamiento de IPs.
-- **Eficiencia e ISR en Vercel:** Revalidación bajo demanda (ISR) en fichas públicas, compuerta estricta para contenido adulto (`/adultos`), reducción de payload de catálogo (1 MB → 180 KB en transporte) y extracción de sinopsis bajo demanda para cuidar cuotas de CPU/ISR.
+- **Eficiencia e ISR en Cloudflare Workers:** ISR en R2 con revalidación bajo demanda en fichas públicas, compuerta estricta para contenido adulto (`/adultos`), reducción de payload de catálogo (1 MB → 180 KB en transporte) y sinopsis bajo demanda; rate limiting y redirecciones en el Worker antes de Next. Costo fijo de USD 5/mes.
 - **Internacionalización profunda:** 10 idiomas completos (`es`, `en`, `it`, `de`, `fr`, `ja`, `ko`, `zh-CN`, `zh-TW`, `th`) con auditoría estricta de paridad de claves.
-- **Resiliencia operativa:** Workflows de GitHub Actions para backups periódicos en R2 con prueba de restauración automatizada en base descartable (`backup-restore-test.yml`), migraciones auditadas y despliegue manual controlado.
+- **Resiliencia operativa:** Time Travel de D1 (30 días) y backup semanal a R2 (`backup.yml`) que solo sube el volcado si se restaura bien en una SQLite vacía; migraciones SQL versionadas que aplica el deploy, y deploy manual (`Deploy producción`).
 
 ### Capturas
 
@@ -77,11 +77,11 @@ MundoBL is a production full-stack platform to discover, track, rate, and stream
 ### Architecture & Technical Decisions
 
 - **Stack:** Next.js 16 (App Router), React 19, strict TypeScript (0 `any`), Prisma 7, Cloudflare D1 (SQLite) on Workers.
-- **Relational Domain:** 83 Prisma models, versioned SQL migrations, optimistic locking (`editVersion`), and full snapshot auditing (`SeriesRevision`) on edits.
+- **Relational Domain:** 88 Prisma models, versioned SQL migrations, optimistic locking (`editVersion`), and full snapshot auditing (`SeriesRevision`) on edits.
 - **Privacy by Design:** First-party aggregation via `SiteTrafficDaily` and `SeriesActivityDaily` using compound primary keys by UTC day and edge country, completely decoupling operational metrics from personal user data and IP logging.
-- **ISR & Edge Cost Optimization:** On-demand Incremental Static Regeneration, dynamic gating for 18+ content, catalog payload compression (1 MB → 180 KB), and on-demand synopsis caching to stay strictly within serverless execution limits.
+- **ISR & Edge Cost Optimization:** Cloudflare Workers with ISR stored in R2, on-demand revalidation, dynamic gating for 18+ content, catalog payload compression (1 MB → 180 KB), and on-demand synopsis caching to stay strictly within serverless execution limits.
 - **Deep i18n:** Full support for 10 locales with automated key parity enforcement.
-- **Reliability Engineering:** Automated backups with end-to-end restore verification in isolated CI databases, audited migration workflows, and manual deployment gates.
+- **Reliability Engineering:** 30-day D1 Time Travel plus a weekly R2 backup that is uploaded only after it restores cleanly into an empty SQLite database; versioned SQL migrations applied by the deploy, and a manual deployment gate.
 
 ---
 
@@ -102,7 +102,11 @@ npm run build          # compilación de producción
 
 ## Documentación del proyecto
 
+- [Deploy y configuración de Cloudflare](docs/deploy-cloudflare.md)
 - [Manual de mantenimiento y operaciones](docs/manual-mantenimiento.md)
+- [Backup y recuperación](docs/backups.md)
+- [Pruebas locales](docs/pruebas-locales.md)
+- [Pendientes](docs/pendientes.md)
 - [Historial de cambios](CHANGELOG.md) (se publica en `/novedades`)
 - [Case study de arquitectura](CASE_STUDY.md)
 - [Contexto de ingeniería para agentes de IA](docs/ai-context/context.md)

@@ -1,6 +1,6 @@
 # Pendientes reales
 
-**Verificado contra el código, los logs y la base de producción: 2026-11-27.** Reemplaza a los
+**Revisado el 2026-12-12 contra el código y GitHub (ramas, deploys, backups). Las cifras de la base y de los logs del Worker son del 2026-11-27.** Reemplaza a los
 docs de pendientes, planes y entregas de julio–octubre, que se borraron porque casi
 todo lo que listaban ya está en producción (ver `CHANGELOG.md`). Antes de confiar en
 este archivo, mirar la fecha: si no podés citar `ruta:linea`, no está implementado.
@@ -27,16 +27,14 @@ colaboración), 154 COMPLETED y 9 REJECTED.
   `GEMINI_API_KEY` y `YOUTUBE_API_KEY` se cargaron como secrets del repo el 27/11 (06:39–06:55 UTC)
   y entraron con el deploy de las 07:04. Falta confirmar en los logs del Worker que salgan correos y
   push y que la tarea `news` vuelva a traer noticias (no entraba ninguna desde el 3/11).
-- **Backups semanales**: activos desde el 29/11 (variable `BACKUPS_ENABLED`). La primera
-  corrida subió `mundobl_2026-11-29_0609.sql.gz` (2,1 MB) a `mundobl-backups`, pero el ensayo
-  de restauración falló (`no such table: main.Series`) y el `| tail` lo tapó. Arreglado en
-  `restore-local.mjs` y `backup.yml`; falta que una corrida después del merge lo confirme.
-  Pasos en [backups.md](backups.md).
+- **Deploy pendiente**: el último "Deploy producción" fue el 29/11 (`d5b1b53`, #187). Las
+  actualizaciones de dependencias #188–#191 están en `main` pero no en producción.
 - **Imágenes en Supabase**: 17 series siguen con `imageUrl`/`imageThumbUrl` en Supabase Storage;
   pasarlas a R2 con `scripts/migrate-images-to-r2.ts` cuando Supabase vuelva a servir (17/12).
 - **Limpieza de Cloudflare/Vercel**: el Worker conserva secrets que ya no usa (`DATABASE_URL`,
   `DIRECT_URL`, `PROJECT_VERCEL_URL`, `NX_DAEMON`, `TURBO_*`) y el proyecto `mundobl` de Vercel sigue
-  existiendo. Las claves de Supabase quedan hasta mover esas 17 imágenes. Web Analytics sigue apagado
+  existiendo. El código todavía lee `VERCEL_*` y `PROJECT_VERCEL_URL` (`runtime-health.ts`,
+  `build-metadata.ts`, `/admin/info`). Las claves de Supabase quedan hasta mover esas 17 imágenes. Web Analytics sigue apagado
   (`NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN` vacío).
 
 - **Noticias**: 164 propuestas en estado REVIEW en `/admin/noticias` esperando revisión editorial.

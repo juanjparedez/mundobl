@@ -64,7 +64,7 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
   - `creditos` y `legal`: saneamiento de hex a `--primary-color` y diseño de lectura adaptable.
   - `FeedbackClient`: botón de carga táctil a 40px y corrección de color a token `--text-on-primary`.
 
-## Optimización Mobile UX/UI y Entorno Docker (2026-10-25, Docker retirado en 2026-11)
+## Optimización Mobile UX/UI (2026-10-25)
 
 - **Mejoras Mobile UX/UI:**
   - Shell y ergonomía: variables `--safe-bottom` y `--bottom-nav-total-height` integrando safe-area en iOS/Android; buscador flexible en `TopBar` mobile y tap targets de 44px; botones flotantes respetando la elevación del `BottomNav`.
@@ -72,12 +72,6 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
   - Reproductor y ficha: player sticky en `/ver/[id]` debajo del header; botones de Parte agrandados a 40px/48px; en `/series/[id]` el `TrackingPanel` se ordenó visualmente debajo del póster antes del reparto y la sinopsis; listas de capítulos compactadas en mobile.
   - Perfil (`/perfil`): header en grilla de 2 filas con avatar de 48px y atajo rápido a Ajustes; pestañas con desplazamiento horizontal táctil; Heatmap de 26 semanas con scroll horizontal; tooltip del WorldMap estático sin tapar mapas; medallas de logros en 3 columnas proporcionales; suscripciones con scroll interno.
   - Portada y Mi biblioteca: banner hero en 16:9 y selectores de acento de 36px; corrección del padding superior de títulos en `WatchingSeriesCard` (+44px de área útil).
-- **Entorno Docker:**
-  - En el host Windows no está instalado Docker Desktop nativo. La suite Compose (`npm run test:docker` y el hook `pre-push` a `main`) se ejecuta automáticamente mediante el daemon Docker provisto dentro de la distribución WSL (Ubuntu) del equipo, utilizando el plugin oficial Compose v5.6.1.
-- **Validación y ramas:**
-  - Validación completa en contenedor: 71 pasos en 12m24s aprobados.
-  - Push directo a `origin/main` (commit `912a2c0f`).
-  - Limpieza de ramas: eliminadas todas las ramas locales y remotas obsoletas (`claude/*`, `codex/*`, `feat/*`), quedando únicamente `main` sincronizado.
 
 ## Segundo lote de /ver: 24 títulos, +18 y partes (2026-10-25)
 
@@ -105,15 +99,6 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 
 - `src/lib/start-page-preference.ts` y `LoggedInHomeRedirect`: abrir `/` estando logueado ya no cierra ni redirige automáticamente la portada salvo que el usuario elija otra página de inicio (`mb-start-page`: `landing` por defecto, `watching`, `catalogo`, `ver` o `estrenos`) desde Ajustes (`SettingsPanel`) o desde el selector inline en el propio Hero de la portada. `getUserSummary()` se sigue invocando en segundo plano para registrar `UserActiveDay`. El logo de MundoBL en `Sidebar` y el menú de usuario en `TopBar` enlazan a `/?stay=1`.
 - `LandingPage`: Hero sin pared de login (accesos directos a `/catalogo`, `/ver` y `/watching`, más comparativa «Sin cuenta vs. Con tu cuenta gratis con Google en 1 click» para visitantes), banda de estadísticas conectada a `/estadisticas`, mapa interactivo de 6 pilares clicables (`/ver`, `/catalogo`, `/watching`, `/estrenos`, `/comunidad`, `/estadisticas`), probador en vivo de temas (Oscuro/Claro, 6 skins, colores de acento, tonos, modo sin spoilers y 10 idiomas) y tarjeta del tracker actualizada con el cierre del círculo (valoración 1–10 y veredicto). Cero hex hardcodeados en `LandingPage.css` y cobertura en los 10 locales (3.741 claves).
-
-## Pruebas completas en Docker local (2026-10-24, historico: desde 2026-11 `npm run test:all` usa SQLite local)
-
-- El propietario pidió evitar pruebas remotas automáticas y usar su equipo. `npm run test:docker` construye Node 22/Chromium y ejecuta la misma suite de 67 pasos junto a PostgreSQL 16 descartable en `compose.test.yml`.
-- La ejecución tiene red interna sin salida a Internet y sin puertos del host. La base vive en tmpfs; solo se monta `test-results/compose` para logs. El contexto de build usa una lista permitida en `.dockerignore`, sin `.env*`, `.git`, backups ni dependencias del host. Las descargas ocurren al construir la imagen y se cachean.
-- Windows detecta Docker nativo o Docker en la distribución WSL predeterminada. En este equipo se reutilizó el motor existente de Ubuntu-20.04 y se instaló el plugin oficial Compose v5.6.1 verificando su checksum. No requiere Docker Desktop adicional.
-- El hook pre-push usa la suite Compose al publicar `main` y la suite rápida para otras ramas. `tracking.yml` queda manual (`workflow_dispatch`) en este lote local; GitHub mantiene su configuración anterior hasta publicarlo con una instrucción nueva. El deploy de Vercel sigue siendo manual.
-- Las regresiones anteriores de Actions usaban PostgreSQL efímero, no Supabase. El repositorio público usa runners estándar sin costo de minutos; cachés/artifacts y los despliegues tienen cuotas independientes. La preferencia local se aplica aunque esas regresiones no gastaran la cuota de tráfico del sitio.
-- Validación local aprobada: 67 pasos en 10m57s, incluidas las 80 tablas restauradas, Chromium, build y pruebas contra la app compilada. El launcher salió con código 0 y eliminó contenedores/red; se conservaron imagen cacheada y logs. Inspección de Docker confirmó red interna, cero puertos publicados y solo el montaje de logs. Ocho advertencias de lint anteriores, sin errores. Comandos y límites del hook: [pruebas-locales.md](../pruebas-locales.md).
 
 ## Recuperación del reproductor (2026-10-24)
 
@@ -221,28 +206,12 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 - Por instrucción del propietario: desarrollar y validar localmente, agrupar las
   mejoras y esperar una nueva indicación explícita antes de push/PR/merge/deploy.
   El propietario autorizó reunir este lote en una sola MR y un solo deploy.
-- `vercel.json` ya desactiva despliegues Git de todas las ramas. Producción se
-  despliega únicamente al ejecutar manualmente `deploy.yml`; los checks de PR
-  usan runners GitHub con PostgreSQL descartable, no previews de Vercel.
-- Smoke de producción pausado en GitHub (`disabled_manually`). La copia local
-  elimina el cron de seis horas y conserva ejecución manual. Playwright apunta
-  a `localhost:3018` por defecto; producción exige `SMOKE_BASE_URL` explícito.
-- Analytics pasa a ser opt-in mediante `NEXT_PUBLIC_VERCEL_ANALYTICS_ENABLED=true`:
-  sin esa bandera no se monta el script ni se envían eventos propios. Este cambio
-  sólo afectará producción después de una entrega autorizada. Se mantienen las
-  tareas funcionales del cron y los backups; no se promete ahorro de CPU/ISR por
-  quitar Analytics, que tiene su propia cuota.
-- 24/10/2026: ese opt-in dejó Analytics apagado en producción desde el deploy
-  del 13/10 (la bandera nunca se cargó). Se creó
-  `NEXT_PUBLIC_VERCEL_ANALYTICS_ENABLED=true` en Vercel (solo Production); al ser
-  `NEXT_PUBLIC_`, rige desde el siguiente build. Los eventos custom (`trackEvent`)
-  requieren plan Pro: en Hobby solo cuentan las pageviews.
 - Corrección local del diseño rechazado: grupos inline en Sidebar y AdminNav;
   al expandir aparecen los destinos en el mismo menú. Un grupo con un destino
   es un enlace directo. Mobile mantiene una sola superficie en «Más», con grupos
   compactos, sin resúmenes repetidos ni paneles adicionales.
 - Verificación local: build, TypeScript, lint y auditoría de los diez idiomas
-  aprobados. Navegador contra Next dev/PostgreSQL local: retorno, filtros, scroll,
+  aprobados. Navegador contra Next dev con base local: retorno, filtros, scroll,
   grupos inline, sidebar colapsado, móvil 320/390/768 y admin aprobados. El servidor
   dev se detuvo para compilar; la revisión automática bloqueó después `next start`
   sin motivo específico, por lo que no quedó una vista local persistente encendida.
@@ -325,11 +294,10 @@ Estado y límites, incluidos tests HTTP completados y fichas +18 en la variante 
 ## Estado actual (2026-10-01)
 
 - Guardado de series (#110): el form de edicion guarda en UNA transaccion y por diferencias ([saveSeriesFromForm](../../src/lib/series-save.ts)): sin cambios no reescribe filas, y si algo falla no se aplica nada. `Series.editVersion` la sube solo un guardado de form (admin, colaborador) o el cambio de alcance; el form manda la version con la que abrio y el server responde 409 `EDIT_CONFLICT` si cambio (pestaña vieja). Sin version tambien es 409. Antes de cada guardado queda una foto JSON completa en `SeriesRevision` (quien, cuando, version reemplazada; sin FK a proposito: sobrevive al borrado de la serie). Motivo: el 29/09 se perdio contenido de "Poisoned chalice" (705) sin forma de saber que habia ni quien guardo. El cron de reproducibilidad ya no toca `updatedAt` si `geoRestrictedCore` no cambia. Migracion `20260930120000_series_revisions` aplicada en produccion el 01/10.
-- Region: funciones en `gru1` (São Paulo, `vercel.json`), al lado de la base (sa-east-1). Antes corrian en `iad1` y cada consulta cruzaba el continente (~130 ms; un guardado de serie eran 6-8 s). En Hobby la cuota es en horas y GB-h, no en dolares: la region no cambia el costo y la memoria provisionada baja porque la instancia espera menos I/O. Si se pasa a Pro, `gru1` cuesta 1,7x por unidad.
 - Avisos: ADMIN y MODERATOR no quedan suscriptos solos al marcar "viendo" ([subscribeOnFirstTrack](../../src/lib/tracking.ts)), ni el backfill los suscribe; el aviso de temporada nueva no le llega a quien la agrego. Reporte de Flor del 27/09.
 - Pendiente medido (01/10, HTML sin comprimir): el CSS inline de Ant Design (SSR de cssinjs) pesa en todas las paginas: ficha 288 KB de 510 KB, `/ver/[id]` 221 KB de 383 KB, `/estrenos` 163 KB de 311 KB, `/catalogo` 405 KB. Extraerlo a CSS estatico cacheable es la mejora de carga mas grande que queda. `/catalogo` ademas manda 1,3 MB de datos (sinopsis 290 KB, etiquetas como objetos 139 KB): sinopsis a demanda en la vista rapida y diccionario de etiquetas.
 - Runtime: la sección de mantenimiento que borraba deployments de Vercel se quitó en noviembre de 2026 al pasar a Cloudflare (no aplica). Quedan los controles de freeze y el panel de salud.
-- Operación: [manual de mantenimiento](../manual-mantenimiento.md) con interpretación de cuotas, limpieza de deployments y backups. #107 comprobada en producción (`6b815cf`), con HIT de caché en `/ver/676` y `/series/1`. Supabase Free con gracia agotada (terminó el 10/09) pero ninguna métrica pasada al 29/09: Egress 32 %, Log Ingestion 53 % (todavía no se cobra; la genera sobre todo Supavisor por conexiones Prisma), DB 25 %, Storage 11 %. 20 series y 12 imágenes de pedidos siguen en Supabase. Métricas de Vercel pendientes (solo en el panel). `PAGE_VIEW` ya no mide tráfico: el proxy que lo registra corre solo en `/admin`. No asumir 16 CPU-h como cuota de Vercel Hobby: la documentación indica 4 CPU-h incluidas.
+- Operación: [manual de mantenimiento](../manual-mantenimiento.md) (cuotas de Cloudflare, alertas, backups). `PAGE_VIEW` no mide tráfico: el log de visita corre solo en `/admin`.
 - Comunidad: conversaciones (#103) y listas, Top 5, perfiles, bloqueos y moderación (#104) están en producción con su migración aplicada. Las conversaciones se publican desde el formulario; guardar borrador es opcional y quien pregunta puede pedir aviso de respuestas.
 - Seguimiento: biblioteca, historial, diario y estadísticas en producción. En castellano, lo que sigue el avance (`/ver`, ficha, `/watching`, perfil) dice "capítulo"; admin y carga de datos siguen con "episodio". Las etiquetas muestran capítulo y parte, nunca el número de fila. Faltan múltiples visionados y conflictos al importar.
 - Pendientes verificados contra el código: [pendientes.md](../pendientes.md). La historia de entregas está en `CHANGELOG.md`.
@@ -432,7 +400,7 @@ PROJECT_SUPABASE_URL
 
 ### Google Gemini API (asistente IA)
 
-- **Env**: `GEMINI_API_KEY` (configurada en Vercel; **no** en `.env` local). Free tier: 15 RPM / 1500 RPD compartido por key.
+- **Env**: `GEMINI_API_KEY` (secret del Worker, cargado desde los secrets del repo; **no** en `.env` local). Free tier: 15 RPM / 1500 RPD compartido por key.
 - **Modelo**: cadena con fallback automatico. Default: `gemini-2.5-flash` → `gemini-flash-latest` → `gemini-2.5-flash-lite`. Override via env `GEMINI_MODELS` (csv).
 - **Helper**: [src/lib/gemini.ts](../../src/lib/gemini.ts) → `generateText({prompt, systemInstruction, temperature?, maxOutputTokens?, thinkingBudget?})`
   - `thinkingBudget: 0` desactiva "thinking tokens" (recomendado para tareas cortas)
@@ -453,11 +421,11 @@ Soporta 5 plataformas para reproducir/parsear:
 - `getYouTubeId`, `getVimeoId`, `getBilibiliId`, `detectPlatform(url)`, `buildEmbedSrc(url)`, `getThumbnailUrl(url)`
 - Constantes: `PLATFORM_OPTIONS`, `CATEGORY_OPTIONS`, `PLATFORM_COLORS`
 
-### Supabase Storage
+### Imagenes (Cloudflare R2)
 
-- **Helper**: [src/lib/supabase.ts](../../src/lib/supabase.ts)
-- Bucket: `images`. Funciones: `uploadImage`, `deleteImage`, `downloadAndUploadImage` (re-hostea imagen desde URL externa)
-- Usa la **service role key** y SOLO para Storage. La app NUNCA consulta tablas via el cliente Supabase (`supabase.from(...)`) — todo el acceso a DB es via Prisma.
+- **Helper**: [src/lib/supabase.ts](../../src/lib/supabase.ts) (el nombre es historico) sobre [src/lib/r2.ts](../../src/lib/r2.ts). `uploadImage`, `deleteImage`, `downloadAndUploadExternalImage` (re-hostea una URL externa).
+- Sube solo a R2 `mundobl-images` (`img.mundobl.com.ar`); sin las 5 vars `R2_*` falla nombrando la que falta.
+- Supabase Storage: solo para borrar imagenes viejas que todavia apuntan ahi (ver [pendientes.md](../pendientes.md)). La app no lee tablas de Supabase.
 
 ### Seguridad DB
 
@@ -644,7 +612,7 @@ El catalogo de /ver **se pudre solo**: las productoras licencian series a Viki/i
   - `isPlayableIn(playback, blockedMarkets, market)`: `UNKNOWN` cuenta como reproducible **a proposito** — un episodio sin sondear no se esconde de /ver, es preferible mostrar de mas a vaciar la pagina porque el audit no corrio.
 - **Script**: `npx tsx scripts/audit-ver-playability.ts` (`--dry-run`, `--limit N`, `--stale N`, `--source api|watch-page`, `--market AR`). Conviene correrlo periodicamente; sondear 1.800 episodios por API cuesta ~36 de las 10.000 unidades diarias.
 - **UI**: `getWatchableSeries(market)` devuelve `playableEpisodes`. /ver muestra el badge `ver.partiallyUnavailableBadge` ("{count} de {total} disponibles acá") cuando hay bloqueo parcial; el badge de bloqueo total (`geoRestrictedBadge`) gana sobre el parcial. El color va por `--text-on-overlay`, un token que **no** se redefine por tema: el chip tiene fondo oscuro siempre.
-- **Pendiente**: el `market` es fijo en `'AR'`. Para que respete al visitante real hay que leer el header `x-vercel-ip-country` en `/ver/page.tsx` y pasarlo a `getWatchableSeries`.
+- **Mercado**: `/ver` filtra por el pais real del visitante (`useViewerCountry` en `VerPage.tsx`, que sale de `/api/geo` → `viewerCountryFromHeaders`, header `cf-ipcountry`).
 
 ---
 
@@ -692,7 +660,7 @@ DateTime?` (columna aditiva, override manual del admin) y `isAiringNow` gana una
 cadencia seria inventarlo), hora de emision (no existe el campo) ni "ya esta disponible"
 (ninguna de las 38 tiene embed).
 
-**Trampa de hidratacion**: "hoy" NO se calcula en el servidor. Con ISR y Vercel en UTC, el dia
+**Trampa de hidratacion**: "hoy" NO se calcula en el servidor. Con ISR y el servidor en UTC, el dia
 queda congelado en el cache y da mal para un argentino despues de las 21:00. `WeeklySchedule` usa
 `useSyncExternalStore` con `getServerSnapshot` devolviendo un centinela: el SSR renderiza lunes ->
 domingo sin marca de hoy, y el cliente rota el orden con su dia real.
@@ -793,7 +761,7 @@ src/
 │   │   ├── contenido/            # CRUD contenido embebible + import de canales
 │   │   ├── sitios/               # CRUD sitios recomendados + sugeridos
 │   │   ├── feature-requests/     # Feedback + votos
-│   │   ├── upload/               # Subida de imagenes (Supabase Storage)
+│   │   ├── upload/               # Subida de imagenes (R2)
 │   │   ├── users/                # Gestion de usuarios
 │   │   ├── admin/                # Logs, info del proyecto (solo admin)
 │   │   ├── changelog/            # Changelog publico
@@ -842,7 +810,7 @@ src/
 │   └── watching/                 # CurrentlyWatchingDashboard
 ├── lib/
 │   ├── database.ts               # Helpers de acceso a DB (Prisma)
-│   ├── supabase.ts               # Cliente Supabase Storage (upload/delete/downloadAndUpload)
+│   ├── supabase.ts               # Subida/borrado de imagenes a R2 (nombre historico)
 │   ├── auth.ts                   # Configuracion NextAuth
 │   ├── auth-helpers.ts           # requireAuth, requireRole
 │   ├── access-log.ts             # Registro y consulta de access logs
@@ -976,7 +944,7 @@ npm run migrate:d1                  # aplica a la D1 remota (el deploy ya lo hac
 - **Nunca** un PrismaClient por request ni I/O de base global por isolate (ver "Hosting en Cloudflare Workers").
 - Backups: Time Travel de D1 (30 dias) + volcado semanal a R2. Ver [backups.md](../backups.md).
 
-**Nota:** El build command en Vercel es `prisma generate && next build --webpack`. Prisma genera el cliente automaticamente antes de cada build.
+**Nota:** el build de produccion es `npm run cf:build` (OpenNext para Workers); lo corre el workflow "Deploy produccion".
 
 ---
 
@@ -1105,7 +1073,7 @@ Cada vista premium se monta como un grid responsive de **widgets reordenables y 
 ### Agregar una integracion externa (API de terceros)
 
 1. Agregar la env var en `.env.example` con un comentario describiendo el uso
-2. Agregar la env var en Vercel (production)
+2. Agregarla al secret `MUNDOBL_ENV` de GitHub (o como secret propio del repo) y deployar
 3. Crear el helper en `src/lib/<nombre>-fetcher.ts` o `src/lib/<servicio>.ts`
 4. Documentar en este archivo (`context.md`) bajo "Integraciones Externas":
    - Que env var necesita
@@ -1121,7 +1089,7 @@ Cada vista premium se monta como un grid responsive de **widgets reordenables y 
 
 ## Backlog (FeatureRequest)
 
-El backlog vive en la tabla `FeatureRequest` (`/feedback`, `/admin/feedback`), no en docs. Al 2026-10-28: 1 OPEN, 1 IN_PROGRESS, 151 COMPLETED. Lo que el código todavía no tiene está en [pendientes.md](../pendientes.md).
+El backlog vive en la tabla `FeatureRequest` (`/feedback`, `/admin/feedback`), no en docs. Conteos al dia en [pendientes.md](../pendientes.md), que tambien lista lo que el código todavía no tiene está en [pendientes.md](../pendientes.md).
 
 - `Series` tiene score de completitud: [src/lib/series-completeness.ts](../../src/lib/series-completeness.ts) (`computeCompleteness(series) → { score, missing }`), con `CompletenessCard` en `/admin/series/[id]`.
 - `Director` tiene `aliases`, `imdbUrl`, `mdlUrl`, `wikiUrl`, `birthYear` y `awards`; la ficha pública muestra "Obras destacadas" solo si ≥2 series tienen rating.
@@ -1136,7 +1104,7 @@ El backlog vive en la tabla `FeatureRequest` (`/feedback`, `/admin/feedback`), n
 - **Headers de seguridad**: [next.config.ts](../../next.config.ts) `headers()` define CSP completa + `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `HSTS`. `img-src` es amplio (`'self' data: blob: https:`) a propósito: cargamos favicons externos (Google S2 via `getFaviconUrl`) y URLs de imagen legacy; restringirlo por host rompe logos/favicons (ej. /sitios). `frame-src` SÍ es lista blanca de los embeds soportados (clickjacking) — al sumar una plataforma de embed nueva, agregar su host ahí. `form-action` incluye `https://accounts.google.com`: la página genérica `/api/auth/signin` (adonde el proxy manda a quien entra a `/admin` sin sesión) postea un form que termina en un 302 a Google, y Chrome chequea `form-action` en cada salto; sin ese host el login desde ahí se bloquea. Un proveedor OAuth nuevo necesita su host ahí también. `images.remotePatterns` (para next/image optimizado) es independiente y sí es por-host.
 - **Ban en API**: `requireAuth`/`requireRole` ([src/lib/auth-helpers.ts](../../src/lib/auth-helpers.ts)) chequean `banned` → 403. El middleware (`proxy.ts`) no cubre `/api` (su matcher lo excluye).
 - **Storage de imagenes**: todo pasa por `uploadImage()` en [src/lib/supabase.ts](../../src/lib/supabase.ts) — es el unico punto de subida (`/api/upload`, `/api/feedback/upload` y el re-hosteo de imagenes externas). Sube solo a **Cloudflare R2**; sin las 5 vars `R2_*` la subida falla (desde 2026-09-29; antes caia a Supabase Storage, que cobra egress). Supabase Storage queda para leer y borrar imagenes viejas. `downloadAndUploadExternalImage` no re-procesa una URL que ya servimos nosotros — chequea los DOS hosts, si no cada guardado de una serie duplicaria el poster.
-- **Convención `unoptimized` en `<Image>`**: `unoptimized={isDirectServedImageUrl(url)}` (R2/Supabase y hosts externos no admitidos se sirven directo; solo los CDNs de OPTIMIZED_IMAGE_HOSTS van al optimizador). NO invertir con `!`. Desde 2026-09-09 los posters viven en Cloudflare R2 (`img.mundobl.com.ar`), no en Supabase Storage: R2 no cobra egress y ya sale por el CDN de Cloudflare con `cache-control: immutable` a un año, asi que pasarlo por el optimizador de Vercel solo gastaria cuota. El helper cubre los dos hosts porque los archivos de Supabase quedaron como respaldo.
+- **Convención `unoptimized` en `<Image>`**: `unoptimized={isDirectServedImageUrl(url)}` (R2/Supabase y hosts externos no admitidos se sirven directo; solo los CDNs de OPTIMIZED_IMAGE_HOSTS van al optimizador). NO invertir con `!`. Desde 2026-09-09 los posters viven en Cloudflare R2 (`img.mundobl.com.ar`), no en Supabase Storage: R2 no cobra egress y ya sale por el CDN de Cloudflare con `cache-control: immutable` a un año, asi que pasarlo por un optimizador solo gastaria cuota. El helper cubre los dos hosts mientras queden imagenes en Supabase.
 - **Rate limiting**: [src/lib/rate-limit.ts](../../src/lib/rate-limit.ts) — `checkCommentRateLimit`, `checkFeatureRequestRateLimit`, `checkUserEmbedRateLimit` (cuenta filas Prisma por ventana, sin tabla auxiliar).
 - **CSS de antd**: no hay `AntdRegistry`. `npm run antd:css` (corre antes de `dev` y `build`) genera `public/antd.css` (gitignoreado) con [scripts/generate-antd-css.ts](../../scripts/generate-antd-css.ts): los componentes de antd que importa `src/` con el tema por defecto (`buildDefaultTheme`, con key fija de variables CSS `mb-default`); falla si el hash `css-*` no coincide con el del HTML del servidor. [AntdStaticStyles](../../src/lib/providers/AntdStaticStyles.tsx) la inserta con `?v=<hash>` (cache inmutable) y un script la mueve antes del primer `<link>` de Next, asi nuestras hojas le ganan a igual especificidad (el orden de imports no alcanza: Next saca primero los chunks de CSS compartidos). Motivo: el `<style>` inline de ~285 KB por pagina era mas de la mitad de cada ISR write (cuotas de Vercel, nov 2026). En el cliente antd sigue inyectando lo que monta. No usar `layer` de cssinjs: el reset `* { margin: 0; padding: 0 }` de `globals.css` sin capa pisaria todo antd.
 - **Botón atrás**: [NavigationGuard](../../src/components/layout/NavigationGuard/NavigationGuard.tsx) inyecta una entrada "padre" cuando se entra desde afuera y la navega con el router en `popstate` (el browser solo cambia la URL). Las rutas de detalle llevan slug: los patrones son `[^/]+`, no `\d+`.
@@ -1145,7 +1113,7 @@ El backlog vive en la tabla `FeatureRequest` (`/feedback`, `/admin/feedback`), n
 - **Seguimiento automático en `/ver`**: `EmbedPlayer` activa la YouTube IFrame API solo cuando recibe `onWatchProgress`. `useYouTubeWatchTime` acumula tiempo reproducido real (los saltos no cuentan), marca una parte al 80 % y avisa `ended` para avanzar únicamente a la parte siguiente del mismo capítulo. Al terminar el capítulo no reproduce otro automáticamente.
 - **Progreso sin sesión**: `localStorage['mundobl.localProgress']` guarda por serie los ids vistos con schema `{ v: 1, series }`, manejado por `src/lib/local-progress.ts`. `SeriesUserStatusProvider` expone `storage: 'account' | 'local'`; `useMarkEpisodes` y el stepper escriben localmente sin mandar al login. `LocalProgressImporter`, montado en `AppLayout`, ofrece copiarlo a la cuenta después de autenticarse y borra cada serie local solo cuando su POST termina bien.
 - **Ficha solo para el catálogo**: `/series/[id]` sirve CURATED + PERSONAL + VISIBLE. Lo que solo se ve acá (WATCHABLE_ONLY o aporte) redirige con 307 a `/ver/[id]`, temporal porque la serie puede pasar al catálogo; si no se ve, 404. No mostrar "Ficha completa" fuera del catálogo: `getContentUrl` elige el destino.
-- **Hosting en Cloudflare Workers (desde nov 2026)**: Vercel Hobby se paso de cuota dos veces (CPU e ISR writes) y amenazo con pausar la cuenta; se migro a Cloudflare Workers Paid (USD 5/mes) con `@opennextjs/cloudflare`. Guia y pasos en [deploy-cloudflare](../deploy-cloudflare.md). Restricciones del runtime (workerd) que el codigo ya respeta: (1) sin filesystem en runtime: CHANGELOG.md, BUILD_ID, version y git log viajan inlineados por `next.config.ts` (`build-info.ts`, `changelog-markdown.ts`); (2) sin sharp: `image-processing.ts` usa el binding `IMAGES` en workerd y sharp solo en Node; (3) Prisma con el cliente por defecto (`node_modules/.prisma/client`, sin `output`) y en `serverExternalPackages`, porque OpenNext lo cambia por la variante que importa el WASM (compilarlo en runtime esta prohibido); (4) el pool de `pg` usa `maxUses: 1` en workerd (no se reusa I/O entre requests); el pooling lo hace Hyperdrive: `cloudflare/worker.ts` pisa `DATABASE_URL` con `env.HYPERDRIVE.connectionString` si el deploy pudo crear el binding (`scripts/ensure-hyperdrive.mjs`, cache de consultas apagada por lectura-despues-de-escritura); (5) `src/proxy.ts` se empaqueta aparte y NO puede importar Prisma ni `auth()` (duplicaba ~2 MB del limite de 10 MB comprimidos): lee el JWT con `getToken` y el ban por IP + log de visita van en `admin/layout.tsx`; (6) nada de promesas sueltas: usar `runAfterResponse` (`after-response.ts`), que en Workers ata la tarea a `waitUntil`; (7) `images.unoptimized: true` porque el optimizador usa Cloudflare Images (5.000 transformaciones/mes gratis y despues falla). Crons en `wrangler.jsonc` + `cloudflare/worker.ts`. El Worker ademas responde antes de Next: 301 de www al dominio, 404 a paths de scanners (`src/lib/scanner-paths.ts`, salvo /admin) y 429 a escrituras a /api por encima de 120/min por IP (binding `RATE_LIMITER`). Estadisticas: Cloudflare Web Analytics (`NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN`); no hay eventos custom. Estaticos con hash: cache larga via `public/_headers` (los headers de `next.config.ts` no se aplican a estaticos). No activar Workers Cache: cobraria los estaticos. Cache: ISR en R2, revalidacion por tiempo con cola en Durable Object y `revalidatePath` con tag cache en Durable Objects (`open-next.config.ts`). Verificar local con `npx opennextjs-cloudflare build` + `npx wrangler dev` (variables en `.dev.vars`, gitignoreado) y chequear `x-nextjs-cache`. Antes de proponer un ISR corto, polling o una API por pagina, pensar el costo igual.
+- **Hosting en Cloudflare Workers (desde nov 2026)**: Vercel Hobby se paso de cuota dos veces (CPU e ISR writes) y amenazo con pausar la cuenta; se migro a Cloudflare Workers Paid (USD 5/mes) con `@opennextjs/cloudflare`. Guia y pasos en [deploy-cloudflare](../deploy-cloudflare.md). Restricciones del runtime (workerd) que el codigo ya respeta: (1) sin filesystem en runtime: CHANGELOG.md, BUILD_ID, version y git log viajan inlineados por `next.config.ts` (`build-info.ts`, `changelog-markdown.ts`); (2) sin sharp: `image-processing.ts` usa el binding `IMAGES` en workerd y sharp solo en Node; (3) Prisma con el cliente por defecto (`node_modules/.prisma/client`, sin `output`) y en `serverExternalPackages`, porque OpenNext lo cambia por la variante que importa el WASM (compilarlo en runtime esta prohibido); (4) la base es el binding D1 `DB` (sin sockets ni pool; ver "Reglas de D1"); (5) `src/proxy.ts` se empaqueta aparte y NO puede importar Prisma ni `auth()` (duplicaba ~2 MB del limite de 10 MB comprimidos): lee el JWT con `getToken` y el ban por IP + log de visita van en `admin/layout.tsx`; (6) nada de promesas sueltas: usar `runAfterResponse` (`after-response.ts`), que en Workers ata la tarea a `waitUntil`; (7) `images.unoptimized: true` porque el optimizador usa Cloudflare Images (5.000 transformaciones/mes gratis y despues falla). Crons en `wrangler.jsonc` + `cloudflare/worker.ts`. El Worker ademas responde antes de Next: 301 de www al dominio, 404 a paths de scanners (`src/lib/scanner-paths.ts`, salvo /admin) y 429 a escrituras a /api por encima de 120/min por IP (binding `RATE_LIMITER`). Estadisticas: Cloudflare Web Analytics (`NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN`); no hay eventos custom. Estaticos con hash: cache larga via `public/_headers` (los headers de `next.config.ts` no se aplican a estaticos). No activar Workers Cache: cobraria los estaticos. Cache: ISR en R2, revalidacion por tiempo con cola en Durable Object y `revalidatePath` con tag cache en Durable Objects (`open-next.config.ts`). Verificar local con `npx opennextjs-cloudflare build` + `npx wrangler dev` (variables en `.dev.vars`, gitignoreado) y chequear `x-nextjs-cache`. Antes de proponer un ISR corto, polling o una API por pagina, pensar el costo igual.
 
 ## Guardado de fichas y borradores (2026-10-12)
 
@@ -1194,21 +1162,6 @@ npm run format       # Formatear con Prettier
 npm run type-check   # Verificar tipos TypeScript
 ```
 
-## Migraciones seguras y reconciliación (2026-09-15, historico: desde 2026-11 la base es D1, ver "Reglas de D1")
-
-- Se reconciliaron cambios aplicados previamente fuera del historial: SeriesNote, SeriesSuggestion, Actor.funFacts, Comment.isAnonymous/parentId, FeatureRequest.category, NotificationPrefs.notifyAdminComments y Series.airDays. La migración 20260915110000_reconcile_untracked_schema reproduce esos cambios para bases nuevas, incluyendo RLS. En producción se verificó que ya existían y se registró con migrate resolve --applied; no se ejecutó su DDL allí.
-- La causa recurrente incluía scripts/migrate-supabase.sh, que usaba db push. Ahora npm run migrate:supabase ejecuta scripts/migrate-supabase.mjs y solo aplica SQL versionado con migrate deploy. Conserva la lectura explícita de DIRECT_URL desde .env para Supabase; no usa .env.local.
-- prisma.config.ts llama a scripts/prisma-safety.ts: migrate dev/reset y db push quedan bloqueados contra hosts remotos. Generar cambios en PostgreSQL local; nunca resetear la base compartida para resolver drift.
-- .github/workflows/migrations.yml reconstruye una base vacía en cada PR que toca Prisma y ejecuta npm run db:check. Así detecta campos agregados al schema sin su migración. db:check por sí solo compara base y schema; la reconstrucción es lo que valida el historial.
-- No editar migraciones ya aplicadas ni sus checksums. Para hotfixes existentes: comparar el esquema real, crear y probar una migración que los reproduzca, y marcarla aplicada únicamente en las bases donde ya existen todos sus efectos.
-- scripts/audit-migration-history.mjs consulta el historial sin modificarlo; ignora intentos revertidos y admite diferencias de finales de línea al verificar checksums.
-
 ## Reportes administrativos y auditoría solicitada (2026-10-31)
 
 El usuario amplió el lote a `/admin/stats`, `/admin/informe-productoras` y `/admin/piloto`, y pidió revisión/actualización de dependencias antes del deploy ya autorizado. Admin comparte `statistics-scope.ts`, devuelve `private, no-store`, cuenta votos por persona y series sin sumar episodios; usa fechas vistas. Productoras delimita días UTC, comparte población del reproductor público y etiqueta eventos sin prometer capítulos/personas. Piloto consulta 60 días UTC y explica exclusión de equipo y deduplicación de 30 segundos. `ReportStatus` ofrece fecha de consulta y actualización manual en los tres. Las pruebas de consistencia, app compilada y UI cubren los reportes. Ver `docs/auditoria-estadisticas-2026-10-31.md`.
-
-## Dependencias revisadas (2026-10-31)
-
-Actualización compatible: Next 16.4.3, React 19.3.1, AntD 6.6.8, react-grid-layout 2.3.0 (adaptación del componente forwardRef), Supabase 2.118.0, pg 8.23.1, Playwright 1.64.1 y herramientas. Auditoría posterior: producción 0 alertas; árbol completo 14 moderadas por minimatch en lint, sin altas/críticas/bajas. No se forzó minimatch 11 sobre consumidores de la versión 3. eslint-config-next sube a 16.4.3; se retienen su plugin react-hooks 7.0.1 mediante override específico y Prettier 3.8.1 para preservar el contrato de lint/formato. react-hooks 7.1.1 añade 62 diagnósticos que requieren otro refactor. Prisma 7.10.1 y TypeScript 5.9.3 permanecen por compatibilidad. Ver docs/auditoria-dependencias-2026-10-31.md. npm run audit:prod / audit:dependencies repiten los dos alcances.
-
-- Validación de origen centralizada en request-origin.ts: NextURL normaliza loopback a localhost; se compara contra Host real y protocolo, sin confiar en x-forwarded-host. Corrige 403 reproducido en HTTP compilado para piloto y las otras rutas que tenían la misma comparación. Las rutas de medición mantienen Origin obligatorio; comunidad conserva su política previa. Regresiones: origen externo/malformado, protocolo, cross-site y clic de comunidad vs equipo.
