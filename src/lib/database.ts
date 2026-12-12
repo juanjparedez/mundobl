@@ -14,6 +14,7 @@ import {
 } from './tracking-preservation';
 import { COMMUNITY_MEMBER, FAVORITE_MEMBER } from './statistics-scope';
 import { createSupportRepository } from './support-repository';
+import { createTeamTaskRepository } from './team-tasks/task-repository';
 import type { WatchDateTarget } from './watch-date';
 import { createCommunityLibraryRepository } from './community-library-repository';
 import { createCommunityModerationRepository } from './community-moderation-repository';
@@ -3515,6 +3516,17 @@ export const {
   getSupportPublic,
   mutateSupport,
 } = createSupportRepository(prisma);
+
+// Tablero interno de tareas del equipo (/admin/feedback).
+export const {
+  getTeamTask,
+  listBoardTasks,
+  listTeamTasksPage,
+  listTeamMembers,
+  createTeamTask,
+  updateTeamTask,
+  addTeamTaskComment,
+} = createTeamTaskRepository(prisma);
 
 // ============================================
 // RECOMENDACIONES ("Si te gusto esta" / "Para vos")

@@ -1,7 +1,14 @@
+import type { Prisma } from '@prisma/client';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/database';
 import { requireRole } from '@/lib/auth-helpers';
 import { notifyFeatureRequestStatus } from '@/lib/notifications';
+import {
+  isPublicStatus,
+  isTaskPriority,
+  stageForStatus,
+  TEAM_ONLY_FIELDS,
+} from '@/lib/team-tasks/stages';
 
 export async function PUT(
   request: NextRequest,
@@ -15,21 +22,31 @@ export async function PUT(
     const body = await request.json();
     const { status, priority } = body;
 
-    const validStatuses = ['OPEN', 'IN_PROGRESS', 'COMPLETED', 'REJECTED'];
-    const validPriorities = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
+    const previous = await prisma.featureRequest.findUnique({
+      where: { id: parseInt(id) },
+      select: { status: true, stage: true, userId: true, title: true },
+    });
+    if (!previous) {
+      return NextResponse.json(
+        { error: 'Solicitud no encontrada' },
+        { status: 404 }
+      );
+    }
 
-    const updateData: Record<string, string> = {};
+    const updateData: Prisma.FeatureRequestUpdateInput = {};
     if (status) {
-      if (!validStatuses.includes(status)) {
+      if (!isPublicStatus(status)) {
         return NextResponse.json(
           { error: 'Status no válido' },
           { status: 400 }
         );
       }
+      // El status publico se deriva de la columna del tablero del equipo.
       updateData.status = status;
+      updateData.stage = stageForStatus(status, previous.stage);
     }
     if (priority) {
-      if (!validPriorities.includes(priority)) {
+      if (!isTaskPriority(priority)) {
         return NextResponse.json(
           { error: 'Prioridad no válida' },
           { status: 400 }
@@ -38,23 +55,35 @@ export async function PUT(
       updateData.priority = priority;
     }
 
-    const previous = await prisma.featureRequest.findUnique({
-      where: { id: parseInt(id) },
-      select: { status: true, userId: true, title: true },
-    });
-
     const updated = await prisma.featureRequest.update({
       where: { id: parseInt(id) },
       data: updateData,
+      omit: TEAM_ONLY_FIELDS,
       include: {
         user: { select: { id: true, name: true, nickname: true, image: true } },
         images: true,
-        _count: { select: { votes: true, comments: true } },
+        _count: {
+          select: { votes: true, comments: { where: { internal: false } } },
+        },
         // Solo el voto del admin que edita, para derivar `hasVoted` sin
         // exponer la lista completa de votantes.
         votes: { where: { userId: authResult.userId }, select: { id: true } },
       },
     });
+
+    // Mismo historial que el tablero del equipo.
+    const nextStage = updateData.stage;
+    if (typeof nextStage === 'string' && nextStage !== previous.stage) {
+      await prisma.featureRequestActivity.create({
+        data: {
+          featureRequestId: updated.id,
+          userId: authResult.userId,
+          action: 'stage',
+          fromValue: previous.stage,
+          toValue: nextStage,
+        },
+      });
+    }
 
     if (
       previous &&

@@ -1,0 +1,19 @@
+.team-task-table__key {
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.team-task-table__title {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.team-task-table__title:hover {
+  color: var(--primary-color);
+}
+
+.team-task-table__select {
+  width: 100%;
+}

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth-helpers';
 import { prisma } from '@/lib/database';
+import { TEAM_ONLY_FIELDS } from '@/lib/team-tasks/stages';
 
 export const runtime = 'nodejs';
 
@@ -30,11 +31,13 @@ export async function GET(request: NextRequest) {
         orderBy: { createdAt: 'desc' },
         skip: (page - 1) * pageSize,
         take: pageSize,
+        omit: TEAM_ONLY_FIELDS,
         include: {
           assignedTo: {
             select: { id: true, name: true, email: true },
           },
           comments: {
+            where: { internal: false },
             orderBy: { createdAt: 'desc' },
             take: 3,
             include: {

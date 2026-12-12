@@ -4,6 +4,7 @@ import {
   getWatchingPreferences,
   getCommunityAccountExport,
 } from '@/lib/database';
+import { TEAM_ONLY_FIELDS } from '@/lib/team-tasks/stages';
 import { requireAuth } from '@/lib/auth-helpers';
 
 /**
@@ -55,7 +56,10 @@ export async function GET() {
     prisma.userRating.findMany({ where: { userId } }),
     prisma.viewStatus.findMany({ where: { userId } }),
     prisma.userFavorite.findMany({ where: { userId } }),
-    prisma.featureRequest.findMany({ where: { userId } }),
+    prisma.featureRequest.findMany({
+      where: { userId },
+      omit: TEAM_ONLY_FIELDS,
+    }),
     prisma.featureVote.findMany({ where: { userId } }),
     prisma.suggestedSite.findMany({ where: { userId } }),
     prisma.notification.findMany({ where: { userId } }),

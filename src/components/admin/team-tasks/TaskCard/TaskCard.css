@@ -1,0 +1,95 @@
+.team-task-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--bg-container);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-card);
+  cursor: grab;
+  touch-action: manipulation;
+  transition: var(--transition-fast);
+}
+
+.team-task-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: var(--box-shadow-base);
+}
+
+.team-task-card[data-priority='HIGH'] {
+  border-left-color: var(--warning-color);
+}
+
+.team-task-card[data-priority='CRITICAL'] {
+  border-left-color: var(--error-color);
+}
+
+.team-task-card--dragging {
+  cursor: grabbing;
+  opacity: 0.85;
+  box-shadow: var(--box-shadow-base);
+}
+
+.team-task-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+}
+
+.team-task-card__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.team-task-card__title {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.team-task-card__title:hover {
+  color: var(--primary-color);
+}
+
+.team-task-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.team-task-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.team-task-card__assignee {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.team-task-card__assignee-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-task-card__counts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}

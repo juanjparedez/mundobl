@@ -4260,6 +4260,137 @@ export type TranslationShape = {
     communityAnswers: string;
     clearOfficial: string;
   };
+  teamTasks: {
+    title: string;
+    subtitle: string;
+    viewBoard: string;
+    viewTable: string;
+    newTask: string;
+    statMine: string;
+    loadError: string;
+    moveSuccess: string;
+    moveError: string;
+    columnEmpty: string;
+    dragInstructions: string;
+    stageBacklog: string;
+    stageReady: string;
+    stageInProgress: string;
+    stageInReview: string;
+    stageDone: string;
+    stageDiscarded: string;
+    stageBacklogHint: string;
+    stageReadyHint: string;
+    stageInProgressHint: string;
+    stageInReviewHint: string;
+    stageDoneHint: string;
+    stageDiscardedHint: string;
+    priorityLow: string;
+    priorityMedium: string;
+    priorityHigh: string;
+    priorityCritical: string;
+    typeBug: string;
+    typeFeature: string;
+    typeIdea: string;
+    typeTask: string;
+    typeDecision: string;
+    disciplineQa: string;
+    disciplineDesign: string;
+    disciplineProduct: string;
+    disciplineDev: string;
+    categoryGeneral: string;
+    categoryFrontend: string;
+    categoryBackend: string;
+    categoryCatalog: string;
+    categoryUi: string;
+    categoryInfra: string;
+    fromCommunity: string;
+    fromTeam: string;
+    unassigned: string;
+    githubLinked: string;
+    searchPlaceholder: string;
+    filterAnyone: string;
+    filterMine: string;
+    filterAllDisciplines: string;
+    filterAllTypes: string;
+    filterAllCategories: string;
+    filterOrigin: string;
+    filterAllOrigins: string;
+    filterActive: string;
+    filterAll: string;
+    tableEmpty: string;
+    columnKey: string;
+    columnUpdated: string;
+    fieldTitle: string;
+    fieldTitlePlaceholder: string;
+    fieldType: string;
+    fieldStage: string;
+    fieldPriority: string;
+    fieldDiscipline: string;
+    fieldCategory: string;
+    fieldAssignee: string;
+    noDiscipline: string;
+    fieldDescription: string;
+    fieldDescriptionHint: string;
+    fieldCriteria: string;
+    fieldCriteriaHint: string;
+    fieldAiContext: string;
+    fieldAiContextHint: string;
+    fieldGithub: string;
+    fieldGithubHint: string;
+    fieldGithubInvalid: string;
+    createTitle: string;
+    createConfirm: string;
+    createSuccess: string;
+    createError: string;
+    cancel: string;
+    save: string;
+    edit: string;
+    saveSuccess: string;
+    saveError: string;
+    backToBoard: string;
+    sectionDetails: string;
+    sectionImages: string;
+    imageAlt: string;
+    sectionConversation: string;
+    sectionConversationHint: string;
+    sectionActivity: string;
+    sectionTracking: string;
+    sectionAi: string;
+    emptyDescription: string;
+    emptyCriteria: string;
+    emptyAiContext: string;
+    commentsEmpty: string;
+    commentsEmptyHint: string;
+    internalNote: string;
+    commentPlaceholder: string;
+    commentInternalOn: string;
+    commentPublic: string;
+    commentPublicReporter: string;
+    commentSend: string;
+    commentError: string;
+    activityEmpty: string;
+    activityNone: string;
+    someone: string;
+    activityCreated: string;
+    activityStage: string;
+    activityPriority: string;
+    activityAssignee: string;
+    activityDiscipline: string;
+    activityType: string;
+    activityCategory: string;
+    activityDetails: string;
+    reportedBy: string;
+    createdAt: string;
+    votes: string;
+    aiBriefHint: string;
+    aiBriefCopy: string;
+    aiBriefCopied: string;
+    branchCopy: string;
+    branchCopied: string;
+    copyError: string;
+    notifyAssignedTitle: string;
+    notifyCommentTitle: string;
+  };
 };
 
 const es: TranslationShape = {
@@ -6988,8 +7119,8 @@ const es: TranslationShape = {
     glossaryShort: 'Glos.',
     announcements: 'Anuncios',
     announcementsShort: 'Anunc.',
-    feedback: 'Casos',
-    feedbackShort: 'Casos',
+    feedback: 'Tareas',
+    feedbackShort: 'Tareas',
     suggestions: 'Sugerencias',
     suggestionsShort: 'Suger.',
     support: 'Soporte colaboradores',
@@ -8888,6 +9019,147 @@ const es: TranslationShape = {
       'Puede contener spoilers sobre la historia y su final. Vos elegís si querés verlos.',
     communityAnswers: 'Respuestas de la comunidad',
     clearOfficial: 'Quitar dato curado y usar consenso',
+  },
+  teamTasks: {
+    title: 'Tareas del equipo',
+    subtitle:
+      'Todo lo que estamos haciendo: reportes de la comunidad, tareas, diseño y decisiones, en un solo tablero.',
+    viewBoard: 'Tablero',
+    viewTable: 'Lista',
+    newTask: 'Nueva tarea',
+    statMine: 'Mías abiertas',
+    loadError: 'No se pudieron cargar las tareas',
+    moveSuccess: 'Movida a {stage}',
+    moveError: 'No se pudo mover la tarea',
+    columnEmpty: 'Nada por acá',
+    dragInstructions:
+      'Para mover una tarea con el teclado: espacio para tomarla, flechas para elegir columna y espacio para soltarla. Escape cancela.',
+    stageBacklog: 'Pendiente',
+    stageReady: 'Lista para hacer',
+    stageInProgress: 'En curso',
+    stageInReview: 'En revisión',
+    stageDone: 'Hecha',
+    stageDiscarded: 'Descartada',
+    stageBacklogHint: 'Anotada, todavía sin definir ni priorizar.',
+    stageReadyHint: 'Bien definida y con criterios: se puede empezar.',
+    stageInProgressHint: 'Alguien la está haciendo ahora.',
+    stageInReviewHint: 'Lista para revisar: código, diseño o prueba de QA.',
+    stageDoneHint: 'Terminada y publicada. Queda acá 30 días.',
+    stageDiscardedHint:
+      'No se va a hacer. Conviene dejar el porqué en un comentario.',
+    priorityLow: 'Baja',
+    priorityMedium: 'Media',
+    priorityHigh: 'Alta',
+    priorityCritical: 'Crítica',
+    typeBug: 'Bug',
+    typeFeature: 'Mejora',
+    typeIdea: 'Idea',
+    typeTask: 'Tarea',
+    typeDecision: 'Decisión',
+    disciplineQa: 'QA',
+    disciplineDesign: 'Diseño',
+    disciplineProduct: 'Producto',
+    disciplineDev: 'Desarrollo',
+    categoryGeneral: 'General',
+    categoryFrontend: 'Frontend',
+    categoryBackend: 'Backend',
+    categoryCatalog: 'Catálogo',
+    categoryUi: 'UI / UX',
+    categoryInfra: 'Infraestructura',
+    fromCommunity: 'De la comunidad',
+    fromTeam: 'Del equipo',
+    unassigned: 'Sin asignar',
+    githubLinked: 'Vinculada a GitHub',
+    searchPlaceholder: 'Buscar por título o descripción',
+    filterAnyone: 'Cualquier persona',
+    filterMine: 'Asignadas a mí',
+    filterAllDisciplines: 'Todos los roles',
+    filterAllTypes: 'Todos los tipos',
+    filterAllCategories: 'Todas las áreas',
+    filterOrigin: 'Origen',
+    filterAllOrigins: 'Equipo y comunidad',
+    filterActive: 'Abiertas',
+    filterAll: 'Todas',
+    tableEmpty: 'No hay tareas con estos filtros',
+    columnKey: 'Clave',
+    columnUpdated: 'Último movimiento',
+    fieldTitle: 'Título',
+    fieldTitlePlaceholder: 'Qué hay que hacer, en una línea',
+    fieldType: 'Tipo',
+    fieldStage: 'Columna',
+    fieldPriority: 'Prioridad',
+    fieldDiscipline: 'Rol',
+    fieldCategory: 'Área',
+    fieldAssignee: 'Responsable',
+    noDiscipline: 'Sin rol',
+    fieldDescription: 'Descripción',
+    fieldDescriptionHint:
+      'Para un bug: pasos para reproducirlo, qué esperabas, qué pasó y en qué dispositivo.',
+    fieldCriteria: 'Criterios de aceptación',
+    fieldCriteriaHint:
+      'Cómo sabemos que está terminada. Una línea por criterio.',
+    fieldAiContext: 'Contexto para IA',
+    fieldAiContextHint:
+      'Páginas, archivos, tablas de la base y decisiones relacionadas. Va dentro del brief para la IA.',
+    fieldGithub: 'Enlace de GitHub',
+    fieldGithubHint: 'Opcional: el PR, issue o rama de esta tarea.',
+    fieldGithubInvalid: 'Tiene que ser un enlace https://github.com/…',
+    createTitle: 'Nueva tarea',
+    createConfirm: 'Crear tarea',
+    createSuccess: 'Tarea creada',
+    createError: 'No se pudo crear la tarea',
+    cancel: 'Cancelar',
+    save: 'Guardar',
+    edit: 'Editar',
+    saveSuccess: 'Guardado',
+    saveError: 'No se pudo guardar',
+    backToBoard: 'Volver al tablero',
+    sectionDetails: 'Definición',
+    sectionImages: 'Capturas',
+    imageAlt: 'Captura de {key}',
+    sectionConversation: 'Conversación',
+    sectionConversationHint:
+      'Preguntas, avances y acuerdos. Las notas internas solo las ve el equipo.',
+    sectionActivity: 'Historial',
+    sectionTracking: 'Seguimiento',
+    sectionAi: 'Trabajar con IA',
+    emptyDescription: 'Sin descripción todavía.',
+    emptyCriteria:
+      'Sin criterios: definilos antes de pasarla a «Lista para hacer».',
+    emptyAiContext: 'Sin contexto para IA todavía.',
+    commentsEmpty: 'Todavía no hay comentarios',
+    commentsEmptyHint: 'Dejá una pregunta, un avance o una decisión.',
+    internalNote: 'Nota interna',
+    commentPlaceholder: 'Escribí un comentario (Ctrl + Enter para enviar)',
+    commentInternalOn: 'Nota interna: solo la ve el equipo',
+    commentPublic: 'Comentario visible en /feedback',
+    commentPublicReporter:
+      'Respuesta pública: le llega aviso a quien lo reportó',
+    commentSend: 'Comentar',
+    commentError: 'No se pudo enviar el comentario',
+    activityEmpty: 'Sin movimientos todavía.',
+    activityNone: 'ninguno',
+    someone: 'Alguien',
+    activityCreated: '{who} creó la tarea en {to}',
+    activityStage: '{who} la movió de {from} a {to}',
+    activityPriority: '{who} cambió la prioridad de {from} a {to}',
+    activityAssignee: '{who} cambió responsable: {from} → {to}',
+    activityDiscipline: '{who} cambió el rol de {from} a {to}',
+    activityType: '{who} cambió el tipo de {from} a {to}',
+    activityCategory: '{who} cambió el área de {from} a {to}',
+    activityDetails: '{who} editó: {fields}',
+    reportedBy: 'Reportada por',
+    createdAt: 'Creada',
+    votes: 'Votos',
+    aiBriefHint:
+      'Copiá el brief y pegalo en Claude: lleva la definición, los criterios, el contexto, la conversación y las reglas del repo.',
+    aiBriefCopy: 'Copiar brief para IA',
+    aiBriefCopied: 'Brief copiado: pegalo en Claude',
+    branchCopy: 'Copiar nombre de rama',
+    branchCopied: 'Nombre de rama copiado',
+    copyError: 'No se pudo copiar',
+    notifyAssignedTitle: 'Te asignaron {key}',
+    notifyCommentTitle: 'Nuevo comentario en {key}',
   },
 };
 
@@ -11591,8 +11863,8 @@ const en: TranslationShape = {
     glossaryShort: 'Gloss.',
     announcements: 'Announcements',
     announcementsShort: 'Announc.',
-    feedback: 'Cases',
-    feedbackShort: 'Cases',
+    feedback: 'Tasks',
+    feedbackShort: 'Tasks',
     suggestions: 'Suggestions',
     suggestionsShort: 'Suggs',
     support: 'Collaborator support',
@@ -13487,6 +13759,143 @@ const en: TranslationShape = {
       'May contain spoilers about the story and its ending. You choose whether to see them.',
     communityAnswers: 'Community answers',
     clearOfficial: 'Remove curated fact and use consensus',
+  },
+  teamTasks: {
+    title: 'Team tasks',
+    subtitle:
+      'Everything we are working on: community reports, tasks, design and decisions, on one board.',
+    viewBoard: 'Board',
+    viewTable: 'List',
+    newTask: 'New task',
+    statMine: 'Mine open',
+    loadError: 'Could not load tasks',
+    moveSuccess: 'Moved to {stage}',
+    moveError: 'Could not move the task',
+    columnEmpty: 'Nothing here',
+    dragInstructions:
+      'To move a task with the keyboard: press space to pick it up, arrow keys to choose a column and space to drop it. Escape cancels.',
+    stageBacklog: 'Backlog',
+    stageReady: 'Ready',
+    stageInProgress: 'In progress',
+    stageInReview: 'In review',
+    stageDone: 'Done',
+    stageDiscarded: 'Discarded',
+    stageBacklogHint: 'Written down, not yet defined or prioritised.',
+    stageReadyHint: 'Well defined with criteria: ready to start.',
+    stageInProgressHint: 'Someone is working on it now.',
+    stageInReviewHint: 'Ready for review: code, design or QA check.',
+    stageDoneHint: 'Finished and released. Stays here for 30 days.',
+    stageDiscardedHint: 'Will not be done. Leave the reason in a comment.',
+    priorityLow: 'Low',
+    priorityMedium: 'Medium',
+    priorityHigh: 'High',
+    priorityCritical: 'Critical',
+    typeBug: 'Bug',
+    typeFeature: 'Feature',
+    typeIdea: 'Idea',
+    typeTask: 'Task',
+    typeDecision: 'Decision',
+    disciplineQa: 'QA',
+    disciplineDesign: 'Design',
+    disciplineProduct: 'Product',
+    disciplineDev: 'Development',
+    categoryGeneral: 'General',
+    categoryFrontend: 'Frontend',
+    categoryBackend: 'Backend',
+    categoryCatalog: 'Catalog',
+    categoryUi: 'UI / UX',
+    categoryInfra: 'Infrastructure',
+    fromCommunity: 'From the community',
+    fromTeam: 'From the team',
+    unassigned: 'Unassigned',
+    githubLinked: 'Linked to GitHub',
+    searchPlaceholder: 'Search by title or description',
+    filterAnyone: 'Anyone',
+    filterMine: 'Assigned to me',
+    filterAllDisciplines: 'All roles',
+    filterAllTypes: 'All types',
+    filterAllCategories: 'All areas',
+    filterOrigin: 'Origin',
+    filterAllOrigins: 'Team and community',
+    filterActive: 'Open',
+    filterAll: 'All',
+    tableEmpty: 'No tasks match these filters',
+    columnKey: 'Key',
+    columnUpdated: 'Last update',
+    fieldTitle: 'Title',
+    fieldTitlePlaceholder: 'What needs to be done, in one line',
+    fieldType: 'Type',
+    fieldStage: 'Column',
+    fieldPriority: 'Priority',
+    fieldDiscipline: 'Role',
+    fieldCategory: 'Area',
+    fieldAssignee: 'Assignee',
+    noDiscipline: 'No role',
+    fieldDescription: 'Description',
+    fieldDescriptionHint:
+      'For a bug: steps to reproduce, what you expected, what happened and on which device.',
+    fieldCriteria: 'Acceptance criteria',
+    fieldCriteriaHint: 'How we know it is done. One line per criterion.',
+    fieldAiContext: 'AI context',
+    fieldAiContextHint:
+      'Related pages, files, database tables and decisions. It goes into the AI brief.',
+    fieldGithub: 'GitHub link',
+    fieldGithubHint: 'Optional: the PR, issue or branch for this task.',
+    fieldGithubInvalid: 'Must be an https://github.com/… link',
+    createTitle: 'New task',
+    createConfirm: 'Create task',
+    createSuccess: 'Task created',
+    createError: 'Could not create the task',
+    cancel: 'Cancel',
+    save: 'Save',
+    edit: 'Edit',
+    saveSuccess: 'Saved',
+    saveError: 'Could not save',
+    backToBoard: 'Back to the board',
+    sectionDetails: 'Definition',
+    sectionImages: 'Screenshots',
+    imageAlt: 'Screenshot for {key}',
+    sectionConversation: 'Conversation',
+    sectionConversationHint:
+      'Questions, progress and agreements. Internal notes are only visible to the team.',
+    sectionActivity: 'History',
+    sectionTracking: 'Tracking',
+    sectionAi: 'Work with AI',
+    emptyDescription: 'No description yet.',
+    emptyCriteria: 'No criteria yet: define them before moving it to Ready.',
+    emptyAiContext: 'No AI context yet.',
+    commentsEmpty: 'No comments yet',
+    commentsEmptyHint: 'Leave a question, an update or a decision.',
+    internalNote: 'Internal note',
+    commentPlaceholder: 'Write a comment (Ctrl + Enter to send)',
+    commentInternalOn: 'Internal note: only the team sees it',
+    commentPublic: 'Comment visible on /feedback',
+    commentPublicReporter: 'Public reply: the reporter gets notified',
+    commentSend: 'Comment',
+    commentError: 'Could not send the comment',
+    activityEmpty: 'No activity yet.',
+    activityNone: 'none',
+    someone: 'Someone',
+    activityCreated: '{who} created the task in {to}',
+    activityStage: '{who} moved it from {from} to {to}',
+    activityPriority: '{who} changed the priority from {from} to {to}',
+    activityAssignee: '{who} changed the assignee: {from} → {to}',
+    activityDiscipline: '{who} changed the role from {from} to {to}',
+    activityType: '{who} changed the type from {from} to {to}',
+    activityCategory: '{who} changed the area from {from} to {to}',
+    activityDetails: '{who} edited: {fields}',
+    reportedBy: 'Reported by',
+    createdAt: 'Created',
+    votes: 'Votes',
+    aiBriefHint:
+      'Copy the brief and paste it into Claude: it carries the definition, criteria, context, conversation and repo rules.',
+    aiBriefCopy: 'Copy AI brief',
+    aiBriefCopied: 'Brief copied: paste it into Claude',
+    branchCopy: 'Copy branch name',
+    branchCopied: 'Branch name copied',
+    copyError: 'Could not copy',
+    notifyAssignedTitle: 'You were assigned {key}',
+    notifyCommentTitle: 'New comment on {key}',
   },
 };
 

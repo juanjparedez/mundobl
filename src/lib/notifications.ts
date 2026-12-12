@@ -405,6 +405,30 @@ export async function notifyFeatureRequestStatus(opts: {
   });
 }
 
+/**
+ * Avisa al autor de una solicitud de /feedback que alguien comento en ella.
+ * Las notas internas del equipo nunca llaman a esto.
+ */
+export async function notifyFeatureRequestComment(opts: {
+  userId: string;
+  requestId: number;
+  requestTitle: string;
+  body: string;
+  fromTeam: boolean;
+}): Promise<void> {
+  await notifyUser({
+    userId: opts.userId,
+    type: 'feature_comment',
+    title: opts.fromTeam
+      ? `Respuesta del equipo en tu solicitud: "${opts.requestTitle}"`
+      : `Nuevo comentario en tu solicitud: "${opts.requestTitle}"`,
+    body: opts.body.substring(0, 100),
+    linkPath: '/feedback?tab=mis-solicitudes',
+    refType: 'feature_request',
+    refId: opts.requestId,
+  });
+}
+
 interface NotifySeriesSubscribersOpts {
   seriesId: number;
   type: string;

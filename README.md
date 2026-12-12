@@ -106,7 +106,7 @@ npm run build          # compilación de producción
 - [Manual de mantenimiento y operaciones](docs/manual-mantenimiento.md)
 - [Backup y recuperación](docs/backups.md)
 - [Pruebas locales](docs/pruebas-locales.md)
-- [Pendientes](docs/pendientes.md)
+- [Cómo trabajamos en equipo](CONTRIBUTING.md) (el backlog vive en `/admin/feedback`)
 - [Historial de cambios](CHANGELOG.md) (se publica en `/novedades`)
 - [Case study de arquitectura](CASE_STUDY.md)
 - [Contexto de ingeniería para agentes de IA](docs/ai-context/context.md)

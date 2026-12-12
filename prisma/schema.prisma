@@ -30,6 +30,18 @@ enum FeatureRequestStatus {
   REJECTED
 }
 
+// Columna del tablero interno de tareas (/admin/feedback). Es la fuente de
+// verdad del equipo; `status` (lo que ve la comunidad en /feedback) se deriva
+// de aca con src/lib/team-tasks/stages.ts y nunca se escribe por separado.
+enum TaskStage {
+  BACKLOG
+  READY
+  IN_PROGRESS
+  IN_REVIEW
+  DONE
+  DISCARDED
+}
+
 enum FeatureRequestPriority {
   LOW
   MEDIUM
@@ -79,6 +91,7 @@ model User {
   featureRequests         FeatureRequest[]
   featureVotes            FeatureVote[]
   featureRequestComments  FeatureRequestComment[]
+  featureRequestActivity  FeatureRequestActivity[]
   accessLogs              AccessLog[]
   suggestedSites          SuggestedSite[]
   commentReports          CommentReport[]
@@ -1355,6 +1368,17 @@ model FeatureRequest {
   // explicito (no se infiere de userId==null) para no confundir un roadmap
   // item con una solicitud cuyo autor fue borrado (onDelete: SetNull).
   official    Boolean                @default(false)
+  // Tablero del equipo (ver enum TaskStage). Los campos de abajo son SOLO
+  // internos: ningun endpoint publico ni el export de cuenta los devuelve
+  // (TEAM_ONLY_FIELDS en src/lib/team-tasks/stages.ts).
+  stage              TaskStage @default(BACKLOG)
+  // QA | DESIGN | PRODUCT | DEV: el sombrero con el que se toma la tarea.
+  discipline         String?
+  acceptanceCriteria String?
+  // Contexto para IAs: paginas, archivos, tablas y decisiones relacionadas.
+  aiContext          String?
+  // PR, issue o rama de GitHub vinculada (opcional, secundario).
+  githubUrl          String?
   createdAt   DateTime               @default(now())
   updatedAt   DateTime               @updatedAt
 
@@ -1367,9 +1391,11 @@ model FeatureRequest {
   votes    FeatureVote[]
   images   FeatureRequestImage[]
   comments FeatureRequestComment[]
+  activity FeatureRequestActivity[]
 
   @@index([userId])
   @@index([assignedToId])
+  @@index([stage])
 }
 
 model FeatureRequestImage {
@@ -1404,11 +1430,32 @@ model FeatureRequestComment {
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  // true = nota interna del equipo: el reportante y la comunidad no la ven.
+  internal Boolean @default(false)
+
   featureRequestId Int
   featureRequest   FeatureRequest @relation(fields: [featureRequestId], references: [id], onDelete: Cascade)
 
   @@index([featureRequestId, createdAt])
   @@index([userId, createdAt])
+}
+
+// Historial de una tarea: quien cambio que y cuando (tablero del equipo).
+model FeatureRequestActivity {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  // created | stage | priority | assignee | discipline | type | category | details | comment
+  action    String
+  fromValue String?
+  toValue   String?
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  featureRequestId Int
+  featureRequest   FeatureRequest @relation(fields: [featureRequestId], references: [id], onDelete: Cascade)
+
+  @@index([featureRequestId, createdAt])
 }
 
 // ============================================
