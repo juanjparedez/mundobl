@@ -13,9 +13,13 @@ import { isScannerPath } from '../src/lib/scanner-paths';
 interface WorkerEnv {
   CRON_SECRET?: string;
   /** Rate limiting de Cloudflare (wrangler.jsonc `ratelimits`), incluido. */
-  RATE_LIMITER?: {
-    limit(options: { key: string }): Promise<{ success: boolean }>;
-  };
+  RATE_LIMITER?: RateLimiter;
+  /** Tope aparte para las subidas de imagenes (wrangler.jsonc). */
+  UPLOAD_RATE_LIMITER?: RateLimiter;
+}
+
+interface RateLimiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
 }
 
 interface ScheduledController {
@@ -49,6 +53,9 @@ const SITE_ORIGIN = `https://${SITE_HOST}`;
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
+/** Subidas de imagenes: ademas del tope general, UPLOAD_RATE_LIMITER. */
+const UPLOAD_PATHS = new Set(['/api/upload', '/api/feedback/upload']);
+
 /**
  * Filtros baratos ANTES de Next (cada uno ahorra CPU y consultas a la base):
  * - www.mundobl.com.ar: 301 al dominio principal (contenido duplicado).
@@ -57,6 +64,7 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
  * - Escrituras a /api (comentarios, feedback, seguimiento, contadores): tope
  *   por IP con el rate limiter de Cloudflare. Los GET y los crawlers no
  *   pasan por aca. Los crons llegan por scheduled(), sin IP, y no cuentan.
+ *   Las subidas de imagenes tienen ademas un tope propio mas bajo.
  */
 async function answerEarly(
   request: Request,
@@ -76,21 +84,24 @@ async function answerEarly(
     });
   }
   const ip = request.headers.get('cf-connecting-ip');
-  if (
-    env.RATE_LIMITER &&
-    ip &&
-    !SAFE_METHODS.has(request.method) &&
-    pathname.startsWith('/api/')
-  ) {
-    const { success } = await env.RATE_LIMITER.limit({ key: ip });
-    if (!success) {
-      return new Response('Too many requests', {
-        status: 429,
-        headers: { 'retry-after': '60', 'cache-control': 'no-store' },
-      });
+  if (ip && !SAFE_METHODS.has(request.method) && pathname.startsWith('/api/')) {
+    const limiters = [
+      env.RATE_LIMITER,
+      UPLOAD_PATHS.has(pathname) ? env.UPLOAD_RATE_LIMITER : undefined,
+    ];
+    for (const limiter of limiters) {
+      if (limiter && !(await limiter.limit({ key: ip })).success)
+        return tooManyRequests();
     }
   }
   return null;
+}
+
+function tooManyRequests(): Response {
+  return new Response('Too many requests', {
+    status: 429,
+    headers: { 'retry-after': '60', 'cache-control': 'no-store' },
+  });
 }
 
 /**

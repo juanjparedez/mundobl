@@ -56,6 +56,42 @@ async function checkWindowedRateLimit(
   return { ok: true };
 }
 
+const COMMENTS_PER_HOUR = 20;
+const COMMENTS_PER_DAY = 100;
+const FEATURE_REQUESTS_PER_HOUR = 10;
+const FEATURE_REQUESTS_PER_DAY = 30;
+
+/**
+ * Cupo diario que le queda al usuario. Lo usa la importacion de respaldos
+ * (/api/user/account/import), que crea en lote: sin este tope, importar era
+ * una forma de saltarse el limite de los endpoints normales.
+ */
+async function remainingDaily(
+  countSince: (since: Date) => Promise<number>,
+  perDay: number
+): Promise<number> {
+  const used = await countSince(new Date(Date.now() - DAY_MS));
+  return Math.max(0, perDay - used);
+}
+
+export function remainingDailyComments(userId: string): Promise<number> {
+  return remainingDaily(
+    (since) =>
+      prisma.comment.count({ where: { userId, createdAt: { gte: since } } }),
+    COMMENTS_PER_DAY
+  );
+}
+
+export function remainingDailyFeatureRequests(userId: string): Promise<number> {
+  return remainingDaily(
+    (since) =>
+      prisma.featureRequest.count({
+        where: { userId, createdAt: { gte: since } },
+      }),
+    FEATURE_REQUESTS_PER_DAY
+  );
+}
+
 /**
  * Limita creación de comentarios por usuario (anti-spam): 20/hora, 100/día.
  */
@@ -68,8 +104,8 @@ export function checkCommentRateLimit(
         where: { userId, createdAt: { gte: since } },
       }),
     {
-      perHour: 20,
-      perDay: 100,
+      perHour: COMMENTS_PER_HOUR,
+      perDay: COMMENTS_PER_DAY,
       hourMsg: 'Demasiados comentarios en poco tiempo. Esperá un momento.',
       dayMsg: 'Alcanzaste el máximo de comentarios por hoy.',
     }
@@ -88,8 +124,8 @@ export function checkFeatureRequestRateLimit(
         where: { userId, createdAt: { gte: since } },
       }),
     {
-      perHour: 10,
-      perDay: 30,
+      perHour: FEATURE_REQUESTS_PER_HOUR,
+      perDay: FEATURE_REQUESTS_PER_DAY,
       hourMsg: 'Demasiadas solicitudes en poco tiempo. Esperá un momento.',
       dayMsg: 'Alcanzaste el máximo de solicitudes por hoy.',
     }

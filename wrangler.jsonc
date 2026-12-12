@@ -92,6 +92,13 @@
       "namespace_id": "1001",
       "simple": { "limit": 120, "period": 60 },
     },
+    // Subidas de imagenes (/api/upload, /api/feedback/upload): cada una son
+    // hasta 5 MB en R2, asi que tope propio y mucho mas bajo, por IP.
+    {
+      "name": "UPLOAD_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 10, "period": 60 },
+    },
   ],
   // Resize de posters y miniaturas al subir (src/lib/image-processing.ts):
   // sharp es nativo y no corre en Workers.

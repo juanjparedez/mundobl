@@ -58,6 +58,7 @@ const tsxTests = [
   'linked-progress',
   'tracking-core',
   'notification-quality',
+  'input-security',
 ];
 const trackingTests = [
   'tracking-backup',

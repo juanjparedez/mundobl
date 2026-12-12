@@ -61,6 +61,7 @@ function load(path) {
 const jobs = load('src/lib/runtime-jobs.ts');
 mocks['@/lib/runtime-jobs'] = jobs;
 const route = load('src/app/api/admin/runtime/run/route.ts');
+mocks['@/lib/cron-auth'] = load('src/lib/cron-auth.ts');
 const cron = load('src/app/api/cron/daily/route.ts');
 const req = (body) =>
   new Request('http://localhost/run', {
@@ -116,6 +117,16 @@ try {
   assert.equal((await cron.GET(new Request('http://localhost'))).status, 503);
   process.env.CRON_SECRET = 'test-only-secret';
   assert.equal((await cron.GET(new Request('http://localhost'))).status, 401);
+  assert.equal(
+    (
+      await cron.GET(
+        new Request('http://localhost', {
+          headers: { authorization: 'Bearer test-only-secreX' },
+        })
+      )
+    ).status,
+    401
+  );
   calls = [];
   assert.equal(
     (

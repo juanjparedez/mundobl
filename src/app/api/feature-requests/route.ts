@@ -3,6 +3,10 @@ import { prisma } from '@/lib/database';
 import { requireAuth } from '@/lib/auth-helpers';
 import { auth } from '@/lib/auth';
 import { checkFeatureRequestRateLimit } from '@/lib/rate-limit';
+import {
+  parseFeatureRequestImages,
+  parseFeatureRequestInput,
+} from '@/lib/feature-request-input';
 import { logCriticalAction } from '@/lib/access-log';
 
 export async function GET() {
@@ -63,34 +67,38 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = await request.json();
-    const { title, description, type, imageUrls } = body as {
-      title: string;
-      description?: string;
-      type: string;
-      imageUrls?: string[];
-    };
-
-    if (!title || !type) {
+    const body: unknown = await request.json().catch(() => null);
+    if (!body || typeof body !== 'object') {
       return NextResponse.json(
         { error: 'Título y tipo son requeridos' },
         { status: 400 }
       );
     }
-
-    const validTypes = ['bug', 'feature', 'idea'];
-    if (!validTypes.includes(type)) {
-      return NextResponse.json({ error: 'Tipo no válido' }, { status: 400 });
+    const fields = body as Record<string, unknown>;
+    const input = parseFeatureRequestInput(fields);
+    if (!input) {
+      return NextResponse.json(
+        { error: 'Título, descripción o tipo no válidos' },
+        { status: 400 }
+      );
+    }
+    const imageUrls = parseFeatureRequestImages(
+      fields.imageUrls,
+      authResult.userId
+    );
+    if (!imageUrls) {
+      return NextResponse.json(
+        { error: 'Imágenes no válidas' },
+        { status: 400 }
+      );
     }
 
     const featureRequest = await prisma.featureRequest.create({
       data: {
-        title,
-        description: description || null,
-        type,
+        ...input,
         userId: authResult.userId,
         images:
-          imageUrls && imageUrls.length > 0
+          imageUrls.length > 0
             ? { create: imageUrls.map((url) => ({ url })) }
             : undefined,
       },

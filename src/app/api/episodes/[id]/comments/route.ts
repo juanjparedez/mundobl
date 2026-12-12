@@ -2,6 +2,7 @@ import { NextRequest, NextResponse, after } from 'next/server';
 import { prisma } from '@/lib/database';
 import { requireAuth } from '@/lib/auth-helpers';
 import { checkCommentRateLimit } from '@/lib/rate-limit';
+import { parseCommentContent, resolveCommentParent } from '@/lib/comment-input';
 import { auth } from '@/lib/auth';
 import {
   notifyParticipantsOfNewComment,
@@ -133,19 +134,26 @@ export async function POST(
     const body = await request.json();
     const { content, isPrivate, isAnonymous, parentId } = body;
 
-    if (!content || content.trim() === '') {
+    const text = parseCommentContent(content);
+    if (!text) {
       return NextResponse.json(
         { error: 'El contenido es requerido' },
         { status: 400 }
       );
     }
 
-    const parsedParentId =
-      typeof parentId === 'number' && parentId > 0 ? parentId : null;
+    const parsedParentId = await resolveCommentParent(
+      parentId,
+      { episodeId },
+      authResult.userId
+    );
+    if (parsedParentId === false) {
+      return NextResponse.json({ error: 'Invalid parentId' }, { status: 400 });
+    }
 
     const comment = await prisma.comment.create({
       data: {
-        content: content.trim(),
+        content: text,
         isPrivate: isPrivate === true,
         isAnonymous: isAnonymous === true,
         episodeId,
@@ -198,7 +206,7 @@ export async function POST(
         const authorName = comment.isAnonymous
           ? `Anónimo (${rawAuthorName})`
           : rawAuthorName;
-        const excerpt = content.trim().slice(0, 80);
+        const excerpt = text.slice(0, 80);
         const titleLabel = `${episode.season.series.title} (T${episode.season.seasonNumber}E${episode.episodeNumber})`;
 
         after(() =>
