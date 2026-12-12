@@ -6,14 +6,19 @@
  * DELETE /api/user/dashboards/[key] → borra (vuelve al default del cliente)
  *
  * Toda la persistencia esta scoped por userId (extraido de session).
- * Si el usuario no esta autenticado, 401 — el hook useDashboardLayout
+ * Si el usuario no esta autenticado, 401 (baneado: 403) — el hook useDashboardLayout
  * cae a localStorage y no llama a estos endpoints.
  */
 import { NextResponse } from 'next/server';
-import { auth } from '@/lib/auth';
+import { requireAuth } from '@/lib/auth-helpers';
 import { prisma } from '@/lib/database';
 
 const MAX_KEY_LEN = 64;
+// Topes contra el abuso de almacenamiento: un layout real ocupa ~1-3 KB y
+// cada usuario tiene unos pocos tableros (admin, catalogo, ficha, tabs de
+// perfil).
+const MAX_LAYOUTS_BYTES = 32 * 1024;
+const MAX_DASHBOARDS_PER_USER = 30;
 
 function isValidKey(key: string): boolean {
   if (typeof key !== 'string' || key.length === 0 || key.length > MAX_KEY_LEN) {
@@ -27,10 +32,9 @@ interface RouteContext {
 }
 
 export async function GET(_req: Request, context: RouteContext) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
-  }
+  const authResult = await requireAuth();
+  if (!authResult.authorized) return authResult.response;
+  const { userId } = authResult;
   const { key } = await context.params;
   if (!isValidKey(key)) {
     return NextResponse.json({ error: 'invalid_key' }, { status: 400 });
@@ -38,7 +42,7 @@ export async function GET(_req: Request, context: RouteContext) {
 
   const row = await prisma.userDashboardLayout.findUnique({
     where: {
-      userId_dashboardKey: { userId: session.user.id, dashboardKey: key },
+      userId_dashboardKey: { userId: userId, dashboardKey: key },
     },
   });
 
@@ -49,10 +53,9 @@ export async function GET(_req: Request, context: RouteContext) {
 }
 
 export async function PUT(req: Request, context: RouteContext) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
-  }
+  const authResult = await requireAuth();
+  if (!authResult.authorized) return authResult.response;
+  const { userId } = authResult;
   const { key } = await context.params;
   if (!isValidKey(key)) {
     return NextResponse.json({ error: 'invalid_key' }, { status: 400 });
@@ -75,13 +78,27 @@ export async function PUT(req: Request, context: RouteContext) {
   }
 
   const layouts = (body as { layouts: object }).layouts;
+  if (JSON.stringify(layouts).length > MAX_LAYOUTS_BYTES) {
+    return NextResponse.json({ error: 'too_large' }, { status: 413 });
+  }
+
+  const [existing, total] = await Promise.all([
+    prisma.userDashboardLayout.findUnique({
+      where: { userId_dashboardKey: { userId, dashboardKey: key } },
+      select: { id: true },
+    }),
+    prisma.userDashboardLayout.count({ where: { userId } }),
+  ]);
+  if (!existing && total >= MAX_DASHBOARDS_PER_USER) {
+    return NextResponse.json({ error: 'too_many' }, { status: 409 });
+  }
 
   await prisma.userDashboardLayout.upsert({
     where: {
-      userId_dashboardKey: { userId: session.user.id, dashboardKey: key },
+      userId_dashboardKey: { userId: userId, dashboardKey: key },
     },
     create: {
-      userId: session.user.id,
+      userId: userId,
       dashboardKey: key,
       layouts: layouts as never,
     },
@@ -94,17 +111,16 @@ export async function PUT(req: Request, context: RouteContext) {
 }
 
 export async function DELETE(_req: Request, context: RouteContext) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
-  }
+  const authResult = await requireAuth();
+  if (!authResult.authorized) return authResult.response;
+  const { userId } = authResult;
   const { key } = await context.params;
   if (!isValidKey(key)) {
     return NextResponse.json({ error: 'invalid_key' }, { status: 400 });
   }
 
   await prisma.userDashboardLayout.deleteMany({
-    where: { userId: session.user.id, dashboardKey: key },
+    where: { userId: userId, dashboardKey: key },
   });
 
   return NextResponse.json({ ok: true }, { status: 200 });

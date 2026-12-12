@@ -1,17 +1,12 @@
 import { NextResponse } from 'next/server';
+import { rejectUnauthorizedCron } from '@/lib/cron-auth';
 import { runRuntimeJob, RuntimeJobBusyError } from '@/lib/runtime-jobs';
 import { revalidateSeriesListings } from '@/lib/revalidate-series';
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 export async function GET(request: Request) {
-  const secret = process.env.CRON_SECRET;
-  if (!secret)
-    return NextResponse.json(
-      { error: 'CRON_SECRET no configurado.' },
-      { status: 503 }
-    );
-  if (request.headers.get('authorization') !== `Bearer ${secret}`)
-    return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
+  const rejected = rejectUnauthorizedCron(request);
+  if (rejected) return rejected;
   try {
     const result = await runRuntimeJob('daily', 'schedule');
     if (result.completed.includes('playability')) revalidateSeriesListings();

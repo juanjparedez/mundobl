@@ -8,6 +8,12 @@ import {
 import { requireAuth } from '@/lib/auth-helpers';
 import { awardAchievementsAfterResponse } from '@/lib/achievement-store';
 import { ACHIEVEMENT_METRICS } from '@/lib/achievements';
+import { parseCommentContent } from '@/lib/comment-input';
+import { parseFeatureRequestInput } from '@/lib/feature-request-input';
+import {
+  remainingDailyComments,
+  remainingDailyFeatureRequests,
+} from '@/lib/rate-limit';
 
 /**
  * POST /api/user/account/import?dryRun=true|false
@@ -35,6 +41,8 @@ import { ACHIEVEMENT_METRICS } from '@/lib/achievements';
  *     environment, skip ese item y reportar en missingRefs (en lugar
  *     de tirar 500).
  *  6. Limite de tamaño: 5MB. Por encima se rechaza con 413.
+ *  7. Comentarios y solicitudes respetan el cupo diario y los topes de
+ *     largo de sus endpoints (rate-limit.ts): lo que excede queda en skipped.
  *
  * Modo dry-run (?dryRun=true): valida y cuenta sin tocar la DB.
  * Devuelve la misma forma de respuesta para que el frontend muestre
@@ -244,11 +252,15 @@ export async function POST(req: NextRequest) {
       isPrivate: boolean;
     }[] = [];
     let skipped = 0;
+    // Mismo cupo diario que POST de comentarios: importar no puede ser una
+    // forma de publicar en lote. Lo que no entra hoy se importa en otra
+    // corrida (el dedupe hace que sea incremental).
+    let quota = await remainingDailyComments(userId);
     for (const it of items) {
       if (!isObject(it)) continue;
       const seriesId = asInt(it.seriesId);
-      const content = asString(it.content);
-      if (!seriesId || !content || content.length === 0) continue;
+      const content = parseCommentContent(it.content);
+      if (!seriesId || !content) continue;
       if (!seriesIds.has(seriesId)) {
         summary.missingRefs.push({
           section: 'comments',
@@ -257,10 +269,11 @@ export async function POST(req: NextRequest) {
         });
         continue;
       }
-      if (existingSet.has(`${seriesId}::${content}`)) {
+      if (existingSet.has(`${seriesId}::${content}`) || quota <= 0) {
         skipped++;
         continue;
       }
+      quota--;
       toInsert.push({
         userId,
         seriesId,
@@ -292,24 +305,20 @@ export async function POST(req: NextRequest) {
       type: string;
     }[] = [];
     let skipped = 0;
+    let quota = await remainingDailyFeatureRequests(userId);
     for (const it of items) {
       if (!isObject(it)) continue;
-      const title = asString(it.title);
-      const type = asString(it.type);
-      if (!title || !type) continue;
-      if (existingSet.has(title)) {
+      const input = parseFeatureRequestInput(it);
+      if (!input) continue;
+      if (existingSet.has(input.title) || quota <= 0) {
         skipped++;
         continue;
       }
+      quota--;
       // status/priority NO se importan: vienen del schema con default OPEN/MEDIUM.
       // Nunca permitir override desde el payload.
-      toInsert.push({
-        userId,
-        title,
-        description: asString(it.description),
-        type,
-      });
-      existingSet.add(title);
+      toInsert.push({ userId, ...input });
+      existingSet.add(input.title);
     }
     if (!dryRun && toInsert.length > 0) {
       await prisma.featureRequest.createMany({ data: toInsert });

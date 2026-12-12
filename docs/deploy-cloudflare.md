@@ -16,7 +16,8 @@ cuenta.
 - D1: 25.000 millones de filas leídas y 50 millones escritas por mes, 5 GB
   de storage. MundoBL usa una fracción mínima.
 - Rate limiting del Worker (`ratelimits` en `wrangler.jsonc`): sin costo por
-  uso.
+  uso. `RATE_LIMITER` (120 escrituras a /api por minuto por IP) y
+  `UPLOAD_RATE_LIMITER` (10 subidas de imagenes por minuto por IP).
 - Logs del Worker: desde el 1/12/2026 se cobran por GB; el plan incluye
   50 GB de ingesta y 10 GB-mes de almacenamiento. MundoBL usa una fracción.
 - Requests a archivos estáticos (`/_next/static`, íconos): gratis e

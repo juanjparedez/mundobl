@@ -5,13 +5,16 @@ import {
   processPosterImage,
   processCardThumbnail,
 } from '@/lib/image-processing';
+import { readImageUpload, uploadBaseName } from '@/lib/image-upload';
+
+const UPLOAD_FOLDER = /^[a-z0-9-]{1,32}$/;
 
 export async function POST(request: NextRequest) {
   try {
     // COLLABORATOR: sube poster/imagenes para su propia ficha en
     // /admin/colaborador (ver CollaboratorSeriesForm) — mismo endpoint que
     // ADMIN/MODERATOR, sin distincion de carpeta (el folder lo decide el
-    // caller via formData, y el resto de la app ya trata subidas por
+    // caller via formData, limitado a UPLOAD_FOLDER, y el resto de la app ya trata subidas por
     // origen/serie, no por rol).
     const authResult = await requireRole([
       'ADMIN',
@@ -21,51 +24,23 @@ export async function POST(request: NextRequest) {
     if (!authResult.authorized) return authResult.response;
 
     const formData = await request.formData();
-    const file = formData.get('file') as File | null;
-    const folder = (formData.get('folder') as string) || 'series';
-
-    if (!file) {
-      return NextResponse.json({ error: 'No file provided' }, { status: 400 });
+    const folderField = formData.get('folder');
+    const folder =
+      typeof folderField === 'string' && folderField ? folderField : 'series';
+    // Una sola carpeta de primer nivel: sin `/` ni `..`, el caller no puede
+    // escribir en otro prefijo del bucket.
+    if (!UPLOAD_FOLDER.test(folder)) {
+      return NextResponse.json({ error: 'Invalid folder' }, { status: 400 });
     }
 
-    // Validate file type
-    const validTypes = [
-      'image/jpeg',
-      'image/jpg',
-      'image/png',
-      'image/webp',
-      'image/gif',
-    ];
-    if (!validTypes.includes(file.type)) {
-      return NextResponse.json(
-        {
-          error:
-            'Invalid file type. Only images are allowed (JPEG, PNG, WebP, GIF)',
-        },
-        { status: 400 }
-      );
-    }
+    const upload = await readImageUpload(formData);
+    if (!upload.ok) return upload.response;
 
-    // Validate file size (max 5MB)
-    const maxSize = 5 * 1024 * 1024; // 5MB
-    if (file.size > maxSize) {
-      return NextResponse.json(
-        { error: 'File too large. Maximum size is 5MB' },
-        { status: 400 }
-      );
-    }
-
-    const bytes = await file.arrayBuffer();
-    const original = Buffer.from(bytes);
-
-    const processed = await processPosterImage(original, file.type);
+    const processed = await processPosterImage(upload.buffer, upload.type);
 
     const timestamp = Date.now();
-    const baseName = file.name
-      .replace(/\.[^.]+$/, '')
-      .replace(/[^a-zA-Z0-9.-]/g, '_')
-      .slice(0, 60);
-    const filename = `${timestamp}_${baseName || 'image'}.${processed.ext}`;
+    const baseName = uploadBaseName(upload.file);
+    const filename = `${timestamp}_${baseName}.${processed.ext}`;
     const path = `${folder}/${filename}`;
 
     const imageUrl = await uploadImage(
@@ -86,7 +61,7 @@ export async function POST(request: NextRequest) {
     );
     let thumbUrl: string | null = null;
     if (thumb) {
-      const thumbFilename = `${timestamp}_${baseName || 'image'}_card.${thumb.ext}`;
+      const thumbFilename = `${timestamp}_${baseName}_card.${thumb.ext}`;
       thumbUrl = await uploadImage(
         thumb.buffer,
         `${folder}/${thumbFilename}`,
