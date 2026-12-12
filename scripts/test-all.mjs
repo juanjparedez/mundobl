@@ -51,6 +51,7 @@ const tsxTests = [
   'latest-novedades',
   'navigation',
   'outbound-links',
+  'streaming-platforms',
   'external-episode-source',
   'playability-summary',
   'embed-playlist',

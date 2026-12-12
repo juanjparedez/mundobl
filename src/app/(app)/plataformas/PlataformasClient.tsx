@@ -4,15 +4,21 @@ import { isGagaUrl, recordPilotClick } from '@/lib/pilot-clicks';
 import { useState } from 'react';
 import { Radio, Tag } from 'antd';
 import { SafetyCertificateOutlined, LinkOutlined } from '@ant-design/icons';
-import { STREAMING_PLATFORMS } from '@/data/streaming-platforms';
+import type { StreamingPlatformInfo } from '@/lib/streaming-platforms';
 import { useLocale } from '@/lib/providers/LocaleProvider';
 import './plataformas.css';
 
-export function PlataformasClient() {
+interface PlataformasClientProps {
+  platforms: StreamingPlatformInfo[];
+}
+
+export function PlataformasClient({
+  platforms: allPlatforms,
+}: PlataformasClientProps) {
   const { t, locale } = useLocale();
   const [filter, setFilter] = useState<'all' | 'observed' | 'consult'>('all');
-  const platforms = STREAMING_PLATFORMS.filter(
-    (p) => filter === 'all' || p.pricing.status === filter
+  const platforms = allPlatforms.filter(
+    (p) => filter === 'all' || p.pricingStatus === filter
   );
   return (
     <div className="plataformas-container">
@@ -49,23 +55,25 @@ export function PlataformasClient() {
           <article
             key={platform.id}
             className="plataforma-card"
-            aria-labelledby={`platform-${platform.id}`}
+            aria-labelledby={`platform-${platform.slug}`}
           >
             <header className="plataforma-card__header">
               <h2
-                id={`platform-${platform.id}`}
+                id={`platform-${platform.slug}`}
                 className="plataforma-card__name"
               >
                 {platform.name}
               </h2>
               <p className="plataforma-card__desc">
-                {t(`platformGuide.${platform.descriptionKey}`)}
+                {platform.descriptionKey
+                  ? t(`platformGuide.${platform.descriptionKey}`)
+                  : platform.description}
               </p>
             </header>
             <div>
               <Tag>
                 {t(
-                  platform.pricing.status === 'observed'
+                  platform.pricingStatus === 'observed'
                     ? 'platformGuide.observed'
                     : 'platformGuide.consult'
                 )}
@@ -93,10 +101,10 @@ export function PlataformasClient() {
                 <dd>{t('platformGuide.web')}</dd>
               </div>
             </dl>
-            {platform.pricing.status === 'observed' ? (
+            {platform.pricingStatus === 'observed' ? (
               <>
                 <div className="plataforma-card__plans-grid">
-                  {platform.pricing.plans.map((plan) => (
+                  {platform.plans.map((plan) => (
                     <div
                       key={`${plan.name}-${plan.months}`}
                       className="plataforma-plan-box"

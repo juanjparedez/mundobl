@@ -1,0 +1,204 @@
+[
+  {
+    "id": 1,
+    "slug": "gagaoolala",
+    "name": "GagaOOLala",
+    "descriptionKey": "gaga",
+    "description": null,
+    "sourceUrl": "https://www.gagaoolala.com/en/plans",
+    "reviewedOn": "2026-12-12",
+    "country": null,
+    "pricingStatus": "observed",
+    "plans": [
+      {
+        "name": "VIP",
+        "amount": 4.99,
+        "currency": "USD",
+        "months": 1
+      },
+      {
+        "name": "VIP",
+        "amount": 13.99,
+        "currency": "USD",
+        "months": 3
+      },
+      {
+        "name": "VIP",
+        "amount": 23.99,
+        "currency": "USD",
+        "months": 6
+      },
+      {
+        "name": "VIP",
+        "amount": 43.99,
+        "currency": "USD",
+        "months": 12
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "viki",
+    "name": "Rakuten Viki",
+    "descriptionKey": "viki",
+    "description": null,
+    "sourceUrl": "https://www.viki.com/pass",
+    "reviewedOn": "2026-12-12",
+    "country": null,
+    "pricingStatus": "observed",
+    "plans": [
+      {
+        "name": "Standard",
+        "amount": 4.99,
+        "currency": "USD",
+        "months": 1
+      },
+      {
+        "name": "Standard",
+        "amount": 49.99,
+        "currency": "USD",
+        "months": 12
+      },
+      {
+        "name": "Plus",
+        "amount": 9.99,
+        "currency": "USD",
+        "months": 1
+      },
+      {
+        "name": "Plus",
+        "amount": 99.99,
+        "currency": "USD",
+        "months": 12
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "iqiyi",
+    "name": "iQIYI",
+    "descriptionKey": "iqiyi",
+    "description": null,
+    "sourceUrl": "https://www.iq.com/",
+    "reviewedOn": "2026-12-12",
+    "country": null,
+    "pricingStatus": "consult",
+    "plans": []
+  },
+  {
+    "id": 4,
+    "slug": "wetv",
+    "name": "WeTV",
+    "descriptionKey": "wetv",
+    "description": null,
+    "sourceUrl": "https://wetv.vip/",
+    "reviewedOn": "2026-12-12",
+    "country": null,
+    "pricingStatus": "consult",
+    "plans": []
+  },
+  {
+    "id": 5,
+    "slug": "youtube-official",
+    "name": "YouTube",
+    "descriptionKey": "youtube",
+    "description": null,
+    "sourceUrl": "https://support.google.com/youtube/answer/6304294",
+    "reviewedOn": "2026-10-12",
+    "country": null,
+    "pricingStatus": "consult",
+    "plans": []
+  },
+  {
+    "id": 6,
+    "slug": "heavenly",
+    "name": "Heavenly",
+    "descriptionKey": "heavenly",
+    "description": null,
+    "sourceUrl": "https://heavenly.tv/",
+    "reviewedOn": "2026-12-12",
+    "country": null,
+    "pricingStatus": "consult",
+    "plans": []
+  },
+  {
+    "id": 7,
+    "slug": "netflix",
+    "name": "Netflix",
+    "descriptionKey": "netflix",
+    "description": null,
+    "sourceUrl": "https://help.netflix.com/es/node/24926",
+    "reviewedOn": "2026-12-12",
+    "country": "AR",
+    "pricingStatus": "observed",
+    "plans": [
+      {
+        "name": "Básico",
+        "amount": 8999,
+        "currency": "ARS",
+        "months": 1
+      },
+      {
+        "name": "Estándar",
+        "amount": 14999,
+        "currency": "ARS",
+        "months": 1
+      },
+      {
+        "name": "Premium",
+        "amount": 19999,
+        "currency": "ARS",
+        "months": 1
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "bilibili",
+    "name": "Bilibili TV",
+    "descriptionKey": "bilibili",
+    "description": null,
+    "sourceUrl": "https://www.bilibili.tv/",
+    "reviewedOn": "2026-10-12",
+    "country": null,
+    "pricingStatus": "consult",
+    "plans": []
+  },
+  {
+    "id": 9,
+    "slug": "crunchyroll",
+    "name": "Crunchyroll",
+    "descriptionKey": "crunchyroll",
+    "description": null,
+    "sourceUrl": "https://www.crunchyroll.com/es/premium",
+    "reviewedOn": "2026-12-12",
+    "country": "AR",
+    "pricingStatus": "observed",
+    "plans": [
+      {
+        "name": "Fan",
+        "amount": 5199,
+        "currency": "ARS",
+        "months": 1
+      },
+      {
+        "name": "Fan",
+        "amount": 37399,
+        "currency": "ARS",
+        "months": 12
+      },
+      {
+        "name": "Mega Fan",
+        "amount": 6099,
+        "currency": "ARS",
+        "months": 1
+      },
+      {
+        "name": "Mega Fan",
+        "amount": 43899,
+        "currency": "ARS",
+        "months": 12
+      }
+    ]
+  }
+]
