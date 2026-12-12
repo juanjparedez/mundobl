@@ -5,6 +5,7 @@ import { Prisma } from '@prisma/client';
 import { deleteSeasonsIfUntracked } from './tracking-preservation';
 import { prepareUniverseSlot, prisma, resolveBasedOnValue } from './database';
 import { getCountryCode } from './country-codes';
+import { isBlockedWatchUrl } from './official-channels';
 import { findOrCreateProductionCompany } from './tag-utils';
 import {
   actorRowKey,
@@ -637,7 +638,7 @@ export async function saveSeriesFromForm(
     watchLinks:
       body.watchLinks !== undefined
         ? (body.watchLinks || []).flatMap((link) =>
-            link?.platform && link?.url
+            link?.platform && link?.url && !isBlockedWatchUrl(link.url)
               ? [
                   {
                     platform: link.platform,

@@ -11,6 +11,7 @@ import {
   revalidateUniverse,
 } from '@/lib/revalidate-series';
 import { prisma } from '@/lib/database';
+import { LISTED_WATCH_LINK_WHERE } from '@/lib/official-channels';
 import { auth } from '@/lib/auth';
 import { requireRole } from '@/lib/auth-helpers';
 import { downloadAndUploadExternalImage } from '@/lib/supabase';
@@ -71,7 +72,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
             genre: true,
           },
         },
-        watchLinks: true,
+        watchLinks: { where: LISTED_WATCH_LINK_WHERE },
         relatedSeriesFrom: {
           include: {
             relatedSeries: {

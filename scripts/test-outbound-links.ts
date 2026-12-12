@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import { outboundRel, withOutboundUtm } from '../src/lib/outbound-links';
+import {
+  isBlockedWatchUrl,
+  LISTED_WATCH_LINK_WHERE,
+} from '../src/lib/official-channels';
 
 const tagged = new URL(
   withOutboundUtm('https://www.youtube.com/watch?v=abc', true)
@@ -36,6 +40,16 @@ assert.equal(
   'channel_subscribe'
 );
 
+// Hosts piratas: nunca se guardan ni se listan en "Dónde ver".
+assert.ok(isBlockedWatchUrl('https://doramasflix.io/doramas/only-friends'));
+assert.ok(isBlockedWatchUrl('http://www.doramasflix.com/x'));
+assert.ok(!isBlockedWatchUrl('https://www.viki.com/tv/1'));
+assert.ok(!isBlockedWatchUrl('not a url'));
+assert.deepEqual(
+  LISTED_WATCH_LINK_WHERE.NOT.map((c) => c.url.contains),
+  ['doramasflix.io', 'doramasflix.com']
+);
+
 console.log(
-  'Outbound links: UTM only on official https links, existing UTMs kept, rel by officiality passed.'
+  'Outbound links: UTM only on official https links, existing UTMs kept, rel by officiality, pirate hosts blocked passed.'
 );

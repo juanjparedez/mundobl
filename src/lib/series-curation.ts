@@ -1,5 +1,6 @@
 import { CURATION_FIELDS, type CurationField } from './series-curation-fields';
 import type { SeriesForSave, SeriesFormBody } from './series-save';
+import { isBlockedWatchUrl } from './official-channels';
 
 export function curationSnapshot(current: SeriesForSave): SeriesFormBody {
   return {
@@ -86,7 +87,7 @@ export function mergeCuration(
     ])
   );
   for (const link of incoming.watchLinks ?? []) {
-    if (link.url && link.platform)
+    if (link.url && link.platform && !isBlockedWatchUrl(link.url))
       links.set(link.url, {
         platform: link.platform,
         url: link.url,
