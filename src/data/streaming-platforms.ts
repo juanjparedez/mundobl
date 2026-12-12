@@ -19,14 +19,14 @@ export interface StreamingPlatformInfo {
     | 'heavenly'
     | 'netflix'
     | 'bilibili'
-    | 'vimeo';
+    | 'crunchyroll';
   sourceUrl: string;
   reviewedOn: string;
   country: 'AR' | null;
   channel: 'web';
   pricing:
     | { status: 'observed'; plans: PlatformPlan[] }
-    | { status: 'consult' | 'closing' };
+    | { status: 'consult' };
 }
 export const STREAMING_PLATFORMS: StreamingPlatformInfo[] = [
   {
@@ -34,7 +34,7 @@ export const STREAMING_PLATFORMS: StreamingPlatformInfo[] = [
     name: 'GagaOOLala',
     descriptionKey: 'gaga',
     sourceUrl: 'https://www.gagaoolala.com/en/plans',
-    reviewedOn: '2026-10-12',
+    reviewedOn: '2026-12-12',
     country: null,
     channel: 'web',
     pricing: {
@@ -52,7 +52,7 @@ export const STREAMING_PLATFORMS: StreamingPlatformInfo[] = [
     name: 'Rakuten Viki',
     descriptionKey: 'viki',
     sourceUrl: 'https://www.viki.com/pass',
-    reviewedOn: '2026-10-12',
+    reviewedOn: '2026-12-12',
     country: null,
     channel: 'web',
     pricing: {
@@ -70,7 +70,7 @@ export const STREAMING_PLATFORMS: StreamingPlatformInfo[] = [
     name: 'iQIYI',
     descriptionKey: 'iqiyi',
     sourceUrl: 'https://www.iq.com/',
-    reviewedOn: '2026-10-12',
+    reviewedOn: '2026-12-12',
     country: null,
     channel: 'web',
     pricing: { status: 'consult' },
@@ -80,7 +80,7 @@ export const STREAMING_PLATFORMS: StreamingPlatformInfo[] = [
     name: 'WeTV',
     descriptionKey: 'wetv',
     sourceUrl: 'https://wetv.vip/',
-    reviewedOn: '2026-10-12',
+    reviewedOn: '2026-12-12',
     country: null,
     channel: 'web',
     pricing: { status: 'consult' },
@@ -100,7 +100,7 @@ export const STREAMING_PLATFORMS: StreamingPlatformInfo[] = [
     name: 'Heavenly',
     descriptionKey: 'heavenly',
     sourceUrl: 'https://heavenly.tv/',
-    reviewedOn: '2026-10-12',
+    reviewedOn: '2026-12-12',
     country: null,
     channel: 'web',
     pricing: { status: 'consult' },
@@ -110,7 +110,7 @@ export const STREAMING_PLATFORMS: StreamingPlatformInfo[] = [
     name: 'Netflix',
     descriptionKey: 'netflix',
     sourceUrl: 'https://help.netflix.com/es/node/24926',
-    reviewedOn: '2026-10-12',
+    reviewedOn: '2026-12-12',
     country: 'AR',
     channel: 'web',
     pricing: {
@@ -133,13 +133,21 @@ export const STREAMING_PLATFORMS: StreamingPlatformInfo[] = [
     pricing: { status: 'consult' },
   },
   {
-    id: 'vimeo-vod',
-    name: 'Vimeo On Demand',
-    descriptionKey: 'vimeo',
-    sourceUrl: 'https://vimeo.com/ondemand/faq/viewers',
-    reviewedOn: '2026-10-12',
-    country: null,
+    id: 'crunchyroll',
+    name: 'Crunchyroll',
+    descriptionKey: 'crunchyroll',
+    sourceUrl: 'https://www.crunchyroll.com/es/premium',
+    reviewedOn: '2026-12-12',
+    country: 'AR',
     channel: 'web',
-    pricing: { status: 'closing' },
+    pricing: {
+      status: 'observed',
+      plans: [
+        { name: 'Fan', amount: 5199, currency: 'ARS', months: 1 },
+        { name: 'Fan', amount: 37399, currency: 'ARS', months: 12 },
+        { name: 'Mega Fan', amount: 6099, currency: 'ARS', months: 1 },
+        { name: 'Mega Fan', amount: 43899, currency: 'ARS', months: 12 },
+      ],
+    },
   },
 ];

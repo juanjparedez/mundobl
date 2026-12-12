@@ -67,9 +67,7 @@ export function PlataformasClient() {
                 {t(
                   platform.pricing.status === 'observed'
                     ? 'platformGuide.observed'
-                    : platform.pricing.status === 'closing'
-                      ? 'platformGuide.closing'
-                      : 'platformGuide.consult'
+                    : 'platformGuide.consult'
                 )}
               </Tag>
             </div>
@@ -125,11 +123,7 @@ export function PlataformasClient() {
               </>
             ) : (
               <p className="plataforma-card__desc">
-                {t(
-                  platform.pricing.status === 'closing'
-                    ? 'platformGuide.vimeoNotice'
-                    : 'platformGuide.unconfirmed'
-                )}
+                {t('platformGuide.unconfirmed')}
               </p>
             )}
             <a

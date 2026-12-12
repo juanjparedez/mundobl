@@ -167,7 +167,6 @@ const zhTW = {
     consult: '查詢價格',
     transparency:
       '連結指向官方來源，尚無已確認的聯盟合作。未來贊助將明確標示，不影響編輯選片。',
-    closing: '已宣布關閉',
     reviewed: '查詢日期',
     country: '價格適用國家',
     argentina: '阿根廷',
@@ -177,8 +176,6 @@ const zhTW = {
     period: '包含月數：{months}',
     taxNote:
       '參考金額。訂閱前請確認稅費、續訂條件和最終價格。應用程式商店可能提供不同報價。',
-    vimeoNotice:
-      'Vimeo On Demand將於2026年11月20日關閉。已購內容可在此之前觀看；租借可能更早到期。僅創作者允許的內容可下載。',
     unconfirmed: '尚未確認您所在國家的價格。請在官方來源查看價格和條款。',
     source: '查看官方來源',
     availability:
@@ -191,7 +188,7 @@ const zhTW = {
     heavenly: '提供會員和單獨購買的BL內容。',
     netflix: '面向阿根廷公布的月度方案。',
     bilibili: '動畫和影片；供應內容因地區而異。',
-    vimeo: '現有購買和租借內容說明。',
+    crunchyroll: '動畫，包括 BL 作品，提供無廣告付費方案。',
   },
   qualitySupport: {
     introLabel: "介紹",
