@@ -1829,7 +1829,6 @@ export function SeriesForm({ initialData, mode, userId }: SeriesFormProps) {
                             { value: 'GagaOOLala', label: 'GagaOOLala' },
                             { value: 'Bilibili', label: 'Bilibili' },
                             { value: 'Spotify', label: 'Spotify' },
-                            { value: 'Doramasflix', label: 'Doramasflix' },
                             { value: 'Otro', label: 'Otro' },
                           ]}
                         />

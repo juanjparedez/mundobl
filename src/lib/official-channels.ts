@@ -432,6 +432,14 @@ export const LICENSED_WATCH_HOSTS = [
 /** Hosts conocidos de distribucion sin licencia: se borran sin preguntar. */
 export const BLOCKED_WATCH_HOSTS = ['doramasflix.io', 'doramasflix.com'];
 
+/**
+ * Filtro para leer WatchLink sin hosts bloqueados. Es un objeto plano
+ * (sin Prisma) para que este modulo siga siendo puro.
+ */
+export const LISTED_WATCH_LINK_WHERE = {
+  NOT: BLOCKED_WATCH_HOSTS.map((host) => ({ url: { contains: host } })),
+};
+
 export function hostOf(url: string): string | null {
   try {
     return new URL(url).hostname.toLowerCase().replace(/^www\./, '');
@@ -461,6 +469,11 @@ export function classifyWatchLink(url: string): WatchLinkVerdict {
   }
   if (LICENSED_WATCH_HOSTS.some((h) => hostMatches(host, h))) return 'licensed';
   return 'review';
+}
+
+/** true si el link apunta a un host pirata conocido: nunca se guarda. */
+export function isBlockedWatchUrl(url: string): boolean {
+  return classifyWatchLink(url) === 'blocked';
 }
 
 /** Mensaje unico para todos los puntos de entrada que rechazan contenido. */

@@ -1,6 +1,7 @@
 import { createManySkippingDuplicates } from './create-many';
 import { D1_LIST_CHUNK, countInChunks, findInChunks } from './d1-lists';
 import { sqliteDate } from './d1';
+import { LISTED_WATCH_LINK_WHERE } from './official-channels';
 import {
   caseVariants,
   findSameTextCandidates,
@@ -1176,7 +1177,7 @@ export async function getCatalogFilterIndex() {
       },
     }),
     prisma.watchLink.findMany({
-      where: personalScope,
+      where: { ...personalScope, ...LISTED_WATCH_LINK_WHERE },
       select: { seriesId: true, platform: true },
     }),
     // Las que ademas se ven en /ver: mismo criterio que getWatchableSeries.
@@ -1334,7 +1335,7 @@ function buildSeriesFullInclude(
         genre: true,
       },
     },
-    watchLinks: true,
+    watchLinks: { where: LISTED_WATCH_LINK_WHERE },
     relatedSeriesFrom: {
       include: {
         relatedSeries: {
@@ -2523,7 +2524,7 @@ const WATCHING_SERIES_SELECT = {
   createdAt: true,
   country: { select: { name: true } },
   watchLinks: {
-    where: { official: true },
+    where: { official: true, ...LISTED_WATCH_LINK_WHERE },
     select: { id: true, platform: true, url: true },
     orderBy: { id: 'asc' },
   },

@@ -19,6 +19,7 @@ import {
   type Platform,
 } from '@/lib/embed-helpers';
 import { getCountryCode } from '@/lib/country-codes';
+import { isBlockedWatchUrl } from '@/lib/official-channels';
 import { downloadAndUploadExternalImage } from '@/lib/supabase';
 import {
   findOrCreateTag,
@@ -357,7 +358,8 @@ export async function POST(request: NextRequest) {
       (async () => {
         if (!body.watchLinks || body.watchLinks.length === 0) return;
         for (const link of body.watchLinks) {
-          if (!link.platform || !link.url) continue;
+          if (!link.platform || !link.url || isBlockedWatchUrl(link.url))
+            continue;
           await prisma.watchLink.create({
             data: {
               seriesId: serie.id,
