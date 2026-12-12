@@ -83,6 +83,12 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
   - Perfil (`/perfil`): header en grilla de 2 filas con avatar de 48px y atajo rápido a Ajustes; pestañas con desplazamiento horizontal táctil; Heatmap de 26 semanas con scroll horizontal; tooltip del WorldMap estático sin tapar mapas; medallas de logros en 3 columnas proporcionales; suscripciones con scroll interno.
   - Portada y Mi biblioteca: banner hero en 16:9 y selectores de acento de 36px; corrección del padding superior de títulos en `WatchingSeriesCard` (+44px de área útil).
 
+## Tercer lote de /ver: 13 títulos sobre fichas existentes (2026-12-12)
+
+- `ver-content-2026-12-12.json`: 13 títulos / 132 capítulos / 203 videos de GMMTV, Star Hunter, Rookie, MeMindY, MFlow, 9NAA, Kongthup, Lovememory y O2. Sin canales nuevos ni migración. Lovememory sí existe en YouTube (12/12).
+- Candidatos: todas las playlists de los canales oficiales cruzadas con fichas sin videos. Página anónima desde AR con el navegador del equipo de Juanjo; Twisted Tie salió por ser solo para miembros.
+- Ensayo en SQLite descartable con las fichas como en producción: 0 → 203 videos, repetir es no-op. Detalle y excluidos: [ampliación del 12/12](../ampliacion-ver-2026-12-12.md).
+
 ## Segundo lote de /ver: 24 títulos, +18 y partes (2026-10-25)
 
 - Criterio del propietario: no descartar contenido oficial por formato, inserción, edad, género, emisión o dato dudoso; incluir y avisar. Afuera solo miembros, videos ocultos por el canal y lo no oficial.

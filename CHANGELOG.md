@@ -8,10 +8,11 @@ Todas las versiones notables del proyecto se documentan aqui.
 > (`ChangelogItem`, `/admin/changelog`) quedo como fallback solo si este archivo
 > esta vacio.
 
-## 2026-12-12 — Precios de plataformas al día
+## 2026-12-12 — 13 series más para ver y precios de plataformas al día
 
 ### Features
 
+- **`/ver`**: 13 series más con capítulos completos de canales oficiales (203 videos), entre ellas Moonlight Chicken, Big Dragon, Don't Say No y Mission to the Moon.
 - **Plataformas**: se suma Crunchyroll, con sus precios en pesos (tiene anime BL del catálogo). Todos los precios se revisaron de nuevo desde Argentina el 12/12.
 
 ### Fixes

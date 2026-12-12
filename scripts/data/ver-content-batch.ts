@@ -3,6 +3,7 @@ import expanded from './ver-content-youtube-expanded-2026-10-24.json';
 import vimeo from './ver-content-vimeo-2026-10-24.json';
 import more from './ver-content-2026-10-25.json';
 import moreB from './ver-content-2026-10-25-b.json';
+import december from './ver-content-2026-12-12.json';
 import type {
   WatchBatchPlayback,
   WatchContentBatch,
@@ -54,6 +55,20 @@ export const VER_BATCHES = {
       id: moreB.id,
       verifiedAt: moreB.verifiedAt,
       series: moreB.series.map((series) => ({
+        ...series,
+        episodes: series.episodes.map((ep) => ({
+          ...ep,
+          playback: playbackOf('playback' in ep ? ep.playback : undefined),
+        })),
+      })),
+    }),
+  },
+  '2026-12-12': {
+    videos: 203,
+    build: (): WatchContentBatch => ({
+      id: december.id,
+      verifiedAt: december.verifiedAt,
+      series: december.series.map((series) => ({
         ...series,
         episodes: series.episodes.map((ep) => ({
           ...ep,
