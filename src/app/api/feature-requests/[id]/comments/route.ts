@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/database';
 import { requireAuth } from '@/lib/auth-helpers';
 import { checkFeatureRequestCommentRateLimit } from '@/lib/rate-limit';
+import { PUBLIC_TASK_TYPES } from '@/lib/team-tasks/stages';
+
+/** Las tareas internas del equipo (task/decision) no existen para /feedback. */
+const PUBLIC_REQUEST = { type: { in: [...PUBLIC_TASK_TYPES] } };
 
 export async function GET(
   _request: NextRequest,
@@ -14,8 +18,8 @@ export async function GET(
       return NextResponse.json({ error: 'ID inválido' }, { status: 400 });
     }
 
-    const featureRequest = await prisma.featureRequest.findUnique({
-      where: { id: requestId },
+    const featureRequest = await prisma.featureRequest.findFirst({
+      where: { id: requestId, ...PUBLIC_REQUEST },
       select: { id: true },
     });
 
@@ -27,7 +31,7 @@ export async function GET(
     }
 
     const comments = await prisma.featureRequestComment.findMany({
-      where: { featureRequestId: requestId },
+      where: { featureRequestId: requestId, internal: false },
       include: {
         user: {
           select: {
@@ -98,8 +102,8 @@ export async function POST(
       );
     }
 
-    const featureRequest = await prisma.featureRequest.findUnique({
-      where: { id: requestId },
+    const featureRequest = await prisma.featureRequest.findFirst({
+      where: { id: requestId, ...PUBLIC_REQUEST },
       select: { userId: true, title: true },
     });
 
@@ -133,19 +137,14 @@ export async function POST(
     });
 
     if (featureRequest.userId && featureRequest.userId !== authResult.userId!) {
-      const { notifyUser } = await import('@/lib/notifications');
-      const notifTitle = isAdminOrMod
-        ? `Respuesta del equipo en tu solicitud: "${featureRequest.title}"`
-        : `Nuevo comentario en tu solicitud: "${featureRequest.title}"`;
-
-      await notifyUser({
+      const { notifyFeatureRequestComment } =
+        await import('@/lib/notifications');
+      await notifyFeatureRequestComment({
         userId: featureRequest.userId,
-        type: 'feature_comment',
-        title: notifTitle,
-        body: commentBody.trim().substring(0, 100),
-        linkPath: '/feedback?tab=mis-solicitudes',
-        refType: 'feature_request',
-        refId: requestId,
+        requestId,
+        requestTitle: featureRequest.title,
+        body: commentBody.trim(),
+        fromTeam: isAdminOrMod,
       }).catch(() => {});
     }
 

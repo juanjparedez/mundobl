@@ -1,0 +1,24 @@
+.team-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.team-tasks__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.team-tasks__stage-filter {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.team-tasks__loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-xl);
+}

@@ -8,6 +8,14 @@ import {
   parseFeatureRequestInput,
 } from '@/lib/feature-request-input';
 import { logCriticalAction } from '@/lib/access-log';
+import { PUBLIC_TASK_TYPES, TEAM_ONLY_FIELDS } from '@/lib/team-tasks/stages';
+
+/** Lo publico de una solicitud: sin notas ni campos internos del equipo. */
+const PUBLIC_COUNT = {
+  _count: {
+    select: { votes: true, comments: { where: { internal: false } } },
+  },
+} as const;
 
 export async function GET() {
   try {
@@ -18,11 +26,12 @@ export async function GET() {
 
     const requests = await prisma.featureRequest.findMany({
       where: {
-        type: { in: ['bug', 'feature', 'idea'] },
+        type: { in: [...PUBLIC_TASK_TYPES] },
       },
+      omit: TEAM_ONLY_FIELDS,
       include: {
         user: { select: { id: true, name: true, nickname: true, image: true } },
-        _count: { select: { votes: true, comments: true } },
+        ...PUBLIC_COUNT,
         ...(currentUserId && {
           votes: { where: { userId: currentUserId }, select: { id: true } },
         }),
@@ -102,9 +111,10 @@ export async function POST(request: NextRequest) {
             ? { create: imageUrls.map((url) => ({ url })) }
             : undefined,
       },
+      omit: TEAM_ONLY_FIELDS,
       include: {
         user: { select: { id: true, name: true, nickname: true, image: true } },
-        _count: { select: { votes: true, comments: true } },
+        ...PUBLIC_COUNT,
         images: { select: { id: true, url: true } },
       },
     });

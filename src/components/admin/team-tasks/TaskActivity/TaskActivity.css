@@ -1,0 +1,16 @@
+.team-task-activity__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-size-sm);
+}
+
+.team-task-activity__entry time {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.team-task-activity__empty {
+  margin: 0;
+  color: var(--text-tertiary);
+}

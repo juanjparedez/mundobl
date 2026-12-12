@@ -2,6 +2,7 @@ import { NextRequest, NextResponse, after } from 'next/server';
 import { prisma } from '@/lib/database';
 import { requireAuth } from '@/lib/auth-helpers';
 import { notifyUser } from '@/lib/notifications';
+import { PUBLIC_TASK_TYPES } from '@/lib/team-tasks/stages';
 
 const VOTE_MILESTONES = [1, 5, 10, 25, 50, 100];
 
@@ -16,6 +17,9 @@ export async function POST(
 
     const { id } = await params;
     const featureRequestId = parseInt(id);
+    if (isNaN(featureRequestId)) {
+      return NextResponse.json({ error: 'ID inválido' }, { status: 400 });
+    }
 
     const existing = await prisma.featureVote.findUnique({
       where: {
@@ -31,6 +35,18 @@ export async function POST(
         where: { id: existing.id },
       });
       return NextResponse.json({ voted: false });
+    }
+
+    // Las tareas internas del equipo (task/decision) no se votan.
+    const votable = await prisma.featureRequest.findFirst({
+      where: { id: featureRequestId, type: { in: [...PUBLIC_TASK_TYPES] } },
+      select: { id: true },
+    });
+    if (!votable) {
+      return NextResponse.json(
+        { error: 'Solicitud no encontrada' },
+        { status: 404 }
+      );
     }
 
     await prisma.featureVote.create({

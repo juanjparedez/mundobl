@@ -1,187 +1,77 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireRole } from '@/lib/auth-helpers';
-import { prisma } from '@/lib/database';
-import { notifyFeatureRequestStatus } from '@/lib/notifications';
+import {
+  createTeamTask,
+  listBoardTasks,
+  listTeamTasksPage,
+} from '@/lib/database';
 import { logAction } from '@/lib/access-log';
-import { Prisma } from '@prisma/client';
+import { runAfterResponse } from '@/lib/after-response';
+import { parseTaskCreate } from '@/lib/team-tasks/task-input';
+import { notifyNewTaskAssignee } from '@/lib/team-tasks/task-notifications';
+import {
+  TEAM_TASK_ROLES,
+  badRequest,
+  readJsonObject,
+  taskErrorResponse,
+} from '@/lib/team-tasks/task-http';
+import type { TeamTaskFilters } from '@/lib/team-tasks/task-repository';
 
 export const runtime = 'nodejs';
 
-const VALID_STATUSES = ['OPEN', 'IN_PROGRESS', 'COMPLETED', 'REJECTED'];
-const VALID_PRIORITIES = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
+const MAX_PAGE_SIZE = 100;
 
-// Include compartido para que GET y PATCH devuelvan la misma forma de caso
-// (el modal de detalle lee `comments`; sin esto crashea con TypeError).
-const CASE_INCLUDE = {
-  user: {
-    select: { id: true, name: true, nickname: true, email: true, image: true },
-  },
-  assignedTo: {
-    select: { id: true, name: true, email: true },
-  },
-  comments: {
-    orderBy: { createdAt: 'asc' as const },
-    include: {
-      user: {
-        select: {
-          id: true,
-          name: true,
-          nickname: true,
-          email: true,
-          image: true,
-        },
-      },
-    },
-  },
-} as const;
+function filtersFrom(params: URLSearchParams): TeamTaskFilters {
+  return {
+    search: params.get('search') ?? undefined,
+    assignee: params.get('assignee') ?? undefined,
+    discipline: params.get('discipline') ?? undefined,
+    type: params.get('type') ?? undefined,
+    category: params.get('category') ?? undefined,
+    official: params.get('official') ?? undefined,
+    stage: params.get('stage') ?? undefined,
+  };
+}
 
+/** GET ?view=board (tablero) o tabla paginada (default). */
 export async function GET(request: NextRequest) {
   try {
-    const result = await requireRole(['ADMIN']);
-    if (!result.authorized) return result.response;
+    const auth = await requireRole([...TEAM_TASK_ROLES]);
+    if (!auth.authorized) return auth.response;
 
-    const searchParams = request.nextUrl.searchParams;
-    const status = searchParams.get('status') || 'ACTIVE';
-    const category = searchParams.get('category');
-    const assignedToId = searchParams.get('assignedToId');
-    const official = searchParams.get('official');
-    const page = parseInt(searchParams.get('page') || '1', 10);
-    const pageSize = parseInt(searchParams.get('pageSize') || '50', 10);
-    const search = searchParams.get('search') || '';
-
-    const where: Prisma.FeatureRequestWhereInput = {};
-
-    if (status === 'ACTIVE') {
-      where.status = { in: ['OPEN', 'IN_PROGRESS'] };
-    } else if (status !== 'ALL' && VALID_STATUSES.includes(status)) {
-      where.status = status as Prisma.FeatureRequestWhereInput['status'];
+    const params = request.nextUrl.searchParams;
+    const filters = filtersFrom(params);
+    if (params.get('view') === 'board') {
+      return NextResponse.json({ tasks: await listBoardTasks(filters) });
     }
 
-    if (category && category !== 'ALL') {
-      where.category = category;
-    }
-
-    if (assignedToId) {
-      if (assignedToId === 'UNASSIGNED') {
-        where.assignedToId = null;
-      } else if (assignedToId !== 'ALL') {
-        where.assignedToId = assignedToId;
-      }
-    }
-
-    if (official === 'true') {
-      where.official = true;
-    } else if (official === 'false') {
-      where.official = false;
-    }
-
-    if (search.trim()) {
-      where.OR = [
-        { title: { contains: search } },
-        { description: { contains: search } },
-      ];
-    }
-
-    const [cases, total] = await Promise.all([
-      prisma.featureRequest.findMany({
-        where,
-        orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
-        skip: (page - 1) * pageSize,
-        take: pageSize,
-        include: CASE_INCLUDE,
-      }),
-      prisma.featureRequest.count({ where }),
-    ]);
-
-    return NextResponse.json({
-      cases,
-      total,
-      page,
-      pageSize,
-    });
-  } catch (error) {
-    console.error('[admin/feedback GET]', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch cases' },
-      { status: 500 }
+    const page = Math.max(1, Number(params.get('page')) || 1);
+    const pageSize = Math.min(
+      MAX_PAGE_SIZE,
+      Math.max(1, Number(params.get('pageSize')) || 50)
     );
+    const result = await listTeamTasksPage(filters, page, pageSize);
+    return NextResponse.json({ ...result, page, pageSize });
+  } catch (error) {
+    return taskErrorResponse('admin/feedback GET', error);
   }
 }
 
-export async function PATCH(request: NextRequest) {
+/** POST: tarea nueva del equipo (official, con el autor como reportante). */
+export async function POST(request: NextRequest) {
   try {
-    const result = await requireRole(['ADMIN']);
-    if (!result.authorized) return result.response;
+    const auth = await requireRole([...TEAM_TASK_ROLES]);
+    if (!auth.authorized) return auth.response;
 
-    const body = await request.json();
-    const { id, status, priority, assignedToId, category } = body;
+    const body = await readJsonObject(request);
+    const input = body ? parseTaskCreate(body) : null;
+    if (!input) return badRequest();
 
-    if (!id) {
-      return NextResponse.json({ error: 'ID is required' }, { status: 400 });
-    }
-
-    const updateData: Record<string, string | null> = {};
-    if (status) {
-      if (!VALID_STATUSES.includes(status)) {
-        return NextResponse.json(
-          { error: 'Status no válido' },
-          { status: 400 }
-        );
-      }
-      updateData.status = status;
-    }
-    if (priority) {
-      if (!VALID_PRIORITIES.includes(priority)) {
-        return NextResponse.json(
-          { error: 'Prioridad no válida' },
-          { status: 400 }
-        );
-      }
-      updateData.priority = priority;
-    }
-    if (category !== undefined) {
-      updateData.category = category || 'GENERAL';
-    }
-    if (assignedToId !== undefined)
-      updateData.assignedToId = assignedToId || null;
-
-    // Estado previo para decidir si notificar al reportante (paridad con
-    // PUT /api/feature-requests/[id], que sí valida y notifica).
-    const previous = await prisma.featureRequest.findUnique({
-      where: { id: parseInt(id, 10) },
-      select: { status: true, userId: true, title: true },
-    });
-
-    const updated = await prisma.featureRequest.update({
-      where: { id: parseInt(id, 10) },
-      data: updateData,
-      include: CASE_INCLUDE,
-    });
-
-    if (
-      previous &&
-      previous.userId &&
-      status &&
-      status !== previous.status &&
-      previous.userId !== result.userId
-    ) {
-      await notifyFeatureRequestStatus({
-        userId: previous.userId,
-        requestId: updated.id,
-        requestTitle: previous.title,
-        status: updated.status,
-      }).catch(() => {
-        /* never block the main op */
-      });
-    }
-
-    logAction('UPDATE', request.nextUrl.pathname, 'PATCH', result.userId);
-    return NextResponse.json(updated);
+    const task = await createTeamTask(input, auth.userId);
+    runAfterResponse(() => notifyNewTaskAssignee(task, auth.userId));
+    logAction('CREATE', request.nextUrl.pathname, 'POST', auth.userId);
+    return NextResponse.json(task, { status: 201 });
   } catch (error) {
-    console.error('[admin/feedback PATCH]', error);
-    return NextResponse.json(
-      { error: 'Failed to update case' },
-      { status: 500 }
-    );
+    return taskErrorResponse('admin/feedback POST', error);
   }
 }

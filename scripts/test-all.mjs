@@ -82,6 +82,7 @@ const trackingTests = [
   'community-backup',
   'community-request',
   'support-database',
+  'team-tasks',
   'watch-date',
   'writer-credits',
   'series-save',

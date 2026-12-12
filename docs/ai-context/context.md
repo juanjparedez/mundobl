@@ -2,6 +2,16 @@
 
 Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-stack para gestionar, calificar y hacer seguimiento de series, peliculas, cortos y especiales.
 
+## Tablero del equipo (2026-12-12)
+
+- `/admin/feedback` es el tablero interno de Juanjo y Flor (solo ADMIN): vista tablero (dnd-kit, columnas Pendiente → Lista para hacer → En curso → En revisión → Hecha) y vista lista con todas las columnas, incluida Descartada. Hecha queda 30 días en el tablero. Proceso y roles: [CONTRIBUTING.md](../../CONTRIBUTING.md) y [docs/equipo/](../equipo/).
+- Una tarea es una fila de `FeatureRequest`. `stage` (enum `TaskStage`) es la columna y la fuente de verdad; `status` (lo que ve la comunidad en `/feedback`) se deriva siempre con `statusForStage` ([stages.ts](../../src/lib/team-tasks/stages.ts)). Cambiar `status` por la API vieja mueve la columna con `stageForStatus`.
+- Campos solo del equipo: `stage`, `discipline` (QA/DESIGN/PRODUCT/DEV), `acceptanceCriteria`, `aiContext`, `githubUrl` (`TEAM_ONLY_FIELDS`). Todo endpoint público y el export de cuenta los sacan con `omit: TEAM_ONLY_FIELDS`. Los tipos `task` y `decision` no existen para `/feedback`: GET, comentarios y votos filtran por `PUBLIC_TASK_TYPES`.
+- `FeatureRequestComment.internal`: nota interna; los endpoints públicos filtran `internal: false` (también en `_count`). `FeatureRequestActivity` guarda el historial (columna, prioridad, responsable, rol, tipo, área, detalles editados).
+- Código: datos en [task-repository.ts](../../src/lib/team-tasks/task-repository.ts) (expuesto desde `database.ts`), validación en `task-input.ts`, avisos en `task-notifications.ts` (al reportante solo por cambio de status público o comentario público; al responsable cuando se le asigna o comentan), API en `src/app/api/admin/feedback/`, UI en `src/components/admin/team-tasks/`.
+- "Copiar brief para IA" ([ai-brief.ts](../../src/lib/team-tasks/ai-brief.ts)) arma un prompt con definición, criterios, contexto, conversación y reglas del repo. Clave de tarea `MBL-<id>`, rama `mbl-<id>-titulo`, PR "MBL-<id>: ...".
+- Prueba: `scripts/test-team-tasks.ts` (en `test:all`), porque un error expone notas internas al público.
+
 ## Tests (2026-11-28)
 
 - Decision del propietario: un test nuevo se agrega solo si hace falta de verdad (un bug que ya paso y puede volver, datos de produccion en juego), diciendo por que. No se suma un script `test-*` por feature ni se corre la suite completa por defecto: alcanza con tipos, lint y una mirada en el navegador si es UI.
@@ -269,7 +279,7 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 
 ## Calidad y sostenibilidad (2026-10-12)
 
-Compartir usa SeriesShareButton (texto breve y URL canónica); PosterPreview abre originales a demanda con Ant Design. /apoyar y /admin/patrocinio usan SupportSettings (borrador/snapshot, versión, RLS y backup), solo ADMIN + ADMIN_EMAILS administra; publicación desactivada por defecto, sin pagos integrados ni avisos. Desplegado como f2f8ac1 (PR #113), con patrocinio oculto. Diagnóstico de cuotas del 12/10: Vercel excedía CPU (8 h 29 min / 4 h) e ISR Writes (311.224 / 200.000); Supabase sin excesos. Lo que sigue abierto está en [pendientes](../pendientes.md).
+Compartir usa SeriesShareButton (texto breve y URL canónica); PosterPreview abre originales a demanda con Ant Design. /apoyar y /admin/patrocinio usan SupportSettings (borrador/snapshot, versión, RLS y backup), solo ADMIN + ADMIN_EMAILS administra; publicación desactivada por defecto, sin pagos integrados ni avisos. Desplegado como f2f8ac1 (PR #113), con patrocinio oculto. Diagnóstico de cuotas del 12/10: Vercel excedía CPU (8 h 29 min / 4 h) e ISR Writes (311.224 / 200.000); Supabase sin excesos. Lo que sigue abierto está en el tablero `/admin/feedback`.
 
 ## Piloto editorial (2026-10-12)
 
@@ -300,7 +310,7 @@ Estado y límites, incluidos tests HTTP completados y fichas +18 en la variante 
 - Operación: [manual de mantenimiento](../manual-mantenimiento.md) (cuotas de Cloudflare, alertas, backups). `PAGE_VIEW` no mide tráfico: el log de visita corre solo en `/admin`.
 - Comunidad: conversaciones (#103) y listas, Top 5, perfiles, bloqueos y moderación (#104) están en producción con su migración aplicada. Las conversaciones se publican desde el formulario; guardar borrador es opcional y quien pregunta puede pedir aviso de respuestas.
 - Seguimiento: biblioteca, historial, diario y estadísticas en producción. En castellano, lo que sigue el avance (`/ver`, ficha, `/watching`, perfil) dice "capítulo"; admin y carga de datos siguen con "episodio". Las etiquetas muestran capítulo y parte, nunca el número de fila. Faltan múltiples visionados y conflictos al importar.
-- Pendientes verificados contra el código: [pendientes.md](../pendientes.md). La historia de entregas está en `CHANGELOG.md`.
+- Pendientes: el tablero del equipo en `/admin/feedback` (ver "Tablero del equipo" arriba). La historia de entregas está en `CHANGELOG.md`.
 
 ---
 
@@ -425,7 +435,7 @@ Soporta 5 plataformas para reproducir/parsear:
 
 - **Helper**: [src/lib/supabase.ts](../../src/lib/supabase.ts) (el nombre es historico) sobre [src/lib/r2.ts](../../src/lib/r2.ts). `uploadImage`, `deleteImage`, `downloadAndUploadExternalImage` (re-hostea una URL externa).
 - Sube solo a R2 `mundobl-images` (`img.mundobl.com.ar`); sin las 5 vars `R2_*` falla nombrando la que falta.
-- Supabase Storage: solo para borrar imagenes viejas que todavia apuntan ahi (ver [pendientes.md](../pendientes.md)). La app no lee tablas de Supabase.
+- Supabase Storage: solo para borrar imagenes viejas que todavia apuntan ahi (tarea en `/admin/feedback`). La app no lee tablas de Supabase.
 
 ### Seguridad DB
 
@@ -937,6 +947,7 @@ npm run migrate:d1                  # aplica a la D1 remota (el deploy ya lo hac
   - `atomicWrite(Prisma.Sql[])` ([src/lib/d1.ts](../../src/lib/d1.ts)): batch de D1, todo o nada. Para escrituras que deben ir juntas (p. ej. insertar fila + actualizar contador).
   - `withLease(key, work, { ttlMs, waitMs })` ([src/lib/lease.ts](../../src/lib/lease.ts)): candado con vencimiento en la tabla `Lease`. Reemplaza `FOR UPDATE` y advisory locks (lint los prohibe en SQL crudo).
   - Patrones: validar todo antes de la primera escritura; updateMany condicional (version/estado en el WHERE); reclamar `editVersion` primero; contadores que se recalculan desde las filas.
+- **Agregar columnas**: escribir la migración a mano con `ALTER TABLE ... ADD COLUMN`. El "RedefineTables" que genera Prisma hace `DROP TABLE`, y en D1 `PRAGMA foreign_keys=OFF` no tiene efecto: el DROP dispararía los `ON DELETE CASCADE` de las tablas hijas. Ejemplo: `migrations/0002_team_task_board.sql`.
 - **Historial de seguimiento**: lo registra un trigger SQLite (`prisma/sqlite-extras.mjs`). Un lease `tracking-restore:<userId>` (o `tracking-restore:*` en restauraciones completas) lo apaga mientras se restauran eventos.
 - **Texto**: SQLite no tiene ILIKE ni `mode: 'insensitive'`; usar [src/lib/text-match.ts](../../src/lib/text-match.ts). El case-folding de LIKE es solo ASCII y el orden de nombres es binario.
 - **SQL crudo**: dialecto SQLite. Calificar columnas ambiguas (`a.name`), numeros en vez de BigInt, sin `::casts`, `NOW()` ni `= ANY(...)`.
@@ -1089,7 +1100,7 @@ Cada vista premium se monta como un grid responsive de **widgets reordenables y 
 
 ## Backlog (FeatureRequest)
 
-El backlog vive en la tabla `FeatureRequest` (`/feedback`, `/admin/feedback`), no en docs. Conteos al dia en [pendientes.md](../pendientes.md), que tambien lista lo que el código todavía no tiene está en [pendientes.md](../pendientes.md).
+El backlog vive en la tabla `FeatureRequest` y se trabaja en el tablero `/admin/feedback` (ver "Tablero del equipo"). `docs/pendientes.md` se borró el 12/12/2026: sus filas pasaron al tablero con la migración `0003`.
 
 - `Series` tiene score de completitud: [src/lib/series-completeness.ts](../../src/lib/series-completeness.ts) (`computeCompleteness(series) → { score, missing }`), con `CompletenessCard` en `/admin/series/[id]`.
 - `Director` tiene `aliases`, `imdbUrl`, `mdlUrl`, `wikiUrl`, `birthYear` y `awards`; la ficha pública muestra "Obras destacadas" solo si ≥2 series tienen rating.

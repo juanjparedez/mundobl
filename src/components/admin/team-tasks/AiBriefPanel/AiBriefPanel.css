@@ -1,0 +1,15 @@
+.team-task-ai {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.team-task-ai__hint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.team-task-ai__actions {
+  width: 100%;
+}
