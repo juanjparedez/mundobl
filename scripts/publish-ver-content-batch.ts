@@ -7,6 +7,7 @@ import {
   verContentBatch,
 } from './data/ver-content-batch';
 import {
+  expectedApiPlayback,
   expectedPlaybackOf,
   expectedWatchPage,
   importWatchContentBatch,
@@ -85,7 +86,7 @@ async function main() {
       const api = evidence.api.find((p) => p.videoId === id);
       return (
         !api ||
-        api.status !== expected ||
+        api.status !== expectedApiPlayback(expected) ||
         evidence.watchPages.find((p) => p.videoId === id)?.status !==
           expectedWatchPage(expected, api)
       );

@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import { prisma } from '../src/lib/database';
 import {
   importWatchContentBatch,
+  storedPlayback,
   validateWatchContentBatch,
   type WatchContentBatch,
 } from '../src/lib/watch-content-batch';
 import type { VideoChannelInfo } from '../src/lib/channel-fetcher';
-import type { PlaybackProbe } from '../src/lib/playability';
+import { parseWatchPage, type PlaybackProbe } from '../src/lib/playability';
 import { groupIntoChapters } from '../src/lib/tracking-core';
 import { isOfficialChannelId } from '../src/lib/official-channels';
 import {
@@ -348,6 +349,40 @@ async function main() {
           ),
         /playable/
       );
+      // Content warning: API says OK, the embed only offers "Watch on
+      // YouTube". Valid only when declared, and stored as NOT_EMBEDDABLE.
+      const warnId = partIds[0];
+      const warnApi = new Map(partProbes);
+      const warnPage = new Map(partProbes);
+      warnPage.set(warnId, {
+        ...partProbes.get(warnId)!,
+        status: 'NOT_EMBEDDABLE',
+      });
+      const warnBatch = structuredClone(remapBatch);
+      warnBatch.series[0].episodes[0].playback = 'CONTENT_WARNING';
+      validateWatchContentBatch(warnBatch, partChannels, warnApi, warnPage);
+      assert.throws(
+        () =>
+          validateWatchContentBatch(
+            remapBatch,
+            partChannels,
+            warnApi,
+            warnPage
+          ),
+        /playable/
+      );
+      assert.equal(
+        storedPlayback('CONTENT_WARNING', partProbes.get(warnId)!),
+        'NOT_EMBEDDABLE'
+      );
+      assert.equal(
+        parseWatchPage(
+          warnId,
+          '"playabilityStatus":{"status":"CONTENT_CHECK_REQUIRED","reason":"El contenido que se reproducirá a continuación puede incluir temas de suicidio o autolesiones."',
+          'AR'
+        ).status,
+        'NOT_EMBEDDABLE'
+      );
       await importWatchContentBatch(
         tx,
         remapBatch,
@@ -419,7 +454,7 @@ async function main() {
   }
   assert.equal(await prisma.series.count(), before);
   console.log(
-    'Watch batch: manifests/--batch, declared age-restricted, parts onto manual chapters, dry-run, exact identity, chapters/parts, tracking IDs, revision, idempotency, blocked/short/foreign rejection and cleanup OK.'
+    'Watch batch: manifests/--batch, declared age-restricted, declared content warning, parts onto manual chapters, dry-run, exact identity, chapters/parts, tracking IDs, revision, idempotency, blocked/short/foreign rejection and cleanup OK.'
   );
 }
 main()

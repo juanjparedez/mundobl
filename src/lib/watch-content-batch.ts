@@ -16,7 +16,13 @@ import { findOfficialVideoPublisher } from './official-video-publishers';
 export type WatchBatchPlayback =
   | 'AGE_RESTRICTED'
   | 'NOT_EMBEDDABLE'
-  | 'GEO_BLOCKED';
+  | 'GEO_BLOCKED'
+  // La API lo da como publico e insertable, pero YouTube muestra un aviso de
+  // contenido sensible y el reproductor insertado solo ofrece "Ver en
+  // YouTube". Se guarda como NOT_EMBEDDABLE (se mira en la plataforma).
+  | 'CONTENT_WARNING';
+
+export type DeclaredPlayback = WatchBatchPlayback | 'OK';
 
 export interface WatchBatchEpisode {
   chapter: number;
@@ -28,10 +34,10 @@ export interface WatchBatchEpisode {
   playback?: WatchBatchPlayback;
 }
 
-/** Estado que la API tiene que devolver para cada video del lote. */
+/** Estado declarado en el manifiesto para cada video del lote. */
 export function expectedPlaybackOf(
   batch: WatchContentBatch
-): Map<string, PlaybackProbe['status']> {
+): Map<string, DeclaredPlayback> {
   return new Map(
     batch.series.flatMap((s) =>
       s.episodes.map((ep) => [ep.videoId, ep.playback ?? 'OK'] as const)
@@ -39,15 +45,31 @@ export function expectedPlaybackOf(
   );
 }
 
+/** Lo que tiene que devolver la API de YouTube para ese video. */
+export function expectedApiPlayback(
+  declared: DeclaredPlayback
+): PlaybackProbe['status'] {
+  return declared === 'CONTENT_WARNING' ? 'OK' : declared;
+}
+
 /** Lo que tiene que decir la pagina anonima (desde AR) de ese video. */
 export function expectedWatchPage(
-  expected: PlaybackProbe['status'],
+  declared: DeclaredPlayback,
   probe: PlaybackProbe
 ): PlaybackProbe['status'] {
-  if (expected === 'GEO_BLOCKED') {
+  if (declared === 'GEO_BLOCKED') {
     return probe.blockedMarkets.includes('AR') ? 'GEO_BLOCKED' : 'OK';
   }
-  return expected;
+  if (declared === 'CONTENT_WARNING') return 'NOT_EMBEDDABLE';
+  return declared;
+}
+
+/** Estado que se guarda en el episodio. */
+export function storedPlayback(
+  declared: DeclaredPlayback,
+  probe: PlaybackProbe
+): PlaybackProbe['status'] {
+  return declared === 'CONTENT_WARNING' ? 'NOT_EMBEDDABLE' : probe.status;
 }
 
 export interface WatchBatchSeries {
@@ -129,7 +151,7 @@ export function validateWatchContentBatch(
               ep.videoId
             ))) ||
         !probe ||
-        probe.status !== expected ||
+        probe.status !== expectedApiPlayback(expected) ||
         watchPages.get(ep.videoId)?.status !==
           expectedWatchPage(expected, probe) ||
         probe.durationSeconds === null ||
@@ -368,7 +390,7 @@ export async function importWatchContentBatch(
         embedChannelUrl: info.channelUrl,
         airDate: row?.airDate ?? new Date(ep.publishedAt),
         durationSeconds: probe.durationSeconds,
-        playback: probe.status,
+        playback: storedPlayback(ep.playback ?? 'OK', probe),
         playbackCheckedAt: new Date(),
         playbackBlockedMarkets: probe.blockedMarkets,
         youtubeViewCount:

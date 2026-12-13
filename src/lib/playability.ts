@@ -366,6 +366,23 @@ export function parseWatchPage(
     };
   }
 
+  // Aviso de contenido sensible (suicidio, autolesiones, etc.): en youtube.com
+  // se mira tras un clic, pero el reproductor insertado solo ofrece "Ver en
+  // YouTube" (verificado 2026-12-13 con FQCBBYc-JT8). Para MundoBL es un
+  // video que se mira en la plataforma, no uno borrado.
+  if (
+    status === 'CONTENT_CHECK_REQUIRED' ||
+    /suicid|autolesi|self-harm|discreci[oó]n|viewer discretion/i.test(haystack)
+  ) {
+    return {
+      videoId,
+      status: 'NOT_EMBEDDABLE',
+      blockedMarkets: [],
+      detail: haystack.trim() || status,
+      durationSeconds: null,
+    };
+  }
+
   if (status === 'LOGIN_REQUIRED') {
     // Sin senal de edad explicita, LOGIN_REQUIRED es video privado.
     return {
