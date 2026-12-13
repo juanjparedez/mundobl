@@ -136,74 +136,72 @@ async function main() {
     // D1 has no transactions: the dry-run writes nothing because
     // importWatchContentBatch only writes with apply=true, and the plan's
     // snapshot hash stops an apply if production changed since the review.
-    const result = await inSequence(
-      async (tx) => {
-        const snapshot = await tx.series.findMany({
-          where: {
-            OR: batch.series.map((s) =>
-              s.targetSeriesId
-                ? { id: s.targetSeriesId }
-                : { title: { in: caseVariants(s.title) } }
-            ),
+    const result = await inSequence(async (tx) => {
+      const snapshot = await tx.series.findMany({
+        where: {
+          OR: batch.series.map((s) =>
+            s.targetSeriesId
+              ? { id: s.targetSeriesId }
+              : { title: { in: caseVariants(s.title) } }
+          ),
+        },
+        include: {
+          seasons: {
+            orderBy: { id: 'asc' },
+            include: { episodes: { orderBy: { id: 'asc' } } },
           },
-          include: {
-            seasons: {
-              orderBy: { id: 'asc' },
-              include: { episodes: { orderBy: { id: 'asc' } } },
-            },
-          },
-          orderBy: { id: 'asc' },
-        });
-        const snapshotHash = sha(JSON.stringify(snapshot));
-        const target = `d1/${PRODUCTION_D1}`;
-        if (apply) {
-          const plan: {
-            target: string;
-            manifestHash: string;
-            snapshotHash: string;
-            evidenceHash: string;
-          } = JSON.parse(readFileSync(planPath!, 'utf8'));
-          if (
-            plan.target !== target ||
-            plan.manifestHash !== manifestHash ||
-            plan.snapshotHash !== snapshotHash ||
-            plan.evidenceHash !== sha(evidenceText)
-          )
-            throw new Error(
-              'The reviewed plan, evidence or production records changed; prepare a new dry-run.'
-            );
-        }
-        const before = {
-          series: await tx.series.count(),
-          episodes: await tx.episode.count(),
-        };
-        // Scoped restore evidence, plus SeriesRevision written by the importer.
-        // No user/account tables are exported, modified or sent to CI artifacts.
-        writeFileSync(
-          `${output}/before.json`,
-          JSON.stringify({ before, snapshot }, null, 2),
-          { flag: 'wx' }
-        );
-        const results = await importWatchContentBatch(
-          tx,
-          batch,
-          channels,
-          probes,
-          new Map(evidence.watchPages.map((p) => [p.videoId, p])),
-          apply
-        );
-        return {
-          target,
-          manifestHash,
-          snapshotHash,
-          evidenceHash: sha(evidenceText),
-          evidenceCheckedAt: evidence.checkedAt,
-          apply,
-          before,
-          results,
-        };
+        },
+        orderBy: { id: 'asc' },
+      });
+      const snapshotHash = sha(JSON.stringify(snapshot));
+      const target = `d1/${PRODUCTION_D1}`;
+      if (apply) {
+        const plan: {
+          target: string;
+          manifestHash: string;
+          snapshotHash: string;
+          evidenceHash: string;
+        } = JSON.parse(readFileSync(planPath!, 'utf8'));
+        if (
+          plan.target !== target ||
+          plan.manifestHash !== manifestHash ||
+          plan.snapshotHash !== snapshotHash ||
+          plan.evidenceHash !== sha(evidenceText)
+        )
+          throw new Error(
+            'The reviewed plan, evidence or production records changed; prepare a new dry-run.'
+          );
       }
-    );
+      const before = {
+        series: await tx.series.count(),
+        episodes: await tx.episode.count(),
+      };
+      // Scoped restore evidence, plus SeriesRevision written by the importer.
+      // No user/account tables are exported, modified or sent to CI artifacts.
+      writeFileSync(
+        `${output}/before.json`,
+        JSON.stringify({ before, snapshot }, null, 2),
+        { flag: 'wx' }
+      );
+      const results = await importWatchContentBatch(
+        tx,
+        batch,
+        channels,
+        probes,
+        new Map(evidence.watchPages.map((p) => [p.videoId, p])),
+        apply
+      );
+      return {
+        target,
+        manifestHash,
+        snapshotHash,
+        evidenceHash: sha(evidenceText),
+        evidenceCheckedAt: evidence.checkedAt,
+        apply,
+        before,
+        results,
+      };
+    });
     writeFileSync(
       `${output}/${apply ? 'applied' : 'plan'}.json`,
       JSON.stringify(result, null, 2),
@@ -213,6 +211,12 @@ async function main() {
     console.log(
       `${apply ? 'Applied to production' : 'Read-only production plan'}: ${output}/${apply ? 'applied' : 'plan'}.json`
     );
+    // Writes go straight to D1: the Worker's page cache (/ver up to 6 h,
+    // /ver/[id] longer) does not know. A deploy clears it (2026-12-13).
+    if (apply)
+      console.log(
+        'Next: run the "Deploy producción" GitHub Action so /ver shows it now.'
+      );
   } finally {
     await prisma.$disconnect();
   }

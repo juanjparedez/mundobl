@@ -42,4 +42,8 @@ Igual que los lotes anteriores, desde la PC con la clave de YouTube y la D1 de p
 1. Evidencia nueva (menos de una hora) con `import-ver-content-batch.ts --batch=2026-12-12` contra una copia local.
 2. `publish-ver-content-batch.ts --batch=2026-12-12 --evidence=...` (dry-run), revisar el plan y repetir con `--plan=... --apply`.
 
+Después del `--apply`, correr **Deploy producción**: el script escribe directo en D1 y `/ver` sigue mostrando su copia en caché (hasta 6 h; las fichas `/ver/[id]`, más). El 13/12 los 13 títulos quedaron en D1 pero `/ver` seguía mostrando 80 hasta el deploy.
+
+Comandos usados el 13/12 (PowerShell, una línea cada uno): `npx prisma generate` después de `npm ci`; la verificación con `npx tsx scripts/import-ver-content-batch.ts --batch=2026-12-12` (con `DATABASE_URL=file:./local.db`, escribe la evidencia aunque no haya base local); y la publicación con `DATABASE_URL=d1:remote`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_D1_DATABASE_ID`, `CLOUDFLARE_D1_TOKEN` y `node --env-file=.env --import ./scripts/db/runtime.mjs --import tsx scripts/publish-ver-content-batch.ts ...`.
+
 No certifica subtítulos en español. La disponibilidad puede cambiar.
