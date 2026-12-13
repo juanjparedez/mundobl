@@ -17,6 +17,26 @@ import {
 
 // One page at a time, spaced: a burst of ~160 pages got HTTP 429 (2026-10-25).
 const PAGE_DELAY_MS = 2000;
+// A single dropped connection or timeout says nothing about the video
+// (2026-12-13: one timeout after 58 pages aborted a 244-video run). Retry
+// only network failures, with growing pauses; HTTP errors still stop the run.
+const NETWORK_RETRY_DELAYS_MS = [5000, 15000, 30000];
+
+async function probeWatchPageWithRetry(id: string): Promise<PlaybackProbe> {
+  let probe = await probeViaWatchPage(id, 'AR');
+  for (const delay of NETWORK_RETRY_DELAYS_MS) {
+    if (
+      probe.status !== 'UNKNOWN' ||
+      !probe.detail?.startsWith('Fallo de red')
+    ) {
+      return probe;
+    }
+    console.warn(`${id}: ${probe.detail}. Retrying in ${delay / 1000}s...`);
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    probe = await probeViaWatchPage(id, 'AR');
+  }
+  return probe;
+}
 import { parseEpisodeSource } from '../src/lib/episode-platforms';
 import { verifyExternalEpisode } from '../src/lib/external-episode-source';
 
@@ -24,7 +44,9 @@ async function main() {
   // Check BEFORE importing database.ts. Never fall back to the real D1.
   // Run with: node --import ./scripts/db/runtime.mjs --import tsx <this file>
   if (!process.env.DATABASE_URL?.startsWith('file:')) {
-    throw new Error('Only a local SQLite copy (DATABASE_URL=file:...) is allowed.');
+    throw new Error(
+      'Only a local SQLite copy (DATABASE_URL=file:...) is allowed.'
+    );
   }
   const args = process.argv.slice(2);
   if (args.some((arg) => arg !== '--apply' && !arg.startsWith('--batch=')))
@@ -58,7 +80,7 @@ async function main() {
     if (watchPages.length) {
       await new Promise((resolve) => setTimeout(resolve, PAGE_DELAY_MS));
     }
-    watchPages.push(await probeViaWatchPage(id, 'AR'));
+    watchPages.push(await probeWatchPageWithRetry(id));
     // Stop on an outage/rate limit; repeating requests cannot verify access.
     if (watchPages.some((probe) => probe.status === 'UNKNOWN')) break;
   }
