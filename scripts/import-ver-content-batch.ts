@@ -154,8 +154,20 @@ async function main() {
   console.log(
     `All ${watchPages.length} videos verified. Evidence saved in test-results/ver-expansion/. Next: the publish dry-run.`
   );
-  const { prisma } = await import('../src/lib/database');
   const apply = args.includes('--apply');
+  // The local preview is optional: publish-ver-content-batch.ts makes its own
+  // dry-run against D1. Without a local DB (no runtime.mjs preload), stop here
+  // successfully instead of failing after the 15-minute verification.
+  if (!(globalThis as { __mundoblD1?: unknown }).__mundoblD1) {
+    if (apply) {
+      throw new Error(
+        '--apply needs a local DB: run with node --import ./scripts/db/runtime.mjs and DATABASE_URL=file:./local.db.'
+      );
+    }
+    console.log('Local preview skipped (no local DB configured; not needed).');
+    return;
+  }
+  const { prisma } = await import('../src/lib/database');
   try {
     const results = await importWatchContentBatch(
       prisma,
