@@ -1,5 +1,10 @@
 import { createManySkippingDuplicates } from './create-many';
-import { D1_LIST_CHUNK, countInChunks, findInChunks } from './d1-lists';
+import {
+  D1_LIST_CHUNK,
+  chunkByWeight,
+  countInChunks,
+  findInChunks,
+} from './d1-lists';
 import { sqliteDate } from './d1';
 import { LISTED_WATCH_LINK_WHERE } from './official-channels';
 import {
@@ -684,14 +689,75 @@ export async function getAllSeries(options?: {
  * el listado por region tampoco se decide aca, sino en la vista.
  */
 export async function getWatchableSeries() {
-  const series = await prisma.series.findMany({
-    where: {
-      visibility: 'VISIBLE',
-      // Un trailer tiene embedUrl como cualquier episodio: sin el filtro
-      // de duracion, una serie cuyo unico "capitulo" es el trailer entra
-      // igual a /ver. Ver src/lib/watchable.ts.
-      ...HAS_WATCHABLE_EPISODE,
-    },
+  const where = {
+    visibility: 'VISIBLE',
+    // Un trailer tiene embedUrl como cualquier episodio: sin el filtro
+    // de duracion, una serie cuyo unico "capitulo" es el trailer entra
+    // igual a /ver. Ver src/lib/watchable.ts.
+    ...HAS_WATCHABLE_EPISODE,
+  } satisfies Prisma.SeriesWhereInput;
+
+  // Prisma trae temporadas y episodios con `IN (ids)`, y como esos include
+  // tienen orderBy/where no los parte: con mas de ~95 series o temporadas
+  // D1 rechaza la consulta (P2029) y /ver no abre. Se piden por tandas que
+  // limitan las series y las temporadas que arrastran. Ver d1-lists.ts.
+  const heads = await prisma.series.findMany({
+    where,
+    select: { id: true, _count: { select: { seasons: true } } },
+    orderBy: { title: 'asc' },
+  });
+  const position = new Map(heads.map((head, index) => [head.id, index]));
+  const chunks = chunkByWeight(heads, (head) => head._count.seasons);
+  const series: Awaited<ReturnType<typeof findWatchableSeriesIn>> = [];
+  for (const chunk of chunks)
+    series.push(...(await findWatchableSeriesIn(where, chunk)));
+  // Orden de `heads` (titulo), no el de cada tanda.
+  series.sort((a, b) => (position.get(a.id) ?? 0) - (position.get(b.id) ?? 0));
+
+  return series.map((s) => {
+    const episodesWithEmbed = s.seasons.reduce(
+      (acc, season) => acc + season.episodes.length,
+      0
+    );
+    const totalEpisodes = s.seasons.reduce((acc, season) => {
+      // Aproximación: cuenta los episodios con embed (los que importan en /ver).
+      // Si querés "X de Y disponibles", habría que cargar episodeCount aparte.
+      return acc + season.episodes.length;
+    }, 0);
+    // Un episodio sin sondear (UNKNOWN) cuenta como reproducible: ver
+    // isPlayableIn en src/lib/playability.ts.
+    const playability = summarizePlayability(
+      s.seasons.flatMap((season) => season.episodes)
+    );
+    // Suma de los contadores publicos de YouTube de los episodios mirables.
+    let youtubeViews = 0;
+    let youtubeLikes = 0;
+    for (const season of s.seasons) {
+      for (const e of season.episodes) {
+        if (e.embedPlatform !== 'YouTube') continue;
+        youtubeViews += e.youtubeViewCount ?? 0;
+        youtubeLikes += e.youtubeLikeCount ?? 0;
+      }
+    }
+    return {
+      ...s,
+      episodesWithEmbed,
+      totalEpisodes,
+      playability,
+      youtubeViews,
+      youtubeLikes,
+    };
+  });
+}
+
+/** Una tanda de getWatchableSeries: las series de `chunk`, con todo lo que
+ *  muestra /ver. */
+function findWatchableSeriesIn(
+  where: Prisma.SeriesWhereInput,
+  chunk: readonly { id: number }[]
+) {
+  return prisma.series.findMany({
+    where: { ...where, id: { in: chunk.map((head) => head.id) } },
     include: {
       country: true,
       universe: true,
@@ -728,42 +794,6 @@ export async function getWatchableSeries() {
         select: { id: true, title: true, imageUrl: true },
       },
     },
-    orderBy: { title: 'asc' },
-  });
-
-  return series.map((s) => {
-    const episodesWithEmbed = s.seasons.reduce(
-      (acc, season) => acc + season.episodes.length,
-      0
-    );
-    const totalEpisodes = s.seasons.reduce((acc, season) => {
-      // Aproximación: cuenta los episodios con embed (los que importan en /ver).
-      // Si querés "X de Y disponibles", habría que cargar episodeCount aparte.
-      return acc + season.episodes.length;
-    }, 0);
-    // Un episodio sin sondear (UNKNOWN) cuenta como reproducible: ver
-    // isPlayableIn en src/lib/playability.ts.
-    const playability = summarizePlayability(
-      s.seasons.flatMap((season) => season.episodes)
-    );
-    // Suma de los contadores publicos de YouTube de los episodios mirables.
-    let youtubeViews = 0;
-    let youtubeLikes = 0;
-    for (const season of s.seasons) {
-      for (const e of season.episodes) {
-        if (e.embedPlatform !== 'YouTube') continue;
-        youtubeViews += e.youtubeViewCount ?? 0;
-        youtubeLikes += e.youtubeLikeCount ?? 0;
-      }
-    }
-    return {
-      ...s,
-      episodesWithEmbed,
-      totalEpisodes,
-      playability,
-      youtubeViews,
-      youtubeLikes,
-    };
   });
 }
 
