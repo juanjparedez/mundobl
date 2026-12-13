@@ -1,0 +1,2035 @@
+{
+  "id": "ver-2026-12-13",
+  "verifiedAt": "2026-12-13",
+  "series": [
+    {
+      "title": "The Ex-Morning",
+      "targetSeriesId": null,
+      "expectedTitle": null,
+      "countryCode": "th",
+      "year": 2025,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI6nPzMs-RhMalpGr-jA0_3C",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "SgpUhxAKZeA",
+          "publishedAt": "2025-05-22T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "sm9YZumNu-Q",
+          "publishedAt": "2025-05-22T14:00:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "uQiLGke9ctc",
+          "publishedAt": "2025-05-22T14:15:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "moPxF5Ts7d8",
+          "publishedAt": "2025-05-22T14:30:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "JBwtKXig5W0",
+          "publishedAt": "2025-05-29T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "peAtnHyFFIE",
+          "publishedAt": "2025-05-29T13:55:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "PTMEYgkTsac",
+          "publishedAt": "2025-05-29T14:13:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "7l5wOK4CjV4",
+          "publishedAt": "2025-05-29T14:25:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "gGdAw6izbBg",
+          "publishedAt": "2025-06-05T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "hPdlcj_ZJPw",
+          "publishedAt": "2025-06-05T13:55:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Ybk8iMiiowc",
+          "publishedAt": "2025-06-05T14:10:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "Ev7sZ5mJtWg",
+          "publishedAt": "2025-06-05T14:30:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "_xJCwW0npa0",
+          "publishedAt": "2025-06-12T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "awCNm9kNO8w",
+          "publishedAt": "2025-06-12T14:00:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "hc06UnYSvSQ",
+          "publishedAt": "2025-06-12T14:15:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "gSQxZSU8hsI",
+          "publishedAt": "2025-06-12T14:30:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "OGj1owP9QME",
+          "publishedAt": "2025-06-19T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Up5ltwBetOI",
+          "publishedAt": "2025-06-19T13:55:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "thCsW0VKPh4",
+          "publishedAt": "2025-06-19T14:08:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "Z2Vrhagun08",
+          "publishedAt": "2025-06-19T14:20:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "hU-ad3FTVrI",
+          "publishedAt": "2025-06-26T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Y-1bY6-M5fQ",
+          "publishedAt": "2025-06-26T14:00:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "xM5JD4NrRu8",
+          "publishedAt": "2025-06-26T14:15:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "w2jmzWV2TIk",
+          "publishedAt": "2025-06-26T14:30:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "xlMvJizNY_E",
+          "publishedAt": "2025-07-03T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ngYK-4iV4P4",
+          "publishedAt": "2025-07-03T13:55:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "TLCl_cvVgYo",
+          "publishedAt": "2025-07-03T14:10:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "M54y1Foc6F0",
+          "publishedAt": "2025-07-03T14:20:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ftBYRneTlUk",
+          "publishedAt": "2025-07-10T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Qfs9mp93k2o",
+          "publishedAt": "2025-07-10T14:00:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "2iiAGEYNYTs",
+          "publishedAt": "2025-07-10T14:10:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "_q-LFDEC6kg",
+          "publishedAt": "2025-07-10T14:20:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "DypOXmIy7zk",
+          "publishedAt": "2025-07-17T13:45:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "WXyy4E52Wkw",
+          "publishedAt": "2025-07-17T14:05:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "lSCuqpuu5jM",
+          "publishedAt": "2025-07-17T14:20:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "RvRDMvpCBEQ",
+          "publishedAt": "2025-07-17T14:37:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "B0zswFpjnvs",
+          "publishedAt": "2025-07-24T13:40:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.10 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "fLniPeWWqNs",
+          "publishedAt": "2025-07-24T14:05:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.10 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "mQ_amYiqiK4",
+          "publishedAt": "2025-07-24T14:25:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.10 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "FkbBeqPXnzA",
+          "publishedAt": "2025-07-24T14:37:06Z",
+          "sourceTitle": "[Eng Sub] เพราะแฟนเก่าเปลี่ยนแปลงบ่อย The Ex-Morning | EP.10 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "The Trainee",
+      "targetSeriesId": null,
+      "expectedTitle": null,
+      "countryCode": "th",
+      "year": 2024,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI7b0q-zvdbbziNCv5VNDufI",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "a4QnzSdBgRg",
+          "publishedAt": "2024-06-30T13:35:06Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "bc1xWb9PmeY",
+          "publishedAt": "2024-06-30T14:00:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "V4Mhf8xXJCA",
+          "publishedAt": "2024-06-30T14:15:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "RHxcqgCNeIU",
+          "publishedAt": "2024-06-30T14:25:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "1hCUbv3RewQ",
+          "publishedAt": "2024-07-07T13:35:06Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "fIU2twmxkRI",
+          "publishedAt": "2024-07-07T13:55:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "U4g8WjSApKQ",
+          "publishedAt": "2024-07-07T14:10:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "fnQz_EofRoM",
+          "publishedAt": "2024-07-07T14:20:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ASP9DW18EYY",
+          "publishedAt": "2024-07-14T13:35:08Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "niPuu2lzNFw",
+          "publishedAt": "2024-07-14T13:52:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "nap1O3V7M00",
+          "publishedAt": "2024-07-14T14:05:06Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "gK5GJhEHWfE",
+          "publishedAt": "2024-07-14T14:15:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "G0ABGmPBLfg",
+          "publishedAt": "2024-07-21T13:35:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "cXi2ixn6C10",
+          "publishedAt": "2024-07-21T13:50:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Qe632zpIYc4",
+          "publishedAt": "2024-07-21T14:05:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "CsLC6mXgZQ8",
+          "publishedAt": "2024-07-21T14:15:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "L0jOy5-DT_s",
+          "publishedAt": "2024-07-28T14:27:23Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "5FBVv7S-PPU",
+          "publishedAt": "2024-07-28T14:46:28Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "RIpQmPlCizw",
+          "publishedAt": "2024-07-28T15:00:27Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "Y3QKETmL-N0",
+          "publishedAt": "2024-07-28T15:14:48Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "af9IDAX6IHs",
+          "publishedAt": "2024-08-04T14:54:30Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "UqzNUEg355g",
+          "publishedAt": "2024-08-04T15:16:04Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ZIdRUFzyMDo",
+          "publishedAt": "2024-08-04T15:30:57Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "wNWS5pqfzeM",
+          "publishedAt": "2024-08-04T15:47:59Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "a2QlkGoTOxk",
+          "publishedAt": "2024-08-11T13:35:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "LtdRMrK3v-k",
+          "publishedAt": "2024-08-11T13:55:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "i0pJdH4ynXw",
+          "publishedAt": "2024-08-11T14:10:06Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "GJOYlZklEqg",
+          "publishedAt": "2024-08-11T14:25:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "67Vb8mCbLnE",
+          "publishedAt": "2024-08-18T13:43:03Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "58YhMrE-rmw",
+          "publishedAt": "2024-08-18T14:05:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "DBvMuXDu3nw",
+          "publishedAt": "2024-08-18T14:17:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "tA3vm7Z2f80",
+          "publishedAt": "2024-08-18T14:27:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "er7aQehi5rY",
+          "publishedAt": "2024-08-25T14:58:40Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "f5JObyiXhpc",
+          "publishedAt": "2024-08-25T15:20:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "4HEf18UTo_U",
+          "publishedAt": "2024-08-25T15:35:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "bsLhfIGDbFs",
+          "publishedAt": "2024-08-25T15:45:08Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "C2HoiwrZI3U",
+          "publishedAt": "2024-09-01T13:35:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "jrEvtvmUuIg",
+          "publishedAt": "2024-09-01T13:55:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "VaFka82GLzg",
+          "publishedAt": "2024-09-01T14:10:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "XYN0nH7C4Co",
+          "publishedAt": "2024-09-01T14:20:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.10 [4/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "C0w8NReCDPs",
+          "publishedAt": "2024-09-08T13:35:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.11 [1/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Gr1VkKS6Vmc",
+          "publishedAt": "2024-09-08T13:55:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.11 [2/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "8lwy37IEuts",
+          "publishedAt": "2024-09-08T14:10:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.11 [3/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "UD99Hash8nc",
+          "publishedAt": "2024-09-08T14:25:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.11 [4/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "A36f7pAH2_w",
+          "publishedAt": "2024-09-15T13:35:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.12 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "w5ZQS9tOhG4",
+          "publishedAt": "2024-09-15T13:57:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.12 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "h0Tg1Zflnfg",
+          "publishedAt": "2024-09-15T14:06:28Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.12 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "ySx63szQ_Cg",
+          "publishedAt": "2024-09-15T14:20:07Z",
+          "sourceTitle": "[Eng Sub] The Trainee ฝึกงานเทอมนี้ รักพี่ได้มั้ย | EP.12 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Two Worlds",
+      "targetSeriesId": null,
+      "expectedTitle": null,
+      "countryCode": "th",
+      "year": 2024,
+      "channelId": "UC7In87_3Y2Ja1b8kl-3uXUA",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PL-3lmw1GIQMmqgz14UbhdrY9NhIbN8CQ5",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "yu0c3Kg2HoI",
+          "publishedAt": "2024-10-06T15:45:33Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "6YUhnfnx51w",
+          "publishedAt": "2024-10-06T15:55:21Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ml6SMEnEDIE",
+          "publishedAt": "2024-10-06T16:08:16Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "05IH1C4a-LE",
+          "publishedAt": "2024-10-06T16:25:26Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "sGscva3HfrU",
+          "publishedAt": "2024-10-13T15:45:06Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "fa5n0SBJM5U",
+          "publishedAt": "2024-10-13T15:55:27Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "UxNjEieLCso",
+          "publishedAt": "2024-10-13T16:07:27Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "p6Y01gFNbaM",
+          "publishedAt": "2024-10-13T16:21:27Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "qQRU_J9Pljc",
+          "publishedAt": "2024-10-20T15:45:02Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "fQ8D0DJCO5g",
+          "publishedAt": "2024-10-20T15:55:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "oqCB63iaTFU",
+          "publishedAt": "2024-10-20T16:03:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "3L45SN_UUFU",
+          "publishedAt": "2024-10-20T16:19:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "KrCwsxgMKWE",
+          "publishedAt": "2024-10-27T15:45:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "L1hTLUY_d-4",
+          "publishedAt": "2024-10-27T15:55:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "H9lJG9JLB8I",
+          "publishedAt": "2024-10-27T17:05:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "mx8H2Er5L3Y",
+          "publishedAt": "2024-10-27T17:16:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "_v6LuhMZvAY",
+          "publishedAt": "2024-11-03T15:45:01Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "3kzv38PVjMg",
+          "publishedAt": "2024-11-03T16:00:03Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "UNSKPQGx9Js",
+          "publishedAt": "2024-11-03T16:15:01Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "7hyHoGGdcIM",
+          "publishedAt": "2024-11-03T16:25:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "tH53EwHmLZA",
+          "publishedAt": "2024-11-10T15:45:04Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "aq8cpHmy-So",
+          "publishedAt": "2024-11-10T15:56:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ohDaQMPVGTw",
+          "publishedAt": "2024-11-10T16:05:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "GgGDvPDYlGY",
+          "publishedAt": "2024-11-10T16:15:01Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "zjUPkP6jCXs",
+          "publishedAt": "2024-11-17T15:45:05Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Tgey3U2EbYM",
+          "publishedAt": "2024-11-17T15:59:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "yCgNHAJsF3M",
+          "publishedAt": "2024-11-17T16:10:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "EkC94dVJ7Hc",
+          "publishedAt": "2024-11-17T16:24:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "IX2PrGOstSk",
+          "publishedAt": "2024-11-24T15:45:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "9s7PJMx1oNQ",
+          "publishedAt": "2024-11-24T15:58:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "LNTjOa4dvGU",
+          "publishedAt": "2024-11-24T16:14:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "x-_jQ6e_Wp0",
+          "publishedAt": "2024-11-24T16:27:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "DuGfuYU4Mvk",
+          "publishedAt": "2024-12-01T15:45:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "1WViUrJzeT8",
+          "publishedAt": "2024-12-01T15:58:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "liov-OqJsP4",
+          "publishedAt": "2024-12-01T16:13:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "NW2Q4deoqaE",
+          "publishedAt": "2024-12-01T16:30:04Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "max7tks1DX0",
+          "publishedAt": "2024-12-08T15:45:04Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "fEmGCbT6BiI",
+          "publishedAt": "2024-12-08T15:57:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "LltxR-isrnM",
+          "publishedAt": "2024-12-08T16:10:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "2WRaap_4lOk",
+          "publishedAt": "2024-12-08T16:27:00Z",
+          "sourceTitle": "Two worlds โลกสองใบ ใจดวงเดียว | EP.10 [4/4]"
+        }
+      ]
+    },
+    {
+      "title": "Burnout Syndrome",
+      "targetSeriesId": null,
+      "expectedTitle": null,
+      "countryCode": "th",
+      "year": 2025,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI5PgAzQZcE8fQdOVzJZgicx",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "cE7Po68fA44",
+          "publishedAt": "2025-11-26T13:35:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "VTz3YJJltkU",
+          "publishedAt": "2025-11-26T13:55:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "VDwZITywHWw",
+          "publishedAt": "2025-11-26T14:10:07Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "ZHokFUBv_yU",
+          "publishedAt": "2025-11-26T14:20:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "djrUxXoC4tM",
+          "publishedAt": "2025-12-03T13:50:26Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "rVX0EJAiEJ0",
+          "publishedAt": "2025-12-03T14:10:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Bc_HMNKBHAE",
+          "publishedAt": "2025-12-03T14:25:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "DcPu6Ofgr9E",
+          "publishedAt": "2025-12-03T14:35:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "btZedrDCyqg",
+          "publishedAt": "2025-12-10T13:35:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "4t5pAirVNTA",
+          "publishedAt": "2025-12-10T14:10:07Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "FFbWW7EM8QA",
+          "publishedAt": "2025-12-10T14:25:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "2gIItj7RHc0",
+          "publishedAt": "2025-12-10T14:35:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "8v4y3xJdZZM",
+          "publishedAt": "2025-12-17T13:35:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "zErvj9ANxUw",
+          "publishedAt": "2025-12-17T13:55:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "uVawCfwo3lI",
+          "publishedAt": "2025-12-17T14:20:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "sLKl568Bts8",
+          "publishedAt": "2025-12-17T14:30:07Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "O-eB7POkTyo",
+          "publishedAt": "2025-12-24T13:40:07Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "dxWsF6MZytc",
+          "publishedAt": "2025-12-24T14:00:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "q_d8g3VJXXM",
+          "publishedAt": "2025-12-24T14:15:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "hVex59pRZyE",
+          "publishedAt": "2025-12-24T14:25:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "vvUIlR5sacc",
+          "publishedAt": "2026-01-07T13:35:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "mla-bFEh9Wo",
+          "publishedAt": "2026-01-07T14:20:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "C4093_kopRo",
+          "publishedAt": "2026-01-07T14:40:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "5Cdov0qbBio",
+          "publishedAt": "2026-01-07T14:45:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Eyfs9rXOjbs",
+          "publishedAt": "2026-01-14T13:35:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "rlfp-ziNWow",
+          "publishedAt": "2026-01-14T13:55:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "7fbG4Bp0JLM",
+          "publishedAt": "2026-01-14T14:10:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "EVNPe-lLLF0",
+          "publishedAt": "2026-01-14T14:20:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "kSL3ZeVBtbA",
+          "publishedAt": "2026-01-21T13:35:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "bQccS5g2t-Y",
+          "publishedAt": "2026-01-21T14:05:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "mYfYixFH8Js",
+          "publishedAt": "2026-01-21T14:20:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "_Hs8Pmfgiro",
+          "publishedAt": "2026-01-21T14:30:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "VP8rifwwZbg",
+          "publishedAt": "2026-01-28T13:35:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ZMOgVmWFuqg",
+          "publishedAt": "2026-01-28T13:55:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "le43qDBrSlY",
+          "publishedAt": "2026-01-28T14:10:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "nPXFRTig7X4",
+          "publishedAt": "2026-01-28T14:20:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "svG3gEj9JW0",
+          "publishedAt": "2026-02-04T13:59:11Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.10 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "2Us-A_KKd7I",
+          "publishedAt": "2026-02-04T13:59:26Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.10 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "crloVyoYCpk",
+          "publishedAt": "2026-02-04T14:10:07Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.10 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "fdnifjqKzfE",
+          "publishedAt": "2026-02-04T14:20:06Z",
+          "sourceTitle": "[Eng Sub] Burnout Syndrome ภาวะรักคนหมดไฟ | EP.10 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "That Summer",
+      "targetSeriesId": null,
+      "expectedTitle": null,
+      "countryCode": "th",
+      "year": 2025,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI6tVlhqWH7KNPYxmkei5tB1",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "tqhZQd9OBfI",
+          "publishedAt": "2025-09-19T13:35:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "6yJTtc-QGIU",
+          "publishedAt": "2025-09-19T14:00:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "GEIyBMxztp0",
+          "publishedAt": "2025-09-19T14:15:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "PRA2Sb7E3EQ",
+          "publishedAt": "2025-09-19T14:30:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "I9W-GDGDPY0",
+          "publishedAt": "2025-09-26T13:35:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "UAu9NNoRngQ",
+          "publishedAt": "2025-09-26T13:58:51Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Su0E5ny1UA8",
+          "publishedAt": "2025-09-26T14:15:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "wtczajkjelw",
+          "publishedAt": "2025-09-26T14:20:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "I0UvXiPUccQ",
+          "publishedAt": "2025-10-03T13:35:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "88DSP2YW6Cw",
+          "publishedAt": "2025-10-03T13:54:56Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "lxSn-8vkaOM",
+          "publishedAt": "2025-10-03T14:15:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "MWwN5CaOL3Y",
+          "publishedAt": "2025-10-03T14:26:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "D9PkyoKvuwA",
+          "publishedAt": "2025-10-10T13:35:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "BSyAzzFQeQ8",
+          "publishedAt": "2025-10-10T13:55:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "A1ePLkdEa8E",
+          "publishedAt": "2025-10-10T14:15:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "Wr_oY5FIIGc",
+          "publishedAt": "2025-10-10T14:30:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "22_Mnjv9Lfw",
+          "publishedAt": "2025-10-17T13:35:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "kKxBgTll3VM",
+          "publishedAt": "2025-10-17T14:00:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "g_0pFNQ5uHo",
+          "publishedAt": "2025-10-17T14:20:22Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "tO_map_HOcc",
+          "publishedAt": "2025-10-17T14:40:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "qmEN-FO95-Q",
+          "publishedAt": "2025-10-24T13:35:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "L5xUTpsCGsE",
+          "publishedAt": "2025-10-24T13:53:01Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "_OyWpBxya4A",
+          "publishedAt": "2025-10-24T14:15:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "SrpGMZl2rYA",
+          "publishedAt": "2025-10-24T14:28:11Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "3pMm1GzLd4I",
+          "publishedAt": "2025-10-31T13:31:21Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "i7qZQP7gwps",
+          "publishedAt": "2025-10-31T13:49:26Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "FIeN7kPcQps",
+          "publishedAt": "2025-10-31T14:01:33Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "pII5Auxf3hc",
+          "publishedAt": "2025-10-31T14:19:17Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "WguWjkSuAwA",
+          "publishedAt": "2025-11-07T13:35:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "lbZiXC-Z2Ls",
+          "publishedAt": "2025-11-07T14:25:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "EJ8YGyNvyO0",
+          "publishedAt": "2025-11-07T14:38:51Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "G-baic96PGg",
+          "publishedAt": "2025-11-07T14:53:11Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ec0VHk6Yd34",
+          "publishedAt": "2025-11-14T13:40:07Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "M9zqV5GrGZM",
+          "publishedAt": "2025-11-14T13:55:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "3Bztcsj2sms",
+          "publishedAt": "2025-11-14T14:10:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "uL11br27iOE",
+          "publishedAt": "2025-11-14T14:25:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Wh9ZXD2HV7Q",
+          "publishedAt": "2025-11-21T13:32:56Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.10 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "9CgCp8vyMiM",
+          "publishedAt": "2025-11-21T13:54:54Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.10 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "s0v1zzMKfP4",
+          "publishedAt": "2025-11-21T14:11:51Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.10 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "fAex2PHgjlI",
+          "publishedAt": "2025-11-21T14:35:06Z",
+          "sourceTitle": "[Eng Sub] That Summer ผมเจอเจ้าชายบนชายหาด | EP.10 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "My stand-in",
+      "targetSeriesId": 649,
+      "expectedTitle": "My stand-in",
+      "countryCode": "th",
+      "year": 2024,
+      "channelId": "UCz7hobzG52m9LBH0kF0uElw",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLchSrFM9CfzY",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "9i4R0B9oDm0",
+          "publishedAt": "2026-09-02T14:00:07Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.01 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "6c3bhYa_9N0",
+          "publishedAt": "2026-09-03T14:00:06Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.02 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "2M92q_S1V5s",
+          "publishedAt": "2026-09-04T14:00:06Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.03 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "yELriYPKq6s",
+          "publishedAt": "2026-09-05T14:00:06Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.04 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "rSPa7o6ypG8",
+          "publishedAt": "2026-09-06T14:00:07Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.05 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "8mVxEUsuZGE",
+          "publishedAt": "2026-09-07T14:00:06Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.06 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "QOJvEH9XiPI",
+          "publishedAt": "2026-09-08T14:00:06Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.07 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 1,
+          "videoId": "L6y2GrjlAVg",
+          "publishedAt": "2026-09-09T14:00:06Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.08 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 1,
+          "videoId": "KRgjFWJ0cwM",
+          "publishedAt": "2026-09-10T14:00:06Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.09 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 1,
+          "videoId": "dEgjGqhO1DY",
+          "publishedAt": "2026-09-11T14:00:06Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.10 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 1,
+          "videoId": "AH9HlMSnFxI",
+          "publishedAt": "2026-09-12T14:00:06Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.11 | His Lost Love Came Back | iQIYI Unlabeled"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 1,
+          "videoId": "8TEecFy_Mpw",
+          "publishedAt": "2026-09-13T14:00:07Z",
+          "sourceTitle": "MY STAND-IN | FULL EP.12 | His Lost Love Came Back | iQIYI Unlabeled"
+        }
+      ]
+    },
+    {
+      "title": "Revenged love",
+      "targetSeriesId": 861,
+      "expectedTitle": "Revenged love",
+      "countryCode": "cn",
+      "year": 2025,
+      "channelId": "UCsUA4U9lr2G229dc5EtlLaQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLiCVOcxScfwh-Gkl0A0SeugdHQUg4QZIu",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "tlCSMHgOKbE",
+          "publishedAt": "2025-06-16T12:01:32Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP01  愛上情敵！小屌絲吳所畏強撩冷面闊少池騁｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "LF4zn8HMN-s",
+          "publishedAt": "2025-06-16T12:01:38Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP02  「釣男計劃」啓動，看吳所畏怎麼逆襲拿下情敵！｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "uH5U_po1UbI",
+          "publishedAt": "2025-06-17T12:00:06Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP03  吳所畏池騁關係突飛猛進：拿下他，靠的是投其所好！｜｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "F6b8ch96E1U",
+          "publishedAt": "2025-06-17T12:40:06Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP04  和情敵的初吻……好像有點甜｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "x3OAxUAgHHE",
+          "publishedAt": "2025-09-22T13:38:31Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP05  和情敌吻得难舍难分……吳所畏池騁曖昧持續升溫！｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "HM8NnK90sOc",
+          "publishedAt": "2025-09-23T12:00:06Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP06  吳所畏池騁關係變質：是浪子先動了情，還是設局的人先淪陷？｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "YIg32GQ7Hkk",
+          "publishedAt": "2025-09-24T12:00:06Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP07 郭城宇發現師徒倆的大秘密後，竟威脅吳所畏撮合他和姜小帥？！｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 1,
+          "videoId": "kd4Piz7euZc",
+          "publishedAt": "2025-09-25T12:17:56Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP08 吳所畏以身犯險，池騁深情袒露心聲……｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 1,
+          "videoId": "YtXSvpqfSB4",
+          "publishedAt": "2025-09-26T11:59:56Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP09 吳所畏命懸一線，池騁徹底認清自己內心……｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 1,
+          "videoId": "iL2AYgqJY-Q",
+          "publishedAt": "2025-09-27T12:01:26Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP10 吳所畏池騁關係新進展：吳所畏能否跨過心裡的那道坎？｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 1,
+          "videoId": "FQCBBYc-JT8",
+          "publishedAt": "2025-09-29T12:00:06Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP11 吳所畏吃醋宣示主權：回家辦證！｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 1,
+          "videoId": "h81_wsDBrKE",
+          "publishedAt": "2025-09-30T11:59:01Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP12 兩人終於深入交流｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 13,
+          "part": 1,
+          "parts": 1,
+          "videoId": "jayLT-z31ro",
+          "publishedAt": "2025-10-07T00:01:11Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP13 吳所畏池騁甜蜜熱戀，姜小帥能否對郭城宇敞開真心？｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 14,
+          "part": 1,
+          "parts": 1,
+          "videoId": "IOmbFBvxo5E",
+          "publishedAt": "2025-10-08T00:00:20Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP14 殺死那個敏感和自卑的過去｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 15,
+          "part": 1,
+          "parts": 1,
+          "videoId": "dUYn4mtElKs",
+          "publishedAt": "2025-10-13T12:00:06Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP15 誰能抵擋白月光？吳所畏傷心欲絕｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 16,
+          "part": 1,
+          "parts": 1,
+          "videoId": "TAcXmyb6WII",
+          "publishedAt": "2025-10-15T06:12:11Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP16 喜歡是無限制的包容，愛是無道理的斤斤計較｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 17,
+          "part": 1,
+          "parts": 1,
+          "videoId": "fDd0PuJMoLE",
+          "publishedAt": "2025-10-21T01:11:36Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP17 吳所畏的秘密，會被發現嗎……｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 18,
+          "part": 1,
+          "parts": 1,
+          "videoId": "OdgrGp6vOuk",
+          "publishedAt": "2025-10-21T12:00:06Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP18 明明都很愛，話到嘴邊卻變了味 ｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 19,
+          "part": 1,
+          "parts": 1,
+          "videoId": "2SLJyi5Py3w",
+          "publishedAt": "2025-11-01T11:14:11Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP19 這條路，再艱難也要一起走下去｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 20,
+          "part": 1,
+          "parts": 1,
+          "videoId": "hxguGOfTyl0",
+          "publishedAt": "2025-11-01T11:14:53Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP20 這一次，不許再離開我身邊｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 21,
+          "part": 1,
+          "parts": 1,
+          "videoId": "CwHcaP3mmJ4",
+          "publishedAt": "2025-11-03T14:36:11Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP21 郭城宇姜小帥關係更進一步，吳所畏終於面對「老丈人」｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 22,
+          "part": 1,
+          "parts": 1,
+          "videoId": "W-igMQhe2JM",
+          "publishedAt": "2025-11-04T23:40:56Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP22  「想要把你一起帶回家」｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 23,
+          "part": 1,
+          "parts": 1,
+          "videoId": "k6D4a-HmppQ",
+          "publishedAt": "2025-11-10T12:00:06Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP23  吳所畏為救池騁賣掉老宅：「我只想要你」｜梓渝 田栩寧 展軒 劉軒丞"
+        },
+        {
+          "chapter": 24,
+          "part": 1,
+          "parts": 1,
+          "videoId": "81WDg3J6KaY",
+          "publishedAt": "2025-11-11T12:00:06Z",
+          "sourceTitle": "【逆愛 RevengedLove】EP24  “我又有家了“有你的地方，就是我的家｜梓渝 田栩寧 展軒 劉軒丞"
+        }
+      ]
+    }
+  ]
+}

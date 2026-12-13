@@ -193,6 +193,21 @@ export const OFFICIAL_CHANNELS: OfficialChannel[] = [
     channelId: 'UCzLFg18wMvDjlONRxLWblLQ',
     country: '🇹🇭',
   },
+  // Verificados con la YouTube Data API el 2026-12-13: iQIYI Unlabeled es el
+  // canal de iQIYI para series BL/GL (642K suscriptores) y @revengedlove se
+  // presenta como canal oficial de la serie 逆愛 (estrenada gratis en YouTube).
+  {
+    name: 'iQIYI Unlabeled',
+    handle: 'iqiyiunlabeled',
+    channelId: 'UCz7hobzG52m9LBH0kF0uElw',
+    country: '🌐',
+  },
+  {
+    name: '逆愛 Revenged Love',
+    handle: 'revengedlove',
+    channelId: 'UCsUA4U9lr2G229dc5EtlLaQ',
+    country: '🇨🇳',
+  },
   // Productoras BL de otros paises, verificadas con la YouTube Data API el
   // 2026-10-17. Algunos videos son solo para miembros: el audit de
   // reproducibilidad los deja fuera de /ver.
