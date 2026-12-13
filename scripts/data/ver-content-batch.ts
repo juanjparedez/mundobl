@@ -79,7 +79,7 @@ export const VER_BATCHES = {
     }),
   },
   '2026-12-13': {
-    videos: 128,
+    videos: 244,
     build: (): WatchContentBatch => ({
       id: decemberB.id,
       verifiedAt: decemberB.verifiedAt,

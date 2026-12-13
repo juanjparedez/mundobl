@@ -8,11 +8,11 @@ Todas las versiones notables del proyecto se documentan aqui.
 > (`ChangelogItem`, `/admin/changelog`) quedo como fallback solo si este archivo
 > esta vacio.
 
-## 2026-12-13 — 3 series nuevas para ver
+## 2026-12-13 — 7 series más para ver
 
 ### Features
 
-- **`/ver`**: llegan The Ex-Morning, The Trainee y Two Worlds, completas desde sus canales oficiales.
+- **`/ver`**: llegan The Ex-Morning, The Trainee, Two Worlds, Burnout Syndrome y That Summer, completas desde sus canales oficiales. My stand-in y Revenged love suman sus capítulos completos.
 
 ### Para el equipo
 
