@@ -4,6 +4,7 @@ import vimeo from './ver-content-vimeo-2026-10-24.json';
 import more from './ver-content-2026-10-25.json';
 import moreB from './ver-content-2026-10-25-b.json';
 import december from './ver-content-2026-12-12.json';
+import decemberB from './ver-content-2026-12-13.json';
 import type {
   WatchBatchPlayback,
   WatchContentBatch,
@@ -75,6 +76,14 @@ export const VER_BATCHES = {
           playback: playbackOf('playback' in ep ? ep.playback : undefined),
         })),
       })),
+    }),
+  },
+  '2026-12-13': {
+    videos: 128,
+    build: (): WatchContentBatch => ({
+      id: decemberB.id,
+      verifiedAt: decemberB.verifiedAt,
+      series: decemberB.series,
     }),
   },
 } as const;

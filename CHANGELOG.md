@@ -8,6 +8,16 @@ Todas las versiones notables del proyecto se documentan aqui.
 > (`ChangelogItem`, `/admin/changelog`) quedo como fallback solo si este archivo
 > esta vacio.
 
+## 2026-12-13 — 3 series nuevas para ver
+
+### Features
+
+- **`/ver`**: llegan The Ex-Morning, The Trainee y Two Worlds, completas desde sus canales oficiales.
+
+### Para el equipo
+
+- **Productoras**: se unen 9 productoras duplicadas (Kongthup, MFlow, O2, nooto, Star Cast, MOI, Studio Oak); sus series quedan en una sola ficha.
+
 ## 2026-12-12 — 13 series más para ver y precios de plataformas al día
 
 ### Features
