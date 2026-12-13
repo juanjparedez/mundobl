@@ -1490,6 +1490,27 @@ model BannedIp {
 // ============================================
 // SITIOS DE INTERES
 // ============================================
+// Guia de /plataformas: precios de referencia observados en la web oficial,
+// editables desde /admin/plataformas. `plans` es JSON (PlatformPlan[]),
+// validado en src/lib/streaming-platforms.ts. `descriptionKey` apunta al
+// texto traducido de platformGuide.*; sin key se muestra `description`.
+model StreamingPlatform {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique
+  name           String
+  descriptionKey String?
+  description    String?
+  sourceUrl      String
+  reviewedOn     String // YYYY-MM-DD de la ultima revision de la fuente
+  countryCode    String? // "AR" si la fuente identifica Argentina; null si no
+  pricingStatus  String   @default("consult") // "observed" | "consult"
+  plans          String   @default("[]")
+  sortOrder      Int      @default(0)
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
 model RecommendedSite {
   id          Int      @id @default(autoincrement())
   name        String

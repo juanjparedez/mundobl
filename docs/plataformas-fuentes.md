@@ -1,6 +1,6 @@
 # Fuentes de la guía de plataformas
 
-Revisión editorial: 2026-12-12 (antes 2026-10-12). Navegador desde Argentina, sin sesión. Datos en `src/data/streaming-platforms.ts`.
+Revisión editorial: 2026-12-12 (antes 2026-10-12). Navegador desde Argentina, sin sesión. Datos en la tabla `StreamingPlatform` (D1), editables en `/admin/plataformas` (solo ADMIN). La migración `0004_streaming_platforms.sql` cargó la revisión del 12/12.
 Esta guía no es una cotización ni un sistema de precios en tiempo real.
 
 | Plataforma  | Fuente oficial                                    | Resultado observado en web                                                                                                                            |
@@ -21,10 +21,11 @@ GagaOOLala y Viki se revisaron renderizados en navegador; los resultados de bús
 
 1. Abrir la fuente oficial y revisar país, moneda, canal, duración y condiciones. No usar fragmentos de buscadores como prueba del precio vigente.
 2. Registrar importe total del período, no un promedio mensual que oculte el pago anual. No convertir USD a ARS sin fecha, tipo de cambio y tratamiento impositivo explícitos.
-3. Actualizar `reviewedOn` solo para las fuentes efectivamente revisadas. Si no se puede confirmar el precio, usar `consult`; no conservar un importe como vigente ni inventar una estimación.
-4. Mantener `country: null` cuando la propia fuente no identifique el país. El estado `observed` significa observado en esa consulta, no válido universalmente.
+3. Cargar el cambio en `/admin/plataformas`. Actualizar "Revisado el" solo para las fuentes efectivamente revisadas. Si no se puede confirmar el precio, usar "Consultar en la plataforma": el admin descarta los planes y no queda ningún importe viejo como vigente. Nunca cargar una estimación.
+4. Dejar la región en "Global" cuando la propia fuente no identifique el país. "Precio verificado" significa observado en esa consulta, no válido universalmente.
 5. Revisar términos y disponibilidad del título antes de recomendar una contratación. No prometer universalmente subtítulos, versiones, resolución ni acceso sin restricciones regionales.
-6. Ejecutar `node scripts/test-platform-guide.mjs`, lint y type-check antes de integrar.
+6. Guardar actualiza `/plataformas` al instante (invalida su caché); no hace falta deploy. Si se cambia código de la guía, ejecutar `node scripts/test-platform-guide.mjs`, `npx tsx scripts/test-streaming-platforms.ts`, lint y type-check antes de integrar.
+7. Una plataforma que deja de existir se oculta (switch "Visible") o se elimina desde el admin.
 
 ## Independencia y acuerdos
 

@@ -7,6 +7,7 @@ import {
   BugOutlined,
   BulbOutlined,
   CustomerServiceOutlined,
+  DollarOutlined,
   FileTextOutlined,
   GlobalOutlined,
   ImportOutlined,
@@ -201,6 +202,15 @@ export const ADMIN_DESTINATIONS: readonly AdminDestination[] = [
     icon: <LinkOutlined />,
     labelKey: 'adminNav.sites',
     shortKey: 'adminNav.sitesShort',
+  },
+  {
+    id: 'platforms',
+    href: '/admin/plataformas',
+    groupId: 'publicacion',
+    icon: <DollarOutlined />,
+    labelKey: 'adminNav.platforms',
+    shortKey: 'adminNav.platformsShort',
+    adminOnly: true,
   },
   {
     id: 'suggestions',

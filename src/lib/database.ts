@@ -3,6 +3,13 @@ import { D1_LIST_CHUNK, countInChunks, findInChunks } from './d1-lists';
 import { sqliteDate } from './d1';
 import { LISTED_WATCH_LINK_WHERE } from './official-channels';
 import {
+  toPlatformAdmin,
+  toPlatformInfo,
+  type StreamingPlatformAdmin,
+  type StreamingPlatformInfo,
+  type StreamingPlatformInput,
+} from './streaming-platforms';
+import {
   caseVariants,
   findSameTextCandidates,
   pickSameText,
@@ -4007,4 +4014,53 @@ export async function isIpBanned(ip: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+// ============================================
+// GUIA DE PLATAFORMAS (/plataformas, /admin/plataformas)
+// ============================================
+
+const STREAMING_PLATFORM_ORDER = [
+  { sortOrder: 'asc' as const },
+  { name: 'asc' as const },
+];
+
+/** Plataformas activas, listas para /plataformas. */
+export async function getStreamingPlatforms(): Promise<
+  StreamingPlatformInfo[]
+> {
+  const rows = await prisma.streamingPlatform.findMany({
+    where: { active: true },
+    orderBy: STREAMING_PLATFORM_ORDER,
+  });
+  return rows.map(toPlatformInfo);
+}
+
+/** Todas, incluidas las ocultas, para el admin. */
+export async function getStreamingPlatformsForAdmin(): Promise<
+  StreamingPlatformAdmin[]
+> {
+  const rows = await prisma.streamingPlatform.findMany({
+    orderBy: STREAMING_PLATFORM_ORDER,
+  });
+  return rows.map(toPlatformAdmin);
+}
+
+export async function createStreamingPlatform(
+  data: StreamingPlatformInput
+): Promise<StreamingPlatformAdmin> {
+  return toPlatformAdmin(await prisma.streamingPlatform.create({ data }));
+}
+
+export async function updateStreamingPlatform(
+  id: number,
+  data: StreamingPlatformInput
+): Promise<StreamingPlatformAdmin> {
+  return toPlatformAdmin(
+    await prisma.streamingPlatform.update({ where: { id }, data })
+  );
+}
+
+export async function deleteStreamingPlatform(id: number): Promise<void> {
+  await prisma.streamingPlatform.delete({ where: { id } });
 }

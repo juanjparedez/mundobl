@@ -19,6 +19,10 @@ Todas las versiones notables del proyecto se documentan aqui.
 
 - **Plataformas**: sale Vimeo On Demand, que cerró el 20/11.
 
+### Para el equipo
+
+- **Plataformas**: los precios de `/plataformas` ahora se editan desde `/admin/plataformas` (planes, fuente oficial, fecha de revisión, visible u oculta), sin tocar código ni deployar.
+
 ## 2026-11-29 — Fichas más claras y /ver más rápido
 
 ### Features

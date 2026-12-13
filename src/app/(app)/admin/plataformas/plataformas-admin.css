@@ -1,0 +1,33 @@
+.plataformas-admin__link {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.plataformas-admin__link:hover {
+  text-decoration: underline;
+}
+
+.plataformas-admin__plans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.plataformas-admin__plan-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr)
+    auto;
+  gap: var(--spacing-sm);
+  align-items: start;
+}
+
+.plataformas-admin__plan-row .ant-form-item {
+  margin-bottom: var(--spacing-sm);
+}
+
+@media (max-width: 600px) {
+  .plataformas-admin__plan-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

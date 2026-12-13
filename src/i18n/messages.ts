@@ -1750,6 +1750,73 @@ export type TranslationShape = {
     deleteSuccess: string;
     deleteError: string;
   };
+  adminPlatforms: {
+    title: string;
+    subtitle: string;
+    statsTotal: string;
+    statsVisible: string;
+    searchPlaceholder: string;
+    newItem: string;
+    newItemShort: string;
+    columnName: string;
+    columnPrices: string;
+    columnReviewed: string;
+    columnVisible: string;
+    columnOrder: string;
+    columnActions: string;
+    visibleYes: string;
+    visibleNo: string;
+    actionEdit: string;
+    actionDelete: string;
+    modalNewTitle: string;
+    modalEditTitle: string;
+    save: string;
+    cancel: string;
+    fieldName: string;
+    fieldSlug: string;
+    hintSlug: string;
+    fieldSourceUrl: string;
+    hintSourceUrl: string;
+    fieldReviewedOn: string;
+    hintReviewedOn: string;
+    fieldCountry: string;
+    countryGlobal: string;
+    countryAr: string;
+    fieldDescriptionKey: string;
+    hintDescriptionKey: string;
+    fieldDescription: string;
+    fieldPricingStatus: string;
+    hintPricingStatus: string;
+    statusObserved: string;
+    statusConsult: string;
+    fieldPlanName: string;
+    fieldPlanAmount: string;
+    fieldPlanCurrency: string;
+    fieldPlanMonths: string;
+    addPlan: string;
+    removePlan: string;
+    planSummary: string;
+    fieldOrder: string;
+    fieldActive: string;
+    errorName: string;
+    errorSlug: string;
+    errorSourceUrl: string;
+    errorReviewedOn: string;
+    errorCountry: string;
+    errorDescriptionKey: string;
+    errorPricingStatus: string;
+    errorPlans: string;
+    errorSlugTaken: string;
+    errorNotFound: string;
+    deleteTitle: string;
+    deleteDescription: string;
+    loadError: string;
+    createSuccess: string;
+    updateSuccess: string;
+    saveError: string;
+    deleteSuccess: string;
+    deleteError: string;
+  };
   adminAnnouncements: {
     title: string;
     subtitle: string;
@@ -2487,6 +2554,8 @@ export type TranslationShape = {
     languagesShort: string;
     sites: string;
     sitesShort: string;
+    platforms: string;
+    platformsShort: string;
     content: string;
     contentShort: string;
     comments: string;
@@ -6300,6 +6369,77 @@ const es: TranslationShape = {
     deleteSuccess: 'Sitio eliminado correctamente',
     deleteError: 'Error al eliminar el sitio',
   },
+  adminPlatforms: {
+    title: 'Plataformas',
+    subtitle:
+      'Guía de /plataformas: precios, fuente oficial y fecha de revisión',
+    statsTotal: 'Total',
+    statsVisible: 'Visibles',
+    searchPlaceholder: 'Buscar plataforma...',
+    newItem: 'Nueva plataforma',
+    newItemShort: 'Nueva',
+    columnName: 'Plataforma',
+    columnPrices: 'Precios',
+    columnReviewed: 'Revisado',
+    columnVisible: 'Visible',
+    columnOrder: 'Orden',
+    columnActions: 'Acciones',
+    visibleYes: 'Sí',
+    visibleNo: 'Oculta',
+    actionEdit: 'Editar',
+    actionDelete: 'Eliminar',
+    modalNewTitle: 'Nueva plataforma',
+    modalEditTitle: 'Editar plataforma',
+    save: 'Guardar',
+    cancel: 'Cancelar',
+    fieldName: 'Nombre',
+    fieldSlug: 'Identificador',
+    hintSlug: 'Minúsculas, números y guiones. Ej: gagaoolala',
+    fieldSourceUrl: 'Página oficial de precios',
+    hintSourceUrl: 'Solo https. Es el enlace que ve el público como fuente.',
+    fieldReviewedOn: 'Revisado el',
+    hintReviewedOn: 'Fecha en que verificaste el precio en la página oficial.',
+    fieldCountry: 'Región del precio',
+    countryGlobal: 'Global',
+    countryAr: 'Argentina',
+    fieldDescriptionKey: 'Descripción traducida',
+    hintDescriptionKey:
+      'Si elegís una, se muestra en los 10 idiomas y reemplaza el texto libre.',
+    fieldDescription: 'Descripción libre',
+    fieldPricingStatus: 'Estado del precio',
+    hintPricingStatus:
+      'Si no pudiste confirmar el precio en la página oficial, usá "Consultar". Nunca cargues un importe estimado.',
+    statusObserved: 'Precio verificado',
+    statusConsult: 'Consultar en la plataforma',
+    fieldPlanName: 'Plan',
+    fieldPlanAmount: 'Importe',
+    fieldPlanCurrency: 'Moneda',
+    fieldPlanMonths: 'Meses',
+    addPlan: 'Agregar plan',
+    removePlan: 'Quitar plan',
+    planSummary: '{name}: {currency} {amount} / {months} m',
+    fieldOrder: 'Orden',
+    fieldActive: 'Visible en /plataformas',
+    errorName: 'El nombre es obligatorio (máx. 80 caracteres)',
+    errorSlug: 'Identificador inválido: usá minúsculas, números y guiones',
+    errorSourceUrl: 'La fuente debe ser una URL https',
+    errorReviewedOn: 'Fecha inválida: usá AAAA-MM-DD',
+    errorCountry: 'Región inválida',
+    errorDescriptionKey: 'Descripción traducida inválida',
+    errorPricingStatus: 'Estado de precio inválido',
+    errorPlans:
+      'Revisá los planes: un precio verificado necesita al menos uno, completo (máx. 12)',
+    errorSlugTaken: 'Ya existe una plataforma con ese identificador',
+    errorNotFound: 'La plataforma ya no existe',
+    deleteTitle: '¿Eliminar plataforma?',
+    deleteDescription: 'Esto eliminará "{name}" de /plataformas',
+    loadError: 'No se pudieron cargar las plataformas',
+    createSuccess: 'Plataforma creada',
+    updateSuccess: 'Plataforma actualizada',
+    saveError: 'No se pudo guardar la plataforma',
+    deleteSuccess: 'Plataforma eliminada',
+    deleteError: 'No se pudo eliminar la plataforma',
+  },
   adminAnnouncements: {
     title: 'Anuncios',
     subtitle:
@@ -7102,6 +7242,8 @@ const es: TranslationShape = {
     languagesShort: 'Idiom.',
     sites: 'Sitios',
     sitesShort: 'Sitios',
+    platforms: 'Plataformas y precios',
+    platformsShort: 'Plataf.',
     content: 'Contenido',
     contentShort: 'Cont.',
     comments: 'Comentarios',
@@ -11042,6 +11184,76 @@ const en: TranslationShape = {
     deleteSuccess: 'Site deleted successfully',
     deleteError: 'Error deleting site',
   },
+  adminPlatforms: {
+    title: 'Platforms',
+    subtitle: '/plataformas guide: prices, official source and review date',
+    statsTotal: 'Total',
+    statsVisible: 'Visible',
+    searchPlaceholder: 'Search platform...',
+    newItem: 'New platform',
+    newItemShort: 'New',
+    columnName: 'Platform',
+    columnPrices: 'Prices',
+    columnReviewed: 'Reviewed',
+    columnVisible: 'Visible',
+    columnOrder: 'Order',
+    columnActions: 'Actions',
+    visibleYes: 'Yes',
+    visibleNo: 'Hidden',
+    actionEdit: 'Edit',
+    actionDelete: 'Delete',
+    modalNewTitle: 'New platform',
+    modalEditTitle: 'Edit platform',
+    save: 'Save',
+    cancel: 'Cancel',
+    fieldName: 'Name',
+    fieldSlug: 'Identifier',
+    hintSlug: 'Lowercase letters, numbers and hyphens. E.g. gagaoolala',
+    fieldSourceUrl: 'Official pricing page',
+    hintSourceUrl: 'https only. Shown to the public as the source.',
+    fieldReviewedOn: 'Reviewed on',
+    hintReviewedOn: 'Date you checked the price on the official page.',
+    fieldCountry: 'Price region',
+    countryGlobal: 'Global',
+    countryAr: 'Argentina',
+    fieldDescriptionKey: 'Translated description',
+    hintDescriptionKey:
+      'If set, it shows in all 10 languages and replaces the free text.',
+    fieldDescription: 'Free description',
+    fieldPricingStatus: 'Price status',
+    hintPricingStatus:
+      'If you could not confirm the price on the official page, use "Check on the platform". Never enter an estimated amount.',
+    statusObserved: 'Verified price',
+    statusConsult: 'Check on the platform',
+    fieldPlanName: 'Plan',
+    fieldPlanAmount: 'Amount',
+    fieldPlanCurrency: 'Currency',
+    fieldPlanMonths: 'Months',
+    addPlan: 'Add plan',
+    removePlan: 'Remove plan',
+    planSummary: '{name}: {currency} {amount} / {months} mo',
+    fieldOrder: 'Order',
+    fieldActive: 'Visible on /plataformas',
+    errorName: 'Name is required (max. 80 characters)',
+    errorSlug: 'Invalid identifier: use lowercase letters, numbers and hyphens',
+    errorSourceUrl: 'The source must be an https URL',
+    errorReviewedOn: 'Invalid date: use YYYY-MM-DD',
+    errorCountry: 'Invalid region',
+    errorDescriptionKey: 'Invalid translated description',
+    errorPricingStatus: 'Invalid price status',
+    errorPlans:
+      'Check the plans: a verified price needs at least one complete plan (max. 12)',
+    errorSlugTaken: 'A platform with that identifier already exists',
+    errorNotFound: 'The platform no longer exists',
+    deleteTitle: 'Delete platform?',
+    deleteDescription: 'This will remove "{name}" from /plataformas',
+    loadError: 'Could not load platforms',
+    createSuccess: 'Platform created',
+    updateSuccess: 'Platform updated',
+    saveError: 'Could not save the platform',
+    deleteSuccess: 'Platform deleted',
+    deleteError: 'Could not delete the platform',
+  },
   adminAnnouncements: {
     title: 'Announcements',
     subtitle: 'Banner messages shown when entering certain pages of the app.',
@@ -11843,6 +12055,8 @@ const en: TranslationShape = {
     languagesShort: 'Lang.',
     sites: 'Sites',
     sitesShort: 'Sites',
+    platforms: 'Platforms & prices',
+    platformsShort: 'Platforms',
     content: 'Content',
     contentShort: 'Cont.',
     comments: 'Comments',

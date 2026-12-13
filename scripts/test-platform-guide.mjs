@@ -10,8 +10,9 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {LocaleProvider,useLocale} from './src/lib/providers/LocaleProvider';
 import {PlataformasClient} from './src/app/(app)/plataformas/PlataformasClient';
+import platforms from './scripts/fixtures/streaming-platforms.json';
 import './src/styles/variables.css';
-function Fixture(){const {setLocale}=useLocale();return <><button onClick={()=>setLocale('en')}>English</button><div className="plataformas-page"><PlataformasClient/></div></>}
+function Fixture(){const {setLocale}=useLocale();return <><button onClick={()=>setLocale('en')}>English</button><div className="plataformas-page"><PlataformasClient platforms={platforms}/></div></>}
 createRoot(document.getElementById('root')).render(<LocaleProvider><Fixture/></LocaleProvider>);
 `,
     resolveDir: process.cwd(),
