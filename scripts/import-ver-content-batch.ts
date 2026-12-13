@@ -65,6 +65,9 @@ async function main() {
   const ids = batch.series
     .filter((s) => !s.platform || s.platform === 'YouTube')
     .flatMap((s) => s.episodes.map((e) => e.videoId));
+  console.log(
+    `Checking ${ids.length} videos: official channel and YouTube API...`
+  );
   const channels = await verifyYouTubeVideosOfficial(ids);
   const probes = new Map<string, PlaybackProbe>();
   for (let i = 0; i < ids.length; i += 50) {
@@ -76,11 +79,19 @@ async function main() {
   // Require the anonymous watch page too; UNKNOWN is not proof of access.
   // This local tool runs in AR. API checks above cover all core markets.
   const watchPages: PlaybackProbe[] = [];
+  const minutes = Math.ceil((ids.length * (PAGE_DELAY_MS + 1500)) / 60000);
+  console.log(
+    `Checking anonymous playback, one page every ${PAGE_DELAY_MS / 1000}s (about ${minutes} min)...`
+  );
   for (const id of ids) {
     if (watchPages.length) {
       await new Promise((resolve) => setTimeout(resolve, PAGE_DELAY_MS));
     }
     watchPages.push(await probeWatchPageWithRetry(id));
+    const done = watchPages.length;
+    if (done % 10 === 0 || done === ids.length) {
+      console.log(`  checked ${done}/${ids.length}`);
+    }
     // Stop on an outage/rate limit; repeating requests cannot verify access.
     if (watchPages.some((probe) => probe.status === 'UNKNOWN')) break;
   }
@@ -140,6 +151,9 @@ async function main() {
         )}. See test-results/ver-expansion/playback-verification.json.`
     );
   }
+  console.log(
+    `All ${watchPages.length} videos verified. Evidence saved in test-results/ver-expansion/. Next: the publish dry-run.`
+  );
   const { prisma } = await import('../src/lib/database');
   const apply = args.includes('--apply');
   try {
