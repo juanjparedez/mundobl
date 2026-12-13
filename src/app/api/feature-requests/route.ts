@@ -8,7 +8,10 @@ import {
   parseFeatureRequestInput,
 } from '@/lib/feature-request-input';
 import { logCriticalAction } from '@/lib/access-log';
-import { PUBLIC_TASK_TYPES, TEAM_ONLY_FIELDS } from '@/lib/team-tasks/stages';
+import {
+  PUBLIC_REQUEST_WHERE,
+  TEAM_ONLY_FIELDS,
+} from '@/lib/team-tasks/stages';
 
 /** Lo publico de una solicitud: sin notas ni campos internos del equipo. */
 const PUBLIC_COUNT = {
@@ -25,9 +28,7 @@ export async function GET() {
     const currentUserId = session?.user?.id;
 
     const requests = await prisma.featureRequest.findMany({
-      where: {
-        type: { in: [...PUBLIC_TASK_TYPES] },
-      },
+      where: PUBLIC_REQUEST_WHERE,
       omit: TEAM_ONLY_FIELDS,
       include: {
         user: { select: { id: true, name: true, nickname: true, image: true } },

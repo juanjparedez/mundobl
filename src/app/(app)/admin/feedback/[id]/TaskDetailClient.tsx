@@ -7,12 +7,16 @@ import {
   ArrowLeftOutlined,
   EditOutlined,
   GithubOutlined,
+  PlusOutlined,
+  SwapOutlined,
 } from '@ant-design/icons';
 import { Chip, PanelCard, SectionHeader } from '@/components/design-system';
 import { AiBriefPanel } from '@/components/admin/team-tasks/AiBriefPanel/AiBriefPanel';
 import { TaskActivity } from '@/components/admin/team-tasks/TaskActivity/TaskActivity';
 import { TaskComments } from '@/components/admin/team-tasks/TaskComments/TaskComments';
 import { TASK_TYPE_ICONS } from '@/components/admin/team-tasks/TaskCard/TaskCard';
+import { TaskCreateModal } from '@/components/admin/team-tasks/TaskCreateModal/TaskCreateModal';
+import { TaskSubtasks } from '@/components/admin/team-tasks/TaskSubtasks/TaskSubtasks';
 import { useFormattedDate } from '@/components/admin/team-tasks/useFormattedDate';
 import {
   PRIORITY_TONE,
@@ -59,9 +63,15 @@ interface DetailValues {
   githubUrl: string;
 }
 
+export interface EpicOption {
+  id: number;
+  title: string;
+}
+
 export interface TaskDetailClientProps {
   initialTask: TaskDetailData;
   members: TeamMember[];
+  epics: EpicOption[];
 }
 
 function TextBlock({ text, empty }: { text: string | null; empty: string }) {
@@ -75,6 +85,7 @@ function TextBlock({ text, empty }: { text: string | null; empty: string }) {
 export function TaskDetailClient({
   initialTask,
   members,
+  epics,
 }: TaskDetailClientProps) {
   const { t } = useLocale();
   const labels = useTaskLabels();
@@ -83,6 +94,7 @@ export function TaskDetailClient({
   const [task, setTask] = useState(initialTask);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [creatingSubtask, setCreatingSubtask] = useState(false);
   const [form] = Form.useForm<DetailValues>();
 
   const patch = async (body: Record<string, unknown>): Promise<boolean> => {
@@ -92,7 +104,19 @@ export function TaskDetailClient({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) {
+        const { error } = (await res.json().catch(() => ({}))) as {
+          error?: string;
+        };
+        message.error(
+          t(
+            error === 'invalidParent'
+              ? 'teamTasks.parentError'
+              : 'teamTasks.saveError'
+          )
+        );
+        return false;
+      }
       setTask((await res.json()) as TaskDetailData);
       message.success(t('teamTasks.saveSuccess'));
       return true;
@@ -100,6 +124,12 @@ export function TaskDetailClient({
       message.error(t('teamTasks.saveError'));
       return false;
     }
+  };
+
+  /** Recarga la ficha (por ejemplo, despues de crear una subtarea). */
+  const reload = async () => {
+    const res = await fetch(`/api/admin/feedback/${task.id}`);
+    if (res.ok) setTask((await res.json()) as TaskDetailData);
   };
 
   const saveDetails = async () => {
@@ -134,6 +164,15 @@ export function TaskDetailClient({
   const stage = isTaskStage(task.stage) ? task.stage : 'BACKLOG';
   const priority = isTaskPriority(task.priority) ? task.priority : 'MEDIUM';
   const communityReport = !task.official && !isTeamOnlyType(task.type);
+  const isEpic = task.type === 'epic';
+  const hasSubtasks = task.subtasks.length > 0;
+  const handOffTargets = members.filter(
+    (member) => member.id !== task.assignedTo?.id
+  );
+  const epicOptions = epics.filter((epic) => epic.id !== task.id);
+  const reporter =
+    personLabel(task.user) ||
+    t(task.official ? 'teamTasks.teamAuthor' : 'teamTasks.someone');
 
   return (
     <div className="admin__container">
@@ -147,6 +186,15 @@ export function TaskDetailClient({
             {TASK_TYPE_ICONS[task.type as TaskType]} {taskKey(task.id)}
           </span>
           <h1 className="team-task-detail__title">{task.title}</h1>
+          {task.parent && (
+            <Link
+              href={`/admin/feedback/${task.parent.id}`}
+              className="team-task-detail__parent"
+            >
+              {t('teamTasks.partOf', { key: taskKey(task.parent.id) })}:{' '}
+              {task.parent.title}
+            </Link>
+          )}
           <div className="team-task-detail__chips">
             <Chip tone={STAGE_TONE[stage]}>{labels.stage[stage]}</Chip>
             <Chip tone={PRIORITY_TONE[priority]}>
@@ -297,6 +345,27 @@ export function TaskDetailClient({
               )}
             </PanelCard>
 
+            {(isEpic || hasSubtasks) && (
+              <PanelCard
+                header={
+                  <SectionHeader
+                    title={t('teamTasks.sectionSubtasks')}
+                    actions={
+                      <Button
+                        size="small"
+                        icon={<PlusOutlined />}
+                        onClick={() => setCreatingSubtask(true)}
+                      >
+                        {t('teamTasks.newSubtask')}
+                      </Button>
+                    }
+                  />
+                }
+              >
+                <TaskSubtasks subtasks={task.subtasks} />
+              </PanelCard>
+            )}
+
             {task.images.length > 0 && (
               <PanelCard
                 header={<SectionHeader title={t('teamTasks.sectionImages')} />}
@@ -381,6 +450,22 @@ export function TaskDetailClient({
                     }))}
                   />
                 </label>
+                {handOffTargets.length > 0 && (
+                  <div className="team-task-detail__handoff">
+                    {handOffTargets.map((member) => (
+                      <Button
+                        key={member.id}
+                        size="small"
+                        icon={<SwapOutlined />}
+                        onClick={() => patch({ assignedToId: member.id })}
+                      >
+                        {t('teamTasks.handOffTo', {
+                          name: personLabel(member),
+                        })}
+                      </Button>
+                    ))}
+                  </div>
+                )}
                 <label>
                   <span>{t('teamTasks.fieldDiscipline')}</span>
                   <Select
@@ -405,6 +490,25 @@ export function TaskDetailClient({
                     }))}
                   />
                 </label>
+                {!isEpic && (
+                  <label>
+                    <span>{t('teamTasks.fieldParent')}</span>
+                    <Select
+                      allowClear
+                      placeholder={t('teamTasks.noParent')}
+                      value={task.parentId ?? undefined}
+                      disabled={hasSubtasks}
+                      title={
+                        hasSubtasks ? t('teamTasks.parentLocked') : undefined
+                      }
+                      onChange={(value) => patch({ parentId: value ?? null })}
+                      options={epicOptions.map((epic) => ({
+                        value: epic.id,
+                        label: `${taskKey(epic.id)} · ${epic.title}`,
+                      }))}
+                    />
+                  </label>
+                )}
                 <label>
                   <span>{t('teamTasks.fieldCategory')}</span>
                   <Select
@@ -419,7 +523,7 @@ export function TaskDetailClient({
               </div>
               <dl className="team-task-detail__facts">
                 <dt>{t('teamTasks.reportedBy')}</dt>
-                <dd>{personLabel(task.user) || t('teamTasks.someone')}</dd>
+                <dd>{reporter}</dd>
                 <dt>{t('teamTasks.createdAt')}</dt>
                 <dd>{formatDate(task.createdAt)}</dd>
                 <dt>{t('teamTasks.columnUpdated')}</dt>
@@ -441,6 +545,16 @@ export function TaskDetailClient({
           </aside>
         </div>
       </div>
+      <TaskCreateModal
+        open={creatingSubtask}
+        members={members}
+        parentId={task.id}
+        onClose={() => setCreatingSubtask(false)}
+        onCreated={() => {
+          setCreatingSubtask(false);
+          void reload();
+        }}
+      />
       <AdminNav />
     </div>
   );

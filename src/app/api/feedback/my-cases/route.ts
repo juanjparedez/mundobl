@@ -1,7 +1,11 @@
+import type { Prisma } from '@prisma/client';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth-helpers';
 import { prisma } from '@/lib/database';
-import { TEAM_ONLY_FIELDS } from '@/lib/team-tasks/stages';
+import {
+  PUBLIC_REQUEST_WHERE,
+  TEAM_ONLY_FIELDS,
+} from '@/lib/team-tasks/stages';
 
 export const runtime = 'nodejs';
 
@@ -17,13 +21,13 @@ export async function GET(request: NextRequest) {
     const pageSize = parseInt(searchParams.get('pageSize') || '20', 10);
     const type = searchParams.get('type') || 'all';
 
-    const where: { userId: string; type?: string } = {
-      userId: userId,
+    // Solo los casos publicos del usuario: las tareas internas del equipo
+    // viven en /admin/feedback.
+    const where: Prisma.FeatureRequestWhereInput = {
+      userId,
+      ...PUBLIC_REQUEST_WHERE,
+      ...(type !== 'all' && { AND: [{ type }] }),
     };
-
-    if (type !== 'all') {
-      where.type = type;
-    }
 
     const [cases, total] = await Promise.all([
       prisma.featureRequest.findMany({

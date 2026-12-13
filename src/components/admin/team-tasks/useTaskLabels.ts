@@ -60,6 +60,7 @@ export function useTaskLabels() {
         idea: t('teamTasks.typeIdea'),
         task: t('teamTasks.typeTask'),
         decision: t('teamTasks.typeDecision'),
+        epic: t('teamTasks.typeEpic'),
       } satisfies Record<TaskType, string>,
       discipline: {
         QA: t('teamTasks.disciplineQa'),

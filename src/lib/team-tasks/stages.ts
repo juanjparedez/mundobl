@@ -45,13 +45,23 @@ export type TaskDiscipline = (typeof TASK_DISCIPLINES)[number];
 
 /**
  * bug/feature/idea llegan tambien de la comunidad y se ven en /feedback.
- * task/decision son solo del equipo: GET /api/feature-requests filtra por
+ * task/decision/epic son solo del equipo: GET /api/feature-requests filtra por
  * los tipos publicos, asi que nunca salen del admin.
  */
 export const PUBLIC_TASK_TYPES = ['bug', 'feature', 'idea'] as const;
-export const TEAM_TASK_TYPES = ['task', 'decision'] as const;
+export const TEAM_TASK_TYPES = ['task', 'decision', 'epic'] as const;
 export const TASK_TYPES = [...PUBLIC_TASK_TYPES, ...TEAM_TASK_TYPES] as const;
 export type TaskType = (typeof TASK_TYPES)[number];
+
+/**
+ * Lo unico que se ve en /feedback: pedidos de la comunidad (official = false)
+ * de un tipo publico. Toda tarea creada por el equipo (official = true) es
+ * interna y solo la ven los ADMIN en /admin/feedback.
+ */
+export const PUBLIC_REQUEST_WHERE = {
+  official: false,
+  type: { in: [...PUBLIC_TASK_TYPES] },
+};
 
 export const TASK_CATEGORIES = [
   'GENERAL',
@@ -70,6 +80,7 @@ export const TEAM_ONLY_FIELDS = {
   acceptanceCriteria: true,
   aiContext: true,
   githubUrl: true,
+  parentId: true,
 } as const;
 
 const STATUS_BY_STAGE: Record<TaskStage, PublicStatus> = {

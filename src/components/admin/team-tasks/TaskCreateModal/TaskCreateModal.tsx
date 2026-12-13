@@ -49,6 +49,8 @@ export interface TaskCreateModalProps {
   members: TeamMember[];
   onClose: () => void;
   onCreated: (task: TaskDetailData) => void;
+  /** Si viene, la tarea nueva nace como subtarea de esa epica. */
+  parentId?: number;
 }
 
 export function TaskCreateModal({
@@ -56,6 +58,7 @@ export function TaskCreateModal({
   members,
   onClose,
   onCreated,
+  parentId,
 }: TaskCreateModalProps) {
   const { t } = useLocale();
   const labels = useTaskLabels();
@@ -71,7 +74,7 @@ export function TaskCreateModal({
       const res = await fetch('/api/admin/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, parentId: parentId ?? null }),
       });
       if (!res.ok) throw new Error(String(res.status));
       const task = (await res.json()) as TaskDetailData;
@@ -89,7 +92,7 @@ export function TaskCreateModal({
     <PanelModal
       open={open}
       size="lg"
-      title={t('teamTasks.createTitle')}
+      title={t(parentId ? 'teamTasks.newSubtask' : 'teamTasks.createTitle')}
       onClose={onClose}
       onOk={submit}
       okText={t('teamTasks.createConfirm')}
@@ -120,7 +123,9 @@ export function TaskCreateModal({
         <div className="team-task-form__grid">
           <Form.Item name="type" label={t('teamTasks.fieldType')}>
             <Select
-              options={TASK_TYPES.map((value) => ({
+              options={TASK_TYPES.filter(
+                (value) => !parentId || value !== 'epic'
+              ).map((value) => ({
                 value,
                 label: labels.type[value],
               }))}

@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { prisma as db } from '../src/lib/database';
 import { createTeamTaskRepository } from '../src/lib/team-tasks/task-repository';
 import {
-  PUBLIC_TASK_TYPES,
+  PUBLIC_REQUEST_WHERE,
   TEAM_ONLY_FIELDS,
   parseTaskKey,
   stageForStatus,
@@ -17,6 +17,7 @@ import {
   taskBranchName,
 } from '../src/lib/team-tasks/stages';
 import {
+  type TaskCreateInput,
   parseTaskComment,
   parseTaskCreate,
   parseTaskPatch,
@@ -91,6 +92,22 @@ function pureChecks() {
     assert.ok(brief.includes(part), `brief sin "${part}"`);
 }
 
+function baseInput(title: string): TaskCreateInput {
+  return {
+    title,
+    description: null,
+    acceptanceCriteria: null,
+    aiContext: null,
+    type: 'task',
+    stage: 'BACKLOG',
+    priority: 'MEDIUM',
+    category: 'GENERAL',
+    discipline: null,
+    assignedToId: null,
+    parentId: null,
+  };
+}
+
 async function main() {
   pureChecks();
   await db.user.createMany({
@@ -159,7 +176,7 @@ async function main() {
 
     // Lo que leen /feedback y el export de cuenta.
     const publicRow = await db.featureRequest.findFirst({
-      where: { id: report.id, type: { in: [...PUBLIC_TASK_TYPES] } },
+      where: { id: report.id, ...PUBLIC_REQUEST_WHERE },
       omit: TEAM_ONLY_FIELDS,
       include: {
         comments: { where: { internal: false } },
@@ -190,6 +207,7 @@ async function main() {
         category: 'GENERAL',
         discipline: 'PRODUCT',
         assignedToId: null,
+        parentId: null,
       },
       admin
     );
@@ -198,15 +216,92 @@ async function main() {
     assert.equal(task.activity[0]?.action, 'created');
     assert.equal(
       await db.featureRequest.count({
-        where: { id: task.id, type: { in: [...PUBLIC_TASK_TYPES] } },
+        where: { id: task.id, ...PUBLIC_REQUEST_WHERE },
       }),
       0
+    );
+
+    // Una tarea del equipo de tipo publico (feature) tampoco sale en /feedback.
+    const teamFeature = await repo.createTeamTask(
+      { ...baseInput(`${prefix} feature interna`), type: 'feature' },
+      admin
+    );
+    assert.equal(
+      await db.featureRequest.count({
+        where: { id: teamFeature.id, ...PUBLIC_REQUEST_WHERE },
+      }),
+      0
+    );
+
+    // Epicas: un solo nivel y solo se cuelga de una epica.
+    const epic = await repo.createTeamTask(
+      { ...baseInput(`${prefix} epica`), type: 'epic' },
+      admin
+    );
+    const sub = await repo.createTeamTask(
+      { ...baseInput(`${prefix} subtarea`), parentId: epic.id },
+      admin
+    );
+    assert.equal(sub.parent?.id, epic.id);
+    const epicDetail = await repo.getTeamTask(epic.id);
+    assert.deepEqual(
+      epicDetail?.subtasks.map((row) => row.id),
+      [sub.id]
+    );
+    await assert.rejects(
+      repo.createTeamTask(
+        { ...baseInput(`${prefix} nieta`), parentId: sub.id },
+        admin
+      ),
+      /invalidParent/
+    );
+    await assert.rejects(
+      repo.createTeamTask(
+        { ...baseInput(`${prefix} bajo decision`), parentId: task.id },
+        admin
+      ),
+      /invalidParent/
+    );
+    await assert.rejects(
+      repo.updateTeamTask(epic.id, { parentId: epic.id }, admin),
+      /invalidParent/
+    );
+    const otherEpic = await repo.createTeamTask(
+      { ...baseInput(`${prefix} otra epica`), type: 'epic' },
+      admin
+    );
+    await assert.rejects(
+      repo.updateTeamTask(epic.id, { parentId: otherEpic.id }, admin),
+      /invalidParent/
+    );
+    const moved2 = await repo.updateTeamTask(
+      sub.id,
+      { parentId: otherEpic.id },
+      admin
+    );
+    assert.equal(moved2.task.parent?.id, otherEpic.id);
+    assert.ok(
+      moved2.task.activity.some(
+        (entry) =>
+          entry.action === 'parent' &&
+          entry.fromValue === `MBL-${epic.id}` &&
+          entry.toValue === `MBL-${otherEpic.id}`
+      )
+    );
+    assert.deepEqual(
+      (await repo.listEpics())
+        .filter((row) => row.title.startsWith(prefix))
+        .map((row) => row.id)
+        .sort((a, b) => a - b),
+      [epic.id, otherEpic.id].sort((a, b) => a - b)
     );
 
     const board = await repo.listBoardTasks({ search: prefix });
     assert.deepEqual(
       board.map((row) => row.id).sort((a, b) => a - b),
-      [report.id, task.id].sort((a, b) => a - b)
+      [report.id, task.id, teamFeature.id, epic.id, sub.id, otherEpic.id].sort(
+        (a, b) => a - b
+      )
     );
     const mine = await repo.listTeamTasksPage(
       { search: prefix, assignee: admin2, stage: 'ALL' },
@@ -222,9 +317,13 @@ async function main() {
     assert.ok(!members.some((member) => member.id === visitor));
 
     console.log(
-      'PASS team tasks: stage/status, validation, history, internal notes, public queries, board'
+      'PASS team tasks: stage/status, validation, history, internal notes, public queries, epics, board'
     );
   } finally {
+    await db.featureRequest.updateMany({
+      where: { title: { startsWith: prefix } },
+      data: { parentId: null },
+    });
     await db.featureRequest.deleteMany({
       where: { title: { startsWith: prefix } },
     });

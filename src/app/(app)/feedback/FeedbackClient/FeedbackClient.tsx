@@ -30,7 +30,6 @@ import {
   DeleteOutlined,
   CameraOutlined,
   SearchOutlined,
-  TeamOutlined,
   LoginOutlined,
 } from '@ant-design/icons';
 import { signIn, useSession } from 'next-auth/react';
@@ -85,7 +84,6 @@ interface FeatureRequest {
   // El endpoint calcula si el user actual voto; NO expone la lista de votantes.
   hasVoted: boolean;
   // true = item del roadmap/equipo (sin autor); muestra badge "Del equipo".
-  official: boolean;
   images?: FeatureRequestImage[];
 }
 
@@ -672,11 +670,6 @@ export function FeedbackClient() {
           <div className="feedback-card__header">
             <h4 className="feedback-card__title">{request.title}</h4>
             <div className="feedback-card__tags">
-              {request.official && (
-                <Tag icon={<TeamOutlined />} color="gold">
-                  {t('feedback.officialBadge')}
-                </Tag>
-              )}
               {request.category && request.category !== 'GENERAL' && (
                 <Tag color={CATEGORY_MAP[request.category]?.color || 'default'}>
                   {CATEGORY_MAP[request.category]?.label || request.category}

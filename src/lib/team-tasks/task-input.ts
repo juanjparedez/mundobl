@@ -38,6 +38,8 @@ export interface TaskPatch {
   category?: TaskCategory;
   discipline?: TaskDiscipline | null;
   assignedToId?: string | null;
+  /** Epica a la que pertenece; null la saca de la epica. */
+  parentId?: number | null;
 }
 
 export interface TaskCreateInput {
@@ -51,6 +53,7 @@ export interface TaskCreateInput {
   category: TaskCategory;
   discipline: TaskDiscipline | null;
   assignedToId: string | null;
+  parentId: number | null;
 }
 
 type Text = { ok: true; value: string | null } | { ok: false };
@@ -144,6 +147,17 @@ export function parseTaskPatch(raw: Record<string, unknown>): TaskPatch | null {
     patch.assignedToId = assignee.value;
   }
 
+  if (raw.parentId !== undefined) {
+    if (raw.parentId === null) patch.parentId = null;
+    else if (
+      typeof raw.parentId === 'number' &&
+      Number.isSafeInteger(raw.parentId) &&
+      raw.parentId > 0
+    )
+      patch.parentId = raw.parentId;
+    else return null;
+  }
+
   return Object.keys(patch).length > 0 ? patch : null;
 }
 
@@ -170,6 +184,7 @@ export function parseTaskCreate(
     category: patch.category ?? 'GENERAL',
     discipline: patch.discipline ?? null,
     assignedToId: patch.assignedToId ?? null,
+    parentId: patch.parentId ?? null,
   };
 }
 

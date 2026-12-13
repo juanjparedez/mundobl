@@ -20,6 +20,7 @@ const ACTION_KEYS: Record<string, TranslationKey> = {
   type: 'teamTasks.activityType',
   category: 'teamTasks.activityCategory',
   details: 'teamTasks.activityDetails',
+  parent: 'teamTasks.activityParent',
 };
 
 const DETAIL_FIELD_KEYS: Record<string, TranslationKey> = {
