@@ -95,6 +95,7 @@ const trackingTests = [
   'airing-alerts',
   'achievements',
   'large-library',
+  'watchable-series',
 ];
 // [script, usa --import tsx]
 const routeTests = [
