@@ -15,22 +15,11 @@ const PLAYLIST =
 const VIDEO_IN_PLAYLIST =
   'https://www.youtube.com/watch?v=Tsf3XDVkXYg&list=PLKYFzHcwIrVQ&index=4';
 
-// Dailymotion sin Player ID cae al embed clasico (sirve para cualquier video
-// publico); con ID usa el reproductor nuevo.
-const dailymotionEmbed = getEmbedInfo(
-  'Dailymotion',
-  'https://www.dailymotion.com/video/xabc123',
-  null
-);
-assert.equal(dailymotionEmbed.type, 'iframe');
-if (!process.env.NEXT_PUBLIC_DAILYMOTION_PLAYER_ID)
-  assert.equal(
-    dailymotionEmbed.url,
-    'https://www.dailymotion.com/embed/video/xabc123'
-  );
+// Sin Player ID queda el enlace original.
+assert.equal(dailymotionEmbedUrl('xabc123', null), null);
 assert.equal(
-  dailymotionEmbedUrl('xabc123', true, 'xplayer1'),
-  'https://geo.dailymotion.com/player/xplayer1.html?video=xabc123&autoplay=1'
+  dailymotionEmbedUrl('xabc123', 'xplayer1'),
+  'https://geo.dailymotion.com/player/xplayer1.html?video=xabc123'
 );
 
 // Una playlist pura se reconoce; un video abierto desde una playlist no.

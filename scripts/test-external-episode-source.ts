@@ -185,16 +185,10 @@ async function main() {
         : '<iframe src="https://www.dailymotion.com/embed/video/xabc123"></iframe>',
     });
   };
-  // Sin Player ID (cuenta de Creator Studio) vale el embed clasico.
-  assert.equal(
-    (
-      await verifyExternalEpisode(dm, {
-        fetcher: dmFetcher,
-        playerId: '',
-        publishers,
-      })
-    ).probe.status,
-    'OK'
+  await assert.rejects(
+    verifyExternalEpisode(dm, { fetcher: dmFetcher, playerId: '', publishers }),
+    (error: unknown) =>
+      error instanceof EpisodeSourceError && error.code === 'unavailable'
   );
   const dmOptions = { fetcher: dmFetcher, playerId: 'fixture1', publishers };
   assert.equal((await verifyExternalEpisode(dm, dmOptions)).probe.status, 'OK');

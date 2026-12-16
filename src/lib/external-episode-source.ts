@@ -141,6 +141,7 @@ export async function verifyExternalEpisode(
       dependencies.playerId === undefined
         ? dailymotionPlayerId()
         : dependencies.playerId || null;
+    if (!playerId) throw new EpisodeSourceError('unavailable', 503);
     const url = new URL(`https://api.dailymotion.com/video/${source.videoId}`);
     url.searchParams.set(
       'fields',
@@ -175,17 +176,13 @@ export async function verifyExternalEpisode(
     }
     const oembed = new URL('https://www.dailymotion.com/services/oembed');
     oembed.searchParams.set('url', source.url);
-    if (playerId) oembed.searchParams.set('player', playerId);
+    oembed.searchParams.set('player', playerId);
     oembed.searchParams.set('format', 'json');
     const publicData = await readJson(oembed, fetcher);
     const html = text(publicData.html);
     if (
       publicData.type !== 'video' ||
-      !html?.includes(
-        playerId
-          ? `geo.dailymotion.com/player/${playerId}.html`
-          : `dailymotion.com/embed/video/${source.videoId}`
-      )
+      !html?.includes(`geo.dailymotion.com/player/${playerId}.html`)
     ) {
       throw new EpisodeSourceError('notPlayable');
     }
