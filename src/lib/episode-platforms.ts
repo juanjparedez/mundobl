@@ -114,18 +114,13 @@ export function dailymotionPlayerId(): string | null {
   return id && /^[a-z\d]{6,32}$/i.test(id) ? id : null;
 }
 
-/**
- * Iframe de un video de Dailymotion. Con Player ID propio usa el reproductor
- * nuevo; sin el, el embed clasico, que reproduce cualquier video publico.
- * Una cuenta de Creator Studio no puede crear players (revisado 2026-10-29),
- * y el player es del sitio que embebe, no de la productora.
- */
+// Dailymotion exige el Player ID del sitio. Sin él, EmbedPlayer
+// ofrece el enlace original en lugar de un iframe que devuelve 403.
 export function dailymotionEmbedUrl(
   videoId: string,
-  autoplay = false,
   playerId: string | null = dailymotionPlayerId()
-): string {
+): string | null {
   return playerId
-    ? `https://geo.dailymotion.com/player/${playerId}.html?video=${videoId}${autoplay ? '&autoplay=1' : ''}`
-    : `https://www.dailymotion.com/embed/video/${videoId}${autoplay ? '?autoplay=1' : ''}`;
+    ? `https://geo.dailymotion.com/player/${playerId}.html?video=${videoId}`
+    : null;
 }
