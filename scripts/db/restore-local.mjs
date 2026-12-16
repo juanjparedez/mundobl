@@ -27,7 +27,12 @@ export function restoreLocal(dumpFile, targetFile) {
     // foreign_keys prendido, el primer INSERT en una hija falla con "no such
     // table: main.Series". Se carga sin chequear y foreign_key_check verifica.
     db.pragma('foreign_keys = OFF');
-    db.transaction(() => db.exec(sql))();
+    db.transaction(() => {
+      // El archivo recién migrado ya trae las plataformas de 0004. Para
+      // volcados de datos, la copia determina incluso cuáles se eliminaron.
+      if (!fullDump) db.exec('DELETE FROM "StreamingPlatform"');
+      db.exec(sql);
+    })();
     const problems = db.pragma('foreign_key_check');
     if (problems.length)
       throw new Error(

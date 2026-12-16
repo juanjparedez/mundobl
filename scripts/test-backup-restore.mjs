@@ -129,6 +129,9 @@ try {
   const db = new Database(strict);
   try {
     db.pragma('foreign_keys = ON');
+    // El primer volcado sin --clear requiere un destino vacío. La migración
+    // 0004 ya cargó las plataformas en este archivo de prueba recién creado.
+    db.exec('DELETE FROM "StreamingPlatform"');
     for (const clear of [false, true]) {
       const file = `${target}.strict.sql`;
       dumpData(source, file, { clear });
