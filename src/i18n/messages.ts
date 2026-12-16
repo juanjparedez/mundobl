@@ -3087,6 +3087,7 @@ export type TranslationShape = {
     newsUpdatedSuccess: string;
     newsCreatedSuccess: string;
     errorSavingNews: string;
+    insufficientEvidence: string;
     aiGenerationError: string;
     aiSummarySuccess: string;
   };
@@ -7798,6 +7799,8 @@ const es: TranslationShape = {
     newsUpdatedSuccess: 'Noticia actualizada',
     newsCreatedSuccess: 'Noticia creada',
     errorSavingNews: 'Error al guardar',
+    insufficientEvidence:
+      'La nota no pasó la revisión. Agregá más detalles de la fuente y volvé a intentar.',
     aiGenerationError: 'Error de IA',
     aiSummarySuccess: 'Resumen generado — revisá antes de publicar',
   },
@@ -12612,6 +12615,8 @@ const en: TranslationShape = {
     newsUpdatedSuccess: 'News item updated',
     newsCreatedSuccess: 'News item created',
     errorSavingNews: 'Error saving',
+    insufficientEvidence:
+      'Review failed. Add more details from the source and try again.',
     aiGenerationError: 'AI error',
     aiSummarySuccess: 'Summary generated — review before publishing',
   },

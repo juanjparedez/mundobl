@@ -3097,6 +3097,7 @@ const zhTW = {
     "newsUpdatedSuccess": "新聞項目已更新",
     "newsCreatedSuccess": "新聞項目已建立",
     "errorSavingNews": "儲存錯誤",
+    "insufficientEvidence": "未通過審核。請補充來源內容後重試。",
     "aiGenerationError": "AI 錯誤",
     "aiSummarySuccess": "已產生摘要 — 發布前請先審閱"
   },

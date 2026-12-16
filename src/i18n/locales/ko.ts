@@ -3103,6 +3103,7 @@ const ko = {
     "newsUpdatedSuccess": "뉴스 항목 업데이트됨",
     "newsCreatedSuccess": "뉴스 항목 생성됨",
     "errorSavingNews": "저장 오류",
+    "insufficientEvidence": "검토를 통과하지 못했습니다. 출처의 내용을 더 추가하고 다시 시도하세요.",
     "aiGenerationError": "AI 오류",
     "aiSummarySuccess": "요약 생성됨 — 게시 전 검토"
   },

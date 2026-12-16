@@ -3106,6 +3106,7 @@ const it = {
     "newsUpdatedSuccess": "Notizia aggiornata",
     "newsCreatedSuccess": "Notizia creata",
     "errorSavingNews": "Errore durante il salvataggio",
+    "insufficientEvidence": "Verifica non superata. Aggiungi dettagli dalla fonte e riprova.",
     "aiGenerationError": "Errore AI",
     "aiSummarySuccess": "Riepilogo generato — rivedere prima di pubblicare"
   },
