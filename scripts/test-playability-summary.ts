@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-import { playableCountIn, summarizePlayability } from '../src/lib/availability';
+import {
+  summarizeChapterPlayability,
+  playableCountIn,
+  summarizePlayability,
+} from '../src/lib/availability';
 import { isPlayableIn, type PlaybackStatus } from '../src/lib/playability';
 
 // /ver manda el resumen y cuenta en el cliente: tiene que dar lo mismo que
@@ -37,6 +41,15 @@ assert.equal(
   playableCountIn(0, summarizePlayability([]), 'AR'),
   0,
   'sin episodios no hay negativos'
+);
+
+// Dos partes bloqueadas del mismo capítulo no descuentan dos capítulos.
+assert.deepEqual(
+  summarizeChapterPlayability([
+    { episodes: [episodes[2], episodes[3]] },
+    { episodes: [episodes[2], episodes[5]] },
+  ]),
+  { blockedEverywhere: 1, blockedByMarket: { AR: 1, MX: 1 } }
 );
 
 console.log('playability-summary: OK');

@@ -543,6 +543,7 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
       selectedViewed === 'VIENDO' ||
       selectedViewed === 'RETOMAR' ||
       selectedViewed === 'ABANDONADA' ||
+      selectedViewed === 'CANCELADA' ||
       selectedViewed === 'QUIERO_VER'
     ) {
       filtered = filtered.filter((s) => watchStatuses[s.id] === selectedViewed);
@@ -1637,6 +1638,7 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
                 { value: 'unwatched', label: t('catalogo.statusUnwatched') },
                 { value: 'RETOMAR', label: t('viewStatusToggle.retomar') },
                 { value: 'ABANDONADA', label: t('profile.statAbandoned') },
+                { value: 'CANCELADA', label: t('viewStatus.cancelada') },
               ]}
             />
           )}
@@ -1825,6 +1827,7 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
     unwatched: t('catalogo.statusUnwatched'),
     RETOMAR: t('viewStatusToggle.retomar'),
     ABANDONADA: t('profile.statAbandoned'),
+    CANCELADA: t('viewStatus.cancelada'),
   };
   addFilterChip(
     'status',

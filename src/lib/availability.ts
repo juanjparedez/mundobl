@@ -54,6 +54,30 @@ export interface PlayabilitySummary {
   blockedByMarket: Record<string, number>;
 }
 
+/** Un capítulo requiere todas sus partes. Cada mercado se descuenta una sola vez. */
+export function summarizeChapterPlayability(
+  chapters: ReadonlyArray<{
+    episodes: Parameters<typeof summarizePlayability>[0];
+  }>
+): PlayabilitySummary {
+  const summary: PlayabilitySummary = {
+    blockedEverywhere: 0,
+    blockedByMarket: {},
+  };
+  for (const chapter of chapters) {
+    const parts = summarizePlayability(chapter.episodes);
+    if (parts.blockedEverywhere) {
+      summary.blockedEverywhere++;
+      continue;
+    }
+    for (const market of Object.keys(parts.blockedByMarket)) {
+      summary.blockedByMarket[market] =
+        (summary.blockedByMarket[market] ?? 0) + 1;
+    }
+  }
+  return summary;
+}
+
 export function summarizePlayability(
   episodes: ReadonlyArray<{
     playback: PlaybackStatus;

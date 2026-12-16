@@ -1,10 +1,10 @@
 /**
  * Series-level tracking status and the one rule that moves it on its own.
  *
- * A person picks `planned`, `completed`, `paused` or `dropped` by hand.
+ * A person picks `planned`, `completed`, `paused`, `dropped` or `cancelled` by hand.
  * `watching` and `none` come from progress: marking a chapter moves the
  * series to `watching`, except when the person already closed it by hand
- * (`completed` or `dropped`): that choice is never overwritten.
+ * (`completed`, `dropped` or `cancelled`): that choice is never overwritten.
  */
 
 export const TRACKING_STATUSES = [
@@ -14,6 +14,7 @@ export const TRACKING_STATUSES = [
   'completed',
   'paused',
   'dropped',
+  'cancelled',
 ] as const;
 
 export type TrackingStatus = (typeof TRACKING_STATUSES)[number];
@@ -26,6 +27,7 @@ export function isTrackingStatus(value: unknown): value is TrackingStatus {
 const CLOSED_BY_HAND: ReadonlySet<TrackingStatus> = new Set([
   'completed',
   'dropped',
+  'cancelled',
 ]);
 
 /** The series status after a chapter is newly marked as watched. */

@@ -1,3 +1,4 @@
+import { countChapters } from '@/lib/tracking-core';
 import { ContentGate } from '@/components/content/ContentGate/ContentGate';
 import { ContentNotice } from '@/components/content/ContentNotice/ContentNotice';
 import { hasContentConsent } from '@/lib/content-consent';
@@ -69,7 +70,7 @@ export async function VerSerieView({
     notFound();
   }
 
-  const totalEpisodes = seasons.reduce((acc, s) => acc + s.episodes.length, 0);
+  const totalEpisodes = countChapters(seasons);
 
   return (
     <>

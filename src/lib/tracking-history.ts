@@ -33,6 +33,7 @@ const statuses: readonly string[] = [
   'VISTA',
   'RETOMAR',
   'ABANDONADA',
+  'CANCELADA',
   'QUIERO_VER',
 ];
 const kinds: readonly string[] = [

@@ -78,5 +78,13 @@ export function cardImageUrl(entity: {
   imageUrl?: string | null;
   imageThumbUrl?: string | null;
 }): string | null {
+  // Un póster externo puede convivir con una miniatura vieja de R2 si
+  // falló la copia de la nueva URL. Esa miniatura corresponde a otra foto.
+  if (
+    entity.imageUrl &&
+    !isStoredImageUrl(entity.imageUrl) &&
+    isStoredImageUrl(entity.imageThumbUrl)
+  )
+    return entity.imageUrl;
   return entity.imageThumbUrl || entity.imageUrl || null;
 }

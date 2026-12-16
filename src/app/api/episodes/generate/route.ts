@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidateSeries } from '@/lib/revalidate-series';
 import { prisma } from '@/lib/database';
 import { requireRole } from '@/lib/auth-helpers';
 
@@ -19,7 +20,10 @@ export async function POST(request: NextRequest) {
 
     const season = await prisma.season.findUnique({
       where: { id: seasonId },
-      select: { episodeCount: true },
+      select: {
+        episodeCount: true,
+        series: { select: { id: true, title: true } },
+      },
     });
 
     if (!season || !season.episodeCount) {
@@ -50,41 +54,27 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    if (episodesToCreate.length === 0) {
-      // Retornar los episodios existentes
-      const allEpisodes = await prisma.episode.findMany({
-        where: { seasonId },
-        orderBy: { episodeNumber: 'asc' },
-        include: {
-          viewStatus: true,
-          comments: { orderBy: { createdAt: 'desc' } },
-        },
-      });
-      return NextResponse.json({
-        episodes: allEpisodes,
-        created: 0,
-        message: 'Todos los episodios ya existen',
-      });
+    if (episodesToCreate.length > 0) {
+      await prisma.episode.createMany({ data: episodesToCreate });
+      revalidateSeries(season.series);
     }
-
-    await prisma.episode.createMany({
-      data: episodesToCreate,
-    });
 
     // Retornar todos los episodios actualizados
     const allEpisodes = await prisma.episode.findMany({
       where: { seasonId },
       orderBy: { episodeNumber: 'asc' },
       include: {
-        viewStatus: true,
-        comments: { orderBy: { createdAt: 'desc' } },
+        _count: { select: { comments: true } },
       },
     });
 
     return NextResponse.json({
       episodes: allEpisodes,
       created: episodesToCreate.length,
-      message: `${episodesToCreate.length} episodios generados`,
+      message:
+        episodesToCreate.length === 0
+          ? 'Todos los episodios ya existen'
+          : `${episodesToCreate.length} episodios generados`,
     });
   } catch (error) {
     console.error('Error generating episodes:', error);

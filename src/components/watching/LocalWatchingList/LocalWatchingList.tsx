@@ -32,6 +32,7 @@ const LABEL_KEYS: Record<string, TranslationKey> = {
   VISTA: 'viewStatus.vista',
   RETOMAR: 'viewStatus.retomar',
   ABANDONADA: 'viewStatus.abandonada',
+  CANCELADA: 'viewStatus.cancelada',
   QUIERO_VER: 'viewStatus.quieroVer',
 };
 

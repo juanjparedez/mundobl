@@ -215,6 +215,7 @@ export function ImportarClient({
           seasonNumber: season.seasonNumber,
           episodes: season.episodes.map((ep) => ({
             ...ep,
+            title: ep.partNumber != null ? ep.rawTitle : ep.title,
             // Los que YouTube ya marco como restringidos arrancan
             // des-tildados; el colaborador puede volver a incluirlos.
             included: !ep.ageRestricted,

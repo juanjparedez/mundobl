@@ -476,7 +476,11 @@ export async function importWatchContentBatch(
     await tx.season.update({
       where: { id: seasonId },
       data: {
-        episodeCount: await tx.episode.count({ where: { seasonId } }),
+        // Las filas son videos. El total editorial cuenta capítulos, incluso
+        // si después hay que volver a generar una temporada vacía.
+        episodeCount: split
+          ? Math.max(result.chapters, remap ? season!.episodes.length : 0)
+          : await tx.episode.count({ where: { seasonId } }),
       },
     });
   }

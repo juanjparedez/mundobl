@@ -12,6 +12,12 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 - "Copiar brief para IA" ([ai-brief.ts](../../src/lib/team-tasks/ai-brief.ts)) arma un prompt con definición, criterios, contexto, conversación y reglas del repo. Clave de tarea `MBL-<id>`, rama `mbl-<id>-titulo`, PR "MBL-<id>: ...".
 - Prueba: `scripts/test-team-tasks.ts` (en `test:all`), porque un error expone notas internas al público.
 
+## Seguimiento y curaduría (2026-12-15)
+
+- CANCELADA es una elección personal en la ficha, el catálogo y la biblioteca, independiente de ABANDONADA y del estado de emisión. Se conserva al marcar capítulos. D1 almacena WatchStatus como texto, sin cambios físicos.
+- Las temporadas vacías mantienen Agregar y Generar para el equipo. Generar usa la cantidad de la temporada y crea registros sin enlaces. Para recuperar videos se usa un lote verificado. En /ver, cada capítulo se cuenta una vez y requiere todas sus partes para figurar como reproducible.
+- Cambiar de póster invalida la miniatura heredada. Si una URL externa convive con una miniatura de almacenamiento propio se muestra la URL externa.
+
 ## Tests (2026-11-28)
 
 - Decision del propietario: un test nuevo se agrega solo si hace falta de verdad (un bug que ya paso y puede volver, datos de produccion en juego), diciendo por que. No se suma un script `test-*` por feature ni se corre la suite completa por defecto: alcanza con tipos, lint y una mirada en el navegador si es UI.

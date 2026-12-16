@@ -105,6 +105,7 @@ export function TrackingPanel({
     VIENDO: t('viewStatusToggle.viendo'),
     VISTA: t('viewStatusToggle.vista'),
     ABANDONADA: t('viewStatusToggle.abandonada'),
+    CANCELADA: t('viewStatusToggle.cancelada'),
     RETOMAR: t('viewStatusToggle.retomar'),
     QUIERO_VER: t('viewStatusToggle.quieroVer'),
   };
@@ -149,6 +150,7 @@ export function TrackingPanel({
     status === 'QUIERO_VER' ||
     status === 'RETOMAR' ||
     status === 'ABANDONADA' ||
+    status === 'CANCELADA' ||
     status === 'VISTA';
 
   const saveStatus = async (next: WatchStatusValue, success?: string) => {
@@ -262,21 +264,23 @@ export function TrackingPanel({
         ? t('tracking.summaryWantToWatch')
         : status === 'ABANDONADA'
           ? t('tracking.summaryDropped')
-          : status === 'RETOMAR'
-            ? hasProgress
-              ? t('tracking.summaryPausedAt', {
-                  current: watchedChapters,
-                  total: chapters.length,
-                })
-              : t('tracking.summaryPaused')
-            : hasProgress
-              ? t('tracking.summaryAt', {
-                  current: watchedChapters,
-                  total: chapters.length,
-                })
-              : hasEpisodes
-                ? t('tracking.summaryEmpty')
-                : t('tracking.summaryEmptyNoEpisodes');
+          : status === 'CANCELADA'
+            ? statusLabels.CANCELADA
+            : status === 'RETOMAR'
+              ? hasProgress
+                ? t('tracking.summaryPausedAt', {
+                    current: watchedChapters,
+                    total: chapters.length,
+                  })
+                : t('tracking.summaryPaused')
+              : hasProgress
+                ? t('tracking.summaryAt', {
+                    current: watchedChapters,
+                    total: chapters.length,
+                  })
+                : hasEpisodes
+                  ? t('tracking.summaryEmpty')
+                  : t('tracking.summaryEmptyNoEpisodes');
 
   const menuItems: MenuProps['items'] = [
     status !== 'QUIERO_VER' && !hasProgress
@@ -307,6 +311,13 @@ export function TrackingPanel({
           key: 'ABANDONADA',
           icon: <StopOutlined />,
           label: t('tracking.drop'),
+        }
+      : null,
+    status !== 'CANCELADA'
+      ? {
+          key: 'CANCELADA',
+          icon: <CloseCircleOutlined />,
+          label: statusLabels.CANCELADA,
         }
       : null,
     manualIntent
@@ -340,7 +351,10 @@ export function TrackingPanel({
       status === 'VIENDO' ||
       status === 'RETOMAR');
   const showStartButtons =
-    !showStepper && status !== 'VISTA' && status !== 'ABANDONADA';
+    !showStepper &&
+    status !== 'VISTA' &&
+    status !== 'ABANDONADA' &&
+    status !== 'CANCELADA';
   const showSignupNudge =
     local &&
     !signupNudge.dismissed &&
@@ -449,7 +463,9 @@ export function TrackingPanel({
         </div>
       )}
 
-      {(status === 'RETOMAR' || status === 'ABANDONADA') && (
+      {(status === 'RETOMAR' ||
+        status === 'ABANDONADA' ||
+        status === 'CANCELADA') && (
         <Button
           icon={<PlayCircleOutlined />}
           disabled={isUpdating || !loaded}

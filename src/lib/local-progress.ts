@@ -13,6 +13,7 @@ export const LOCAL_INTENTS = [
   'VISTA',
   'RETOMAR',
   'ABANDONADA',
+  'CANCELADA',
 ] as const;
 export type LocalIntent = (typeof LOCAL_INTENTS)[number];
 
