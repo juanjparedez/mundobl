@@ -83,6 +83,10 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
   - Perfil (`/perfil`): header en grilla de 2 filas con avatar de 48px y atajo rápido a Ajustes; pestañas con desplazamiento horizontal táctil; Heatmap de 26 semanas con scroll horizontal; tooltip del WorldMap estático sin tapar mapas; medallas de logros en 3 columnas proporcionales; suscripciones con scroll interno.
   - Portada y Mi biblioteca: banner hero en 16:9 y selectores de acento de 36px; corrección del padding superior de títulos en `WatchingSeriesCard` (+44px de área útil).
 
+## Videos oficiales verificados el 15/12/2026
+
+Dos lotes independientes en `scripts/data/ver-content-batch.ts`. El lote `2026-12-15` agrega My magic prophecy y Pluto. El lote `2026-12-15-step` recupera Step by step en la ficha 676. Ver [ensayo y condiciones de publicación](../ampliacion-ver-2026-12-15.md). El merge por sí solo no carga datos.
+
 ## Tercer lote de /ver: 13 títulos sobre fichas existentes (2026-12-12)
 
 - `ver-content-2026-12-12.json`: 13 títulos / 132 capítulos / 203 videos de GMMTV, Star Hunter, Rookie, MeMindY, MFlow, 9NAA, Kongthup, Lovememory y O2. Sin canales nuevos ni migración. Lovememory sí existe en YouTube (12/12).
