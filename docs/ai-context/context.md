@@ -104,6 +104,10 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 - `ver-content-batch.ts` registra cada lote con su conteo exacto; `--batch=` es obligatorio en `import-ver-content-batch.ts` y `publish-ver-content-batch.ts`. Cada entrega verifica solo sus videos.
 - La página anónima detectó 19 videos solo para miembros que la API daba públicos (Oxin, Windsor); se excluyeron sus títulos. YouTube respondió 429 al repetir; el ensayo local usó la evidencia de menos de una hora. Local: 788 → 791 fichas, `/ver` 43 → 57, repetir es no-op. Sin migración ni cadenas nuevas. Detalle y exclusiones: [ampliación del 25/10](../ampliacion-ver-2026-10-25.md).
 
+## Selecciones de MundoBL (2026-12-15)
+
+`src/lib/editorial-lists.ts` define las recomendaciones editoriales de /comunidad/listas. Se resuelven contra PUBLIC_REVIEW_SERIES por ID y título. Si falta una obra se omite la selección completa. Aparecen en la primera página de descubrimiento y en búsquedas por título. Son de solo lectura, sin cuentas ficticias, fuera de perfiles, estadísticas de usuarios y Mis listas. Las listas de personas siguen con noindex.
+
 ## Perfil en pestañas y logros ampliados (2026-10-25)
 
 - `/perfil` va en pestañas (`?tab=`): Resumen, Estadísticas (incluye lo que era `/perfil/estadisticas`, que ahora redirige), Logros, Actividad, Ajustes y Admin (solo staff). Cada pestaña con grilla (`ProfileGridTab`) conserva mover/agrandar/quitar/sumar paneles con su propio layout `profile-<rol>-tab-<tab>-v1`. Se quitaron el selector Básica/Avanzada y el CustomizeDrawer; los layouts viejos quedan sin uso.

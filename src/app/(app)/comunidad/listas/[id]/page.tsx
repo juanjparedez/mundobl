@@ -3,7 +3,23 @@ import { requireAuth } from '@/lib/auth-helpers';
 import { getRecommendationList } from '@/lib/database';
 import { RecommendationPage } from '@/components/community/RecommendationPage/RecommendationPage';
 export const dynamic = 'force-dynamic';
-export const metadata = { robots: { index: false, follow: true } };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const list = id.startsWith('mundobl-')
+    ? await getRecommendationList(id)
+    : null;
+  if (!list || !('editorial' in list) || !list.editorial)
+    return { robots: { index: false, follow: true } };
+  return {
+    title: list.title,
+    description: list.description,
+    alternates: { canonical: `/comunidad/listas/${id}` },
+  };
+}
 export default async function ListPage({
   params,
 }: {
