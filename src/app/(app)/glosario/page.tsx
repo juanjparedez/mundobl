@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import type { DefinedTermSet } from 'schema-dts';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { getPublishedGlossaryTerms, prisma } from '@/lib/database';
 import { GlosarioClient } from './GlosarioClient';
 import './glosario.css';
@@ -40,6 +42,27 @@ export default async function GlosarioPage() {
 
   return (
     <>
+      <JsonLd<DefinedTermSet>
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'DefinedTermSet',
+          name: 'Glosario Cultural BL & GL',
+          description:
+            'Guía cultural de honoríficos tailandeses (P’, N’, Khun, Hia), términos románticos (Faen, Ti-lak) y conceptos clave del universo BL y GL.',
+          url: 'https://mundobl.com.ar/glosario',
+          inLanguage: 'es',
+          hasDefinedTerm: terms.map((term) => ({
+            '@type': 'DefinedTerm',
+            name: term.term,
+            ...(term.transliteration && {
+              alternateName: term.transliteration,
+            }),
+            description: term.meaning,
+            termCode: term.slug,
+            url: `https://mundobl.com.ar/glosario/${term.slug}`,
+          })),
+        }}
+      />
       <GlosarioClient terms={terms} resources={resources} />
     </>
   );

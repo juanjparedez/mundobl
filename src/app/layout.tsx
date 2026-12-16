@@ -62,6 +62,13 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MundoBL - Catálogo de Series BL',
+    description:
+      'Catálogo de series BL. Reseñas, calificaciones y seguimiento.',
+    images: ['/images/og-image.png'],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -108,13 +115,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   return (
     <html lang="es" data-theme="dark" suppressHydrationWarning>
       <body>
-        {supabaseUrl && (
-          <link rel="preconnect" href={supabaseUrl} crossOrigin="anonymous" />
-        )}
+        <link
+          rel="preconnect"
+          href="https://img.mundobl.com.ar"
+          crossOrigin="anonymous"
+        />
         <link rel="dns-prefetch" href="https://i.ytimg.com" />
         <link rel="dns-prefetch" href="https://img.youtube.com" />
         <script
@@ -133,7 +141,13 @@ export default function RootLayout({
             inLanguage: ['es'],
             potentialAction: {
               '@type': 'SearchAction',
-              target: 'https://mundobl.com.ar/catalogo?q={search_term_string}',
+              target: {
+                '@type': 'EntryPoint',
+                urlTemplate:
+                  'https://mundobl.com.ar/catalogo?q={search_term_string}',
+              },
+              // @ts-expect-error query-input is valid JSON-LD but not yet typed in schema-dts
+              'query-input': 'required name=search_term_string',
             },
           }}
         />

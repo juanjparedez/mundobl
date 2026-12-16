@@ -4083,7 +4083,11 @@ const ja = {
     "commonMistakeLabel": "よくある翻訳ミス:",
     "sourceLabel": "出典:",
     "emptyTitle": "用語が見つかりません",
-    "emptyDescription": "別の検索を試すか、国/カテゴリフィルターを変更してください。"
+    "emptyDescription": "別の検索を試すか、国/カテゴリフィルターを変更してください。",
+    "backToGlossary": "用語集に戻る",
+    "relatedSeriesTitle": "関連作品",
+    "relatedTermsTitle": "その他の用語",
+    "viewTermDetail": "用語ページを見る"
   },
   "glosarioQuiz": {
     "promptTemplate": "「{term}」の意味は？",
@@ -4507,6 +4511,16 @@ const ja = {
     copyError: "コピーできませんでした",
     notifyAssignedTitle: "{key} が割り当てられました",
     notifyCommentTitle: "{key} に新しいコメント",
+  },
+  catalogLanding: {
+    exploreInCatalog: "カタログ全体で絞り込む",
+    exploreByCountry: "国・地域から探す",
+    exploreCollections: "特集コレクション",
+    titleCountSingular: "1作品",
+    titleCountPlural: "{n}作品",
+    emptyTitle: "このコレクションにはまだ作品がありません",
+    emptyDescription: "カタログ全体からさらに多くの作品を探してみてください。",
+    viewFullCatalog: "カタログ全体を見る",
   },
 } satisfies TranslationShape;
 

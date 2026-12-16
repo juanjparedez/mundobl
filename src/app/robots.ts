@@ -7,7 +7,7 @@ const BASE_URL = 'https://mundobl.com.ar';
  * Si se agrega o saca uno alla, actualizar aca: son la unica forma que
  * tiene un crawler de encontrarlos.
  */
-const SITEMAP_SHARDS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
+const SITEMAP_SHARDS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 const BLOCKED_BOTS = [
   'GPTBot',
@@ -44,10 +44,10 @@ const BLOCKED_BOTS = [
 //   para no contaminar el crawl budget.
 // - Anunciar los shards del sitemap UNO POR UNO.
 //   Medido el 2026-09-14 en produccion: /sitemap.xml da 404. Con
-//   generateSitemaps(), Next 16 sirve /sitemap/0.xml .. /sitemap/7.xml
+//   generateSitemaps(), Next 16 sirve /sitemap/0.xml .. /sitemap/9.xml
 //   pero NO genera el indice en /sitemap.xml, aunque este archivo lo
 //   anunciaba igual. Resultado: Google pedia una URL inexistente y los
-//   8 shards quedaban sin descubrir. robots.txt acepta varias lineas
+//   10 shards quedaban sin descubrir. robots.txt acepta varias lineas
 //   Sitemap:, asi que se listan todos y no hace falta el indice.
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -4082,7 +4082,11 @@ const ko = {
     "commonMistakeLabel": "흔한 번역 실수:",
     "sourceLabel": "출처:",
     "emptyTitle": "용어를 찾을 수 없음",
-    "emptyDescription": "다른 검색을 시도하거나 국가/카테고리 필터를 변경하세요."
+    "emptyDescription": "다른 검색을 시도하거나 국가/카테고리 필터를 변경하세요.",
+    "backToGlossary": "용어집으로 돌아가기",
+    "relatedSeriesTitle": "관련 작품",
+    "relatedTermsTitle": "더 많은 용어",
+    "viewTermDetail": "용어 상세 보기"
   },
   "glosarioQuiz": {
     "promptTemplate": "\"{term}\"은(는) 무슨 뜻인가요?",
@@ -4506,6 +4510,16 @@ const ko = {
     copyError: "복사하지 못했습니다",
     notifyAssignedTitle: "{key}이(가) 배정되었습니다",
     notifyCommentTitle: "{key}에 새 댓글",
+  },
+  catalogLanding: {
+    exploreInCatalog: "전체 카탈로그에서 필터링",
+    exploreByCountry: "국가별 탐색",
+    exploreCollections: "추천 컬렉션",
+    titleCountSingular: "1개 작품",
+    titleCountPlural: "{n}개 작품",
+    emptyTitle: "아직 이 컬렉션에 작품이 없습니다",
+    emptyDescription: "전체 카탈로그에서 더 많은 시리즈와 영화를 찾아보세요.",
+    viewFullCatalog: "전체 카탈로그 보기",
   },
 } satisfies TranslationShape;
 

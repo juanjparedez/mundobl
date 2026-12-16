@@ -4086,7 +4086,11 @@ const de = {
     "commonMistakeLabel": "Häufiger Übersetzungsfehler:",
     "sourceLabel": "Quelle:",
     "emptyTitle": "Keine Begriffe gefunden",
-    "emptyDescription": "Versuchen Sie eine andere Suche oder ändern Sie die Länder-/Kategoriefilter."
+    "emptyDescription": "Versuchen Sie eine andere Suche oder ändern Sie die Länder-/Kategoriefilter.",
+    "backToGlossary": "Zurück zum Glossar",
+    "relatedSeriesTitle": "Ähnliche Serien",
+    "relatedTermsTitle": "Weitere Glossarbegriffe",
+    "viewTermDetail": "Begriffsseite ansehen"
   },
   "glosarioQuiz": {
     "promptTemplate": "Was bedeutet „{term}“?",
@@ -4510,6 +4514,16 @@ const de = {
     copyError: "Konnte nicht kopieren",
     notifyAssignedTitle: "Dir wurde {key} zugewiesen",
     notifyCommentTitle: "Neuer Kommentar zu {key}",
+  },
+  catalogLanding: {
+    exploreInCatalog: "Im vollständigen Katalog filtern",
+    exploreByCountry: "Nach Land entdecken",
+    exploreCollections: "Ausgewählte Sammlungen",
+    titleCountSingular: "1 Titel",
+    titleCountPlural: "{n} Titel",
+    emptyTitle: "Noch keine Titel in dieser Sammlung",
+    emptyDescription: "Durchsuche den gesamten Katalog, um weitere Serien und Filme zu entdecken.",
+    viewFullCatalog: "Vollständigen Katalog ansehen",
   },
 } satisfies TranslationShape;
 

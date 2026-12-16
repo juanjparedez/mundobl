@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { ALL_LANDING_PATHS } from './catalog-landings';
 import { getSeriesUrl, getVerUrl } from './slug';
 
 /**
@@ -60,6 +61,7 @@ export function revalidateSeriesListings(): void {
   // serie; sin esto el cambio no se ve hasta que expire el ISR.
   revalidatePath('/estrenos');
   revalidatePath('/');
+  for (const path of ALL_LANDING_PATHS) revalidatePath(path);
 }
 
 /** Atajo para el caso comun: cambio en una serie -> ficha + listados. */

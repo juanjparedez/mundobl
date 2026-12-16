@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { createManySkippingDuplicates } from '@/lib/create-many';
 import { requireRole } from '@/lib/auth-helpers';
 import { prisma } from '@/lib/database';
@@ -180,6 +181,11 @@ export async function PATCH(
     // Aprobar le da el logro a quien sugirio, no al moderador.
     if (suggestion.userId)
       awardAchievementsAfterResponse(suggestion.userId, ['glossaryTerms']);
+
+    if (status === 'APPROVED') {
+      revalidatePath('/glosario');
+      revalidatePath(`/glosario/${slug}`);
+    }
 
     return NextResponse.json(updated);
   } catch (error) {

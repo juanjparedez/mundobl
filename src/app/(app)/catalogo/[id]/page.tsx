@@ -14,7 +14,8 @@ import { auth } from '@/lib/auth';
 import { SerieDetailClient } from './SerieDetailClient';
 import { ContentTypeConfig, ContentTypeValue } from '@/types/content';
 import { JsonLd } from '@/components/seo/JsonLd';
-import type { TVSeries } from 'schema-dts';
+import { buildWorkJsonLd } from '@/lib/seo-schema';
+import type { Movie, TVSeries } from 'schema-dts';
 import { getSeriesUrl } from '@/lib/slug';
 
 interface SerieDetailPageProps {
@@ -43,6 +44,7 @@ export async function generateMetadata({
   return {
     title: `${serie.title}${year} | Reseña, Reparto y Episodios - ${typeLabel} BL`,
     description: synopsis,
+    robots: { index: false, follow: true },
     alternates: {
       canonical: getSeriesUrl(serie.id, serie.title),
     },
@@ -97,39 +99,21 @@ export default async function SerieDetailPage({
         rating={serie.contentRating}
         warnings={serie.contentWarnings}
       />
-      <JsonLd<TVSeries>
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'TVSeries',
-          name: serie.title,
-          ...(serie.originalTitle && { alternateName: serie.originalTitle }),
-          ...(serie.synopsis && { description: serie.synopsis }),
-          ...(serie.imageUrl && { image: serie.imageUrl }),
-          ...(serie.year && { datePublished: String(serie.year) }),
-          ...(serie.country?.name && {
-            countryOfOrigin: { '@type': 'Country', name: serie.country.name },
-          }),
-          ...(genres.length > 0 && { genre: genres }),
-          ...(actors.length > 0 && {
-            actor: actors.map((name) => ({ '@type': 'Person' as const, name })),
-          }),
-          ...(directors.length > 0 && {
-            director: directors.map((name) => ({
-              '@type': 'Person' as const,
-              name,
-            })),
-          }),
-          ...(serie.overallRating && {
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: serie.overallRating,
-              bestRating: 10,
-              worstRating: 1,
-              ratingCount: Math.max(serie.ratings?.length ?? 1, 1),
-            },
-          }),
+      <JsonLd<Movie | TVSeries>
+        data={buildWorkJsonLd({
+          type: serie.type,
+          title: serie.title,
+          originalTitle: serie.originalTitle,
+          synopsis: serie.synopsis,
+          imageUrl: serie.imageUrl,
+          year: serie.year,
+          countryName: serie.country?.name,
+          actors,
+          directors,
+          genres,
+          editorialRating: serie.overallRating,
           url: `https://mundobl.com.ar${getSeriesUrl(serie.id, serie.title)}`,
-        }}
+        })}
       />
       <SerieDetailClient serie={serie} />
       {/* FAB para entrar al workspace admin denso de esta serie.

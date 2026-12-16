@@ -25,7 +25,11 @@ import {
   deleteSeasonsIfUntracked,
   deleteSeriesIfUntracked,
 } from './tracking-preservation';
-import { COMMUNITY_MEMBER, FAVORITE_MEMBER } from './statistics-scope';
+import {
+  COMMUNITY,
+  COMMUNITY_MEMBER,
+  FAVORITE_MEMBER,
+} from './statistics-scope';
 import { createSupportRepository } from './support-repository';
 import { createTeamTaskRepository } from './team-tasks/task-repository';
 import type { WatchDateTarget } from './watch-date';
@@ -106,6 +110,11 @@ import {
   isTrailerLength,
   isWatchableEpisode,
 } from './watchable';
+import { getAutoThumbnailUrl, type Platform } from './embed-helpers';
+import type {
+  CollectionLandingDef,
+  CountryLandingDef,
+} from './catalog-landings';
 
 export { prisma, inSequence };
 export type { AppPrismaClient, AppTransactionClient } from './prisma-client';
@@ -4092,4 +4101,288 @@ export async function updateStreamingPlatform(
 
 export async function deleteStreamingPlatform(id: number): Promise<void> {
   await prisma.streamingPlatform.delete({ where: { id } });
+}
+
+/**
+ * Promedio y cantidad de votos comunitarios reales de una serie (un voto por
+ * miembro: calificacion 'general' si existe, si no el promedio de categorias),
+ * alineado con COMMUNITY_RATINGS_SQL. Devuelve null si no hay votos.
+ */
+export async function getPublicSeriesRatingAggregate(
+  seriesId: number
+): Promise<{ ratingValue: number; ratingCount: number } | null> {
+  const rows = await prisma.userRating.findMany({
+    where: { seriesId, ...COMMUNITY },
+    select: { userId: true, category: true, score: true },
+  });
+  if (rows.length === 0) return null;
+
+  const byUser = new Map<
+    string,
+    { general: number | null; total: number; count: number }
+  >();
+  for (const row of rows) {
+    const bucket = byUser.get(row.userId) ?? {
+      general: null,
+      total: 0,
+      count: 0,
+    };
+    if (row.category === 'general') {
+      bucket.general = row.score;
+    }
+    bucket.total += row.score;
+    bucket.count += 1;
+    byUser.set(row.userId, bucket);
+  }
+
+  let sum = 0;
+  for (const bucket of byUser.values()) {
+    sum += bucket.general ?? bucket.total / bucket.count;
+  }
+  const ratingCount = byUser.size;
+  return {
+    ratingValue: Math.round((sum / ratingCount) * 10) / 10,
+    ratingCount,
+  };
+}
+
+/**
+ * Ficha individual de un termino del glosario para /glosario/[slug],
+ * junto con terminos cercanos y series curadas relacionadas por tag.
+ */
+export async function getPublishedGlossaryTermBySlug(slug: string) {
+  const term = await prisma.glossaryTerm.findFirst({
+    where: { slug, status: 'PUBLISHED' },
+    select: {
+      id: true,
+      slug: true,
+      term: true,
+      transliteration: true,
+      country: true,
+      category: true,
+      meaning: true,
+      context: true,
+      commonMistake: true,
+      examples: true,
+      sourceName: true,
+      sourceUrl: true,
+      updatedAt: true,
+      tags: {
+        select: { tag: { select: { id: true, name: true } } },
+      },
+    },
+  });
+  if (!term) return null;
+
+  const tagIds = term.tags.map((t) => t.tag.id);
+  const [relatedTerms, relatedSeries] = await Promise.all([
+    prisma.glossaryTerm.findMany({
+      where: {
+        status: 'PUBLISHED',
+        slug: { not: term.slug },
+        OR: [{ country: term.country }, { category: term.category }],
+      },
+      orderBy: { term: 'asc' },
+      take: 6,
+      select: {
+        slug: true,
+        term: true,
+        transliteration: true,
+        meaning: true,
+        category: true,
+      },
+    }),
+    tagIds.length > 0
+      ? prisma.series.findMany({
+          where: {
+            origin: 'CURATED',
+            catalogScope: 'PERSONAL',
+            visibility: 'VISIBLE',
+            contentRating: { not: 'ADULT18' },
+            tags: { some: { tagId: { in: tagIds } } },
+          },
+          orderBy: [
+            { overallRating: { sort: 'desc', nulls: 'last' } },
+            { year: { sort: 'desc', nulls: 'last' } },
+          ],
+          take: 8,
+          select: {
+            id: true,
+            title: true,
+            year: true,
+            type: true,
+            imageUrl: true,
+            imageThumbUrl: true,
+            imagePosition: true,
+            overallRating: true,
+            country: { select: { name: true, code: true } },
+          },
+        })
+      : Promise.resolve([]),
+  ]);
+
+  return { term, relatedTerms, relatedSeries };
+}
+
+export interface CatalogLandingItem {
+  id: number;
+  title: string;
+  year: number | null;
+  type: string;
+  overallRating: number | null;
+  imageUrl: string | null;
+  imageThumbUrl: string | null;
+  imagePosition: string | null;
+  countryName: string | null;
+  countryCode: string | null;
+}
+
+/**
+ * Series para las landings indexables /catalogo/pais/[slug] y
+ * /catalogo/coleccion/[slug]. Excluye ADULT18 y obras ocultas.
+ */
+export async function getCatalogLandingItems(
+  target:
+    | { kind: 'country'; def: CountryLandingDef }
+    | { kind: 'collection'; def: CollectionLandingDef }
+): Promise<CatalogLandingItem[]> {
+  let where: Prisma.SeriesWhereInput;
+  const isWatchable =
+    target.kind === 'collection' && target.def.linkTarget === 'ver';
+
+  if (target.kind === 'country') {
+    const { def } = target;
+    where = {
+      origin: 'CURATED',
+      catalogScope: 'PERSONAL',
+      visibility: 'VISIBLE',
+      contentRating: { not: 'ADULT18' },
+      country: {
+        OR: [
+          { code: { in: [def.code.toUpperCase(), def.code.toLowerCase()] } },
+          { name: { in: [...def.countryNames] } },
+        ],
+      },
+    };
+  } else if (target.def.kind === 'type') {
+    where = {
+      origin: 'CURATED',
+      catalogScope: 'PERSONAL',
+      visibility: 'VISIBLE',
+      contentRating: { not: 'ADULT18' },
+      type: target.def.contentType,
+    };
+  } else if (target.def.kind === 'gl') {
+    const glNames = ['GL', 'Girls Love', 'Yuri', 'gl', 'girls love'];
+    where = {
+      origin: 'CURATED',
+      ...HAS_WATCHABLE_EPISODE,
+      visibility: 'VISIBLE',
+      contentRating: { not: 'ADULT18' },
+      OR: [
+        // Selección editorial de /ver sin género ni etiquetas en las fichas.
+        { title: 'GAP The Series', year: 2022 },
+        { title: 'Pearl Next Door', year: 2020 },
+        { title: 'Pluto', year: 2024 },
+        { genres: { some: { genre: { name: { in: glNames } } } } },
+        { tags: { some: { tag: { name: { in: glNames } } } } },
+      ],
+    };
+  } else if (target.def.kind === 'watchable') {
+    where = {
+      visibility: 'VISIBLE',
+      contentRating: { not: 'ADULT18' },
+      ...HAS_WATCHABLE_EPISODE,
+    };
+  } else {
+    where = {
+      origin: 'CURATED',
+      catalogScope: 'PERSONAL',
+      visibility: 'VISIBLE',
+      contentRating: { not: 'ADULT18' },
+      overallRating: { gte: 8 },
+    };
+  }
+
+  const isTopRated =
+    target.kind === 'collection' && target.def.kind === 'topRated';
+  const orderBy: Prisma.SeriesOrderByWithRelationInput[] = isTopRated
+    ? [
+        { overallRating: { sort: 'desc', nulls: 'last' } },
+        { year: { sort: 'desc', nulls: 'last' } },
+        { title: 'asc' },
+      ]
+    : [
+        { year: { sort: 'desc', nulls: 'last' } },
+        { overallRating: { sort: 'desc', nulls: 'last' } },
+        { title: 'asc' },
+      ];
+
+  const baseSelect = {
+    id: true,
+    title: true,
+    year: true,
+    type: true,
+    overallRating: true,
+    imageUrl: true,
+    imageThumbUrl: true,
+    imagePosition: true,
+    country: { select: { name: true, code: true } },
+  } satisfies Prisma.SeriesSelect;
+
+  const rows = await prisma.series.findMany({
+    where,
+    orderBy,
+    select: baseSelect,
+  });
+
+  // D1 limita los parámetros de las relaciones. Pedir solo las portadas
+  // faltantes por tandas, sin arrastrar todas las temporadas del catálogo.
+  const thumbnails = new Map<number, string>();
+  if (isWatchable) {
+    const missing = rows.filter((row) => !row.imageUrl).map((row) => row.id);
+    const firstVideos = await findInChunks(missing, (ids) =>
+      prisma.series.findMany({
+        where: { id: { in: ids } },
+        select: {
+          id: true,
+          seasons: {
+            where: { episodes: { some: WATCHABLE_EPISODE_WHERE } },
+            orderBy: { seasonNumber: 'asc' },
+            take: 1,
+            select: {
+              episodes: {
+                where: WATCHABLE_EPISODE_WHERE,
+                orderBy: { episodeNumber: 'asc' },
+                take: 1,
+                select: { embedPlatform: true, embedUrl: true },
+              },
+            },
+          },
+        },
+      })
+    );
+    for (const row of firstVideos) {
+      const video = row.seasons[0]?.episodes[0];
+      if (!video?.embedPlatform || !video.embedUrl) continue;
+      const url = getAutoThumbnailUrl(
+        video.embedPlatform as Platform,
+        video.embedUrl
+      );
+      if (url) thumbnails.set(row.id, url);
+    }
+  }
+
+  return rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    year: row.year,
+    type: row.type,
+    overallRating: row.overallRating,
+    imageUrl: row.imageUrl ?? thumbnails.get(row.id) ?? null,
+    imageThumbUrl: row.imageThumbUrl,
+    imagePosition: row.imagePosition,
+    countryName: row.country?.name ?? null,
+    countryCode: row.country?.code ?? null,
+  }));
 }
