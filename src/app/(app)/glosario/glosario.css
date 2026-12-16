@@ -340,6 +340,15 @@
   color: var(--text-primary);
 }
 
+.glosario-card__term-link {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.glosario-card__term-link:hover {
+  color: var(--primary-color);
+}
+
 .glosario-card__transliteration {
   font-size: 0.95rem;
   color: var(--primary-color);

@@ -1,0 +1,32 @@
+# Plataformas, audiencia y patrocinio · 15 de diciembre de 2026
+
+## Qué sumar primero
+
+Proponemos dos vías. La reproducción dentro de MundoBL requiere un reproductor autorizado y una obra publicada por su titular. Una ficha con un enlace oficial también puede captar búsquedas y derivar espectadores al servicio de origen. Mantener esas dos experiencias claramente identificadas.
+
+| Servicio                     | Oportunidad                                                     | Condición para avanzar                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| YouTube                      | Ampliar capítulos completos de canales BL y GL verificados      | Comprobar partes, canal, reproducción anónima y restricciones de mercado antes de cada lote.                                                                                                                                                                                                                                                         |
+| Vimeo                        | Cortos de realizadores independientes                           | En [Yu and Rachel](https://vimeo.com/129009162) oEmbed respondió 200 y el reproductor respondió 401 por verificación de la conexión en la prueba HTTP. Verificar en navegadores y redes distintas antes de retirar la obra. [Privacidad por dominio](https://help.vimeo.com/hc/en-us/articles/30030693052305-How-do-I-set-up-domain-level-privacy/). |
+| Dailymotion                  | Piloto con un distribuidor que ofrezca episodios oficiales      | Hace falta un [Player ID válido](https://developers.dailymotion.com/reference/migration-guide-new-embed-endpoint) también para [oEmbed](https://developers.dailymotion.com/docs/embed-with-oembed). El registro local todavía no tiene editores aprobados de este servicio.                                                                          |
+| GagaOOLala                   | Primera propuesta de difusión conjunta de un estreno en español | [Formulario de colaboraciones](https://www.gagaoolala.com/en/advertising-cooperation). Solicitar enlaces medibles, materiales, territorios, permiso de uso y condiciones comerciales.                                                                                                                                                                |
+| Viki, iQIYI, WeTV y Heavenly | Enlaces por obra, región y plan                                 | No se identificó una API pública que autorice reproducir sus catálogos de pago en un sitio externo. Consultar acuerdos antes de ofrecer integración o comisión.                                                                                                                                                                                      |
+
+La [guía de precios](plataformas-fuentes.md) registra nueve plataformas y la fecha de cada consulta. Hay precios observados para GagaOOLala, Viki, Netflix y Crunchyroll. Las otras cinco remiten al servicio. No convertir monedas ni estimar los costos de un país a partir de otro. Los precios se actualizan en /admin/plataformas.
+
+## Propuesta de prueba de 30 días
+
+1. Obtener el [informe de productoras](https://mundobl.com.ar/admin/informe-productoras) a 30 y 90 días. Separar cuentas registradas y activas, visitas, inicios de reproducción, capítulos marcados y clics salientes por plataforma. Los clics son eventos agregados. Solo el socio puede confirmar las altas atribuibles.
+2. Seleccionar un estreno o ciclo de cortos con subtítulos en español. Ofrecer una guía con enlace oficial, una ubicación identificada como patrocinada y un informe final agregado. Mantener independientes las críticas, las notas y el orden del catálogo. No entregar datos personales ni garantizar conversiones.
+3. Calcular el mínimo del piloto sumando el costo mensual de infraestructura que se quiere cubrir y las horas de edición por la tarifa acordada con el equipo. Ofrecer un fijo por el piloto con un componente opcional por altas verificadas. Acordar moneda, impuestos, fecha de pago, ventana de atribución y retiro de contenidos antes de activar nada.
+4. Comparar con los 30 días anteriores y con títulos similares. Informar visitas, clics y tasa de clics solo si se midieron impresiones de la misma ubicación. Renovar si cubre el costo y hay interés real. /admin/patrocinio controla la página de apoyo voluntario, separada de los acuerdos con marcas.
+
+## Mensaje para una primera conversación
+
+> Hola, somos Flor y Juanjo, de MundoBL. Ayudamos a la comunidad de habla hispana a descubrir series BL y GL y encontrarlas en sus canales oficiales. Nos gustaría probar durante un mes una guía de estreno con enlaces a su plataforma y medir cuántas visitas les enviamos. Podemos compartir un informe agregado de actividad y acordar la identificación del patrocinio. ¿Con quién podríamos conversar sobre una prueba para Latinoamérica?
+
+## Cómo medir descubrimiento
+
+El 15/12 el sitio público respondió 200 en /ver y /plataformas. [robots.txt](https://mundobl.com.ar/robots.txt) anunció ocho sitemaps. Se contaron 876 URLs de fichas y 100 de reproducción. Esas cifras miden URLs ofrecidas a buscadores. Para conocer la indexación real, contrastarlas con Search Console y comparar impresiones, clics, CTR y posición por país y por página durante 28 días contra los 28 anteriores.
+
+Priorizar búsquedas por título y “dónde ver”, páginas de país y enlaces internos desde las listas. Para video, seguir la [guía de Google](https://developers.google.com/search/docs/appearance/video). Comprobar que el reproductor principal y la miniatura se puedan rastrear. No inventar fechas de subida ni marcar como reproducible un contenido restringido. Difundir una selección semanal en redes propias y comunidades que admitan recomendaciones, con enlaces identificables para medir qué canal trae lectores.

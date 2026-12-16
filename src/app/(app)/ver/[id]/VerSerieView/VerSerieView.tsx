@@ -1,3 +1,4 @@
+import { countChapters } from '@/lib/tracking-core';
 import { ContentGate } from '@/components/content/ContentGate/ContentGate';
 import { ContentNotice } from '@/components/content/ContentNotice/ContentNotice';
 import { hasContentConsent } from '@/lib/content-consent';
@@ -8,7 +9,8 @@ import { BackToCatalogButton } from '@/components/series/BackToCatalogButton/Bac
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { isWatchableEpisode } from '@/lib/watchable';
-import type { TVSeries } from 'schema-dts';
+import { buildWorkJsonLd } from '@/lib/seo-schema';
+import type { Movie, TVSeries } from 'schema-dts';
 import { getWatchableSeriesByIdCached } from '@/lib/detail-loaders';
 import { getAdultVariantUrl, getVerUrl } from '@/lib/slug';
 import { isAiringNow, parseAirDays } from '@/lib/airing-schedule';
@@ -69,7 +71,7 @@ export async function VerSerieView({
     notFound();
   }
 
-  const totalEpisodes = seasons.reduce((acc, s) => acc + s.episodes.length, 0);
+  const totalEpisodes = countChapters(seasons);
 
   return (
     <>
@@ -77,33 +79,26 @@ export async function VerSerieView({
         rating={serie.contentRating}
         warnings={serie.contentWarnings}
       />
-      <JsonLd<TVSeries>
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'TVSeries',
-          name: serie.title,
-          ...(serie.originalTitle && { alternateName: serie.originalTitle }),
-          ...(serie.synopsis && { description: serie.synopsis }),
-          ...(serie.imageUrl && { image: serie.imageUrl }),
-          ...(serie.year && { datePublished: String(serie.year) }),
-          ...(serie.country?.name && {
-            countryOfOrigin: {
-              '@type': 'Country',
-              name: serie.country.name,
-            },
-          }),
-          ...(serie.genres &&
-            serie.genres.length > 0 && {
-              genre: serie.genres.map((sg) => sg.genre.name),
-            }),
+      <JsonLd<Movie | TVSeries>
+        data={buildWorkJsonLd({
+          type: serie.type,
+          title: serie.title,
+          originalTitle: serie.originalTitle,
+          synopsis: serie.synopsis,
+          imageUrl: serie.imageUrl,
+          year: serie.year,
+          countryName: serie.country?.name,
+          productionCompanyName: serie.productionCompany?.name,
           numberOfSeasons: seasons.length,
           numberOfEpisodes: totalEpisodes,
-          potentialAction: {
-            '@type': 'WatchAction',
-            target: `https://mundobl.com.ar${getVerUrl(serie.id, serie.title)}`,
-          },
+          actors: serie.actors.map((sa) => sa.actor.name),
+          directors: serie.directors.map((sd) => sd.director.name),
+          genres: serie.genres.map((sg) => sg.genre.name),
+          tags: serie.tags.map((st) => st.tag.name),
+          editorialRating: serie.overallRating,
           url: `https://mundobl.com.ar${getVerUrl(serie.id, serie.title)}`,
-        }}
+          watchActionUrl: `https://mundobl.com.ar${getVerUrl(serie.id, serie.title)}`,
+        })}
       />
       <div className="ver-serie-page">
         <Breadcrumbs

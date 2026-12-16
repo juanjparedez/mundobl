@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import { JsonLd } from '@/components/seo/JsonLd';
-import type { WebSite } from 'schema-dts';
 import { LandingPage } from './LandingPage/LandingPage';
 import { getAiringSchedule, prisma } from '@/lib/database';
 import { getAutoThumbnailUrl, type Platform } from '@/lib/embed-helpers';
@@ -299,30 +297,5 @@ async function getLandingStats() {
 export default async function HomePage() {
   const stats = await getLandingStats();
 
-  return (
-    <>
-      <JsonLd<WebSite>
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'MundoBL',
-          url: 'https://mundobl.com.ar',
-          description:
-            'Catálogo de series BL (Boys Love), GL (Girls Love) y doramas asiáticos.',
-          potentialAction: {
-            '@type': 'SearchAction',
-            target: {
-              '@type': 'EntryPoint',
-              urlTemplate:
-                'https://mundobl.com.ar/catalogo?q={search_term_string}',
-            },
-
-            // @ts-expect-error query-input is valid JSON-LD but not yet typed in schema-dts
-            'query-input': 'required name=search_term_string',
-          },
-        }}
-      />
-      <LandingPage stats={stats} />
-    </>
-  );
+  return <LandingPage stats={stats} />;
 }

@@ -766,6 +766,7 @@ export type TranslationShape = {
     viendo: string;
     vista: string;
     abandonada: string;
+    cancelada: string;
     retomar: string;
     ariaLabel: string;
     tooltipEpisodes: string;
@@ -3085,6 +3086,7 @@ export type TranslationShape = {
     newsUpdatedSuccess: string;
     newsCreatedSuccess: string;
     errorSavingNews: string;
+    insufficientEvidence: string;
     aiGenerationError: string;
     aiSummarySuccess: string;
   };
@@ -3418,6 +3420,7 @@ export type TranslationShape = {
     viendo: string;
     vista: string;
     abandonada: string;
+    cancelada: string;
     retomar: string;
     errorUpdating: string;
     statusUpdateSuccess: string;
@@ -4017,6 +4020,7 @@ export type TranslationShape = {
     countryThailand: string;
     countryKorea: string;
     countryJapan: string;
+    countryChina: string;
     countryGeneral: string;
     categoryAll: string;
     categoryHonorifics: string;
@@ -4063,6 +4067,10 @@ export type TranslationShape = {
     sourceLabel: string;
     emptyTitle: string;
     emptyDescription: string;
+    backToGlossary: string;
+    relatedSeriesTitle: string;
+    relatedTermsTitle: string;
+    viewTermDetail: string;
   };
   glosarioQuiz: {
     promptTemplate: string;
@@ -4469,6 +4477,16 @@ export type TranslationShape = {
     copyError: string;
     notifyAssignedTitle: string;
     notifyCommentTitle: string;
+  };
+  catalogLanding: {
+    exploreInCatalog: string;
+    exploreByCountry: string;
+    exploreCollections: string;
+    titleCountSingular: string;
+    titleCountPlural: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    viewFullCatalog: string;
   };
 };
 
@@ -5342,6 +5360,7 @@ const es: TranslationShape = {
     viendo: 'Viendo ahora',
     vista: 'Vista',
     abandonada: 'Abandonada',
+    cancelada: 'Serie cancelada',
     retomar: 'En pausa',
     ariaLabel: 'Estado de visualización',
     tooltipEpisodes: '{watched} de {total} episodios vistos',
@@ -7806,6 +7825,8 @@ const es: TranslationShape = {
     newsUpdatedSuccess: 'Noticia actualizada',
     newsCreatedSuccess: 'Noticia creada',
     errorSavingNews: 'Error al guardar',
+    insufficientEvidence:
+      'La nota no pasó la revisión. Agregá más detalles de la fuente y volvé a intentar.',
     aiGenerationError: 'Error de IA',
     aiSummarySuccess: 'Resumen generado — revisá antes de publicar',
   },
@@ -8165,6 +8186,7 @@ const es: TranslationShape = {
     viendo: 'Viendo',
     vista: 'Vista',
     abandonada: 'Abandonada',
+    cancelada: 'Serie cancelada',
     retomar: 'En pausa',
     errorUpdating: 'Error al actualizar',
     statusUpdateSuccess: 'Estado actualizado a: {label}',
@@ -8801,6 +8823,7 @@ const es: TranslationShape = {
     countryThailand: 'Tailandia',
     countryKorea: 'Corea del Sur',
     countryJapan: 'Japón',
+    countryChina: 'China',
     countryGeneral: 'General / Fandom',
     categoryAll: 'Todas',
     categoryHonorifics: 'Honoríficos',
@@ -8854,6 +8877,10 @@ const es: TranslationShape = {
     emptyTitle: 'No encontramos términos',
     emptyDescription:
       'Probá con otra búsqueda o cambiá los filtros de país/categoría.',
+    backToGlossary: 'Volver al glosario',
+    relatedSeriesTitle: 'Series relacionadas',
+    relatedTermsTitle: 'Otros términos del glosario',
+    viewTermDetail: 'Ver ficha del término',
   },
   glosarioQuiz: {
     promptTemplate: '¿Qué significa "{term}"?',
@@ -9324,6 +9351,17 @@ const es: TranslationShape = {
     copyError: 'No se pudo copiar',
     notifyAssignedTitle: 'Te asignaron {key}',
     notifyCommentTitle: 'Nuevo comentario en {key}',
+  },
+  catalogLanding: {
+    exploreInCatalog: 'Filtrar en el catálogo completo',
+    exploreByCountry: 'Explorar por país',
+    exploreCollections: 'Colecciones destacadas',
+    titleCountSingular: '1 título',
+    titleCountPlural: '{n} títulos',
+    emptyTitle: 'Todavía no hay títulos en esta colección',
+    emptyDescription:
+      'Explorá el catálogo completo para descubrir más series y películas.',
+    viewFullCatalog: 'Ver catálogo completo',
   },
 };
 
@@ -10182,6 +10220,7 @@ const en: TranslationShape = {
     viendo: 'Watching now',
     vista: 'Watched',
     abandonada: 'Abandoned',
+    cancelada: 'Series cancelled',
     retomar: 'Paused',
     ariaLabel: 'View status',
     tooltipEpisodes: '{watched} of {total} episodes watched',
@@ -12633,6 +12672,8 @@ const en: TranslationShape = {
     newsUpdatedSuccess: 'News item updated',
     newsCreatedSuccess: 'News item created',
     errorSavingNews: 'Error saving',
+    insufficientEvidence:
+      'Review failed. Add more details from the source and try again.',
     aiGenerationError: 'AI error',
     aiSummarySuccess: 'Summary generated — review before publishing',
   },
@@ -12990,6 +13031,7 @@ const en: TranslationShape = {
     viendo: 'Watching',
     vista: 'Watched',
     abandonada: 'Abandoned',
+    cancelada: 'Series cancelled',
     retomar: 'Paused',
     errorUpdating: 'Error updating',
     statusUpdateSuccess: 'Status updated to: {label}',
@@ -13622,6 +13664,7 @@ const en: TranslationShape = {
     countryThailand: 'Thailand',
     countryKorea: 'South Korea',
     countryJapan: 'Japan',
+    countryChina: 'China',
     countryGeneral: 'General / Fandom',
     categoryAll: 'All',
     categoryHonorifics: 'Honorifics',
@@ -13675,6 +13718,10 @@ const en: TranslationShape = {
     emptyTitle: 'No terms found',
     emptyDescription:
       'Try a different search or change the country/category filters.',
+    backToGlossary: 'Back to glossary',
+    relatedSeriesTitle: 'Related series',
+    relatedTermsTitle: 'More glossary terms',
+    viewTermDetail: 'View term page',
   },
   glosarioQuiz: {
     promptTemplate: 'What does "{term}" mean?',
@@ -14144,6 +14191,17 @@ const en: TranslationShape = {
     copyError: 'Could not copy',
     notifyAssignedTitle: 'You were assigned {key}',
     notifyCommentTitle: 'New comment on {key}',
+  },
+  catalogLanding: {
+    exploreInCatalog: 'Filter in full catalog',
+    exploreByCountry: 'Browse by country',
+    exploreCollections: 'Featured collections',
+    titleCountSingular: '1 title',
+    titleCountPlural: '{n} titles',
+    emptyTitle: 'No titles in this collection yet',
+    emptyDescription:
+      'Browse the full catalog to discover more series and movies.',
+    viewFullCatalog: 'View full catalog',
   },
 };
 

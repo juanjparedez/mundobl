@@ -786,6 +786,7 @@ const ko = {
     "viendo": "지금 시청 중",
     "vista": "시청 완료",
     "abandonada": "시청 중단",
+    "cancelada": "제작 취소",
     retomar: "일시정지",
     "ariaLabel": "시청 상태 보기",
     "tooltipEpisodes": "{total}개 에피소드 중 {watched}개 시청 완료",
@@ -3101,6 +3102,7 @@ const ko = {
     "newsUpdatedSuccess": "뉴스 항목 업데이트됨",
     "newsCreatedSuccess": "뉴스 항목 생성됨",
     "errorSavingNews": "저장 오류",
+    "insufficientEvidence": "검토를 통과하지 못했습니다. 출처의 내용을 더 추가하고 다시 시도하세요.",
     "aiGenerationError": "AI 오류",
     "aiSummarySuccess": "요약 생성됨 — 게시 전 검토"
   },
@@ -3434,6 +3436,7 @@ const ko = {
     "viendo": "시청 중",
     "vista": "시청 완료",
     "abandonada": "시청 중단",
+    "cancelada": "제작 취소",
     retomar: "일시정지",
     "errorUpdating": "업데이트 오류",
     "statusUpdateSuccess": "상태가 {label}로 업데이트되었습니다.",
@@ -4033,6 +4036,7 @@ const ko = {
     "countryThailand": "태국",
     "countryKorea": "대한민국",
     "countryJapan": "일본",
+    "countryChina": "중국",
     "countryGeneral": "일반 / 팬덤",
     "categoryAll": "전체",
     "categoryHonorifics": "경칭",
@@ -4078,7 +4082,11 @@ const ko = {
     "commonMistakeLabel": "흔한 번역 실수:",
     "sourceLabel": "출처:",
     "emptyTitle": "용어를 찾을 수 없음",
-    "emptyDescription": "다른 검색을 시도하거나 국가/카테고리 필터를 변경하세요."
+    "emptyDescription": "다른 검색을 시도하거나 국가/카테고리 필터를 변경하세요.",
+    "backToGlossary": "용어집으로 돌아가기",
+    "relatedSeriesTitle": "관련 작품",
+    "relatedTermsTitle": "더 많은 용어",
+    "viewTermDetail": "용어 상세 보기"
   },
   "glosarioQuiz": {
     "promptTemplate": "\"{term}\"은(는) 무슨 뜻인가요?",
@@ -4515,6 +4523,16 @@ const ko = {
     copyError: "복사하지 못했습니다",
     notifyAssignedTitle: "{key}이(가) 배정되었습니다",
     notifyCommentTitle: "{key}에 새 댓글",
+  },
+  catalogLanding: {
+    exploreInCatalog: "전체 카탈로그에서 필터링",
+    exploreByCountry: "국가별 탐색",
+    exploreCollections: "추천 컬렉션",
+    titleCountSingular: "1개 작품",
+    titleCountPlural: "{n}개 작품",
+    emptyTitle: "아직 이 컬렉션에 작품이 없습니다",
+    emptyDescription: "전체 카탈로그에서 더 많은 시리즈와 영화를 찾아보세요.",
+    viewFullCatalog: "전체 카탈로그 보기",
   },
 } satisfies TranslationShape;
 

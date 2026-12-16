@@ -1,10 +1,11 @@
-import { getPublicFavoriteCount } from '@/lib/database';
-import { ContentGate } from '@/components/content/ContentGate/ContentGate';
-import { ContentNotice } from '@/components/content/ContentNotice/ContentNotice';
-import { hasContentConsent } from '@/lib/content-consent';
-import { countPublishedReviews, getPublicWriterCredits } from '@/lib/database';
-import { WriterCredits } from '@/components/series/WriterCredits/WriterCredits';
-import { getPublicUniverseSeries, getSimilarSeries } from '@/lib/database';
+import {
+  countPublishedReviews,
+  getPublicFavoriteCount,
+  getPublicSeriesRatingAggregate,
+  getPublicUniverseSeries,
+  getPublicWriterCredits,
+  getSimilarSeries,
+} from '@/lib/database';
 import { notFound, redirect } from 'next/navigation';
 import { prisma } from '@/lib/database';
 import { getSeriesByIdCached } from '@/lib/detail-loaders';
@@ -41,7 +42,12 @@ import { ActivityPulse } from '@/components/series/ActivityPulse/ActivityPulse';
 import { SeriesReactions } from '@/components/series/SeriesReactions/SeriesReactions';
 import { SeriesFacts } from '@/components/series/SeriesFacts/SeriesFacts';
 import { TitleActions } from '@/components/series/TitleActions/TitleActions';
-import type { TVSeries } from 'schema-dts';
+import { ContentGate } from '@/components/content/ContentGate/ContentGate';
+import { ContentNotice } from '@/components/content/ContentNotice/ContentNotice';
+import { hasContentConsent } from '@/lib/content-consent';
+import { WriterCredits } from '@/components/series/WriterCredits/WriterCredits';
+import { buildWorkJsonLd } from '@/lib/seo-schema';
+import type { Movie, TVSeries } from 'schema-dts';
 import './SeriesDetailView.css';
 
 interface SeriesDetailViewProps {
@@ -101,6 +107,7 @@ export async function SeriesDetailView({
     currentlyWatchingCount,
     seriesNews,
     similarSeries,
+    communityRating,
   ] = await Promise.all([
     countPublishedReviews(serie.id),
     prisma.embeddableContent.count({ where: { seriesId: serie.id } }),
@@ -117,6 +124,7 @@ export async function SeriesDetailView({
     }),
     // Publico y sin datos del usuario: entra en el HTML de ISR.
     getSimilarSeries(serie.id),
+    getPublicSeriesRatingAggregate(serie.id),
   ]);
 
   const universeSeries = serie.universeId
@@ -148,66 +156,27 @@ export async function SeriesDetailView({
         rating={serie.contentRating}
         warnings={serie.contentWarnings}
       />
-      <JsonLd<TVSeries>
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'TVSeries',
-          name: serie.title,
-          ...(serie.originalTitle && { alternateName: serie.originalTitle }),
-          ...(serie.synopsis && { description: serie.synopsis }),
-          ...(serie.imageUrl && { image: serie.imageUrl }),
-          ...(serie.year && { datePublished: String(serie.year) }),
-          ...(serie.country?.name && {
-            countryOfOrigin: {
-              '@type': 'Country',
-              name: serie.country.name,
-            },
-          }),
-          ...(serie.originalLanguage?.name && {
-            inLanguage: serie.originalLanguage.name,
-          }),
-          ...(serie.productionCompany?.name && {
-            productionCompany: {
-              '@type': 'Organization',
-              name: serie.productionCompany.name,
-            },
-          }),
-          ...(serie.seasons &&
-            serie.seasons.length > 0 && {
-              numberOfSeasons: serie.seasons.length,
-            }),
-          ...(totalEpisodes > 0 && { numberOfEpisodes: totalEpisodes }),
-          ...(actors.length > 0 && {
-            actor: actors.map((name) => ({
-              '@type': 'Person' as const,
-              name,
-            })),
-          }),
-          ...(directors.length > 0 && {
-            director: directors.map((name) => ({
-              '@type': 'Person' as const,
-              name,
-            })),
-          }),
-          ...(serie.genres &&
-            serie.genres.length > 0 && {
-              genre: serie.genres.map((g) => g.genre.name),
-            }),
-          ...(serie.tags &&
-            serie.tags.length > 0 && {
-              keywords: serie.tags.map((t) => t.tag.name).join(', '),
-            }),
-          ...(serie.overallRating && {
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: serie.overallRating,
-              bestRating: 10,
-              worstRating: 1,
-              ratingCount: Math.max(serie.ratings?.length ?? 1, 1),
-            },
-          }),
+      <JsonLd<Movie | TVSeries>
+        data={buildWorkJsonLd({
+          type: serie.type,
+          title: serie.title,
+          originalTitle: serie.originalTitle,
+          synopsis: serie.synopsis,
+          imageUrl: serie.imageUrl,
+          year: serie.year,
+          countryName: serie.country?.name,
+          languageName: serie.originalLanguage?.name,
+          productionCompanyName: serie.productionCompany?.name,
+          numberOfSeasons: serie.seasons?.length,
+          numberOfEpisodes: totalEpisodes,
+          actors,
+          directors,
+          genres: serie.genres?.map((g) => g.genre.name),
+          tags: serie.tags?.map((t) => t.tag.name),
+          communityRating,
+          editorialRating: serie.overallRating,
           url: `https://mundobl.com.ar${getSeriesUrl(serie.id, serie.title)}`,
-        }}
+        })}
       />
       <div className="series-detail-page">
         <SeriesUserStatusProvider seriesId={serie.id}>

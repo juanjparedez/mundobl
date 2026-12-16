@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   },
 };
 import { CatalogoClient } from '../CatalogoClient';
+import { CatalogLandingLinks } from '@/components/catalogo/CatalogLandingLinks/CatalogLandingLinks';
 import { packCatalog } from '../catalogTransport';
 import { getCatalogFilterIndex } from '@/lib/database';
 import '../catalogo.css';
@@ -182,6 +183,7 @@ export default async function CatalogoPage() {
           items={[{ name: 'Inicio', href: '/' }, { name: 'Catálogo' }]}
         />
         <CatalogoClient payload={packCatalog(seriesData)} />
+        <CatalogLandingLinks />
       </div>
     </>
   );

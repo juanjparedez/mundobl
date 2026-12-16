@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireRole } from '@/lib/auth-helpers';
-import { generateText, GeminiError } from '@/lib/gemini';
+import { translateNewsToSpanish, reviewNews } from '@/lib/news-translation';
+import { GeminiError } from '@/lib/gemini';
 import { logCriticalAction } from '@/lib/access-log';
 
-const MAX_SUMMARY_WORDS = 280;
 const MAX_URL_LENGTH = 2048;
 
 interface AiGenerateInput {
@@ -15,7 +15,7 @@ interface AiGenerateInput {
 // POST /api/admin/news/ai-generate
 // Body: { url, sourceName, articleText? }
 // Genera un resumen ético a partir de la URL/texto del artículo.
-// SIEMPRE incluye disclaimer de fuente — nunca auto-publica.
+// La ficha muestra fuente y atribución por separado. Nunca auto-publica.
 export async function POST(request: NextRequest) {
   let requesterUserId: string | null = null;
   try {
@@ -69,49 +69,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const disclaimer = `\n\n---\n_Resumen generado con asistencia de IA · Fuente original: **${input.sourceName.trim()}** · [Ver artículo completo](${input.url.trim()})_`;
-
-    const summaryRaw = await generateText({
-      systemInstruction: `Sos un editor de una comunidad de fans de BL (Boys Love) y GL (Girls Love).
-Tu tarea es escribir un resumen claro y atractivo de una noticia en español.
-
-Reglas obligatorias:
-- Máximo ${MAX_SUMMARY_WORDS} palabras en el cuerpo del resumen.
-- Podés usar markdown ligero (negrita, cursiva, listas cortas) pero SIN headings (#).
-- Tono informativo, entusiasta pero profesional; pensado para fans del género.
-- NO inventes datos que no estén en el artículo.
-- NO repitas ni copies literalmente el texto del artículo.
-- NO agregues opiniones propias ni juicios de valor no presentes en la fuente.
-- Incluí el dato más importante en la primera oración.
-- Devolve SOLO el cuerpo del resumen, sin título, sin disclaimer, sin comillas wrapper.`,
-      prompt: `Artículo de "${input.sourceName.trim()}" (${input.url.trim()}):\n\n${articleText}`,
-      temperature: 0.5,
-      maxOutputTokens: 512,
-      thinkingBudget: 0,
-    });
-
-    const summary = summaryRaw.trim() + disclaimer;
-
-    // Intentar extraer título sugerido con una segunda llamada liviana
-    let suggestedTitle: string | null = null;
-    try {
-      const titleRaw = await generateText({
-        systemInstruction: `Generá un titular para una noticia de BL/GL en español.
-Reglas:
-- Máximo 100 caracteres.
-- Sin signos de exclamación innecesarios.
-- Verbos en presente o pasado según corresponda.
-- Devolve SOLO el titular, sin comillas ni puntuación final.`,
-        prompt: `Generá el titular para este resumen:\n\n${summaryRaw.trim()}`,
-        temperature: 0.4,
-        maxOutputTokens: 128,
-        thinkingBudget: 0,
-      });
-      suggestedTitle = titleRaw.trim().slice(0, 120) || null;
-    } catch {
-      // silencioso — el título es opcional
-    }
-
+    const inputs = [{ title: input.sourceName.trim(), summary: articleText }];
+    const drafts = await translateNewsToSpanish(inputs);
+    const [approved] = await reviewNews(inputs, drafts);
+    if (!approved)
+      return NextResponse.json(
+        { error: 'INSUFFICIENT_EDITORIAL_EVIDENCE' },
+        { status: 422 }
+      );
+    const [{ title: suggestedTitle, summary }] = drafts;
     return NextResponse.json({ summary, suggestedTitle });
   } catch (error) {
     if (error instanceof GeminiError) {

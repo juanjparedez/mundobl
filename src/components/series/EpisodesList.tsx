@@ -315,27 +315,28 @@ export function EpisodesList({
         </h5>
       </div>
 
+      {/* Curaduria: seleccion multiple, masivos y alta de episodios. Para
+       * el usuario comun la lista es solo ver / marcar / nota / comentarios. */}
+      {canEdit && (
+        <EpisodesAdminToolbar
+          empty={episodes.length === 0}
+          allSelected={allSelected}
+          someSelected={someSelected}
+          selectedCount={selectedIds.size}
+          onSelectAll={handleSelectAll}
+          onBulkToggleWatched={handleBulkToggleWatched}
+          onBulkDelete={handleConfirmBulkDelete}
+          bulkDeleting={bulkDeleting}
+          generating={generating}
+          onGenerate={handleGenerateEpisodes}
+          onAddEpisode={() => handleOpenModal()}
+        />
+      )}
+
       {episodes.length === 0 ? (
         <p className="episodes-list__empty">{t('episodesList.emptyText')}</p>
       ) : (
         <>
-          {/* Curaduria: seleccion multiple, masivos y alta de episodios. Para
-           * el usuario comun la lista es solo ver / marcar / nota / comentarios. */}
-          {canEdit && (
-            <EpisodesAdminToolbar
-              allSelected={allSelected}
-              someSelected={someSelected}
-              selectedCount={selectedIds.size}
-              onSelectAll={handleSelectAll}
-              onBulkToggleWatched={handleBulkToggleWatched}
-              onBulkDelete={handleConfirmBulkDelete}
-              bulkDeleting={bulkDeleting}
-              generating={generating}
-              onGenerate={handleGenerateEpisodes}
-              onAddEpisode={() => handleOpenModal()}
-            />
-          )}
-
           {/* Episode rows */}
           <div className="episodes-table__body">
             {episodes.map((episode) => {

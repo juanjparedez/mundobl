@@ -2,18 +2,32 @@
 // locales de src/i18n/messages.ts. Mismo criterio que sinopsis/notas/
 // noticias en el resto del proyecto: es contenido autoral, no UI-chrome.
 // La UI que envuelve estos datos (GlosarioClient.tsx) sí está traducida.
+/** País/cultura de origen del término. 'general' = uso pan-asiático o
+ *  propio del fandom, sin una cultura de origen única y clara. */
+export const GLOSSARY_COUNTRIES = [
+  'thailand',
+  'korea',
+  'japan',
+  'china',
+  'general',
+] as const;
+
+export const GLOSSARY_CATEGORIES = [
+  'honorifics',
+  'relationships',
+  'genreConcepts',
+  'university',
+  'fandom',
+] as const;
+
+export type GlossaryCountry = (typeof GLOSSARY_COUNTRIES)[number];
+export type GlossaryCategory = (typeof GLOSSARY_CATEGORIES)[number];
+
 export interface GlossaryTerm {
   term: string;
   transliteration?: string;
-  /** País/cultura de origen del término. 'general' = uso pan-asiático o
-   *  propio del fandom, sin una cultura de origen única y clara. */
-  country: 'thailand' | 'korea' | 'japan' | 'general';
-  category:
-    | 'honorifics'
-    | 'relationships'
-    | 'genreConcepts'
-    | 'university'
-    | 'fandom';
+  country: GlossaryCountry;
+  category: GlossaryCategory;
   meaning: string;
   context: string;
   commonMistake?: string;

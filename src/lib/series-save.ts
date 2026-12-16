@@ -711,9 +711,14 @@ export async function saveSeriesFromForm(
         basedOn: normalizedBasedOn,
         format: body.format || 'regular',
         imageUrl: image.url,
-        ...(image.thumbUrl !== undefined && {
-          imageThumbUrl: image.thumbUrl,
-        }),
+        // Una URL nueva invalida la miniatura anterior, incluso si el
+        // campo oculto del formulario la vuelve a enviar.
+        imageThumbUrl:
+          image.url !== current.imageUrl
+            ? image.thumbUrl === current.imageThumbUrl
+              ? null
+              : (image.thumbUrl ?? null)
+            : image.thumbUrl,
         imagePosition: body.imagePosition || 'center',
         synopsis: body.synopsis || null,
         // Defensivo a proposito (mismo patron que `airDays` mas abajo): si el

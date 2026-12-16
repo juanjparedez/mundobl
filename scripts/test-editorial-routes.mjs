@@ -16,6 +16,7 @@ const deps = {
   '@/lib/database': database,
   './database': database,
   './slug': require('../src/lib/slug.ts'),
+  './catalog-landings': require('../src/lib/catalog-landings.ts'),
   './auth': auth,
   '@/lib/auth': auth,
   'next/headers': {

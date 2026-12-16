@@ -1,3 +1,4 @@
+import { editorialLists, editorialSeriesIds } from './editorial-lists';
 import type { AppTransactionClient, AppPrismaClient } from './prisma-client';
 import type { Prisma, RecommendationListKind } from '@prisma/client';
 import { CommunityError, communityExcerpt } from './community-input';
@@ -151,7 +152,19 @@ export function createCommunityLibraryRepository(
   function itemRows(input: RecommendationListInput) {
     return input.items.map((item, position) => ({ ...item, position }));
   }
+  async function getEditorialLists(search = '') {
+    const series = await db.series.findMany({
+      where: { AND: [publicSeries, { id: { in: editorialSeriesIds } }] },
+      select: seriesSelect,
+    });
+    return editorialLists(
+      series.map((row) => ({ ...row, imageUrl: cardImageUrl(row) })),
+      search
+    );
+  }
   async function getRecommendationList(id: string, viewerId?: string) {
+    if (id.startsWith('mundobl-'))
+      return (await getEditorialLists()).find((list) => list.id === id) ?? null;
     const row = await db.recommendationList.findFirst({
       where: {
         id,
@@ -199,18 +212,23 @@ export function createCommunityLibraryRepository(
       take: 21,
       skip: (page - 1) * 20,
     });
+    const selections =
+      !mine && !authorId && page === 1 ? await getEditorialLists(search) : [];
     return {
-      items: rows.slice(0, 20).map((row) => ({
-        ...listDTO(row, row.userId === viewerId),
-        // Discovery never exposes spoiler notes. Detail has an explicit reveal gate.
-        items: listDTO(row, row.userId === viewerId)
-          .items.slice(0, 5)
-          .map((item) => ({
-            ...item,
-            note: item.hasSpoilers ? '' : communityExcerpt(item.note),
-          })),
-        itemCount: row.items.length,
-      })),
+      items: [
+        ...selections,
+        ...rows.slice(0, 20).map((row) => ({
+          ...listDTO(row, row.userId === viewerId),
+          // Discovery never exposes spoiler notes. Detail has an explicit reveal gate.
+          items: listDTO(row, row.userId === viewerId)
+            .items.slice(0, 5)
+            .map((item) => ({
+              ...item,
+              note: item.hasSpoilers ? '' : communityExcerpt(item.note),
+            })),
+          itemCount: row.items.length,
+        })),
+      ],
       hasNext: rows.length > 20,
     };
   }

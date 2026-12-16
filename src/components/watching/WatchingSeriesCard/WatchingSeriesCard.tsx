@@ -44,6 +44,7 @@ interface WatchingSeriesCardProps {
   /** Dias sin actividad en "Viendo" (ver staleWatchingDays); null = no preguntar. */
   staleDays?: number | null;
   onPause?: () => void;
+  onCancelSeries?: () => void;
   onDrop?: () => void;
   labels: {
     pin: string;
@@ -59,6 +60,7 @@ interface WatchingSeriesCardProps {
     stale: string;
     pause: string;
     drop: string;
+    cancelSeries: string;
     rateSeries?: string;
     reviewSeries?: string;
   };
@@ -77,6 +79,7 @@ export function WatchingSeriesCard({
   staleDays = null,
   onPause,
   onDrop,
+  onCancelSeries,
   labels,
 }: WatchingSeriesCardProps) {
   const progress = watchingProgress(item);
@@ -154,6 +157,9 @@ export function WatchingSeriesCard({
                 <Button size="small" disabled={busy} onClick={onDrop}>
                   {labels.drop}
                 </Button>
+                <Button size="small" disabled={busy} onClick={onCancelSeries}>
+                  {labels.cancelSeries}
+                </Button>
               </div>
             </div>
           )}
@@ -169,7 +175,7 @@ export function WatchingSeriesCard({
               </Button>
             )}
             {progress.next &&
-              !['VISTA', 'ABANDONADA'].includes(item.status) && (
+              !['VISTA', 'ABANDONADA', 'CANCELADA'].includes(item.status) && (
                 <Button
                   type="primary"
                   icon={<CheckOutlined />}

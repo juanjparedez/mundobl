@@ -9,6 +9,7 @@ const TO_CORE: Record<WatchStatus, TrackingStatus> = {
   VISTA: 'completed',
   RETOMAR: 'paused',
   ABANDONADA: 'dropped',
+  CANCELADA: 'cancelled',
 };
 
 const FROM_CORE: Record<TrackingStatus, WatchStatus> = {
@@ -18,6 +19,7 @@ const FROM_CORE: Record<TrackingStatus, WatchStatus> = {
   completed: 'VISTA',
   paused: 'RETOMAR',
   dropped: 'ABANDONADA',
+  cancelled: 'CANCELADA',
 };
 
 export function toCoreStatus(status: WatchStatus): TrackingStatus {

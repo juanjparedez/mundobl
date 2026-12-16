@@ -16,6 +16,7 @@ export interface RecommendationListDetail {
   moderationHidden: boolean;
   revision: number | null;
   own: boolean;
+  editorial?: boolean;
   author: CommunityAuthor & { profileId: string | null };
   createdAt: string;
   updatedAt: string;

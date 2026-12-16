@@ -787,6 +787,7 @@ const ja = {
     "viendo": "視聴中",
     "vista": "視聴済み",
     "abandonada": "視聴中断",
+    "cancelada": "制作打ち切り",
     retomar: "一時停止中",
     "ariaLabel": "視聴状況",
     "tooltipEpisodes": "{total}話中{watched}話視聴済み",
@@ -3102,6 +3103,7 @@ const ja = {
     "newsUpdatedSuccess": "ニュース項目を更新しました",
     "newsCreatedSuccess": "ニュース項目を作成しました",
     "errorSavingNews": "保存エラー",
+    "insufficientEvidence": "確認できませんでした。出典の詳細を追加して再試行してください。",
     "aiGenerationError": "AIエラー",
     "aiSummarySuccess": "要約が生成されました — 公開前に確認してください"
   },
@@ -3435,6 +3437,7 @@ const ja = {
     "viendo": "視聴中",
     "vista": "視聴済み",
     "abandonada": "視聴中止",
+    "cancelada": "制作打ち切り",
     retomar: "一時停止中",
     "errorUpdating": "更新エラー",
     "statusUpdateSuccess": "ステータスを{label}に更新しました",
@@ -4034,6 +4037,7 @@ const ja = {
     "countryThailand": "タイ",
     "countryKorea": "韓国",
     "countryJapan": "日本",
+    "countryChina": "中国",
     "countryGeneral": "一般 / ファンダム",
     "categoryAll": "すべて",
     "categoryHonorifics": "敬称",
@@ -4079,7 +4083,11 @@ const ja = {
     "commonMistakeLabel": "よくある翻訳ミス:",
     "sourceLabel": "出典:",
     "emptyTitle": "用語が見つかりません",
-    "emptyDescription": "別の検索を試すか、国/カテゴリフィルターを変更してください。"
+    "emptyDescription": "別の検索を試すか、国/カテゴリフィルターを変更してください。",
+    "backToGlossary": "用語集に戻る",
+    "relatedSeriesTitle": "関連作品",
+    "relatedTermsTitle": "その他の用語",
+    "viewTermDetail": "用語ページを見る"
   },
   "glosarioQuiz": {
     "promptTemplate": "「{term}」の意味は？",
@@ -4516,6 +4524,16 @@ const ja = {
     copyError: "コピーできませんでした",
     notifyAssignedTitle: "{key} が割り当てられました",
     notifyCommentTitle: "{key} に新しいコメント",
+  },
+  catalogLanding: {
+    exploreInCatalog: "カタログ全体で絞り込む",
+    exploreByCountry: "国・地域から探す",
+    exploreCollections: "特集コレクション",
+    titleCountSingular: "1作品",
+    titleCountPlural: "{n}作品",
+    emptyTitle: "このコレクションにはまだ作品がありません",
+    emptyDescription: "カタログ全体からさらに多くの作品を探してみてください。",
+    viewFullCatalog: "カタログ全体を見る",
   },
 } satisfies TranslationShape;
 

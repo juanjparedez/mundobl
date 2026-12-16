@@ -780,6 +780,7 @@ const zhTW = {
     "viendo": "正在觀看",
     "vista": "已觀看",
     "abandonada": "已棄劇",
+    "cancelada": "劇集已取消",
     retomar: "暫停中",
     "ariaLabel": "查看狀態",
     "tooltipEpisodes": "已觀看 {watched} 集，共 {total} 集",
@@ -3095,6 +3096,7 @@ const zhTW = {
     "newsUpdatedSuccess": "新聞項目已更新",
     "newsCreatedSuccess": "新聞項目已建立",
     "errorSavingNews": "儲存錯誤",
+    "insufficientEvidence": "未通過審核。請補充來源內容後重試。",
     "aiGenerationError": "AI 錯誤",
     "aiSummarySuccess": "已產生摘要 — 發布前請先審閱"
   },
@@ -3428,6 +3430,7 @@ const zhTW = {
     "viendo": "正在觀看",
     "vista": "已觀看",
     "abandonada": "已棄劇",
+    "cancelada": "劇集已取消",
     retomar: "暫停中",
     "errorUpdating": "更新錯誤",
     "statusUpdateSuccess": "狀態已更新為：{label}",
@@ -4027,6 +4030,7 @@ const zhTW = {
     "countryThailand": "泰國",
     "countryKorea": "韓國",
     "countryJapan": "日本",
+    "countryChina": "中國",
     "countryGeneral": "一般 / 粉絲文化",
     "categoryAll": "全部",
     "categoryHonorifics": "敬語",
@@ -4072,7 +4076,11 @@ const zhTW = {
     "commonMistakeLabel": "常見翻譯錯誤：",
     "sourceLabel": "來源：",
     "emptyTitle": "找不到詞彙",
-    "emptyDescription": "請嘗試不同的搜尋或更改國家/類別篩選器。"
+    "emptyDescription": "請嘗試不同的搜尋或更改國家/類別篩選器。",
+    "backToGlossary": "返回詞彙表",
+    "relatedSeriesTitle": "相關劇集",
+    "relatedTermsTitle": "更多詞彙",
+    "viewTermDetail": "查看詞條詳情"
   },
   "glosarioQuiz": {
     "promptTemplate": "「{term}」是什麼意思？",
@@ -4509,6 +4517,16 @@ const zhTW = {
     copyError: "無法複製",
     notifyAssignedTitle: "你被指派了 {key}",
     notifyCommentTitle: "{key} 有新留言",
+  },
+  catalogLanding: {
+    exploreInCatalog: "在完整目錄中篩選",
+    exploreByCountry: "依國家瀏覽",
+    exploreCollections: "精選合集",
+    titleCountSingular: "1 部作品",
+    titleCountPlural: "{n} 部作品",
+    emptyTitle: "此合集暫無作品",
+    emptyDescription: "瀏覽完整目錄以探索更多劇集與電影。",
+    viewFullCatalog: "查看完整目錄",
   },
 } satisfies TranslationShape;
 

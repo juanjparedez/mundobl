@@ -3,6 +3,7 @@ import { getImageProps } from 'next/image';
 import { hasRemoteMatch } from 'next/dist/shared/lib/match-remote-pattern';
 import nextConfig from '../next.config';
 import {
+  cardImageUrl,
   isDirectServedImageUrl,
   isStoredImageUrl,
 } from '../src/lib/image-helpers';
@@ -68,4 +69,14 @@ for (const src of [null, undefined, '', '/images/logo.png', 'invalid']) {
 
 console.log(
   'PASS: external posters render directly; optimizer policy and storage ownership stay separate.'
+);
+
+const thumb = 'https://img.mundobl.com.ar/series/old_card.webp';
+assert.equal(cardImageUrl({ imageUrl: fandom, imageThumbUrl: thumb }), fandom);
+assert.equal(
+  cardImageUrl({
+    imageUrl: 'https://img.mundobl.com.ar/series/old.webp',
+    imageThumbUrl: thumb,
+  }),
+  thumb
 );

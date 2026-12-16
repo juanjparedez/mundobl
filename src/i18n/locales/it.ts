@@ -789,6 +789,7 @@ const it = {
     "viendo": "Sto guardando",
     "vista": "Guardato",
     "abandonada": "Abbandonato",
+    "cancelada": "Serie cancellata",
     retomar: "In pausa",
     "ariaLabel": "Visualizza stato",
     "tooltipEpisodes": "{watched} di {total} episodi guardati",
@@ -3104,6 +3105,7 @@ const it = {
     "newsUpdatedSuccess": "Notizia aggiornata",
     "newsCreatedSuccess": "Notizia creata",
     "errorSavingNews": "Errore durante il salvataggio",
+    "insufficientEvidence": "Verifica non superata. Aggiungi dettagli dalla fonte e riprova.",
     "aiGenerationError": "Errore AI",
     "aiSummarySuccess": "Riepilogo generato — rivedere prima di pubblicare"
   },
@@ -3437,6 +3439,7 @@ const it = {
     "viendo": "Sto guardando",
     "vista": "Visto",
     "abandonada": "Abbandonato",
+    "cancelada": "Serie cancellata",
     retomar: "In pausa",
     "errorUpdating": "Errore durante l'aggiornamento",
     "statusUpdateSuccess": "Stato aggiornato a: {label}",
@@ -4036,6 +4039,7 @@ const it = {
     "countryThailand": "Thailandia",
     "countryKorea": "Corea del Sud",
     "countryJapan": "Giappone",
+    "countryChina": "Cina",
     "countryGeneral": "Generale / Fandom",
     "categoryAll": "Tutti",
     "categoryHonorifics": "Onorifici",
@@ -4081,7 +4085,11 @@ const it = {
     "commonMistakeLabel": "Errore di traduzione comune:",
     "sourceLabel": "Fonte:",
     "emptyTitle": "Nessun termine trovato",
-    "emptyDescription": "Prova una ricerca diversa o cambia i filtri paese/categoria."
+    "emptyDescription": "Prova una ricerca diversa o cambia i filtri paese/categoria.",
+    "backToGlossary": "Torna al glossario",
+    "relatedSeriesTitle": "Serie correlate",
+    "relatedTermsTitle": "Altri termini del glossario",
+    "viewTermDetail": "Vedi scheda del termine"
   },
   "glosarioQuiz": {
     "promptTemplate": "Cosa significa \"{term}\"?",
@@ -4518,6 +4526,16 @@ const it = {
     copyError: "Impossibile copiare",
     notifyAssignedTitle: "Ti è stata assegnata {key}",
     notifyCommentTitle: "Nuovo commento su {key}",
+  },
+  catalogLanding: {
+    exploreInCatalog: "Filtra nel catalogo completo",
+    exploreByCountry: "Esplora per paese",
+    exploreCollections: "Collezioni in evidenza",
+    titleCountSingular: "1 titolo",
+    titleCountPlural: "{n} titoli",
+    emptyTitle: "Nessun titolo in questa collezione al momento",
+    emptyDescription: "Esplora il catalogo completo per scoprire altre serie e film.",
+    viewFullCatalog: "Vedi catalogo completo",
   },
 } satisfies TranslationShape;
 

@@ -54,7 +54,12 @@ async function main() {
 
   try {
     const series = await prisma.series.create({
-      data: { title: `Poisoned ${runId}`, type: 'serie' },
+      data: {
+        title: `Poisoned ${runId}`,
+        type: 'serie',
+        imageUrl: 'old',
+        imageThumbUrl: 'old-thumb',
+      },
     });
     seriesIds.push(series.id);
 
@@ -62,10 +67,15 @@ async function main() {
     const first = await saveSeriesFromForm(
       series.id,
       baseBody(0),
-      IMAGE,
+      { url: 'new', thumbUrl: 'old-thumb' },
       'flor'
     );
     assert.ok(first);
+    const poster = await prisma.series.findUniqueOrThrow({
+      where: { id: series.id },
+    });
+    assert.equal(poster.imageUrl, 'new');
+    assert.equal(poster.imageThumbUrl, null);
     assert.equal(first.updated.editVersion, 1);
     const tagsAfterFirst = await prisma.seriesTag.findMany({
       where: { seriesId: series.id },

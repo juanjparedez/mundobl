@@ -89,6 +89,7 @@ export interface GeminiImageInput {
 }
 
 interface GenerateOptions {
+  models?: readonly string[];
   signal?: AbortSignal;
   prompt: string;
   systemInstruction?: string;
@@ -234,6 +235,7 @@ async function imageToInlinePart(
 }
 
 export async function generateText({
+  models = getModels(),
   signal,
   prompt,
   systemInstruction,
@@ -299,7 +301,6 @@ export async function generateText({
     ],
   };
 
-  const models = getModels();
   let lastError: GeminiError | null = null;
   for (const model of models) {
     signal?.throwIfAborted();

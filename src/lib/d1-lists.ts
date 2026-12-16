@@ -61,3 +61,37 @@ export async function countInChunkPairs<A, B>(
     total += await countInChunks(second, (b) => query(a, b), half);
   return total;
 }
+
+/**
+ * Parte `items` en tandas de a lo sumo `size` elementos cuyo `weight` sumado
+ * tampoco pase de `size`. Para un findMany con `include` anidado: Prisma
+ * trae cada relacion con un `IN (ids del nivel de arriba)`, y si ese include
+ * tiene orderBy o where no lo parte solo. Ej.: /ver pide series -> temporadas
+ * -> episodios; la tanda tiene que limitar tanto las series como las
+ * temporadas que arrastran. Un elemento que solo ya pesa mas que `size` va
+ * en su propia tanda.
+ */
+export function chunkByWeight<T>(
+  items: readonly T[],
+  weight: (item: T) => number,
+  size: number = D1_LIST_CHUNK
+): T[][] {
+  const chunks: T[][] = [];
+  let current: T[] = [];
+  let currentWeight = 0;
+  for (const item of items) {
+    const w = Math.max(1, weight(item));
+    if (
+      current.length > 0 &&
+      (current.length >= size || currentWeight + w > size)
+    ) {
+      chunks.push(current);
+      current = [];
+      currentWeight = 0;
+    }
+    current.push(item);
+    currentWeight += w;
+  }
+  if (current.length > 0) chunks.push(current);
+  return chunks;
+}

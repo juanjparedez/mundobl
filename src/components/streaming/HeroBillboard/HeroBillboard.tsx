@@ -163,12 +163,12 @@ export function HeroBillboard({
           )}
         </div>
 
-        <h1 className="hero-billboard__title">
+        <h2 className="hero-billboard__title">
           {featured.country?.code && (
             <CountryFlag code={featured.country.code} />
           )}{' '}
           {featured.title}
-        </h1>
+        </h2>
 
         <div className="hero-billboard__meta">
           {featured.year && (

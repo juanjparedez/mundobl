@@ -344,7 +344,7 @@ export function getEmbedInfo(
         type: 'iframe',
         url:
           resolvedId && /^[a-z\d]+$/i.test(resolvedId)
-            ? dailymotionEmbedUrl(resolvedId, options.autoplay)
+            ? dailymotionEmbedUrl(resolvedId)
             : null,
         originalUrl: url,
         platform,

@@ -68,13 +68,15 @@ export function RecommendationPage({
       {list.moderationHidden && (
         <Alert type="warning" title={t('communitySpace.moderated')} showIcon />
       )}
-      {list.visibility === 'PUBLIC' && !list.moderationHidden && (
-        <CommunitySafetyControls
-          targetType="LIST"
-          targetId={list.id}
-          authorId={list.author.id}
-        />
-      )}
+      {!list.editorial &&
+        list.visibility === 'PUBLIC' &&
+        !list.moderationHidden && (
+          <CommunitySafetyControls
+            targetType="LIST"
+            targetId={list.id}
+            authorId={list.author.id}
+          />
+        )}
       {error && (
         <Alert
           className="community-space__error"

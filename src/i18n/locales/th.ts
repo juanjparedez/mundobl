@@ -784,6 +784,7 @@ const th = {
     "viendo": "กำลังดูอยู่",
     "vista": "ดูแล้ว",
     "abandonada": "เลิกดู",
+    "cancelada": "ซีรีส์ถูกยกเลิก",
     retomar: "พักไว้",
     "ariaLabel": "ดูสถานะ",
     "tooltipEpisodes": "ดูแล้ว {watched} จาก {total} ตอน",
@@ -3099,6 +3100,7 @@ const th = {
     "newsUpdatedSuccess": "อัปเดตรายการข่าวแล้ว",
     "newsCreatedSuccess": "สร้างรายการข่าวแล้ว",
     "errorSavingNews": "บันทึกผิดพลาด",
+    "insufficientEvidence": "ไม่ผ่านการตรวจสอบ กรุณาเพิ่มรายละเอียดจากแหล่งข่าวแล้วลองอีกครั้ง",
     "aiGenerationError": "ข้อผิดพลาด AI",
     "aiSummarySuccess": "สร้างสรุปแล้ว — ตรวจสอบก่อนเผยแพร่"
   },
@@ -3432,6 +3434,7 @@ const th = {
     "viendo": "กำลังดู",
     "vista": "ดูแล้ว",
     "abandonada": "เลิกดู",
+    "cancelada": "ซีรีส์ถูกยกเลิก",
     retomar: "พักไว้",
     "errorUpdating": "อัปเดตผิดพลาด",
     "statusUpdateSuccess": "สถานะอัปเดตเป็น: {label}",
@@ -4031,6 +4034,7 @@ const th = {
     "countryThailand": "ประเทศไทย",
     "countryKorea": "เกาหลีใต้",
     "countryJapan": "ญี่ปุ่น",
+    "countryChina": "จีน",
     "countryGeneral": "ทั่วไป / แฟนด้อม",
     "categoryAll": "ทั้งหมด",
     "categoryHonorifics": "คำนำหน้าชื่อ",
@@ -4076,7 +4080,11 @@ const th = {
     "commonMistakeLabel": "ข้อผิดพลาดในการแปลที่พบบ่อย:",
     "sourceLabel": "แหล่งที่มา:",
     "emptyTitle": "ไม่พบคำศัพท์",
-    "emptyDescription": "ลองค้นหาใหม่ หรือเปลี่ยนตัวกรองประเทศ/หมวดหมู่"
+    "emptyDescription": "ลองค้นหาใหม่ หรือเปลี่ยนตัวกรองประเทศ/หมวดหมู่",
+    "backToGlossary": "กลับไปยังอภิธานศัพท์",
+    "relatedSeriesTitle": "ซีรีส์ที่เกี่ยวข้อง",
+    "relatedTermsTitle": "คำศัพท์อื่นๆ ในอภิธานศัพท์",
+    "viewTermDetail": "ดูหน้าคำศัพท์"
   },
   "glosarioQuiz": {
     "promptTemplate": "\"{term}\" หมายความว่าอะไร?",
@@ -4513,6 +4521,16 @@ const th = {
     copyError: "คัดลอกไม่สำเร็จ",
     notifyAssignedTitle: "คุณได้รับมอบหมาย {key}",
     notifyCommentTitle: "ความคิดเห็นใหม่ใน {key}",
+  },
+  catalogLanding: {
+    exploreInCatalog: "กรองในแคตตาล็อกทั้งหมด",
+    exploreByCountry: "สำรวจตามประเทศ",
+    exploreCollections: "คอลเลกชันแนะนำ",
+    titleCountSingular: "1 เรื่อง",
+    titleCountPlural: "{n} เรื่อง",
+    emptyTitle: "ยังไม่มีเรื่องในคอลเลกชันนี้",
+    emptyDescription: "สำรวจแคตตาล็อกทั้งหมดเพื่อค้นหาซีรีส์และภาพยนตร์เพิ่มเติม",
+    viewFullCatalog: "ดูแคตตาล็อกทั้งหมด",
   },
 } satisfies TranslationShape;
 

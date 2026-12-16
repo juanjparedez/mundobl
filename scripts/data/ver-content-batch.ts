@@ -1,3 +1,5 @@
+import step from './ver-content-2026-12-15-step.json';
+import decemberC from './ver-content-2026-12-15.json';
 import initial from './ver-content-2026-10-24.json';
 import expanded from './ver-content-youtube-expanded-2026-10-24.json';
 import vimeo from './ver-content-vimeo-2026-10-24.json';
@@ -85,6 +87,14 @@ export const VER_BATCHES = {
       verifiedAt: decemberB.verifiedAt,
       series: decemberB.series,
     }),
+  },
+  '2026-12-15': {
+    videos: 88,
+    build: (): WatchContentBatch => decemberC,
+  },
+  '2026-12-15-step': {
+    videos: 48,
+    build: (): WatchContentBatch => step,
   },
 } as const;
 

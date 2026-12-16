@@ -9,7 +9,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { PeopleIndexShell } from '../actores/PeopleIndexShell';
 
 export const metadata: Metadata = {
-  title: 'Directores | Catálogo BL - MundoBL',
+  title: 'Directores | Catálogo BL',
   description:
     'Directores de las series del catálogo de MundoBL, ordenados por cantidad de títulos dirigidos.',
   alternates: { canonical: '/directores' },

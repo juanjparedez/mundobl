@@ -13,6 +13,12 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 - "Copiar brief para IA" ([ai-brief.ts](../../src/lib/team-tasks/ai-brief.ts)) arma un prompt con definición, criterios, contexto, conversación y reglas del repo. Clave de tarea `MBL-<id>`, rama `mbl-<id>-titulo`, PR "MBL-<id>: ...".
 - Prueba: `scripts/test-team-tasks.ts` (en `test:all`), porque un error expone notas internas al público.
 
+## Seguimiento y curaduría (2026-12-15)
+
+- CANCELADA es una elección personal en la ficha, el catálogo y la biblioteca, independiente de ABANDONADA y del estado de emisión. Se conserva al marcar capítulos. D1 almacena WatchStatus como texto, sin cambios físicos.
+- Las temporadas vacías mantienen Agregar y Generar para el equipo. Generar usa la cantidad de la temporada y crea registros sin enlaces. Para recuperar videos se usa un lote verificado. En /ver, cada capítulo se cuenta una vez y requiere todas sus partes para figurar como reproducible.
+- Cambiar de póster invalida la miniatura heredada. Si una URL externa convive con una miniatura de almacenamiento propio se muestra la URL externa.
+
 ## Tests (2026-11-28)
 
 - Decision del propietario: un test nuevo se agrega solo si hace falta de verdad (un bug que ya paso y puede volver, datos de produccion en juego), diciendo por que. No se suma un script `test-*` por feature ni se corre la suite completa por defecto: alcanza con tipos, lint y una mirada en el navegador si es UI.
@@ -40,6 +46,17 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 - Pruebas: `npm run test:all` corre sobre SQLite local (`test-results/test-all/replay.db`), sin Docker. Se borraron Docker Compose, Hyperdrive, `enable-rls.ts`, `backup-db.ts`/`restore-backup-local.ts` (reemplazados por `wrangler d1 export` + `scripts/db/restore-local.mjs`) y los scripts de una sola vez que solo corrían en Postgres.
 - Diferencias aceptadas: sin rollback (los pasos parciales se pueden reintentar), LIKE sin distinguir mayúsculas solo en ASCII, orden binario de nombres.
 - Paso hecho el 26/11/2026 (06:45 UTC): se copiaron 81.091 filas en 88 tablas, todas iguales. Se borraron el workflow de copia, su script y la dependencia `pg`. Quedan por borrar a mano los secrets `DATABASE_URL`/`DIRECT_URL` (GitHub y Worker) cuando se confirme que D1 anda bien.
+
+## Descubrimiento orgánico (2026-12-15)
+
+`src/lib/catalog-landings.ts` define siete destinos por país y cinco colecciones. Las rutas /catalogo/pais/[slug] y /catalogo/coleccion/[slug] filtran obras visibles sin ADULT18. /glosario/[slug] presenta términos publicados. Sitemaps 8 y 9 para guionistas y glosario, anunciados desde robots.txt. `src/lib/seo-schema.ts` separa las películas de las series, la calificación editorial y los votos de la comunidad. Las reseñas de usuarios se mantienen fuera de la caché HTML compartida.
+
+## Glosario ampliado (2026-12-16)
+
+- Términos nuevos por migración de datos (`migrations/0007_glossary_terms_dec_2026.sql`): BL, Gong · Shou, Danmei, Ruk · Rap, Khu jin, Fujoshi · Fudanshi, Kabedon, Bromance, NOTP, Crack ship, Angst, Fluff, HE · BE, Yuri y Lakorn. Cada uno guarda su fuente en `sourceName`/`sourceUrl`. Solo se insertan si la base tiene usuarios y el slug no existe (como `0003`).
+- País nuevo `china` (`GLOSSARY_COUNTRIES` en `src/data/cultural-glossary.ts`, que también usa la API de sugerencias).
+- `GlossaryTermRelation` (`0006`): enlaces "ver también" dirigidos con `sortOrder`. La ficha muestra primero esos enlaces y completa hasta seis con términos del mismo país o categoría. Prueba: `scripts/test-glossary.ts`.
+- El contenido del glosario es español (autoral); solo la interfaz pasa por los 10 locales.
 
 ## Estadísticas públicas reconciliadas (2026-10-31)
 
@@ -84,6 +101,10 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
   - Perfil (`/perfil`): header en grilla de 2 filas con avatar de 48px y atajo rápido a Ajustes; pestañas con desplazamiento horizontal táctil; Heatmap de 26 semanas con scroll horizontal; tooltip del WorldMap estático sin tapar mapas; medallas de logros en 3 columnas proporcionales; suscripciones con scroll interno.
   - Portada y Mi biblioteca: banner hero en 16:9 y selectores de acento de 36px; corrección del padding superior de títulos en `WatchingSeriesCard` (+44px de área útil).
 
+## Videos oficiales verificados el 15/12/2026
+
+Dos lotes independientes en `scripts/data/ver-content-batch.ts`. El lote `2026-12-15` agrega My magic prophecy y Pluto. El lote `2026-12-15-step` recupera Step by step en la ficha 676. Ver [ensayo y condiciones de publicación](../ampliacion-ver-2026-12-15.md). El merge por sí solo no carga datos.
+
 ## Tercer lote de /ver: 13 títulos sobre fichas existentes (2026-12-12)
 
 - `ver-content-2026-12-12.json`: 13 títulos / 132 capítulos / 203 videos de GMMTV, Star Hunter, Rookie, MeMindY, MFlow, 9NAA, Kongthup, Lovememory y O2. Sin canales nuevos ni migración. Lovememory sí existe en YouTube (12/12).
@@ -104,6 +125,10 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 - Nueve canales nuevos en `official-channels.ts`: Black Sheep, ANIMA Studios, Oxin Films (sin títulos en el lote), RL Studio, MOI Studio, Vũ Luân Entertainment, GTV Drama, YOUKU English y Huace Croton TV English. Los de catálogo general están en `EXCLUDED_CHANNELS` de `news-ingest.ts`. Lovememory, ya en la lista, no existe más en YouTube.
 - `ver-content-batch.ts` registra cada lote con su conteo exacto; `--batch=` es obligatorio en `import-ver-content-batch.ts` y `publish-ver-content-batch.ts`. Cada entrega verifica solo sus videos.
 - La página anónima detectó 19 videos solo para miembros que la API daba públicos (Oxin, Windsor); se excluyeron sus títulos. YouTube respondió 429 al repetir; el ensayo local usó la evidencia de menos de una hora. Local: 788 → 791 fichas, `/ver` 43 → 57, repetir es no-op. Sin migración ni cadenas nuevas. Detalle y exclusiones: [ampliación del 25/10](../ampliacion-ver-2026-10-25.md).
+
+## Selecciones de MundoBL (2026-12-15)
+
+`src/lib/editorial-lists.ts` define las recomendaciones editoriales de /comunidad/listas. Se resuelven contra PUBLIC_REVIEW_SERIES por ID y título. Si falta una obra se omite la selección completa. Aparecen en la primera página de descubrimiento y en búsquedas por título. Son de solo lectura, sin cuentas ficticias, fuera de perfiles, estadísticas de usuarios y Mis listas. Las listas de personas siguen con noindex.
 
 ## Perfil en pestañas y logros ampliados (2026-10-25)
 
@@ -141,7 +166,7 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 - Nuevo lote adicional: 7 temporadas YouTube / 63 capítulos, seleccionadas y comprobadas con API + página anónima. Con las ocho iniciales: 15 títulos / 107 capítulos / 114 videos. Manifiesto `scripts/data/ver-content-youtube-expanded-2026-10-24.json`.
 - Vimeo: `Yu and Rachel` (Taiwán, 2014, corto, 733 s), video 129009162 del propietario 7732934 (WU ZI-EN); autoría contrastada con Iris Prize. API disponible/público/embebible, oEmbed público y reproducción en Chrome comprobados. Manifiesto separado `ver-content-vimeo-2026-10-24.json`.
 - `episode-platforms.ts` valida host e ID y normaliza URLs. `external-episode-source.ts` consulta endpoints fijos, verifica propietario/obra en `official-video-publishers.ts`, duración y acceso público. Preview, confirmación y administración comparten `resolveOfficialEmbedFields`; no se confía en datos de canal enviados por el cliente. El audit incluye las nuevas plataformas.
-- Vimeo reutiliza `VIMEO_ACCESS_TOKEN` (solo servidor). Dailymotion: `NEXT_PUBLIC_DAILYMOTION_PLAYER_ID` es opcional (público; requiere build). Con ID usa `geo.dailymotion.com/player/{id}.html?video=...` y oEmbed con `player`; sin ID usa el embed clásico `www.dailymotion.com/embed/video/{id}` y oEmbed sin `player` (`dailymotionEmbedUrl` en `episode-platforms.ts`). El player es del sitio que embebe, no de la productora. La cuenta x6gs386 es de Creator Studio y no puede crear players (revisado 2026-10-29): por eso prod usa el embed clásico. Falta cargar obras oficiales verificadas.
+- Vimeo reutiliza `VIMEO_ACCESS_TOKEN` en el servidor. Dailymotion exige `NEXT_PUBLIC_DAILYMOTION_PLAYER_ID` para insertar y validar videos. Sin ID, el reproductor usa el enlace original y el importador rechaza el alta. El Player ID requiere build. Sigue pendiente verificar obras y editores oficiales. Ver [plataformas y patrocinio](../plataformas-patrocinio.md).
 - Terminología: suscribirse al canal en YouTube; seguir al autor/canal en Vimeo/Dailymotion; avisos de MundoBL para la campanita propia. Los me gusta/reproducciones de YouTube se filtran por proveedor; enlaces, avisos y miniaturas respetan el proveedor. Diez locales con claves e interpolaciones comprobadas. El progreso manual sigue disponible; la detección automática de tiempo visto sigue siendo exclusiva de YouTube.
 - Ensayo local: 785 fichas / 43 en `/ver`, frente a 777/27 iniciales. Lote completo: 16 títulos / 108 capítulos / 115 videos. Ocho fichas enriquecidas y ocho altas WATCHABLE_ONLY. Build, test:fast (ocho warnings previos), regresiones de importación/fuentes/aportes/audit y listado/detalles aprobados. En Chrome se comprobó Vimeo dentro de la ficha, avance del reproductor, progreso manual, filtro Vimeo y Suscribite en YouTube.
 - YouTube devolvió HTTP 429 al repetir la verificación anónima después del dry-run exitoso (08:01 UTC). Se detuvieron las consultas; para terminar el ensayo de los ocho adicionales se usó evidencia positiva guardada a las 07:43 UTC, de menos de una hora, más API y Vimeo consultados nuevamente. No se eludió el límite. Antes de publicar, repetir la comprobación en vivo cuando el proveedor lo permita; la receta normal sigue abortando ante UNKNOWN. Detalles en `docs/ampliacion-ver-2026-10-24.md`.
@@ -378,6 +403,12 @@ PROJECT_SUPABASE_URL
 **Asistente IA del proyecto:** **Gemini** (no Claude/Anthropic). El helper esta en [src/lib/gemini.ts](../../src/lib/gemini.ts) y la env var es `GEMINI_API_KEY`. Cualquier feature de IA debe usar este helper, no integrar otro proveedor.
 
 ---
+
+## Noticias en revisión (2026-12-15)
+
+La ingesta usa primero el contenido del feed, hasta 2800 caracteres. Selecciona un máximo de diez novedades con material suficiente. `src/lib/news-translation.ts` redacta y después contrasta cada nota con su extracto mediante dos llamadas por lote. `NEWS_GEMINI_MODELS` permite elegir modelos para noticias sin cambiar otros asistentes. El orden predeterminado es gemini-3.1-flash-lite y gemini-flash-latest. Requiere una clave válida de Gemini Developer API en GEMINI_API_KEY.
+
+Las notas aceptadas quedan en REVIEW. El generador manual reutiliza ambos pasos y abre un borrador. Ninguno publica. Se conservan fuente y atribución fuera del cuerpo. Una respuesta incompleta interrumpe la tanda antes de escribir. Los rechazos no se guardan y pueden volver a evaluarse si siguen entre las novedades. La revisión automática se limita a la fuente recibida y requiere control humano. No se reescriben notas anteriores.
 
 ## Integraciones Externas
 

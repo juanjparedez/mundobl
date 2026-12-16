@@ -7,8 +7,9 @@ import {
 } from '@/lib/person-completeness';
 import { getSeriesUrl, getVerUrl } from '@/lib/slug';
 import { HAS_WATCHABLE_EPISODE } from '@/lib/watchable';
+import { COLLECTION_LANDINGS, COUNTRY_LANDINGS } from '@/lib/catalog-landings';
 
-// 8 shards y cada uno pega a la base (los de personas/productoras con
+// 10 shards y cada uno pega a la base (los de personas/productoras con
 // subconsultas _count sobre toda la tabla). A 3600s eran 192 regeneraciones
 // caras por dia para un contenido que Google ni relee tan seguido.
 export const revalidate = 86400;
@@ -35,8 +36,10 @@ const BASE_URL = 'https://mundobl.com.ar';
 //   5 = directores (/directores/[id])
 //   6 = tags      (/tags/[id])
 //   7 = productoras (/productoras/[id])
+//   8 = guionistas (/guionistas/[id])
+//   9 = glosario (/glosario/[slug])
 
-type SitemapId = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+type SitemapId = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 export async function generateSitemaps(): Promise<{ id: SitemapId }[]> {
   return [
@@ -48,6 +51,8 @@ export async function generateSitemaps(): Promise<{ id: SitemapId }[]> {
     { id: 5 },
     { id: 6 },
     { id: 7 },
+    { id: 8 },
+    { id: 9 },
   ];
 }
 
@@ -83,6 +88,10 @@ export default async function sitemap({
       return tagsPages();
     case 7:
       return productorasPages();
+    case 8:
+      return guionistasPages();
+    case 9:
+      return glosarioPages();
     default:
       return [];
   }
@@ -109,6 +118,16 @@ function staticPages(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/noticias`, changeFrequency: 'daily', priority: 0.85 },
     { url: `${BASE_URL}/novedades`, changeFrequency: 'daily', priority: 0.8 },
     {
+      url: `${BASE_URL}/comunidad`,
+      changeFrequency: 'daily',
+      priority: 0.75,
+    },
+    {
+      url: `${BASE_URL}/guionistas`,
+      changeFrequency: 'weekly',
+      priority: 0.65,
+    },
+    {
       url: `${BASE_URL}/estadisticas`,
       changeFrequency: 'weekly',
       priority: 0.6,
@@ -125,6 +144,7 @@ function staticPages(): MetadataRoute.Sitemap {
     },
     { url: `${BASE_URL}/contenido`, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${BASE_URL}/sitios`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE_URL}/acerca`, changeFrequency: 'monthly', priority: 0.4 },
     {
       url: `${BASE_URL}/privacidad`,
       changeFrequency: 'yearly',
@@ -133,12 +153,27 @@ function staticPages(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/creditos`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${BASE_URL}/legal`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${BASE_URL}/feedback`, changeFrequency: 'monthly', priority: 0.3 },
+    ...COUNTRY_LANDINGS.map((c) => ({
+      url: `${BASE_URL}/catalogo/pais/${c.slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
+    ...COLLECTION_LANDINGS.map((c) => ({
+      url: `${BASE_URL}/catalogo/coleccion/${c.slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
   ];
 }
 
 async function seriesPages(): Promise<MetadataRoute.Sitemap> {
   const series = await prisma.series.findMany({
-    where: { catalogScope: 'PERSONAL', origin: 'CURATED' },
+    where: {
+      catalogScope: 'PERSONAL',
+      origin: 'CURATED',
+      visibility: 'VISIBLE',
+      contentRating: { not: 'ADULT18' },
+    },
     select: { id: true, title: true, updatedAt: true },
   });
   return series.map((s) => ({
@@ -168,6 +203,7 @@ async function verPages(): Promise<MetadataRoute.Sitemap> {
   const series = await prisma.series.findMany({
     where: {
       visibility: 'VISIBLE',
+      contentRating: { not: 'ADULT18' },
       // Mismo criterio que /ver: ofrecerle a Google una URL cuyo unico
       // contenido es un trailer es thin content, y ademas la pagina hoy
       // devuelve 404 (ver src/app/(app)/ver/[id]/page.tsx).
@@ -303,12 +339,81 @@ async function productorasPages(): Promise<MetadataRoute.Sitemap> {
 
 async function tagsPages(): Promise<MetadataRoute.Sitemap> {
   const tags = await prisma.tag.findMany({
-    select: { id: true, updatedAt: true },
+    select: {
+      id: true,
+      updatedAt: true,
+      _count: {
+        select: {
+          series: {
+            where: {
+              series: {
+                origin: 'CURATED',
+                catalogScope: 'PERSONAL',
+                visibility: 'VISIBLE',
+              },
+            },
+          },
+        },
+      },
+    },
   });
-  return tags.map((t) => ({
-    url: `${BASE_URL}/tags/${t.id}`,
+  return tags
+    .filter((t) => t._count.series >= 2)
+    .map((t) => ({
+      url: `${BASE_URL}/tags/${t.id}`,
+      lastModified: t.updatedAt,
+      changeFrequency: 'weekly',
+      priority: 0.5,
+    }));
+}
+
+async function guionistasPages(): Promise<MetadataRoute.Sitemap> {
+  const writers = await prisma.writer.findMany({
+    select: {
+      id: true,
+      updatedAt: true,
+      imageUrl: true,
+      biography: true,
+      _count: {
+        select: {
+          series: {
+            where: {
+              series: {
+                origin: 'CURATED',
+                catalogScope: 'PERSONAL',
+                visibility: 'VISIBLE',
+              },
+            },
+          },
+        },
+      },
+    },
+  });
+  return writers
+    .filter((w) =>
+      isIndexablePerson({
+        imageUrl: w.imageUrl,
+        biography: w.biography,
+        creditCount: w._count.series,
+      })
+    )
+    .map((w) => ({
+      url: `${BASE_URL}/guionistas/${w.id}`,
+      lastModified: w.updatedAt,
+      changeFrequency: 'monthly',
+      priority: 0.55,
+    }));
+}
+
+async function glosarioPages(): Promise<MetadataRoute.Sitemap> {
+  const terms = await prisma.glossaryTerm.findMany({
+    where: { status: 'PUBLISHED' },
+    select: { slug: true, updatedAt: true },
+  });
+  return terms.map((t) => ({
+    url: `${BASE_URL}/glosario/${t.slug}`,
     lastModified: t.updatedAt,
-    changeFrequency: 'weekly',
-    priority: 0.5,
+    changeFrequency: 'monthly',
+    priority: 0.65,
   }));
 }

@@ -17,7 +17,7 @@ import { fromCoreStatus, toCoreStatus } from '../src/lib/tracking-status';
  * Uso: npx tsx scripts/test-tracking-core.ts
  */
 
-// --- Mapeo ida y vuelta: los seis estados, sin perder ninguno.
+// --- Mapeo ida y vuelta: los siete estados, sin perder ninguno.
 const DB_STATUSES: WatchStatus[] = [
   'SIN_VER',
   'QUIERO_VER',
@@ -25,12 +25,14 @@ const DB_STATUSES: WatchStatus[] = [
   'VISTA',
   'RETOMAR',
   'ABANDONADA',
+  'CANCELADA',
 ];
 for (const status of DB_STATUSES) {
   assert.equal(fromCoreStatus(toCoreStatus(status)), status);
 }
-assert.equal(new Set(DB_STATUSES.map(toCoreStatus)).size, 6);
+assert.equal(new Set(DB_STATUSES.map(toCoreStatus)).size, DB_STATUSES.length);
 assert.deepEqual([...TRACKING_STATUSES].sort(), [
+  'cancelled',
   'completed',
   'dropped',
   'none',
@@ -51,6 +53,7 @@ const AFTER_WATCH: Record<WatchStatus | 'NONE', WatchStatus> = {
   RETOMAR: 'VIENDO',
   VISTA: 'VISTA',
   ABANDONADA: 'ABANDONADA',
+  CANCELADA: 'CANCELADA',
 };
 for (const [before, after] of Object.entries(AFTER_WATCH)) {
   const current =

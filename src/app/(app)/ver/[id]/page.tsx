@@ -1,4 +1,4 @@
-import { adultMetadata } from '@/lib/content-metadata';
+import { adultMetadata, metaDescription } from '@/lib/content-metadata';
 import { loadLocaleMessages } from '@/i18n/messages';
 import type { Metadata } from 'next';
 import { getVerUrl, parseIdFromSlug } from '@/lib/slug';
@@ -41,7 +41,9 @@ export async function generateMetadata({
   const yearPart = serie.year ? ` (${serie.year})` : '';
 
   const title = `${serie.title}${origTitle}${yearPart} | ${labels.watchTitle} | MundoBL`;
-  const description = `${serie.title}. ${labels.watchDescription}`;
+  const description =
+    metaDescription(serie.synopsis) ??
+    `${serie.title}. ${labels.watchDescription}`;
 
   const canonicalUrl = getVerUrl(serie.id, serie.title);
 
@@ -59,6 +61,12 @@ export async function generateMetadata({
       description,
       url: canonicalUrl,
       ...(serie.imageUrl && { images: [{ url: serie.imageUrl }] }),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      ...(serie.imageUrl && { images: [serie.imageUrl] }),
     },
   };
 }

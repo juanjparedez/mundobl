@@ -780,6 +780,7 @@ const zhCN = {
     "viendo": "正在观看",
     "vista": "已观看",
     "abandonada": "已弃剧",
+    "cancelada": "剧集已取消",
     retomar: "暂停中",
     "ariaLabel": "查看状态",
     "tooltipEpisodes": "已观看{watched}集，共{total}集",
@@ -3095,6 +3096,7 @@ const zhCN = {
     "newsUpdatedSuccess": "新闻条目已更新",
     "newsCreatedSuccess": "新闻条目已创建",
     "errorSavingNews": "保存失败",
+    "insufficientEvidence": "未通过审核。请补充来源内容后重试。",
     "aiGenerationError": "AI错误",
     "aiSummarySuccess": "摘要已生成 — 发布前请检查"
   },
@@ -3428,6 +3430,7 @@ const zhCN = {
     "viendo": "正在观看",
     "vista": "已观看",
     "abandonada": "已弃剧",
+    "cancelada": "剧集已取消",
     retomar: "暂停中",
     "errorUpdating": "更新错误",
     "statusUpdateSuccess": "状态已更新为：{label}",
@@ -4027,6 +4030,7 @@ const zhCN = {
     "countryThailand": "泰国",
     "countryKorea": "韩国",
     "countryJapan": "日本",
+    "countryChina": "中国",
     "countryGeneral": "通用/粉丝圈",
     "categoryAll": "全部",
     "categoryHonorifics": "敬语",
@@ -4072,7 +4076,11 @@ const zhCN = {
     "commonMistakeLabel": "常见翻译错误：",
     "sourceLabel": "来源：",
     "emptyTitle": "未找到词条",
-    "emptyDescription": "尝试不同的搜索或更改国家/类别筛选器。"
+    "emptyDescription": "尝试不同的搜索或更改国家/类别筛选器。",
+    "backToGlossary": "返回术语表",
+    "relatedSeriesTitle": "相关剧集",
+    "relatedTermsTitle": "更多术语",
+    "viewTermDetail": "查看词条详情"
   },
   "glosarioQuiz": {
     "promptTemplate": "“{term}”是什么意思？",
@@ -4509,6 +4517,16 @@ const zhCN = {
     copyError: "无法复制",
     notifyAssignedTitle: "你被分配了 {key}",
     notifyCommentTitle: "{key} 有新评论",
+  },
+  catalogLanding: {
+    exploreInCatalog: "在完整目录中筛选",
+    exploreByCountry: "按国家浏览",
+    exploreCollections: "精选合集",
+    titleCountSingular: "1 部作品",
+    titleCountPlural: "{n} 部作品",
+    emptyTitle: "此合集暂无作品",
+    emptyDescription: "浏览完整目录以发现更多剧集和电影。",
+    viewFullCatalog: "查看完整目录",
   },
 } satisfies TranslationShape;
 

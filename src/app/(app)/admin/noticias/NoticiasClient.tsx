@@ -312,7 +312,11 @@ export function NoticiasClient() {
       });
       if (!res.ok) {
         const err = (await res.json()) as { error?: string };
-        throw new Error(err.error ?? t('newsAdmin.aiGenerationError'));
+        throw new Error(
+          res.status === 422
+            ? t('newsAdmin.insufficientEvidence')
+            : (err.error ?? t('newsAdmin.aiGenerationError'))
+        );
       }
       const data = (await res.json()) as {
         summary: string;
