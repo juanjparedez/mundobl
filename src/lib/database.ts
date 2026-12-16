@@ -4249,7 +4249,7 @@ export async function getCatalogLandingItems(
 ): Promise<CatalogLandingItem[]> {
   let where: Prisma.SeriesWhereInput;
   const isWatchable =
-    target.kind === 'collection' && target.def.kind === 'watchable';
+    target.kind === 'collection' && target.def.linkTarget === 'ver';
 
   if (target.kind === 'country') {
     const { def } = target;
@@ -4277,10 +4277,14 @@ export async function getCatalogLandingItems(
     const glNames = ['GL', 'Girls Love', 'Yuri', 'gl', 'girls love'];
     where = {
       origin: 'CURATED',
-      catalogScope: 'PERSONAL',
+      ...HAS_WATCHABLE_EPISODE,
       visibility: 'VISIBLE',
       contentRating: { not: 'ADULT18' },
       OR: [
+        // Selección editorial de /ver sin género ni etiquetas en las fichas.
+        { title: 'GAP The Series', year: 2022 },
+        { title: 'Pearl Next Door', year: 2020 },
+        { title: 'Pluto', year: 2024 },
         { genres: { some: { genre: { name: { in: glNames } } } } },
         { tags: { some: { tag: { name: { in: glNames } } } } },
       ],

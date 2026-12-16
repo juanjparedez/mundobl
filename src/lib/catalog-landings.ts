@@ -151,14 +151,15 @@ export const COLLECTION_LANDINGS: readonly CollectionLandingDef[] = [
   {
     slug: 'gl',
     kind: 'gl',
-    catalogHref: '/catalogo?genre=GL',
+    catalogHref: '/ver',
+    linkTarget: 'ver',
     shortLabel: 'Series GL',
-    seoTitle: 'Series GL (Girls Love) Asiáticas — Catálogo Completo',
+    seoTitle: 'Dónde ver series GL (Girls Love) asiáticas',
     h1: 'Series GL (Girls Love) Asiáticas',
     description:
-      'Catálogo de series y películas GL (Girls Love) de Tailandia, Corea, Japón, Taiwán y Filipinas en español.',
+      'Descubrí series GL de Tailandia y Filipinas con capítulos de canales oficiales para ver en MundoBL.',
     intro:
-      'Series, películas y especiales GL (Girls Love) de Asia con sinopsis, reparto, calificaciones y seguimiento de episodios.',
+      'Elegí una historia de amor entre mujeres y seguí los capítulos desde los canales oficiales. La disponibilidad puede variar según tu país.',
   },
   {
     slug: 'ver-series',
