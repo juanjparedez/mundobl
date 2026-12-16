@@ -766,6 +766,7 @@ export type TranslationShape = {
     viendo: string;
     vista: string;
     abandonada: string;
+    cancelada: string;
     retomar: string;
     ariaLabel: string;
     tooltipEpisodes: string;
@@ -3419,6 +3420,7 @@ export type TranslationShape = {
     viendo: string;
     vista: string;
     abandonada: string;
+    cancelada: string;
     retomar: string;
     errorUpdating: string;
     statusUpdateSuccess: string;
@@ -5330,6 +5332,7 @@ const es: TranslationShape = {
     viendo: 'Viendo ahora',
     vista: 'Vista',
     abandonada: 'Abandonada',
+    cancelada: 'Serie cancelada',
     retomar: 'En pausa',
     ariaLabel: 'Estado de visualización',
     tooltipEpisodes: '{watched} de {total} episodios vistos',
@@ -8154,6 +8157,7 @@ const es: TranslationShape = {
     viendo: 'Viendo',
     vista: 'Vista',
     abandonada: 'Abandonada',
+    cancelada: 'Serie cancelada',
     retomar: 'En pausa',
     errorUpdating: 'Error al actualizar',
     statusUpdateSuccess: 'Estado actualizado a: {label}',
@@ -10155,6 +10159,7 @@ const en: TranslationShape = {
     viendo: 'Watching now',
     vista: 'Watched',
     abandonada: 'Abandoned',
+    cancelada: 'Series cancelled',
     retomar: 'Paused',
     ariaLabel: 'View status',
     tooltipEpisodes: '{watched} of {total} episodes watched',
@@ -12964,6 +12969,7 @@ const en: TranslationShape = {
     viendo: 'Watching',
     vista: 'Watched',
     abandonada: 'Abandoned',
+    cancelada: 'Series cancelled',
     retomar: 'Paused',
     errorUpdating: 'Error updating',
     statusUpdateSuccess: 'Status updated to: {label}',

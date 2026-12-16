@@ -30,6 +30,7 @@ const STATUSES = [
   'VIENDO',
   'VISTA',
   'ABANDONADA',
+  'CANCELADA',
   'RETOMAR',
   'QUIERO_VER',
 ] as const;

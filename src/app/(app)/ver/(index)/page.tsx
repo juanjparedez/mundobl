@@ -115,7 +115,8 @@ export default async function VerPageRoute() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'Ver Series BL Completas',
+          name: (await loadLocaleMessages('es')).contentMetadata
+            .collectionTitle,
           description: (await loadLocaleMessages('es')).contentMetadata
             .collectionDescription,
           url: 'https://mundobl.com.ar/ver',

@@ -69,6 +69,7 @@ function WatchingCollection({ userId }: { userId: string }) {
     VISTA: t('viewStatus.vista'),
     RETOMAR: t('viewStatus.retomar'),
     ABANDONADA: t('viewStatus.abandonada'),
+    CANCELADA: t('viewStatus.cancelada'),
     QUIERO_VER: t('viewStatus.quieroVer'),
   };
   const [items, setItems] = useState<WatchingItem[]>([]);
@@ -159,7 +160,7 @@ function WatchingCollection({ userId }: { userId: string }) {
 
   const setSeriesStatus = async (
     item: WatchingItem,
-    next: 'VISTA' | 'RETOMAR' | 'ABANDONADA'
+    next: 'VISTA' | 'RETOMAR' | 'ABANDONADA' | 'CANCELADA'
   ) => {
     if (mutationLock.current) return;
     mutationLock.current = true;
@@ -362,6 +363,9 @@ function WatchingCollection({ userId }: { userId: string }) {
                     staleDays={staleDays}
                     onPause={() => void setSeriesStatus(item, 'RETOMAR')}
                     onDrop={() => void setSeriesStatus(item, 'ABANDONADA')}
+                    onCancelSeries={() =>
+                      void setSeriesStatus(item, 'CANCELADA')
+                    }
                     pinDisabled={!ready || saving}
                     onPin={() =>
                       void updatePreferences({
@@ -413,6 +417,7 @@ function WatchingCollection({ userId }: { userId: string }) {
                       }),
                       pause: t('trackingWorkspace.stalePause'),
                       drop: t('trackingWorkspace.staleDrop'),
+                      cancelSeries: t('viewStatus.cancelada'),
                       rateSeries: t('postViewing.finishedRateAction'),
                       reviewSeries: t('postViewing.finishedReviewAction'),
                     }}
@@ -539,6 +544,7 @@ function WatchingCollection({ userId }: { userId: string }) {
                     VIENDO: t('viewStatus.viendo'),
                     RETOMAR: t('viewStatus.retomar'),
                     ABANDONADA: t('viewStatus.abandonada'),
+                    CANCELADA: t('viewStatus.cancelada'),
                     QUIERO_VER: t('viewStatus.quieroVer'),
                   },
                 }}

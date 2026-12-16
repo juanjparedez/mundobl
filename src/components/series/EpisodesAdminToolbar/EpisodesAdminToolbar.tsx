@@ -14,6 +14,7 @@ import { interpolateMessage } from '@/lib/i18n-format';
 import './EpisodesAdminToolbar.css';
 
 interface EpisodesAdminToolbarProps {
+  empty: boolean;
   allSelected: boolean;
   someSelected: boolean;
   selectedCount: number;
@@ -35,6 +36,7 @@ interface EpisodesAdminToolbarProps {
  * el gesto de "vi este capitulo".
  */
 export function EpisodesAdminToolbar({
+  empty,
   allSelected,
   someSelected,
   selectedCount,
@@ -48,6 +50,33 @@ export function EpisodesAdminToolbar({
 }: EpisodesAdminToolbarProps) {
   const { t } = useLocale();
 
+  const actions = (
+    <>
+      {' '}
+      <Button
+        size="small"
+        icon={<ThunderboltOutlined />}
+        onClick={onGenerate}
+        loading={generating}
+      >
+        {t('episodesList.generateButton')}
+      </Button>
+      <Button
+        type="dashed"
+        size="small"
+        icon={<PlusOutlined />}
+        onClick={onAddEpisode}
+      >
+        {t('episodesList.addButton')}
+      </Button>
+    </>
+  );
+  if (empty)
+    return (
+      <Space size="small" wrap>
+        {actions}
+      </Space>
+    );
   return (
     <Collapse
       className="episodes-admin-toolbar"
@@ -110,22 +139,7 @@ export function EpisodesAdminToolbar({
                 >
                   {t('episodesList.bulkDelete')}
                 </Button>
-                <Button
-                  size="small"
-                  icon={<ThunderboltOutlined />}
-                  onClick={onGenerate}
-                  loading={generating}
-                >
-                  {t('episodesList.generateButton')}
-                </Button>
-                <Button
-                  type="dashed"
-                  size="small"
-                  icon={<PlusOutlined />}
-                  onClick={onAddEpisode}
-                >
-                  {t('episodesList.addButton')}
-                </Button>
+                {actions}
               </Space>
             </div>
           ),

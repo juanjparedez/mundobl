@@ -81,7 +81,11 @@ import { Prisma } from '@prisma/client';
 import { inSequence, prisma, type AppTransactionClient } from './prisma-client';
 import { withLease } from './lease';
 import { mapWithConcurrency } from './concurrency';
-import { playableCountIn, summarizePlayability } from './availability';
+import {
+  playableCountIn,
+  summarizeChapterPlayability,
+  summarizePlayability,
+} from './availability';
 import { airingSeriesWhere } from './airing-schedule';
 import { normalizeBasedOn, type BasedOnEntry } from './based-on';
 import { planTrackingBackup, trackingBackupKey } from './tracking-backup';
@@ -715,20 +719,14 @@ export async function getWatchableSeries() {
   series.sort((a, b) => (position.get(a.id) ?? 0) - (position.get(b.id) ?? 0));
 
   return series.map((s) => {
-    const episodesWithEmbed = s.seasons.reduce(
-      (acc, season) => acc + season.episodes.length,
-      0
+    const chapters = s.seasons.flatMap(
+      ({ seasonNumber, episodes }) =>
+        groupIntoChapters(
+          episodes.map((episode) => ({ ...episode, seasonNumber }))
+        ).chapters
     );
-    const totalEpisodes = s.seasons.reduce((acc, season) => {
-      // Aproximación: cuenta los episodios con embed (los que importan en /ver).
-      // Si querés "X de Y disponibles", habría que cargar episodeCount aparte.
-      return acc + season.episodes.length;
-    }, 0);
-    // Un episodio sin sondear (UNKNOWN) cuenta como reproducible: ver
-    // isPlayableIn en src/lib/playability.ts.
-    const playability = summarizePlayability(
-      s.seasons.flatMap((season) => season.episodes)
-    );
+    const episodesWithEmbed = chapters.length;
+    const playability = summarizeChapterPlayability(chapters);
     // Suma de los contadores publicos de YouTube de los episodios mirables.
     let youtubeViews = 0;
     let youtubeLikes = 0;
@@ -742,7 +740,7 @@ export async function getWatchableSeries() {
     return {
       ...s,
       episodesWithEmbed,
-      totalEpisodes,
+      totalEpisodes: episodesWithEmbed,
       playability,
       youtubeViews,
       youtubeLikes,
@@ -774,6 +772,7 @@ function findWatchableSeriesIn(
             select: {
               id: true,
               episodeNumber: true,
+              title: true,
               embedPlatform: true,
               embedChannelName: true,
               embedUrl: true,
