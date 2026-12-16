@@ -3106,6 +3106,7 @@ const fr = {
     "newsUpdatedSuccess": "Actualité mise à jour",
     "newsCreatedSuccess": "Actualité créée",
     "errorSavingNews": "Erreur d'enregistrement",
+    "insufficientEvidence": "Vérification non concluante. Ajoutez des précisions de la source et réessayez.",
     "aiGenerationError": "Erreur IA",
     "aiSummarySuccess": "Résumé généré — à vérifier avant publication"
   },

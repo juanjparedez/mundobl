@@ -378,6 +378,12 @@ PROJECT_SUPABASE_URL
 
 ---
 
+## Noticias en revisión (2026-12-15)
+
+La ingesta usa primero el contenido del feed, hasta 2800 caracteres. Selecciona un máximo de diez novedades con material suficiente. `src/lib/news-translation.ts` redacta y después contrasta cada nota con su extracto mediante dos llamadas por lote. `NEWS_GEMINI_MODELS` permite elegir modelos para noticias sin cambiar otros asistentes. El orden predeterminado es gemini-3.1-flash-lite y gemini-flash-latest. Requiere una clave válida de Gemini Developer API en GEMINI_API_KEY.
+
+Las notas aceptadas quedan en REVIEW. El generador manual reutiliza ambos pasos y abre un borrador. Ninguno publica. Se conservan fuente y atribución fuera del cuerpo. Una respuesta incompleta interrumpe la tanda antes de escribir. Los rechazos no se guardan y pueden volver a evaluarse si siguen entre las novedades. La revisión automática se limita a la fuente recibida y requiere control humano. No se reescriben notas anteriores.
+
 ## Integraciones Externas
 
 ### YouTube Data API v3

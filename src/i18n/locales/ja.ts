@@ -3103,6 +3103,7 @@ const ja = {
     "newsUpdatedSuccess": "ニュース項目を更新しました",
     "newsCreatedSuccess": "ニュース項目を作成しました",
     "errorSavingNews": "保存エラー",
+    "insufficientEvidence": "確認できませんでした。出典の詳細を追加して再試行してください。",
     "aiGenerationError": "AIエラー",
     "aiSummarySuccess": "要約が生成されました — 公開前に確認してください"
   },

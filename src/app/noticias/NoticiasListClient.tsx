@@ -181,9 +181,7 @@ export function NoticiasListClient({
                 </h2>
 
                 <p className="noticias-card__summary">
-                  {/* Mostrar preview plano (primeras 200 chars) */}
-                  {item.summary.replace(/[*_`[\]#>]/g, '').slice(0, 200)}
-                  {item.summary.length > 200 ? '…' : ''}
+                  {item.summary.split(/\n\s*\n/)[0].replace(/[*_`[\]#>]/g, '')}
                 </p>
 
                 {item.tags.length > 0 && (

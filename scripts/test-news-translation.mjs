@@ -17,20 +17,26 @@ function load(path, mocks = {}) {
   }, exports);
   return exports;
 }
-const { translateNewsToSpanish } = load('src/lib/news-translation.ts', {
-  './gemini': {
-    stripJsonFences: (s) => s,
-    generateText: async (options) => {
-      assert(options.signal instanceof AbortSignal);
-      assert.equal(options.responseMimeType, 'application/json');
-      for (const item of JSON.parse(options.prompt).items) {
-        assert.deepEqual(Object.keys(item).sort(), ['id', 'summary', 'title']);
-      }
-      if (state.failure) throw state.failure;
-      return JSON.stringify(output);
+const { translateNewsToSpanish, reviewNews } = load(
+  'src/lib/news-translation.ts',
+  {
+    './gemini': {
+      stripJsonFences: (s) => s,
+      generateText: async (options) => {
+        assert(options.signal instanceof AbortSignal);
+        assert.equal(options.responseMimeType, 'application/json');
+        for (const item of JSON.parse(options.prompt).items) {
+          assert.deepEqual(
+            Object.keys(item).sort(),
+            item.source ? ['draft', 'id', 'source'] : ['id', 'summary', 'title']
+          );
+        }
+        if (state.failure) throw state.failure;
+        return JSON.stringify(output);
+      },
     },
-  },
-});
+  }
+);
 const inputs = [
   { title: 'Review', summary: 'English excerpt', florNotes: 'PRIVATE' },
   { title: '予告', summary: '原文' },
@@ -57,6 +63,21 @@ for (const bad of [
   output = bad;
   await assert.rejects(translateNewsToSpanish(inputs));
 }
+const draft = {
+  title: 'Un estreno',
+  summary:
+    'La productora anunció la fecha de estreno y presentó el primer avance de su próxima serie.\n\nEl video presenta a la pareja principal en su primer día de trabajo.',
+};
+output = {
+  reviews: [
+    { id: 1, approved: false },
+    { id: 0, approved: true },
+  ],
+};
+assert.deepEqual(await reviewNews(inputs, [draft, draft]), [true, false]);
+assert.deepEqual(await reviewNews(inputs, [row(0), draft]), [false, false]);
+output = { reviews: [{ id: 0, approved: true }] };
+await assert.rejects(reviewNews(inputs, [draft, draft]), /Incomplete/);
 state.failure = new Error('Timeout');
 await assert.rejects(translateNewsToSpanish(inputs), /Timeout/);
 assert.deepEqual(await translateNewsToSpanish([]), []);

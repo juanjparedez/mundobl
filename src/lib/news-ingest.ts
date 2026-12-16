@@ -6,7 +6,7 @@ import { OFFICIAL_CHANNELS } from './official-channels';
 import { fetchYouTubeChannel } from './channel-fetcher';
 import { titleTokens } from './channel-sweep';
 import { runCronJob } from './cron-runs';
-import { translateNewsToSpanish } from './news-translation';
+import { reviewNews, translateNewsToSpanish } from './news-translation';
 import { isSeriesTrailer } from './news-topics';
 import { newsSourcePauseReason } from './news-source-policy';
 
@@ -24,7 +24,7 @@ const FETCH_TIMEOUT_MS = 8000;
 const RSS_MAX_AGE_DAYS = 7;
 const VIDEO_MAX_AGE_DAYS = 3;
 const PER_SOURCE_LIMIT = 5;
-const MAX_NEW_PER_RUN = 40;
+const MAX_NEW_PER_RUN = 10;
 // Sus avances son dramas chinos doblados, o catalogo general (cine, musica),
 // no BL. Son oficiales para episodios, pero no fuente de noticias BL.
 const EXCLUDED_CHANNELS = new Set([
@@ -106,6 +106,7 @@ const NAMED_ENTITIES: Record<string, string> = {
 
 function stripHtml(html: string): string {
   return html
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) =>
       String.fromCodePoint(parseInt(hex, 16))
@@ -116,7 +117,7 @@ function stripHtml(html: string): string {
     .trim();
 }
 
-function excerpt(value: string, max = 320): string {
+function excerpt(value: string, max = 2800): string {
   if (value.length <= max) return value;
   const cut = value.slice(0, max);
   return `${cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : max)}…`;
@@ -181,7 +182,7 @@ function fromFeed(
       title,
       summary:
         excerpt(
-          stripHtml(text(item.description) || text(item['content:encoded']))
+          stripHtml(text(item['content:encoded']) || text(item.description))
         ) || title,
       originalUrl: text(item.link).trim(),
       sourceName,
@@ -198,7 +199,7 @@ function fromFeed(
     return {
       title,
       summary:
-        excerpt(stripHtml(text(entry.summary) || text(entry.content))) || title,
+        excerpt(stripHtml(text(entry.content) || text(entry.summary))) || title,
       originalUrl: link?.['@_href']?.trim() ?? '',
       sourceName,
       blSource,
@@ -369,24 +370,54 @@ export async function ingestNews({ dryRun = false } = {}) {
   );
   const known = new Set(existing.map((n) => n.originalUrl));
   const fresh = unique
-    .filter((c) => !known.has(c.originalUrl))
+    .filter(
+      (c) =>
+        !known.has(c.originalUrl) &&
+        /^https?:\/\//i.test(c.originalUrl) &&
+        c.summary !== c.title &&
+        c.summary.length >= 100
+    )
+    .sort(
+      (a, b) =>
+        (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0)
+    )
     .slice(0, MAX_NEW_PER_RUN);
 
+  let created = 0;
   if (fresh.length > 0 && !dryRun) {
-    const translated = await translateNewsToSpanish(fresh);
-    await prisma.news.createMany({
-      data: fresh.map((c, index) => ({
-        title: translated[index].title,
-        summary: translated[index].summary,
-        originalUrl: c.originalUrl,
-        sourceName: c.sourceName,
-        imageUrl: c.imageUrl,
-        publishedAt: c.publishedAt,
-        status: 'REVIEW' as const,
-        aiGenerated: true,
-        relatedSeriesId: matchSeries(c.title),
-      })),
+    const inputs = fresh.map((c) => ({
+      title: c.title,
+      summary: JSON.stringify({
+        source: c.sourceName,
+        published: c.publishedAt?.toISOString(),
+        text: c.summary,
+      }),
+    }));
+    const drafts = await translateNewsToSpanish(inputs);
+    const approved = await reviewNews(inputs, drafts);
+    const titles = new Set<string>();
+    const rows = fresh.flatMap((c, index) => {
+      const { title, summary } = drafts[index];
+      const key = title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+      if (!approved[index] || !key || titles.has(key)) return [];
+      titles.add(key);
+      return [
+        {
+          title,
+          summary,
+          originalUrl: c.originalUrl,
+          sourceName: c.sourceName,
+          imageUrl:
+            c.imageUrl && /^https:\/\//i.test(c.imageUrl) ? c.imageUrl : null,
+          publishedAt: c.publishedAt,
+          status: 'REVIEW' as const,
+          aiGenerated: true,
+          relatedSeriesId: matchSeries(c.title),
+        },
+      ];
     });
+    if (rows.length)
+      created = (await prisma.news.createMany({ data: rows })).count;
   }
 
   return {
@@ -394,7 +425,8 @@ export async function ingestNews({ dryRun = false } = {}) {
     failedSources: sites.failed + trailers.failed,
     skippedSources: sites.skippedSources,
     candidates: unique.length,
-    created: dryRun ? 0 : fresh.length,
+    created,
+    rejected: dryRun ? 0 : fresh.length - created,
     preview: fresh.map((c) => ({
       title: c.title,
       source: c.sourceName,
@@ -414,6 +446,7 @@ export function runNewsIngestJob(trigger: 'manual' | 'schedule' = 'schedule') {
       skippedSources: JSON.stringify(result.skippedSources),
       candidates: result.candidates,
       created: result.created,
+      rejected: result.rejected,
     }),
     { trigger }
   );

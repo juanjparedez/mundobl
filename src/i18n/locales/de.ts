@@ -3106,6 +3106,7 @@ const de = {
     "newsUpdatedSuccess": "Nachricht aktualisiert",
     "newsCreatedSuccess": "Nachricht erstellt",
     "errorSavingNews": "Fehler beim Speichern",
+    "insufficientEvidence": "Die Prüfung war nicht erfolgreich. Ergänze den Quelltext und versuche es erneut.",
     "aiGenerationError": "KI-Fehler",
     "aiSummarySuccess": "Zusammenfassung generiert – vor Veröffentlichung prüfen"
   },

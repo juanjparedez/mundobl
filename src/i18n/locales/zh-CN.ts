@@ -3096,6 +3096,7 @@ const zhCN = {
     "newsUpdatedSuccess": "新闻条目已更新",
     "newsCreatedSuccess": "新闻条目已创建",
     "errorSavingNews": "保存失败",
+    "insufficientEvidence": "未通过审核。请补充来源内容后重试。",
     "aiGenerationError": "AI错误",
     "aiSummarySuccess": "摘要已生成 — 发布前请检查"
   },

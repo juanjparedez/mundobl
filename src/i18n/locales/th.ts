@@ -3100,6 +3100,7 @@ const th = {
     "newsUpdatedSuccess": "อัปเดตรายการข่าวแล้ว",
     "newsCreatedSuccess": "สร้างรายการข่าวแล้ว",
     "errorSavingNews": "บันทึกผิดพลาด",
+    "insufficientEvidence": "ไม่ผ่านการตรวจสอบ กรุณาเพิ่มรายละเอียดจากแหล่งข่าวแล้วลองอีกครั้ง",
     "aiGenerationError": "ข้อผิดพลาด AI",
     "aiSummarySuccess": "สร้างสรุปแล้ว — ตรวจสอบก่อนเผยแพร่"
   },
