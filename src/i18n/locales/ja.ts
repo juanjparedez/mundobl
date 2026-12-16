@@ -4038,6 +4038,7 @@ const ja = {
     "countryThailand": "タイ",
     "countryKorea": "韓国",
     "countryJapan": "日本",
+    "countryChina": "中国",
     "countryGeneral": "一般 / ファンダム",
     "categoryAll": "すべて",
     "categoryHonorifics": "敬称",

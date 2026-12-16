@@ -40,6 +40,7 @@ const COUNTRIES: Array<{
   { id: 'thailand', labelKey: 'glosario.countryThailand' },
   { id: 'korea', labelKey: 'glosario.countryKorea' },
   { id: 'japan', labelKey: 'glosario.countryJapan' },
+  { id: 'china', labelKey: 'glosario.countryChina' },
   { id: 'general', labelKey: 'glosario.countryGeneral' },
 ];
 

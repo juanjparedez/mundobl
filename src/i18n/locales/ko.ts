@@ -4037,6 +4037,7 @@ const ko = {
     "countryThailand": "태국",
     "countryKorea": "대한민국",
     "countryJapan": "일본",
+    "countryChina": "중국",
     "countryGeneral": "일반 / 팬덤",
     "categoryAll": "전체",
     "categoryHonorifics": "경칭",

@@ -1,15 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/database';
 import { requireAuth } from '@/lib/auth-helpers';
+import {
+  GLOSSARY_CATEGORIES,
+  GLOSSARY_COUNTRIES,
+} from '@/data/cultural-glossary';
 
-const VALID_COUNTRIES = new Set(['thailand', 'korea', 'japan', 'general']);
-const VALID_CATEGORIES = new Set([
-  'honorifics',
-  'relationships',
-  'genreConcepts',
-  'university',
-  'fandom',
-]);
+const VALID_COUNTRIES = new Set<string>(GLOSSARY_COUNTRIES);
+const VALID_CATEGORIES = new Set<string>(GLOSSARY_CATEGORIES);
 
 function optionalString(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null;

@@ -4021,6 +4021,7 @@ export type TranslationShape = {
     countryThailand: string;
     countryKorea: string;
     countryJapan: string;
+    countryChina: string;
     countryGeneral: string;
     categoryAll: string;
     categoryHonorifics: string;
@@ -8811,6 +8812,7 @@ const es: TranslationShape = {
     countryThailand: 'Tailandia',
     countryKorea: 'Corea del Sur',
     countryJapan: 'Japón',
+    countryChina: 'China',
     countryGeneral: 'General / Fandom',
     categoryAll: 'Todas',
     categoryHonorifics: 'Honoríficos',
@@ -13636,6 +13638,7 @@ const en: TranslationShape = {
     countryThailand: 'Thailand',
     countryKorea: 'South Korea',
     countryJapan: 'Japan',
+    countryChina: 'China',
     countryGeneral: 'General / Fandom',
     categoryAll: 'All',
     categoryHonorifics: 'Honorifics',

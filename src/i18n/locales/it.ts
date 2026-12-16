@@ -4040,6 +4040,7 @@ const it = {
     "countryThailand": "Thailandia",
     "countryKorea": "Corea del Sud",
     "countryJapan": "Giappone",
+    "countryChina": "Cina",
     "countryGeneral": "Generale / Fandom",
     "categoryAll": "Tutti",
     "categoryHonorifics": "Onorifici",

@@ -4146,6 +4146,50 @@ export async function getPublicSeriesRatingAggregate(
   };
 }
 
+const GLOSSARY_RELATED_LIMIT = 6;
+
+const GLOSSARY_RELATED_SELECT = {
+  id: true,
+  slug: true,
+  term: true,
+  transliteration: true,
+  meaning: true,
+  category: true,
+} satisfies Prisma.GlossaryTermSelect;
+
+/**
+ * Terminos relacionados de una ficha: primero los enlaces editoriales
+ * (GlossaryTermRelation, en su orden), despues terminos del mismo pais o
+ * categoria hasta completar el bloque.
+ */
+async function getRelatedGlossaryTerms(term: {
+  id: number;
+  country: string;
+  category: string;
+}) {
+  const links = await prisma.glossaryTermRelation.findMany({
+    where: { fromTermId: term.id, toTerm: { status: 'PUBLISHED' } },
+    orderBy: { sortOrder: 'asc' },
+    take: GLOSSARY_RELATED_LIMIT,
+    select: { toTerm: { select: GLOSSARY_RELATED_SELECT } },
+  });
+  const linked = links.map((link) => link.toTerm);
+  const missing = GLOSSARY_RELATED_LIMIT - linked.length;
+  if (missing <= 0) return linked;
+
+  const nearby = await prisma.glossaryTerm.findMany({
+    where: {
+      status: 'PUBLISHED',
+      id: { notIn: [term.id, ...linked.map((related) => related.id)] },
+      OR: [{ country: term.country }, { category: term.category }],
+    },
+    orderBy: { term: 'asc' },
+    take: missing,
+    select: GLOSSARY_RELATED_SELECT,
+  });
+  return [...linked, ...nearby];
+}
+
 /**
  * Ficha individual de un termino del glosario para /glosario/[slug],
  * junto con terminos cercanos y series curadas relacionadas por tag.
@@ -4176,22 +4220,7 @@ export async function getPublishedGlossaryTermBySlug(slug: string) {
 
   const tagIds = term.tags.map((t) => t.tag.id);
   const [relatedTerms, relatedSeries] = await Promise.all([
-    prisma.glossaryTerm.findMany({
-      where: {
-        status: 'PUBLISHED',
-        slug: { not: term.slug },
-        OR: [{ country: term.country }, { category: term.category }],
-      },
-      orderBy: { term: 'asc' },
-      take: 6,
-      select: {
-        slug: true,
-        term: true,
-        transliteration: true,
-        meaning: true,
-        category: true,
-      },
-    }),
+    getRelatedGlossaryTerms(term),
     tagIds.length > 0
       ? prisma.series.findMany({
           where: {

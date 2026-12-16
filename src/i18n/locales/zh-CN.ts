@@ -4031,6 +4031,7 @@ const zhCN = {
     "countryThailand": "泰国",
     "countryKorea": "韩国",
     "countryJapan": "日本",
+    "countryChina": "中国",
     "countryGeneral": "通用/粉丝圈",
     "categoryAll": "全部",
     "categoryHonorifics": "敬语",

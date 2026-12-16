@@ -975,7 +975,9 @@ model GlossaryTerm {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
-  tags GlossaryTermTag[]
+  tags        GlossaryTermTag[]
+  relatedTo   GlossaryTermRelation[] @relation("GlossaryTermRelationFrom")
+  relatedFrom GlossaryTermRelation[] @relation("GlossaryTermRelationTo")
 
   @@index([status, country, category])
   @@index([status, publishedAt])
@@ -993,6 +995,23 @@ model GlossaryTermTag {
 
   @@unique([glossaryTermId, tagId])
   @@index([tagId])
+}
+
+// Enlaces editoriales "ver tambien" entre terminos (ej. Seme · Uke ->
+// Gong · Shou). Dirigidos: cada fila es un enlace que muestra la ficha de
+// `fromTermId`. La ficha completa con terminos del mismo pais o categoria
+// hasta llenar el bloque de relacionados.
+model GlossaryTermRelation {
+  id Int @id @default(autoincrement())
+
+  fromTermId Int
+  fromTerm   GlossaryTerm @relation("GlossaryTermRelationFrom", fields: [fromTermId], references: [id], onDelete: Cascade)
+  toTermId   Int
+  toTerm     GlossaryTerm @relation("GlossaryTermRelationTo", fields: [toTermId], references: [id], onDelete: Cascade)
+  sortOrder  Int          @default(0)
+
+  @@unique([fromTermId, toTermId])
+  @@index([toTermId])
 }
 
 model GlossarySuggestion {
