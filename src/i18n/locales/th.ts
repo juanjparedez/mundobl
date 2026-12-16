@@ -4035,6 +4035,7 @@ const th = {
     "countryThailand": "ประเทศไทย",
     "countryKorea": "เกาหลีใต้",
     "countryJapan": "ญี่ปุ่น",
+    "countryChina": "จีน",
     "countryGeneral": "ทั่วไป / แฟนด้อม",
     "categoryAll": "ทั้งหมด",
     "categoryHonorifics": "คำนำหน้าชื่อ",

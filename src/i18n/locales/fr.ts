@@ -4041,6 +4041,7 @@ const fr = {
     "countryThailand": "Thaïlande",
     "countryKorea": "Corée du Sud",
     "countryJapan": "Japon",
+    "countryChina": "Chine",
     "countryGeneral": "Général / Fandom",
     "categoryAll": "Tout",
     "categoryHonorifics": "Titres honorifiques",

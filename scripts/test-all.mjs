@@ -96,6 +96,7 @@ const trackingTests = [
   'achievements',
   'large-library',
   'watchable-series',
+  'glossary',
 ];
 // [script, usa --import tsx]
 const routeTests = [

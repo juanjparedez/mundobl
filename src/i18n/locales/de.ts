@@ -4041,6 +4041,7 @@ const de = {
     "countryThailand": "Thailand",
     "countryKorea": "Südkorea",
     "countryJapan": "Japan",
+    "countryChina": "China",
     "countryGeneral": "Allgemein / Fandom",
     "categoryAll": "Alle",
     "categoryHonorifics": "Anreden",

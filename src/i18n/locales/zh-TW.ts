@@ -4031,6 +4031,7 @@ const zhTW = {
     "countryThailand": "泰國",
     "countryKorea": "韓國",
     "countryJapan": "日本",
+    "countryChina": "中國",
     "countryGeneral": "一般 / 粉絲文化",
     "categoryAll": "全部",
     "categoryHonorifics": "敬語",

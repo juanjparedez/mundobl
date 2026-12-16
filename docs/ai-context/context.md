@@ -50,6 +50,13 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 
 `src/lib/catalog-landings.ts` define siete destinos por país y cinco colecciones. Las rutas /catalogo/pais/[slug] y /catalogo/coleccion/[slug] filtran obras visibles sin ADULT18. /glosario/[slug] presenta términos publicados. Sitemaps 8 y 9 para guionistas y glosario, anunciados desde robots.txt. `src/lib/seo-schema.ts` separa las películas de las series, la calificación editorial y los votos de la comunidad. Las reseñas de usuarios se mantienen fuera de la caché HTML compartida.
 
+## Glosario ampliado (2026-12-16)
+
+- Términos nuevos por migración de datos (`migrations/0007_glossary_terms_dec_2026.sql`): BL, Gong · Shou, Danmei, Ruk · Rap, Khu jin, Fujoshi · Fudanshi, Kabedon, Bromance, NOTP, Crack ship, Angst, Fluff, HE · BE, Yuri y Lakorn. Cada uno guarda su fuente en `sourceName`/`sourceUrl`. Solo se insertan si la base tiene usuarios y el slug no existe (como `0003`).
+- País nuevo `china` (`GLOSSARY_COUNTRIES` en `src/data/cultural-glossary.ts`, que también usa la API de sugerencias).
+- `GlossaryTermRelation` (`0006`): enlaces "ver también" dirigidos con `sortOrder`. La ficha muestra primero esos enlaces y completa hasta seis con términos del mismo país o categoría. Prueba: `scripts/test-glossary.ts`.
+- El contenido del glosario es español (autoral); solo la interfaz pasa por los 10 locales.
+
 ## Estadísticas públicas reconciliadas (2026-10-31)
 
 - Rama `codex/fix-estadisticas-integrales`, commits por tema. Tras pedir trabajo local inicialmente, el propietario autorizó explícitamente merge y deploy al terminar la validación.

@@ -66,6 +66,7 @@ const COUNTRY_KEYS: Record<string, TranslationKey> = {
   thailand: 'glosario.countryThailand',
   korea: 'glosario.countryKorea',
   japan: 'glosario.countryJapan',
+  china: 'glosario.countryChina',
   general: 'glosario.countryGeneral',
 };
 
