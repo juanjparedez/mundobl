@@ -4077,7 +4077,11 @@ const th = {
     "commonMistakeLabel": "ข้อผิดพลาดในการแปลที่พบบ่อย:",
     "sourceLabel": "แหล่งที่มา:",
     "emptyTitle": "ไม่พบคำศัพท์",
-    "emptyDescription": "ลองค้นหาใหม่ หรือเปลี่ยนตัวกรองประเทศ/หมวดหมู่"
+    "emptyDescription": "ลองค้นหาใหม่ หรือเปลี่ยนตัวกรองประเทศ/หมวดหมู่",
+    "backToGlossary": "กลับไปยังอภิธานศัพท์",
+    "relatedSeriesTitle": "ซีรีส์ที่เกี่ยวข้อง",
+    "relatedTermsTitle": "คำศัพท์อื่นๆ ในอภิธานศัพท์",
+    "viewTermDetail": "ดูหน้าคำศัพท์"
   },
   "glosarioQuiz": {
     "promptTemplate": "\"{term}\" หมายความว่าอะไร?",
@@ -4501,6 +4505,16 @@ const th = {
     copyError: "คัดลอกไม่สำเร็จ",
     notifyAssignedTitle: "คุณได้รับมอบหมาย {key}",
     notifyCommentTitle: "ความคิดเห็นใหม่ใน {key}",
+  },
+  catalogLanding: {
+    exploreInCatalog: "กรองในแคตตาล็อกทั้งหมด",
+    exploreByCountry: "สำรวจตามประเทศ",
+    exploreCollections: "คอลเลกชันแนะนำ",
+    titleCountSingular: "1 เรื่อง",
+    titleCountPlural: "{n} เรื่อง",
+    emptyTitle: "ยังไม่มีเรื่องในคอลเลกชันนี้",
+    emptyDescription: "สำรวจแคตตาล็อกทั้งหมดเพื่อค้นหาซีรีส์และภาพยนตร์เพิ่มเติม",
+    viewFullCatalog: "ดูแคตตาล็อกทั้งหมด",
   },
 } satisfies TranslationShape;
 

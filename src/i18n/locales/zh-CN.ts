@@ -4073,7 +4073,11 @@ const zhCN = {
     "commonMistakeLabel": "常见翻译错误：",
     "sourceLabel": "来源：",
     "emptyTitle": "未找到词条",
-    "emptyDescription": "尝试不同的搜索或更改国家/类别筛选器。"
+    "emptyDescription": "尝试不同的搜索或更改国家/类别筛选器。",
+    "backToGlossary": "返回术语表",
+    "relatedSeriesTitle": "相关剧集",
+    "relatedTermsTitle": "更多术语",
+    "viewTermDetail": "查看词条详情"
   },
   "glosarioQuiz": {
     "promptTemplate": "“{term}”是什么意思？",
@@ -4497,6 +4501,16 @@ const zhCN = {
     copyError: "无法复制",
     notifyAssignedTitle: "你被分配了 {key}",
     notifyCommentTitle: "{key} 有新评论",
+  },
+  catalogLanding: {
+    exploreInCatalog: "在完整目录中筛选",
+    exploreByCountry: "按国家浏览",
+    exploreCollections: "精选合集",
+    titleCountSingular: "1 部作品",
+    titleCountPlural: "{n} 部作品",
+    emptyTitle: "此合集暂无作品",
+    emptyDescription: "浏览完整目录以发现更多剧集和电影。",
+    viewFullCatalog: "查看完整目录",
   },
 } satisfies TranslationShape;
 

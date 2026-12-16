@@ -4064,6 +4064,10 @@ export type TranslationShape = {
     sourceLabel: string;
     emptyTitle: string;
     emptyDescription: string;
+    backToGlossary: string;
+    relatedSeriesTitle: string;
+    relatedTermsTitle: string;
+    viewTermDetail: string;
   };
   glosarioQuiz: {
     promptTemplate: string;
@@ -4457,6 +4461,16 @@ export type TranslationShape = {
     copyError: string;
     notifyAssignedTitle: string;
     notifyCommentTitle: string;
+  };
+  catalogLanding: {
+    exploreInCatalog: string;
+    exploreByCountry: string;
+    exploreCollections: string;
+    titleCountSingular: string;
+    titleCountPlural: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    viewFullCatalog: string;
   };
 };
 
@@ -8843,6 +8857,10 @@ const es: TranslationShape = {
     emptyTitle: 'No encontramos términos',
     emptyDescription:
       'Probá con otra búsqueda o cambiá los filtros de país/categoría.',
+    backToGlossary: 'Volver al glosario',
+    relatedSeriesTitle: 'Series relacionadas',
+    relatedTermsTitle: 'Otros términos del glosario',
+    viewTermDetail: 'Ver ficha del término',
   },
   glosarioQuiz: {
     promptTemplate: '¿Qué significa "{term}"?',
@@ -9297,6 +9315,17 @@ const es: TranslationShape = {
     copyError: 'No se pudo copiar',
     notifyAssignedTitle: 'Te asignaron {key}',
     notifyCommentTitle: 'Nuevo comentario en {key}',
+  },
+  catalogLanding: {
+    exploreInCatalog: 'Filtrar en el catálogo completo',
+    exploreByCountry: 'Explorar por país',
+    exploreCollections: 'Colecciones destacadas',
+    titleCountSingular: '1 título',
+    titleCountPlural: '{n} títulos',
+    emptyTitle: 'Todavía no hay títulos en esta colección',
+    emptyDescription:
+      'Explorá el catálogo completo para descubrir más series y películas.',
+    viewFullCatalog: 'Ver catálogo completo',
   },
 };
 
@@ -13649,6 +13678,10 @@ const en: TranslationShape = {
     emptyTitle: 'No terms found',
     emptyDescription:
       'Try a different search or change the country/category filters.',
+    backToGlossary: 'Back to glossary',
+    relatedSeriesTitle: 'Related series',
+    relatedTermsTitle: 'More glossary terms',
+    viewTermDetail: 'View term page',
   },
   glosarioQuiz: {
     promptTemplate: 'What does "{term}" mean?',
@@ -14102,6 +14135,17 @@ const en: TranslationShape = {
     copyError: 'Could not copy',
     notifyAssignedTitle: 'You were assigned {key}',
     notifyCommentTitle: 'New comment on {key}',
+  },
+  catalogLanding: {
+    exploreInCatalog: 'Filter in full catalog',
+    exploreByCountry: 'Browse by country',
+    exploreCollections: 'Featured collections',
+    titleCountSingular: '1 title',
+    titleCountPlural: '{n} titles',
+    emptyTitle: 'No titles in this collection yet',
+    emptyDescription:
+      'Browse the full catalog to discover more series and movies.',
+    viewFullCatalog: 'View full catalog',
   },
 };
 

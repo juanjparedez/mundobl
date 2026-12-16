@@ -9,7 +9,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { PeopleIndexShell } from '../actores/PeopleIndexShell';
 
 export const metadata: Metadata = {
-  title: 'Productoras | Estudios del catálogo - MundoBL',
+  title: 'Productoras | Estudios del catálogo',
   description:
     'Las productoras y estudios detrás de las series del catálogo de MundoBL, con su catálogo completo.',
   alternates: { canonical: '/productoras' },

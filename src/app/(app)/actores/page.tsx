@@ -9,7 +9,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { PeopleIndexShell } from './PeopleIndexShell';
 
 export const metadata: Metadata = {
-  title: 'Actores | Reparto del catálogo - MundoBL',
+  title: 'Actores | Reparto del catálogo',
   description:
     'Todos los actores del catálogo de MundoBL, ordenados por cantidad de títulos. Explorá la filmografía completa de cada intérprete.',
   alternates: { canonical: '/actores' },

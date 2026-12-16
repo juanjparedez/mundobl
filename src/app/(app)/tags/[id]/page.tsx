@@ -36,6 +36,7 @@ export async function generateMetadata({
   return {
     title: `${tag.name} | Series BL con este tag (${seriesCount} título${seriesCount === 1 ? '' : 's'})`,
     description,
+    robots: seriesCount >= 2 ? undefined : { index: false, follow: true },
     alternates: {
       canonical: `/tags/${tag.id}`,
     },

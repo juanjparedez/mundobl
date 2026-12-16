@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
+import Link from 'next/link';
 import { SearchParamsListener } from '@/components/common/SearchParamsListener/SearchParamsListener';
 import {
   Tag,
@@ -574,7 +575,12 @@ export function GlosarioClient({ terms, resources }: GlosarioClientProps) {
             >
               <div className="glosario-card__header">
                 <div className="glosario-card__term-wrap">
-                  <span className="glosario-card__term">{item.term}</span>
+                  <Link
+                    href={`/glosario/${item.slug}`}
+                    className="glosario-card__term glosario-card__term-link"
+                  >
+                    {item.term}
+                  </Link>
                   {item.transliteration && (
                     <span className="glosario-card__transliteration">
                       ({item.transliteration})

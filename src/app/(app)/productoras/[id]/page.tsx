@@ -50,7 +50,7 @@ export async function generateMetadata({
   });
 
   return {
-    title: `${company.name} | Productora - MundoBL`,
+    title: `${company.name} | Productora`,
     description,
     alternates: { canonical: `/productoras/${company.id}` },
     robots: indexable ? undefined : { index: false, follow: true },
@@ -61,6 +61,12 @@ export async function generateMetadata({
       ...(company.imageUrl && {
         images: [{ url: company.imageUrl, alt: company.name }],
       }),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: company.name,
+      description,
+      ...(company.imageUrl && { images: [company.imageUrl] }),
     },
   };
 }

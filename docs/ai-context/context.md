@@ -40,6 +40,10 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
 - Diferencias aceptadas: sin rollback (los pasos parciales se pueden reintentar), LIKE sin distinguir mayúsculas solo en ASCII, orden binario de nombres.
 - Paso hecho el 26/11/2026 (06:45 UTC): se copiaron 81.091 filas en 88 tablas, todas iguales. Se borraron el workflow de copia, su script y la dependencia `pg`. Quedan por borrar a mano los secrets `DATABASE_URL`/`DIRECT_URL` (GitHub y Worker) cuando se confirme que D1 anda bien.
 
+## Descubrimiento orgánico (2026-12-15)
+
+`src/lib/catalog-landings.ts` define siete destinos por país y cinco colecciones. Las rutas /catalogo/pais/[slug] y /catalogo/coleccion/[slug] filtran obras visibles sin ADULT18. /glosario/[slug] presenta términos publicados. Sitemaps 8 y 9 para guionistas y glosario, anunciados desde robots.txt. `src/lib/seo-schema.ts` separa las películas de las series, la calificación editorial y los votos de la comunidad. Las reseñas de usuarios se mantienen fuera de la caché HTML compartida.
+
 ## Estadísticas públicas reconciliadas (2026-10-31)
 
 - Rama `codex/fix-estadisticas-integrales`, commits por tema. Tras pedir trabajo local inicialmente, el propietario autorizó explícitamente merge y deploy al terminar la validación.

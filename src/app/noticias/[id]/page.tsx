@@ -72,7 +72,7 @@ export async function generateMetadata({
   ];
 
   return {
-    title: `${item.title} | Noticias BL/GL - MundoBL`,
+    title: `${item.title} | Noticias BL/GL`,
     description,
     keywords,
     alternates: {
@@ -87,6 +87,12 @@ export async function generateMetadata({
       ...(item.imageUrl && {
         images: [{ url: item.imageUrl, alt: item.title }],
       }),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: item.title,
+      description,
+      ...(item.imageUrl && { images: [item.imageUrl] }),
     },
   };
 }
