@@ -7,7 +7,7 @@ npm run test:fast    # solo tipos, lint y formato
 
 La base de pruebas es un archivo SQLite descartable en
 `test-results/test-all/replay.db`, con las mismas migraciones (`migrations/`) que
-la D1 de producción. No hace falta Docker ni PostgreSQL: solo Node 22 y
+la D1 de producción. No hace falta Docker ni PostgreSQL: solo Node 24 y
 `npm install` (que instala `better-sqlite3` y activa el hook pre-push).
 
 `test:all` admite `-- --list` y `-- --from=<paso>` para retomar desde un paso.
