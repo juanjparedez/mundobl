@@ -13,11 +13,15 @@
  * necesidad real, documentada con un comentario en el propio .css.
  */
 :root {
-  /* Colores Primarios */
-  --primary-color: #c57bb7;
-  --primary-color-hover: #d591c7;
-  --primary-color-active: #ad5f9f;
-  --primary-color-outline: rgba(197, 123, 183, 0.26);
+  /* Colores Primarios: el acento por defecto (gold, DEFAULT_ACCENT en
+   * src/lib/theme.config.ts). Tienen que coincidir: es lo que se pinta antes
+   * de que ThemeProvider aplique el acento, y si difiere la pagina parpadea
+   * de un color al otro en cada recarga. scripts/generate-antd-css.ts lo
+   * verifica en cada build. */
+  --primary-color: #d99a13;
+  --primary-color-hover: #f6b51e;
+  --primary-color-active: #b07d0a;
+  --primary-color-outline: rgba(246, 181, 30, 0.22);
   /* Texto legible sobre --primary-color. Lo recalcula ThemeProvider con
    * readableTextOn() cada vez que cambia el acento; este valor es el que
    * corresponde al acento por defecto de arriba y cubre el render inicial. */
@@ -196,10 +200,11 @@
 
 /* ─── Tema Oscuro (default) ────────────────────────────────────────── */
 [data-theme='dark'] {
-  --primary-color: #c98ac0;
-  --primary-color-hover: #dca0d4;
-  --primary-color-active: #b575ac;
-  --text-on-primary: #ffffff;
+  --primary-color: #f6b51e;
+  --primary-color-hover: #ffc83d;
+  --primary-color-active: #d99a13;
+  --primary-color-outline: rgba(246, 181, 30, 0.28);
+  --text-on-primary: #1b1620;
 
   --bg-base: #10101a;
   --bg-layout: #090a12;

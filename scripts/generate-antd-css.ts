@@ -19,7 +19,12 @@ import { renderToString } from 'react-dom/server';
 import { extractStyle } from '@ant-design/static-style-extract';
 import * as antd from 'antd';
 import { Button, ConfigProvider } from 'antd';
-import { buildDefaultTheme } from '../src/lib/theme.config';
+import {
+  ACCENT_PRESETS,
+  DEFAULT_ACCENT,
+  buildDefaultTheme,
+  readableTextOn,
+} from '../src/lib/theme.config';
 
 const OUTPUT = join(process.cwd(), 'public', 'antd.css');
 
@@ -83,6 +88,36 @@ if (!hash || !css.includes(`.${hash}`)) {
     `antd.css no coincide con el tema del servidor (hash ${hash ?? 'ausente'}).`
   );
 }
+
+// El primer pintado (antes de que ThemeProvider aplique el acento) usa los
+// valores de variables.css. Si no son los del acento por defecto, cada recarga
+// parpadea de un color al otro: mejor que el build falle aca.
+function checkDefaultAccentTokens(): void {
+  const vars = readFileSync(join(SRC, 'styles', 'variables.css'), 'utf8');
+  const blocks = {
+    light: /:root\s*\{([^}]*)\}/.exec(vars)?.[1] ?? '',
+    dark: /\[data-theme='dark'\]\s*\{([^}]*)\}/.exec(vars)?.[1] ?? '',
+  };
+  for (const mode of ['light', 'dark'] as const) {
+    const colors = ACCENT_PRESETS[DEFAULT_ACCENT][mode];
+    const expected: Record<string, string> = {
+      '--primary-color': colors.primary,
+      '--primary-color-hover': colors.hover,
+      '--primary-color-active': colors.active,
+      '--primary-color-outline': colors.outline,
+      '--text-on-primary': readableTextOn(colors.primary),
+    };
+    for (const [name, value] of Object.entries(expected)) {
+      const actual = new RegExp(`${name}:\\s*([^;]+);`).exec(blocks[mode])?.[1];
+      if (actual?.trim().toLowerCase() !== value.toLowerCase()) {
+        throw new Error(
+          `variables.css (${mode}) ${name} es ${actual ?? 'ausente'}, pero el acento por defecto es ${value}.`
+        );
+      }
+    }
+  }
+}
+checkDefaultAccentTokens();
 
 writeFileSync(OUTPUT, css);
 console.log(
