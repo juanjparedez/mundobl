@@ -628,7 +628,7 @@ const zhTW = {
     "synopsisSection": "劇情簡介",
     "reviewSection": "個人評論",
     "observationsSection": "備註",
-    "privateLabel": "私人",
+    "privateLabel": "僅管理員可見",
     "notesPrivateLabel": "私人評論和備註",
     "notesPrivateHelp": "啟用後，只有管理員才能看到此劇集的評論和備註。",
     "relatedSection": "相關劇集",

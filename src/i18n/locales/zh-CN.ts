@@ -628,7 +628,7 @@ const zhCN = {
     "synopsisSection": "剧情简介",
     "reviewSection": "个人评价",
     "observationsSection": "备注",
-    "privateLabel": "私人",
+    "privateLabel": "仅管理员可见",
     "notesPrivateLabel": "私人评价和备注",
     "notesPrivateHelp": "启用后，只有管理员才能看到此剧集的评价和备注。",
     "relatedSection": "相关剧集",
