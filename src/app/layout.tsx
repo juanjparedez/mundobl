@@ -13,6 +13,7 @@ import type { WebSite, Organization } from 'schema-dts';
 import { CloudflareWebAnalytics } from '@/components/common/CloudflareWebAnalytics/CloudflareWebAnalytics';
 import 'flag-icons/css/flag-icons.min.css';
 import '@/styles/globals.css';
+import { SettingsPanelProvider } from '@/lib/providers/SettingsPanelProvider';
 import '@/styles/dark-mode-fixes.css';
 
 export const metadata: Metadata = {
@@ -170,8 +171,10 @@ export default function RootLayout({
             <ThemeProvider>
               <SpoilerFreeProvider>
                 <AntdApp>
-                  {children}
-                  <FirstVisitOnboarding />
+                  <SettingsPanelProvider>
+                    {children}
+                    <FirstVisitOnboarding />
+                  </SettingsPanelProvider>
                 </AntdApp>
               </SpoilerFreeProvider>
             </ThemeProvider>

@@ -20,7 +20,7 @@ import { useSession } from 'next-auth/react';
 import { useLocale } from '@/lib/providers/LocaleProvider';
 import { useMessage } from '@/hooks/useMessage';
 import { resetServiceWorker, clearAllCaches } from '@/lib/reset-recovery';
-import { SettingsPanel } from '@/components/layout/SettingsPanel/SettingsPanel';
+import { useSettingsPanel } from '@/lib/providers/SettingsPanelProvider';
 import { formatPublicName } from '@/lib/user-display';
 import './ProfileSettings.css';
 
@@ -59,7 +59,7 @@ export function ProfileSettings() {
     communityReports: t('communitySpace.report'),
   };
   const message = useMessage();
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const { openSettings } = useSettingsPanel();
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deletePolicy, setDeletePolicy] = useState<CommentsPolicy>('anonymize');
   const [confirmEmail, setConfirmEmail] = useState('');
@@ -355,7 +355,7 @@ export function ProfileSettings() {
             <Button
               type="primary"
               icon={<SettingOutlined />}
-              onClick={() => setSettingsOpen(true)}
+              onClick={() => openSettings()}
             >
               {t('profile.settingsAppearanceOpen')}
             </Button>
@@ -487,11 +487,6 @@ export function ProfileSettings() {
           </article>
         </div>
       </section>
-
-      <SettingsPanel
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-      />
 
       <Modal
         open={importOpen}

@@ -1396,6 +1396,16 @@ export type TranslationShape = {
     shapeRound: string;
     shapeSoft: string;
     shapeSquare: string;
+    useSettingsPanelError: string;
+    tabAppearance: string;
+    tabReading: string;
+    tabAccount: string;
+    previewTitle: string;
+    previewSeries: string;
+    previewType: string;
+    previewFree: string;
+    previewCommunity: string;
+    previewAction: string;
     fontLabel: string;
     fontSystem: string;
     fontSerif: string;
@@ -6127,6 +6137,17 @@ const es: TranslationShape = {
     shapeRound: 'Redondeada',
     shapeSoft: 'Suave',
     shapeSquare: 'Cuadrada',
+    useSettingsPanelError:
+      'useSettingsPanel tiene que usarse dentro de SettingsPanelProvider',
+    tabAppearance: 'Aspecto',
+    tabReading: 'Lectura',
+    tabAccount: 'Cuenta',
+    previewTitle: 'Así se ve',
+    previewSeries: 'Tu próxima serie',
+    previewType: 'Serie',
+    previewFree: 'Gratis acá',
+    previewCommunity: 'Comunidad',
+    previewAction: 'Marcar capítulo',
     fontLabel: 'Fuente',
     fontSystem: 'Sistema',
     fontSerif: 'Serif',
@@ -11088,6 +11109,17 @@ const en: TranslationShape = {
     shapeRound: 'Rounded',
     shapeSoft: 'Soft',
     shapeSquare: 'Square',
+    useSettingsPanelError:
+      'useSettingsPanel must be used within SettingsPanelProvider',
+    tabAppearance: 'Look',
+    tabReading: 'Reading',
+    tabAccount: 'Account',
+    previewTitle: 'Preview',
+    previewSeries: 'Your next series',
+    previewType: 'Series',
+    previewFree: 'Free here',
+    previewCommunity: 'Community',
+    previewAction: 'Mark episode',
     fontLabel: 'Font',
     fontSystem: 'System',
     fontSerif: 'Serif',

@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { Avatar, Button, Dropdown, Tooltip } from 'antd';
 import {
@@ -18,7 +17,7 @@ import { useLocale } from '@/lib/providers/LocaleProvider';
 import { LOCALE_LABELS, SUPPORTED_LOCALES } from '@/i18n/config';
 import { ROUTES } from '@/constants/navigation';
 import { NotificationsBell } from '../NotificationsBell/NotificationsBell';
-import { SettingsPanel } from '../SettingsPanel/SettingsPanel';
+import { useSettingsPanel } from '@/lib/providers/SettingsPanelProvider';
 import { BackToCatalogButton } from '@/components/series/BackToCatalogButton/BackToCatalogButton';
 import './TopBar.css';
 
@@ -48,7 +47,7 @@ export function TopBar() {
   const pathname = usePathname();
   const { t, locale, setLocale } = useLocale();
   const { data: session, status } = useSession();
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const { openSettings } = useSettingsPanel();
 
   const isAdmin = session?.user?.role === 'ADMIN';
   const showSearch = shouldShowSearch(pathname);
@@ -77,7 +76,7 @@ export function TopBar() {
           key: 'settings',
           icon: <SettingOutlined />,
           label: t('bottomNav.settings'),
-          onClick: () => setSettingsOpen(true),
+          onClick: () => openSettings(),
         },
         { type: 'divider' as const },
         {
@@ -158,7 +157,7 @@ export function TopBar() {
           <button
             type="button"
             className="app-topbar__icon-btn app-topbar__mobile-hide"
-            onClick={() => setSettingsOpen(true)}
+            onClick={() => openSettings()}
             aria-label={t('bottomNav.settings')}
             aria-haspopup="dialog"
           >
@@ -206,11 +205,6 @@ export function TopBar() {
           </Button>
         )}
       </div>
-
-      <SettingsPanel
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-      />
     </header>
   );
 }
