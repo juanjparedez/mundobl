@@ -636,7 +636,7 @@ const it = {
     "synopsisSection": "Sinossi",
     "reviewSection": "Recensione Personale",
     "observationsSection": "Osservazioni",
-    "privateLabel": "Privato",
+    "privateLabel": "Solo amministratori",
     "notesPrivateLabel": "Recensione e osservazioni private",
     "notesPrivateHelp": "Quando abilitato, solo gli amministratori possono vedere la recensione e le osservazioni per questa serie.",
     "relatedSection": "Serie Correlate",

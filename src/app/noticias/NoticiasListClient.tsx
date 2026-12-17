@@ -38,6 +38,7 @@ const PAGE_SIZE = 20;
 function formatDate(d: Date | string | null): string {
   if (!d) return '';
   return new Date(d).toLocaleDateString('es-AR', {
+    timeZone: 'UTC',
     day: 'numeric',
     month: 'long',
     year: 'numeric',

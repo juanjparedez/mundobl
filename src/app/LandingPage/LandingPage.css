@@ -282,45 +282,54 @@
 }
 
 /* ── Stats band ── */
-/* Cifras en línea, sin caja ni íconos: se leen como un dato, no como un panel. */
 .landing__stats {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--spacing-md);
-  padding-block: var(--spacing-md);
-  border-block: 1px solid var(--border-color-secondary);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: color-mix(in srgb, var(--bg-container) 88%, transparent);
+  border: 1px solid var(--border-color-secondary);
+  border-radius: var(--border-radius-lg);
   max-width: var(--content-max-width);
   margin: 0 auto;
   width: calc(100% - var(--spacing-md) * 2);
 }
 
 .landing__stats-items {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--spacing-xl);
-  row-gap: var(--spacing-sm);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-lg);
   flex: 1;
 }
 
 .landing__stat {
   display: flex;
-  align-items: baseline;
-  gap: 6px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .landing__stats-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-basis: 100%;
+  }
 }
 
 .landing__stat-value {
-  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-  font-weight: 700;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 800;
   color: var(--text-primary);
-  line-height: 1.1;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .landing__stat-label {
   font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
+  text-align: center;
 }
 
 .landing__stats-cta {
@@ -1420,6 +1429,7 @@ html[data-skin='premium'][data-theme='dark'] .landing__hero {
 
 html[data-skin='premium'][data-theme='dark'] .landing__offer-card,
 html[data-skin='premium'][data-theme='dark'] .landing__personalize-card,
+html[data-skin='premium'][data-theme='dark'] .landing__stat,
 html[data-skin='premium'][data-theme='dark'] .landing__series-card,
 html[data-skin='premium'][data-theme='dark'] .landing__featured-review,
 html[data-skin='premium'][data-theme='dark'] .landing__tracker-inner,
@@ -1473,7 +1483,7 @@ html[data-skin='premium'][data-theme='dark'] .landing__ecosystem-card:hover {
   }
 
   .landing__stats {
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .landing__tracker-inner {

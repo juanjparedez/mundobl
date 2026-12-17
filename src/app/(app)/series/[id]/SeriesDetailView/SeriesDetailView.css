@@ -149,6 +149,14 @@
 }
 
 @media (max-width: 768px) {
+  .series-detail-page .breadcrumbs {
+    display: none;
+  }
+  .series-detail-page .mb-back-to-catalog {
+    border: 0;
+    padding-inline: 0;
+    margin-bottom: 0;
+  }
   .series-detail-page {
     padding: var(--spacing-xs);
     padding-bottom: calc(var(--bottom-nav-total-height) + var(--spacing-lg));

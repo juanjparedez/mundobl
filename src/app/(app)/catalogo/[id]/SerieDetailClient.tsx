@@ -396,6 +396,9 @@ export function SerieDetailClient({ serie }: SerieDetailProps) {
           {serie.observations && canSeeNotes && (
             <Card
               title={t('serieDetail.observationsTitle')}
+              extra={
+                serie.notesPrivate ? t('seriesInfo.privateLabel') : undefined
+              }
               style={{ marginBottom: '10px' }}
             >
               <p style={{ whiteSpace: 'pre-wrap' }}>{serie.observations}</p>
@@ -416,6 +419,9 @@ export function SerieDetailClient({ serie }: SerieDetailProps) {
           {serie.review && canSeeNotes && (
             <Card
               title={t('serieDetail.personalReviewTitle')}
+              extra={
+                serie.notesPrivate ? t('seriesInfo.privateLabel') : undefined
+              }
               style={{ marginBottom: '10px' }}
             >
               <p style={{ whiteSpace: 'pre-wrap' }}>{serie.review}</p>

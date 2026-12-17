@@ -10,17 +10,13 @@
   gap: var(--spacing-lg);
 }
 
-/* Filtros sobre la página, sin tarjeta ni título; la lupa vive en la fila de filtros. */
-.ver-discovery {
+/* La búsqueda y los filtros comparten superficie; la presentación queda al lado de los resultados. */
+.ver-search-row {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
+  align-items: center;
+  gap: var(--spacing-sm);
 }
-
-.ver-search-toggle {
-  flex: 0 0 auto;
-}
-
+.ver-discovery,
 .ver-control-bar {
   display: flex;
   flex-direction: column;
@@ -28,7 +24,8 @@
 }
 
 .ver-control-bar__search {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   border-radius: var(--border-radius-base);
 }
 

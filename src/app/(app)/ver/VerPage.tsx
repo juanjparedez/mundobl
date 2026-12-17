@@ -489,19 +489,41 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
         aria-label={t('discovery.filtersTitle')}
       >
         <div className="ver-control-bar">
-          {searchOpen && (
-            <Input
-              id="ver-search"
-              prefix={<SearchOutlined />}
-              placeholder={t('ver.searchPlaceholder')}
-              aria-label={t('ver.searchPlaceholder')}
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              allowClear
-              size="large"
-              className="ver-control-bar__search"
-            />
-          )}
+          <div className="ver-search-row">
+            <Tooltip
+              title={
+                searchOpen
+                  ? t('ver.searchHideTooltip')
+                  : t('ver.searchShowTooltip')
+              }
+            >
+              <Button
+                icon={<SearchOutlined />}
+                type={searchOpen ? 'primary' : 'default'}
+                onClick={toggleSearch}
+                aria-expanded={searchOpen}
+                aria-controls="ver-search"
+                aria-label={
+                  searchOpen
+                    ? t('ver.searchHideTooltip')
+                    : t('ver.searchShowTooltip')
+                }
+              />
+            </Tooltip>
+            {searchOpen && (
+              <Input
+                id="ver-search"
+                prefix={<SearchOutlined />}
+                placeholder={t('ver.searchPlaceholder')}
+                aria-label={t('ver.searchPlaceholder')}
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                allowClear
+                size="large"
+                className="ver-control-bar__search"
+              />
+            )}
+          </div>
           <div className="ver-control-bar__filters">
             <div className="ver-filter-field">
               <label htmlFor="ver-country">{t('quickPreview.country')}</label>
@@ -537,27 +559,6 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
             >
               {t('ver.onlyCuratedLabel')}
             </Checkbox>
-            <Tooltip
-              title={
-                searchOpen
-                  ? t('ver.searchHideTooltip')
-                  : t('ver.searchShowTooltip')
-              }
-            >
-              <Button
-                className="ver-search-toggle"
-                icon={<SearchOutlined />}
-                type={searchOpen ? 'primary' : 'default'}
-                onClick={toggleSearch}
-                aria-expanded={searchOpen}
-                aria-controls="ver-search"
-                aria-label={
-                  searchOpen
-                    ? t('ver.searchHideTooltip')
-                    : t('ver.searchShowTooltip')
-                }
-              />
-            </Tooltip>
           </div>
         </div>
         {isFiltering && (

@@ -38,7 +38,9 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(serie);
+    return NextResponse.json(serie, {
+      headers: { 'Cache-Control': 'private, no-store' },
+    });
   } catch (error) {
     console.error('Error fetching private notes:', error);
     return NextResponse.json(

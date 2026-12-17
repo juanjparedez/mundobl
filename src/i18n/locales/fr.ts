@@ -637,7 +637,7 @@ const fr = {
     "synopsisSection": "Synopsis",
     "reviewSection": "Avis personnel",
     "observationsSection": "Observations",
-    "privateLabel": "Privé",
+    "privateLabel": "Administrateurs uniquement",
     "notesPrivateLabel": "Avis et observations privés",
     "notesPrivateHelp": "Lorsque cette option est activée, seuls les administrateurs peuvent voir l'avis et les observations de cette série.",
     "relatedSection": "Séries similaires",

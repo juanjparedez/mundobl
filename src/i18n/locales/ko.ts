@@ -633,7 +633,7 @@ const ko = {
     "synopsisSection": "줄거리",
     "reviewSection": "개인 리뷰",
     "observationsSection": "관찰",
-    "privateLabel": "비공개",
+    "privateLabel": "관리자 전용",
     "notesPrivateLabel": "비공개 리뷰 및 관찰",
     "notesPrivateHelp": "활성화하면 관리자만 이 시리즈의 리뷰와 관찰을 볼 수 있습니다.",
     "relatedSection": "관련 시리즈",
