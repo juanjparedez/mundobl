@@ -632,7 +632,7 @@ const th = {
     "synopsisSection": "เรื่องย่อ",
     "reviewSection": "รีวิวส่วนตัว",
     "observationsSection": "ข้อสังเกต",
-    "privateLabel": "ส่วนตัว",
+    "privateLabel": "เฉพาะผู้ดูแลระบบ",
     "notesPrivateLabel": "รีวิวและข้อสังเกตส่วนตัว",
     "notesPrivateHelp": "เมื่อเปิดใช้งาน เฉพาะผู้ดูแลระบบเท่านั้นที่จะเห็นรีวิวและข้อสังเกตสำหรับซีรีส์นี้",
     "relatedSection": "ซีรีส์ที่เกี่ยวข้อง",

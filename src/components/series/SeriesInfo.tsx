@@ -185,6 +185,7 @@ export function SeriesInfo({ series, showWatchLinks = true }: SeriesInfoProps) {
   // puede llevar horneadas notas privadas para nadie). El admin las pide
   // aparte aca — unico caso en el que hace falta este fetch extra.
   const [privateNotes, setPrivateNotes] = useState<{
+    seriesId: number;
     review: string | null;
     observations: string | null;
   } | null>(null);
@@ -192,13 +193,14 @@ export function SeriesInfo({ series, showWatchLinks = true }: SeriesInfoProps) {
   useEffect(() => {
     if (!isAdmin || !series.notesPrivate) return;
     let cancelled = false;
-    fetch(`/api/series/${series.id}/private-notes`)
+    fetch(`/api/series/${series.id}/private-notes`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then(
         (
           data: { review: string | null; observations: string | null } | null
         ) => {
-          if (!cancelled && data) setPrivateNotes(data);
+          if (!cancelled && data)
+            setPrivateNotes({ ...data, seriesId: series.id });
         }
       )
       .catch(() => {});
@@ -207,11 +209,13 @@ export function SeriesInfo({ series, showWatchLinks = true }: SeriesInfoProps) {
     };
   }, [isAdmin, series.notesPrivate, series.id]);
 
+  const currentNotes =
+    isAdmin && privateNotes?.seriesId === series.id ? privateNotes : null;
   const effectiveReview = series.notesPrivate
-    ? (privateNotes?.review ?? null)
+    ? (currentNotes?.review ?? null)
     : series.review;
   const effectiveObservations = series.notesPrivate
-    ? (privateNotes?.observations ?? null)
+    ? (currentNotes?.observations ?? null)
     : series.observations;
 
   const fullSpan = isMobile ? 1 : 2;

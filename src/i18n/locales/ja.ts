@@ -635,7 +635,7 @@ const ja = {
     "synopsisSection": "あらすじ",
     "reviewSection": "個人的なレビュー",
     "observationsSection": "考察",
-    "privateLabel": "非公開",
+    "privateLabel": "管理者のみ",
     "notesPrivateLabel": "非公開のレビューと考察",
     "notesPrivateHelp": "有効にすると、管理者のみがこのシリーズのレビューと考察を見ることができます。",
     "relatedSection": "関連シリーズ",

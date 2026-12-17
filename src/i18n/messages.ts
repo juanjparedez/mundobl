@@ -5311,7 +5311,7 @@ const es: TranslationShape = {
     synopsisSection: 'Sinopsis',
     reviewSection: 'Reseña Personal',
     observationsSection: 'Observaciones',
-    privateLabel: 'Privada',
+    privateLabel: 'Solo administradores',
     notesPrivateLabel: 'Reseña y observaciones privadas',
     notesPrivateHelp:
       'Si está activado, sólo los administradores pueden ver la reseña y las observaciones de esta serie.',
@@ -10293,7 +10293,7 @@ const en: TranslationShape = {
     synopsisSection: 'Synopsis',
     reviewSection: 'Personal Review',
     observationsSection: 'Observations',
-    privateLabel: 'Private',
+    privateLabel: 'Admins only',
     notesPrivateLabel: 'Private review and observations',
     notesPrivateHelp:
       'When enabled, only administrators can see the review and observations for this series.',

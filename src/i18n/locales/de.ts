@@ -638,7 +638,7 @@ const de = {
     "synopsisSection": "Synopsis",
     "reviewSection": "Persönliche Bewertung",
     "observationsSection": "Anmerkungen",
-    "privateLabel": "Privat",
+    "privateLabel": "Nur für Administratoren",
     "notesPrivateLabel": "Private Bewertung und Anmerkungen",
     "notesPrivateHelp": "Wenn aktiviert, können nur Administratoren die Bewertung und Anmerkungen zu dieser Serie sehen.",
     "relatedSection": "Ähnliche Serien",
