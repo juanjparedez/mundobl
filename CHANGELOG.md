@@ -8,6 +8,30 @@ Todas las versiones notables del proyecto se documentan aqui.
 > (`ChangelogItem`, `/admin/changelog`) quedo como fallback solo si este archivo
 > esta vacio.
 
+## 2026-12-16 — Series canceladas, más para ver y un glosario más grande
+
+### Features
+
+- **Seguimiento**: nuevo estado «Serie cancelada», junto a «Vista» y «Abandonada», para las series que se cortaron sin final. Marcar un capítulo después no la vuelve a «Viendo».
+- **`/ver`**: llegan My Magic Prophecy y Pluto desde GMMTV, y Step by Step vuelve con sus 12 capítulos desde Dee Hup House. Ya son 103 títulos para ver.
+- **Listas de la comunidad**: tres selecciones de MundoBL con nueve recomendaciones: «Primeros amores, tres formas de animarse», «Un caso por resolver y alguien en quien confiar» y «Cuando compartir casa cambia las reglas».
+- **Catálogo por país y por colección**: páginas propias para Tailandia, Corea del Sur, Japón, Taiwán, Filipinas, China y Vietnam, y para películas BL, cortos BL, GL, series para ver y mejor calificadas.
+- **Glosario**: cada término tiene su página, con términos relacionados para seguir leyendo. Suma 15 términos nuevos con su fuente (BL, Gong · Shou, Danmei, Ruk · Rap, Khu jin, Fujoshi · Fudanshi, Kabedon, Bromance, NOTP, Crack ship, Angst, Fluff, HE · BE, Yuri y Lakorn) y el filtro por China.
+
+### Fixes
+
+- **`/ver` caído**: desde el 13/12 la página mostraba «Error en la app» (React #441) al pasar de 95 series. Ahora carga por partes y funciona con cualquier cantidad.
+- **Capítulos borrados**: si una temporada se queda sin capítulos, vuelven a aparecer los botones para generarlos o agregarlos.
+- **Portadas**: al cambiar la foto de una serie que vino de `/ver`, se ve la foto nueva y no la miniatura vieja del video.
+
+### Para el equipo
+
+- **Noticias**: la IA redacta cada nota y la contrasta con su fuente antes de dejarla en revisión. Nada se publica solo: todo pasa por `/admin/noticias`.
+- **Dailymotion**: sin Player ID propio, el reproductor ofrece el enlace original en vez de un video que no carga, y el importador no acepta altas.
+- **Buscadores**: mapas del sitio para el glosario, los guionistas y las nuevas páginas de catálogo.
+- **Seguridad**: Next 16.5.2 con el parche de seguridad de diciembre.
+- **Feedback**: quedan como completadas las solicitudes resueltas en esta tanda (serie cancelada, capítulos de Step by Step, portadas de `/ver` y el error de `/ver`).
+
 ## 2026-12-13 — 7 series más para ver
 
 ### Features
