@@ -280,7 +280,7 @@ export function readableTextOn(hex: string): string {
   return luminance > 0.4 ? '#1b1620' : '#ffffff';
 }
 
-import type { SkinKey } from '@/types/theme.types';
+import type { ShapeKey, SkinKey } from '@/types/theme.types';
 export type { SkinKey };
 
 // Paletas crudas de las skins tematicas. Deben mantenerse sincronizadas con
@@ -629,12 +629,23 @@ function buildCustomSkinTheme(
   };
 }
 
+/**
+ * Radios de antd para cada forma (preferencia "Forma" de Ajustes). Tienen que
+ * acompañar a los de src/styles/shape.css. 'round' no esta: usa el radio de
+ * la skin activa, como siempre.
+ */
+const SHAPE_RADII: Record<Exclude<ShapeKey, 'round'>, number> = {
+  soft: 8,
+  square: 3,
+};
+
 export function buildTheme(
   mode: 'light' | 'dark',
   accent: AccentColors,
-  skin: SkinKey = 'default'
+  skin: SkinKey = 'default',
+  shape: ShapeKey = 'round'
 ): ThemeConfig {
-  const config = buildThemeTokens(mode, accent, skin);
+  const config = withShape(buildThemeTokens(mode, accent, skin), shape);
   // Sin el algoritmo oscuro, antd deriva su paleta interna (colores preset
   // de Tag, Badge, Alert, etc.) como si fuera modo claro: los tags salian
   // como cajas pastel sobre fondo oscuro. Los tokens explicitos de arriba
@@ -642,6 +653,21 @@ export function buildTheme(
   return mode === 'dark'
     ? { ...config, algorithm: antdTheme.darkAlgorithm }
     : config;
+}
+
+function withShape(config: ThemeConfig, shape: ShapeKey): ThemeConfig {
+  if (shape === 'round') return config;
+  const radius = SHAPE_RADII[shape];
+  return {
+    ...config,
+    token: {
+      ...config.token,
+      borderRadius: radius,
+      borderRadiusLG: radius + 2,
+      borderRadiusSM: Math.max(radius - 2, 2),
+      borderRadiusXS: 2,
+    },
+  };
 }
 
 function buildThemeTokens(
@@ -842,9 +868,14 @@ export function isDefaultThemeSelection(
   mode: 'light' | 'dark',
   skin: SkinKey,
   accent: AccentPresetKey | null,
-  customAccent: string | null
+  customAccent: string | null,
+  shape: ShapeKey = 'round'
 ): boolean {
   return (
-    mode === 'dark' && skin === 'default' && accent === null && !customAccent
+    mode === 'dark' &&
+    skin === 'default' &&
+    accent === null &&
+    !customAccent &&
+    shape === 'round'
   );
 }

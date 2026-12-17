@@ -95,7 +95,7 @@
   align-items: center;
   gap: 4px;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -207,6 +207,6 @@
   height: 18px;
   line-height: 16px;
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   margin: 0;
 }

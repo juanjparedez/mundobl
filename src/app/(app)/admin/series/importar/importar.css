@@ -23,7 +23,7 @@
 .importar-form {
   background: var(--bg-elevated);
   border: 1px solid var(--border-default);
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   padding: var(--spacing-md);
   margin-bottom: var(--spacing-md);
 }
@@ -43,7 +43,7 @@
 .importar-preview {
   background: var(--bg-elevated);
   border: 1px solid var(--border-default);
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   padding: var(--spacing-md);
 }
 

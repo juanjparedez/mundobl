@@ -132,7 +132,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   border: 1px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
   background: color-mix(in srgb, var(--primary-color) 12%, transparent);
   color: var(--primary-color);
@@ -154,7 +154,7 @@
   align-items: center;
   gap: 4px;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   background: color-mix(in srgb, var(--error-color) 12%, var(--bg-spotlight));
   border: 1px solid color-mix(in srgb, var(--error-color) 35%, transparent);
   color: var(--text-secondary);

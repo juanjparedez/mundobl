@@ -1,6 +1,6 @@
 .spoiler-gate {
   position: relative;
-  border-radius: 6px;
+  border-radius: var(--border-radius-xs);
   overflow: hidden;
   min-height: 60px;
 }

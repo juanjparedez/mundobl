@@ -259,3 +259,31 @@
     gap: 6px;
   }
 }
+
+/* Forma: cada opcion muestra una esquina de muestra con su radio fijo (no
+ * con la variable, que cambia con la opcion elegida). */
+.settings-panel__shape-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.settings-panel__shape-sample {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.settings-panel__shape-sample--round {
+  border-top-left-radius: 10px;
+}
+
+.settings-panel__shape-sample--soft {
+  border-top-left-radius: 5px;
+}
+
+.settings-panel__shape-sample--square {
+  border-top-left-radius: 0;
+}

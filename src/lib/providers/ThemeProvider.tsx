@@ -32,6 +32,7 @@ import type {
   MotionKey,
   SaverKey,
   SkinKey,
+  ShapeKey,
 } from '@/types/theme.types';
 import { useLocale } from './LocaleProvider';
 
@@ -61,6 +62,7 @@ const STORAGE_KEYS = {
   motion: 'theme-motion',
   saver: 'theme-saver',
   skin: 'theme-skin',
+  shape: 'theme-shape',
   /** Colores del acento ya resueltos; los lee el script del <head>. */
   accentVars: 'theme-accent-vars',
 } as const;
@@ -86,6 +88,7 @@ const VALID_SCALES: ScaleKey[] = ['sm', 'md', 'lg', 'xl'];
 const VALID_DENSITIES: DensityKey[] = ['compact', 'comfortable', 'spacious'];
 const VALID_MOTIONS: MotionKey[] = ['auto', 'reduce'];
 const VALID_SAVERS: SaverKey[] = ['off', 'on'];
+const VALID_SHAPES: ShapeKey[] = ['round', 'soft', 'square'];
 const VALID_SKINS: SkinKey[] = [
   'default',
   'premium',
@@ -115,6 +118,7 @@ interface ThemeState {
   motion: MotionKey;
   saver: SaverKey;
   skin: SkinKey;
+  shape: ShapeKey;
   mounted: boolean;
 }
 
@@ -169,6 +173,7 @@ const DEFAULTS: Omit<ThemeState, 'mounted'> = {
   motion: 'auto',
   saver: 'off',
   skin: 'default',
+  shape: 'round',
 };
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
@@ -211,6 +216,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     );
     const saver = pick(get(STORAGE_KEYS.saver), VALID_SAVERS, DEFAULTS.saver);
     const skin = pick(get(STORAGE_KEYS.skin), VALID_SKINS, DEFAULTS.skin);
+    const shape = pick(get(STORAGE_KEYS.shape), VALID_SHAPES, DEFAULTS.shape);
 
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('data-skin', skin);
@@ -221,6 +227,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     applyDataAttribute('density', density, DEFAULTS.density);
     applyDataAttribute('motion', motion, DEFAULTS.motion);
     applyDataAttribute('saver', saver, DEFAULTS.saver);
+    applyDataAttribute('shape', shape, DEFAULTS.shape);
 
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration: read localStorage on mount
     setState({
@@ -234,6 +241,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       motion,
       saver,
       skin,
+      shape,
       mounted: true,
     });
   }, []);
@@ -345,6 +353,12 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     applyAccentVars(state.accent, state.customAccent, state.theme, newSkin);
   };
 
+  const handleSetShape = (newShape: ShapeKey) => {
+    setState((prev) => ({ ...prev, shape: newShape }));
+    persist(STORAGE_KEYS.shape, newShape);
+    applyDataAttribute('shape', newShape, DEFAULTS.shape);
+  };
+
   const resetPreferences = () => {
     Object.values(STORAGE_KEYS).forEach(remove);
     setState({ ...DEFAULTS, mounted: true });
@@ -356,9 +370,9 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       DEFAULTS.theme,
       DEFAULTS.skin
     );
-    (['tone', 'font', 'scale', 'density', 'motion', 'saver'] as const).forEach(
-      (k) => document.documentElement.removeAttribute(`data-${k}`)
-    );
+    (
+      ['tone', 'font', 'scale', 'density', 'motion', 'saver', 'shape'] as const
+    ).forEach((k) => document.documentElement.removeAttribute(`data-${k}`));
   };
 
   // Antes de montar se dibuja con el tema por defecto: el script del <head>
@@ -379,10 +393,11 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     state.theme,
     state.skin,
     state.accent,
-    state.customAccent
+    state.customAccent,
+    state.shape
   )
     ? buildDefaultTheme()
-    : buildTheme(state.theme, accentColors, state.skin);
+    : buildTheme(state.theme, accentColors, state.skin, state.shape);
 
   const antdLocaleMap: Record<string, Locale> = {
     es: esES,
@@ -421,6 +436,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
         setSaver: handleSetSaver,
         skin: state.skin,
         setSkin: handleSetSkin,
+        shape: state.shape,
+        setShape: handleSetShape,
         resetPreferences,
       }}
     >

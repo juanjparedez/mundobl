@@ -53,7 +53,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   background: var(--mb-gold-soft);
   color: var(--text-primary);
 }

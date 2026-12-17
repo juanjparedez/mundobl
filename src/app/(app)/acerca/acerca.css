@@ -28,7 +28,7 @@
   padding: 4px 14px;
   background: color-mix(in srgb, #ff4d4f 10%, transparent);
   border: 1px solid color-mix(in srgb, #ff4d4f 30%, transparent);
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   color: var(--text-secondary);
   font-size: 0.85rem;
   font-weight: 600;

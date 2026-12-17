@@ -34,7 +34,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   border: 1px solid var(--border-color);
   background: var(--bg-container);
   color: var(--text-primary);

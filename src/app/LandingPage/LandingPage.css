@@ -69,7 +69,7 @@
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   background: linear-gradient(
     135deg,
     color-mix(in srgb, var(--primary-color) 18%, transparent),
@@ -260,7 +260,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   background: color-mix(in srgb, var(--media-bg) 82%, transparent);
   backdrop-filter: blur(8px);
   border: 1px solid color-mix(in srgb, var(--text-on-overlay) 16%, transparent);
@@ -356,7 +356,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   background: color-mix(in srgb, var(--primary-color) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--primary-color) 35%, transparent);
   color: var(--primary-color);
@@ -773,7 +773,7 @@
 .landing__series-cover {
   position: relative;
   aspect-ratio: 2 / 3;
-  border-radius: 10px;
+  border-radius: var(--border-radius-sm);
   overflow: hidden;
   background: var(--bg-elevated);
   box-shadow: var(--box-shadow-base);
@@ -839,7 +839,7 @@
   display: flex;
   gap: var(--spacing-md);
   padding: var(--spacing-md);
-  border-radius: 14px;
+  border-radius: var(--border-radius-md);
   background: linear-gradient(
     135deg,
     color-mix(in srgb, var(--primary-color) 12%, var(--bg-container)) 0%,
@@ -874,7 +874,7 @@
 .landing__featured-review-cover {
   flex-shrink: 0;
   width: 130px;
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   overflow: hidden;
   align-self: flex-start;
 }
@@ -1064,7 +1064,7 @@
   background: color-mix(in srgb, var(--bg-container) 95%, var(--media-bg));
   border: 1px solid
     color-mix(in srgb, var(--primary-color) 35%, var(--border-color-secondary));
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 20px;
   box-shadow: var(--box-shadow-base);
   display: flex;
@@ -1099,7 +1099,7 @@
   width: 100%;
   height: 6px;
   background: var(--border-color-secondary);
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   overflow: hidden;
 }
 
@@ -1110,7 +1110,7 @@
     var(--primary-color),
     var(--primary-color-hover)
   );
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
 }
 
 .landing__tracker-card-spoiler {
@@ -1120,7 +1120,7 @@
   padding: 8px 12px;
   background: color-mix(in srgb, var(--warning-color) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--warning-color) 30%, transparent);
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   color: var(--warning-color);
   font-size: 12px;
   font-weight: 500;
@@ -1129,7 +1129,7 @@
 .landing__tracker-card-note {
   background: color-mix(in srgb, var(--bg-container) 80%, transparent);
   border: 1px dashed var(--border-color-secondary);
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -1160,7 +1160,7 @@
   padding: 8px 12px;
   background: color-mix(in srgb, var(--success-color) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--success-color) 30%, transparent);
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   color: var(--success-color);
   font-size: 12px;
   font-weight: 600;
@@ -1391,7 +1391,7 @@
   color: var(--primary-color);
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--border-radius-base);
   background: color-mix(in srgb, var(--primary-color) 15%, transparent);
   display: flex;
   align-items: center;
@@ -1573,7 +1573,7 @@ html[data-skin='premium'][data-theme='dark'] .landing__ecosystem-card:hover {
   .landing__hero-visual--mobile .landing__hero-image {
     width: 100%;
     height: auto;
-    border-radius: 18px;
+    border-radius: var(--border-radius-xl);
     object-fit: cover;
     aspect-ratio: 16 / 9;
     max-height: 220px;
@@ -1581,7 +1581,7 @@ html[data-skin='premium'][data-theme='dark'] .landing__ecosystem-card:hover {
 
   .landing__hero-visual--mobile .landing__hero-glow {
     inset: 0;
-    border-radius: 18px;
+    border-radius: var(--border-radius-xl);
     background: radial-gradient(
       ellipse at center,
       color-mix(in srgb, var(--primary-color) 35%, transparent) 0%,

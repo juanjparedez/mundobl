@@ -1,6 +1,7 @@
 @import './variables.css';
 @import './sections.css';
 @import './skins/index.css';
+@import './shape.css';
 @import './carousel.css';
 
 * {

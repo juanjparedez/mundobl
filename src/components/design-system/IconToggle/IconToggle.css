@@ -6,7 +6,7 @@
   height: 40px;
   padding: 0;
   border: 1px solid var(--border-color-secondary);
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   background: color-mix(in srgb, var(--bg-container) 90%, transparent);
   color: var(--text-secondary);
   font-family: inherit;

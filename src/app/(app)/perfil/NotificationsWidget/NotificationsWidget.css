@@ -98,7 +98,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   font-size: 16px;
   background: var(--bg-spotlight);
   color: var(--text-secondary);
@@ -151,7 +151,7 @@
   display: inline-block;
   width: 7px;
   height: 7px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   background: var(--primary-color);
   margin-left: auto;
 }

@@ -153,7 +153,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 14px 16px;
-  border-radius: 10px;
+  border-radius: var(--border-radius-sm);
   background: var(--bg-container);
   border: 1px solid var(--border-color, rgba(128, 128, 128, 0.12));
   text-decoration: none;
