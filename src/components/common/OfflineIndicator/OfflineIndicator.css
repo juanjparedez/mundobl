@@ -10,7 +10,7 @@
   padding: var(--spacing-xs) var(--spacing-md);
   background: var(--bg-elevated);
   border: 1px solid var(--warning-color);
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   color: var(--text-primary);
   font-size: var(--font-size-sm);
   font-weight: 500;

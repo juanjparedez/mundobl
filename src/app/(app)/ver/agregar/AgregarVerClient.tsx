@@ -39,7 +39,7 @@ interface CatalogSearchResult {
 
 const TYPE_OPTIONS = [
   { value: 'serie', label: 'Serie' },
-  { value: 'pelicula', label: 'Pelicula' },
+  { value: 'pelicula', label: 'Película' },
   { value: 'corto', label: 'Corto' },
   { value: 'especial', label: 'Especial' },
 ] as const;

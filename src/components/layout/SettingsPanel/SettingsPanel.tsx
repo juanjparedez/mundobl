@@ -37,6 +37,7 @@ import type {
   DensityKey,
   MotionKey,
   SkinKey,
+  ShapeKey,
 } from '@/types/theme.types';
 import './SettingsPanel.css';
 
@@ -84,6 +85,13 @@ const SKIN_ORDER: {
   },
 ];
 
+/** Opciones de "Forma"; el radio de cada una vive en styles/shape.css. */
+const SHAPE_ORDER: { key: ShapeKey; labelKey: TranslationKey }[] = [
+  { key: 'round', labelKey: 'settings.shapeRound' },
+  { key: 'soft', labelKey: 'settings.shapeSoft' },
+  { key: 'square', labelKey: 'settings.shapeSquare' },
+];
+
 export function SettingsPanel({ open, onClose }: SettingsPanelProps) {
   const router = useRouter();
   const {
@@ -107,6 +115,8 @@ export function SettingsPanel({ open, onClose }: SettingsPanelProps) {
     setSaver,
     skin,
     setSkin,
+    shape,
+    setShape,
     resetPreferences,
   } = useTheme();
   const { locale, setLocale, t } = useLocale();
@@ -312,6 +322,30 @@ export function SettingsPanel({ open, onClose }: SettingsPanelProps) {
               { value: 'cool', label: t('settings.toneCool') },
               { value: 'contrast', label: t('settings.toneContrast') },
             ]}
+            block
+          />
+        </div>
+
+        <div className="settings-panel__field">
+          <label className="settings-panel__label">
+            {t('settings.shapeLabel')}
+          </label>
+          <p className="settings-panel__hint">{t('settings.shapeHint')}</p>
+          <Segmented
+            value={shape}
+            onChange={(v) => setShape(v as ShapeKey)}
+            options={SHAPE_ORDER.map((opt) => ({
+              value: opt.key,
+              label: (
+                <span className="settings-panel__shape-option">
+                  <span
+                    className={`settings-panel__shape-sample settings-panel__shape-sample--${opt.key}`}
+                    aria-hidden="true"
+                  />
+                  {t(opt.labelKey)}
+                </span>
+              ),
+            }))}
             block
           />
         </div>

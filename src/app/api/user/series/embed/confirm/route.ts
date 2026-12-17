@@ -69,7 +69,7 @@ function parseAndValidate(
   const series = body.series ?? ({} as EmbedConfirmInput['series']);
   const title = (series.title ?? '').trim();
   if (!title) {
-    return { ok: false, status: 400, error: 'El titulo es requerido.' };
+    return { ok: false, status: 400, error: 'El título es requerido.' };
   }
   if (title.length > 200) {
     return { ok: false, status: 400, error: 'El titulo es demasiado largo.' };

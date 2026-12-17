@@ -203,7 +203,7 @@ html[data-skin='premium'] .ant-table-tbody > tr:hover > td {
 }
 
 html[data-skin='premium'] .ant-tag {
-  border-radius: 6px;
+  border-radius: var(--border-radius-xs);
 }
 
 html[data-skin='premium'] .ant-modal-container,

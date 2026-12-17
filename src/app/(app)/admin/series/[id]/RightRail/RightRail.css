@@ -40,7 +40,7 @@
   color: var(--text-tertiary);
   font-variant-numeric: tabular-nums;
   background: var(--bg-spotlight);
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   padding: 2px 8px;
 }
 

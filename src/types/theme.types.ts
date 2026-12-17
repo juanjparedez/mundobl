@@ -10,6 +10,8 @@ export type ScaleKey = 'sm' | 'md' | 'lg' | 'xl';
 export type DensityKey = 'compact' | 'comfortable' | 'spacious';
 export type MotionKey = 'auto' | 'reduce';
 export type SaverKey = 'off' | 'on';
+/** Forma de botones, inputs, tarjetas y chips. 'round' es la de siempre. */
+export type ShapeKey = 'round' | 'soft' | 'square';
 
 export type SkinKey =
   | 'default'
@@ -50,5 +52,7 @@ export interface ThemeContextType {
   setSaver: (saver: SaverKey) => void;
   skin: SkinKey;
   setSkin: (skin: SkinKey) => void;
+  shape: ShapeKey;
+  setShape: (shape: ShapeKey) => void;
   resetPreferences: () => void;
 }

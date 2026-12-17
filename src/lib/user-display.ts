@@ -7,7 +7,7 @@
 //   2. Si tiene `name` "Nombre Apellido" → "Nombre A." (inicial del
 //      apellido, para no exponer apellido completo).
 //   3. Si solo hay un token en `name` → usarlo tal cual.
-//   4. Si no hay nada → "Anonimo".
+//   4. Si no hay nada → "Anónimo".
 //
 // El sidebar y otros lugares donde el usuario ve SU PROPIO nombre
 // pueden seguir mostrando `user.name` directo. Esta funcion es para
@@ -21,16 +21,16 @@ export interface UserDisplayInput {
 export function formatPublicName(
   user: UserDisplayInput | null | undefined
 ): string {
-  if (!user) return 'Anonimo';
+  if (!user) return 'Anónimo';
 
   const nickname = user.nickname?.trim();
   if (nickname) return nickname;
 
   const name = user.name?.trim();
-  if (!name) return 'Anonimo';
+  if (!name) return 'Anónimo';
 
   const tokens = name.split(/\s+/).filter(Boolean);
-  if (tokens.length <= 1) return tokens[0] ?? 'Anonimo';
+  if (tokens.length <= 1) return tokens[0] ?? 'Anónimo';
 
   const first = tokens[0];
   const lastInitial = tokens[tokens.length - 1].charAt(0).toUpperCase();

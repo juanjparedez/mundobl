@@ -43,7 +43,7 @@
   gap: 6px;
   padding: 4px 12px;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   background: var(--bg-container);
   color: var(--text-secondary);
   text-decoration: none;

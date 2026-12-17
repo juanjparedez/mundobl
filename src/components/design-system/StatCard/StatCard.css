@@ -73,7 +73,7 @@
   align-items: center;
   gap: 2px;
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: var(--border-radius-xs);
   font-weight: 600;
   font-size: 11px;
 }

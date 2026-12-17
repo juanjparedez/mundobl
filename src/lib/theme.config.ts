@@ -1,4 +1,10 @@
+import { theme as antdTheme } from 'antd';
 import type { ThemeConfig } from 'antd';
+
+/** antd lee la misma familia que el resto de la app (--font-family en
+ *  variables.css), asi la preferencia de fuente de Ajustes tambien llega a
+ *  botones, inputs y menus de antd. */
+const FONT_FAMILY_TOKEN = 'var(--font-family)';
 
 // ─── Accent presets ─────────────────────────────────────────────────────────
 
@@ -274,7 +280,7 @@ export function readableTextOn(hex: string): string {
   return luminance > 0.4 ? '#1b1620' : '#ffffff';
 }
 
-import type { SkinKey } from '@/types/theme.types';
+import type { ShapeKey, SkinKey } from '@/types/theme.types';
 export type { SkinKey };
 
 // Paletas crudas de las skins tematicas. Deben mantenerse sincronizadas con
@@ -525,8 +531,7 @@ function buildCustomSkinTheme(
       colorFillTertiary: hexToRgba(primaryColor, 0.08),
       fontSize: 14,
       borderRadius: p.radius,
-      fontFamily:
-        "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      fontFamily: FONT_FAMILY_TOKEN,
     },
     components: {
       Layout: {
@@ -624,10 +629,51 @@ function buildCustomSkinTheme(
   };
 }
 
+/**
+ * Radios de antd para cada forma (preferencia "Forma" de Ajustes). Tienen que
+ * acompañar a los de src/styles/shape.css. 'round' no esta: usa el radio de
+ * la skin activa, como siempre.
+ */
+const SHAPE_RADII: Record<Exclude<ShapeKey, 'round'>, number> = {
+  soft: 8,
+  square: 3,
+};
+
 export function buildTheme(
   mode: 'light' | 'dark',
   accent: AccentColors,
-  skin: SkinKey = 'default'
+  skin: SkinKey = 'default',
+  shape: ShapeKey = 'round'
+): ThemeConfig {
+  const config = withShape(buildThemeTokens(mode, accent, skin), shape);
+  // Sin el algoritmo oscuro, antd deriva su paleta interna (colores preset
+  // de Tag, Badge, Alert, etc.) como si fuera modo claro: los tags salian
+  // como cajas pastel sobre fondo oscuro. Los tokens explicitos de arriba
+  // siguen ganando; el algoritmo solo completa los que no fijamos.
+  return mode === 'dark'
+    ? { ...config, algorithm: antdTheme.darkAlgorithm }
+    : config;
+}
+
+function withShape(config: ThemeConfig, shape: ShapeKey): ThemeConfig {
+  if (shape === 'round') return config;
+  const radius = SHAPE_RADII[shape];
+  return {
+    ...config,
+    token: {
+      ...config.token,
+      borderRadius: radius,
+      borderRadiusLG: radius + 2,
+      borderRadiusSM: Math.max(radius - 2, 2),
+      borderRadiusXS: 2,
+    },
+  };
+}
+
+function buildThemeTokens(
+  mode: 'light' | 'dark',
+  accent: AccentColors,
+  skin: SkinKey
 ): ThemeConfig {
   // Una skin viste el modo activo: se elige su variante light o dark segun
   // el tema que el usuario tenga puesto, nunca al reves.
@@ -646,8 +692,7 @@ export function buildTheme(
         colorError: '#ff4d4f',
         fontSize: 14,
         borderRadius: 12,
-        fontFamily:
-          "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+        fontFamily: FONT_FAMILY_TOKEN,
       },
       components: {
         Layout: {
@@ -696,8 +741,7 @@ export function buildTheme(
       colorFillTertiary: hexToRgba(accent.primary, 0.08),
       fontSize: 14,
       borderRadius: 12,
-      fontFamily:
-        "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      fontFamily: FONT_FAMILY_TOKEN,
     },
     components: {
       Layout: {
@@ -824,9 +868,14 @@ export function isDefaultThemeSelection(
   mode: 'light' | 'dark',
   skin: SkinKey,
   accent: AccentPresetKey | null,
-  customAccent: string | null
+  customAccent: string | null,
+  shape: ShapeKey = 'round'
 ): boolean {
   return (
-    mode === 'dark' && skin === 'default' && accent === null && !customAccent
+    mode === 'dark' &&
+    skin === 'default' &&
+    accent === null &&
+    !customAccent &&
+    shape === 'round'
   );
 }

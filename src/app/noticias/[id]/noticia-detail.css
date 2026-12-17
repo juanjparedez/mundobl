@@ -30,7 +30,7 @@
   background: color-mix(in srgb, var(--primary-color) 12%, transparent);
   color: var(--primary-color);
   border: 1px solid color-mix(in srgb, var(--primary-color) 30%, transparent);
-  border-radius: 6px;
+  border-radius: var(--border-radius-xs);
   font-size: 0.82rem;
   font-weight: 500;
 }
@@ -42,7 +42,7 @@
   padding: 8px 18px;
   background: var(--primary-color);
   color: var(--text-on-primary);
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.92rem;
@@ -101,7 +101,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 12px;
+  border-radius: var(--border-radius-base);
   overflow: hidden;
   margin-bottom: 28px;
   border: 1px solid var(--border-color);
@@ -122,7 +122,7 @@
 .noticia-detail__series-box {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--border-radius-base);
   padding: 16px 20px;
   display: flex;
   align-items: center;
@@ -168,7 +168,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   background: var(--bg-elevated);
   color: var(--text-primary);
   border: 1px solid var(--border-color);

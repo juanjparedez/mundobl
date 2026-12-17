@@ -98,7 +98,7 @@
   gap: 3px;
   background: color-mix(in srgb, var(--primary-color) 14%, var(--bg-container));
   color: var(--primary-color);
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   padding: 1px 7px;
   font-size: 0.72rem;
   font-weight: 600;

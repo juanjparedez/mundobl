@@ -20,7 +20,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   border: 1px solid transparent;
   background: var(--bg-elevated);
   position: relative;
@@ -64,7 +64,7 @@
 /* Block: container per rating section (admin / user / community avg) */
 .rating-block {
   background: var(--bg-elevated);
-  border-radius: 10px;
+  border-radius: var(--border-radius-sm);
   padding: var(--spacing-md, 16px);
   border: 1px solid var(--border-color, rgba(128, 128, 128, 0.1));
 }

@@ -29,7 +29,7 @@ import { DataTable } from '@/components/design-system';
 
 const TYPE_OPTIONS = [
   { value: 'serie', label: 'Serie' },
-  { value: 'pelicula', label: 'Pelicula' },
+  { value: 'pelicula', label: 'Película' },
   { value: 'corto', label: 'Corto' },
   { value: 'especial', label: 'Especial' },
 ];
@@ -216,7 +216,7 @@ export function CollaboratorSeriesForm({ series, seasons }: Props) {
           <Form.Item
             name="title"
             label="Titulo"
-            rules={[{ required: true, message: 'El titulo es requerido' }]}
+            rules={[{ required: true, message: 'El título es requerido' }]}
           >
             <Input size="large" />
           </Form.Item>
@@ -338,7 +338,7 @@ export function CollaboratorSeriesForm({ series, seasons }: Props) {
             columns={[
               { title: 'Temp.', dataIndex: 'seasonNumber', width: 70 },
               { title: 'EP', dataIndex: 'episodeNumber', width: 70 },
-              { title: 'Titulo', dataIndex: 'title' },
+              { title: 'Título', dataIndex: 'title' },
               {
                 title: 'Embed',
                 dataIndex: 'hasEmbed',

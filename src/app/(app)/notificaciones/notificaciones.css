@@ -84,7 +84,7 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   font-size: 18px;
   background: var(--bg-spotlight);
   color: var(--text-secondary);
@@ -116,7 +116,7 @@
   display: inline-block;
   width: 8px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   background: var(--primary-color);
   margin-left: auto;
 }
