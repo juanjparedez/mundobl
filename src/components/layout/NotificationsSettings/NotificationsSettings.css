@@ -29,6 +29,12 @@
   color: var(--text-primary);
 }
 
+.ns-block__footnote {
+  margin: var(--spacing-sm) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
 .ns-block__hint {
   font-weight: 400;
   font-size: 0.78em;

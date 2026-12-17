@@ -160,6 +160,12 @@
   line-height: 1.45;
 }
 
+.notificaciones-item__reason {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
 .notificaciones-item__when {
   font-size: var(--font-size-sm);
   color: var(--text-tertiary);

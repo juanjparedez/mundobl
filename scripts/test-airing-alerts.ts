@@ -90,8 +90,8 @@ async function main() {
       data: [
         { userId: fan.id, emailEnabled: true },
         { userId: staff.id, emailEnabled: true },
-        // Silencio las novedades de sus series: no recibe el aviso.
-        { userId: quiet.id, emailEnabled: false, notifySeasonAdded: false },
+        // Apago el aviso del dia de estreno: no lo recibe.
+        { userId: quiet.id, emailEnabled: false, notifyAirDay: false },
         // Solo tiene algo en "Viendo" y no sigue nada que estrene.
         { userId: watcher.id, emailEnabled: true },
       ],
@@ -118,7 +118,7 @@ async function main() {
         where: { userId: quiet.id, type: 'air_day' },
       }),
       0,
-      'respects notifySeasonAdded'
+      'respects notifyAirDay'
     );
 
     // Leido o no, una segunda corrida el mismo dia no repite.

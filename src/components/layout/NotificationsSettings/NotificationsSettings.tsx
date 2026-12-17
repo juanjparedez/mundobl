@@ -11,7 +11,9 @@ import {
   PoweroffOutlined,
 } from '@ant-design/icons';
 import dayjs, { type Dayjs } from 'dayjs';
+import Link from 'next/link';
 import { useSession } from 'next-auth/react';
+import { useLocale } from '@/lib/providers/LocaleProvider';
 import { useMessage } from '@/hooks/useMessage';
 import {
   enablePush,
@@ -22,16 +24,20 @@ import {
   type PushPermission,
 } from '@/lib/web-push-prefs';
 import { localToUtcHHMM, utcToLocalHHMM } from '@/lib/quiet-hours';
+import type { TranslationShape } from '@/i18n/messages';
+import type { NotificationTypePrefs } from '@/lib/notification-types';
 import './NotificationsSettings.css';
 
 interface NotificationPrefs {
   pushEnabled: boolean;
   emailEnabled: boolean;
   notifySeasonAdded: boolean;
+  notifyAirDay: boolean;
   notifyContentAdded: boolean;
   notifyReviewPublished: boolean;
   notifyCommentReply: boolean;
   notifyAdminComments: boolean;
+  notifyAchievements: boolean;
   quietStart: string | null;
   quietEnd: string | null;
 }
@@ -48,13 +54,38 @@ const DEFAULT_PREFS: NotificationPrefs = {
   pushEnabled: true,
   emailEnabled: false,
   notifySeasonAdded: true,
+  notifyAirDay: true,
   notifyContentAdded: true,
   notifyReviewPublished: true,
   notifyCommentReply: true,
   notifyAdminComments: true,
+  notifyAchievements: true,
   quietStart: null,
   quietEnd: null,
 };
+
+type SettingsKey = keyof TranslationShape['notificationSettings'];
+
+const TYPE_ROWS: ReadonlyArray<{
+  key: keyof NotificationTypePrefs;
+  label: SettingsKey;
+  desc: SettingsKey;
+}> = [
+  { key: 'notifySeasonAdded', label: 'seasonLabel', desc: 'seasonDesc' },
+  { key: 'notifyAirDay', label: 'airDayLabel', desc: 'airDayDesc' },
+  { key: 'notifyContentAdded', label: 'contentLabel', desc: 'contentDesc' },
+  { key: 'notifyReviewPublished', label: 'reviewLabel', desc: 'reviewDesc' },
+  {
+    key: 'notifyCommentReply',
+    label: 'commentReplyLabel',
+    desc: 'commentReplyDesc',
+  },
+  {
+    key: 'notifyAchievements',
+    label: 'achievementsLabel',
+    desc: 'achievementsDesc',
+  },
+];
 
 function shortDevice(ua: string | null): string {
   if (!ua) return 'Dispositivo desconocido';
@@ -83,6 +114,7 @@ function relativeShort(value: string): string {
 
 export function NotificationsSettings() {
   const message = useMessage();
+  const { t } = useLocale();
   const { data: session, status } = useSession();
   const userRole = (session?.user as { role?: string } | undefined)?.role;
   const isAdmin = userRole === 'ADMIN' || userRole === 'MODERATOR';
@@ -205,7 +237,7 @@ export function NotificationsSettings() {
       });
       if (!res.ok) throw new Error('save-failed');
     } catch {
-      message.error('No pudimos guardar la preferencia');
+      message.error(t('notificationSettings.saveFailed'));
       // Revert
       void refreshPrefs();
     } finally {
@@ -356,52 +388,40 @@ export function NotificationsSettings() {
       {/* Granular: que eventos quiero recibir */}
       <div className="ns-block">
         <div className="ns-block__title">
-          Que avisos recibir
+          {t('notificationSettings.whatTitle')}
           <span className="ns-block__hint">
-            Aplica tanto a la campana como al push del navegador
+            {t('notificationSettings.whatHint')}
           </span>
         </div>
-        <PrefRow
-          label="Nuevas temporadas"
-          desc="Cuando una serie suscrita estrena temporada"
-          checked={prefs.notifySeasonAdded}
-          loading={savingKey === 'notifySeasonAdded'}
-          onChange={(v) => savePref('notifySeasonAdded', v)}
-        />
-        <PrefRow
-          label="Nuevo contenido"
-          desc="Trailers, behind-the-scenes, links agregados"
-          checked={prefs.notifyContentAdded}
-          loading={savingKey === 'notifyContentAdded'}
-          onChange={(v) => savePref('notifyContentAdded', v)}
-        />
-        <PrefRow
-          label="Resenas publicadas"
-          desc="Cuando alguien publica una resena de una serie suscrita"
-          checked={prefs.notifyReviewPublished}
-          loading={savingKey === 'notifyReviewPublished'}
-          onChange={(v) => savePref('notifyReviewPublished', v)}
-        />
-        <PrefRow
-          label="Respuestas a comentarios"
-          desc="Cuando alguien responde en un hilo en el que participaste"
-          checked={prefs.notifyCommentReply}
-          loading={savingKey === 'notifyCommentReply'}
-          onChange={(v) => savePref('notifyCommentReply', v)}
-        />
+        {TYPE_ROWS.map((row) => (
+          <PrefRow
+            key={row.key}
+            label={t(`notificationSettings.${row.label}`)}
+            desc={t(`notificationSettings.${row.desc}`)}
+            checked={prefs[row.key]}
+            loading={savingKey === row.key}
+            onChange={(v) => savePref(row.key, v)}
+          />
+        ))}
+        <p className="ns-block__footnote">
+          {t('notificationSettings.followedSeriesHint')}{' '}
+          <Link href="/perfil?tab=ajustes">
+            {t('notificationSettings.followedSeriesLink')}
+          </Link>
+        </p>
       </div>
 
       {isAdmin && (
         <div className="ns-block">
           <div className="ns-block__title">
-            Administración
+            {t('notificationSettings.adminTitle')}
             <span className="ns-block__hint">
-              Alertas de moderación y actividad global
+              {t('notificationSettings.adminHint')}
             </span>
           </div>
           <PrefRow
-            label="Comentarios en la plataforma"
-            desc="Avisar cuando cualquier usuario publique un nuevo comentario o respuesta"
+            label={t('notificationSettings.adminCommentsLabel')}
+            desc={t('notificationSettings.adminCommentsDesc')}
             checked={prefs.notifyAdminComments}
             loading={savingKey === 'notifyAdminComments'}
             onChange={(v) => savePref('notifyAdminComments', v)}

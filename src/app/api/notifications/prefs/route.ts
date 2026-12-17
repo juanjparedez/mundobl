@@ -1,18 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/database';
 import { requireAuth } from '@/lib/auth-helpers';
+import type { NotificationTypePrefs } from '@/lib/notification-types';
 
 interface PrefsInput {
   pushEnabled?: boolean;
   emailEnabled?: boolean;
   notifySeasonAdded?: boolean;
+  notifyAirDay?: boolean;
   notifyContentAdded?: boolean;
   notifyReviewPublished?: boolean;
   notifyCommentReply?: boolean;
   notifyAdminComments?: boolean;
+  notifyAchievements?: boolean;
   quietStart?: string | null;
   quietEnd?: string | null;
 }
+
+const TYPE_PREF_KEYS = [
+  'notifySeasonAdded',
+  'notifyAirDay',
+  'notifyContentAdded',
+  'notifyReviewPublished',
+  'notifyCommentReply',
+  'notifyAdminComments',
+  'notifyAchievements',
+] as const satisfies ReadonlyArray<keyof NotificationTypePrefs>;
 
 const HHMM = /^(\d{1,2}):(\d{2})$/;
 
@@ -32,10 +45,12 @@ const DEFAULT_PREFS = {
   // Opt-in explicito: nadie recibe correo por no haber dicho que no.
   emailEnabled: false,
   notifySeasonAdded: true,
+  notifyAirDay: true,
   notifyContentAdded: true,
   notifyReviewPublished: true,
   notifyCommentReply: true,
   notifyAdminComments: true,
+  notifyAchievements: true,
   quietStart: null as string | null,
   quietEnd: null as string | null,
 };
@@ -72,14 +87,11 @@ export async function PATCH(request: NextRequest) {
     data.pushEnabled = body.pushEnabled;
   if (typeof body.emailEnabled === 'boolean')
     data.emailEnabled = body.emailEnabled;
-  if (typeof body.notifySeasonAdded === 'boolean')
-    data.notifySeasonAdded = body.notifySeasonAdded;
-  if (typeof body.notifyContentAdded === 'boolean')
-    data.notifyContentAdded = body.notifyContentAdded;
-  if (typeof body.notifyReviewPublished === 'boolean')
-    data.notifyReviewPublished = body.notifyReviewPublished;
-  if (typeof body.notifyCommentReply === 'boolean')
-    data.notifyCommentReply = body.notifyCommentReply;
+  // Antes cada interruptor tenia su if, y notifyAdminComments se habia
+  // quedado afuera: apagarlo en Ajustes no guardaba nada.
+  for (const key of TYPE_PREF_KEYS) {
+    if (typeof body[key] === 'boolean') data[key] = body[key];
+  }
 
   if ('quietStart' in body) {
     const v = validateTime(body.quietStart);

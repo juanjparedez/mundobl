@@ -1278,10 +1278,15 @@ model NotificationPrefs {
   // Por tipo de evento: si el usuario apaga uno, no recibe ni in-app
   // ni push de ese tipo. Esto le da control fino sobre el ruido.
   notifySeasonAdded     Boolean @default(true)
+  // "Hoy sale capitulo de X", una vez por semana por serie seguida. Antes iba
+  // con notifySeasonAdded; se separo para poder apagarlo solo (migracion 0011
+  // copia el valor que cada uno tenia en notifySeasonAdded).
+  notifyAirDay          Boolean @default(true)
   notifyContentAdded    Boolean @default(true)
   notifyReviewPublished Boolean @default(true)
   notifyCommentReply    Boolean @default(true)
   notifyAdminComments   Boolean @default(true)
+  notifyAchievements    Boolean @default(true)
 
   // Quiet hours: si estan dentro de la ventana, los pushes se omiten
   // (pero la notificacion in-app igual se crea). Formato HH:MM en UTC.

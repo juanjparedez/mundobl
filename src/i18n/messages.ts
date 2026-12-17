@@ -1259,6 +1259,68 @@ export type TranslationShape = {
     clearAll: string;
     cleared: string;
     loginRequired: string;
+    filterAll: string;
+    filterUnread: string;
+    refresh: string;
+    emptyUnread: string;
+    bucketToday: string;
+    bucketYesterday: string;
+    bucketThisWeek: string;
+    bucketEarlier: string;
+    manage: string;
+    muteSeries: string;
+    mutedSeries: string;
+    muteFailed: string;
+    types: {
+      airDay: string;
+      seasonAdded: string;
+      episodeAvailable: string;
+      contentAdded: string;
+      reviewPublished: string;
+      newsPublished: string;
+      commentThread: string;
+      adminComment: string;
+      adminSuggestion: string;
+      support: string;
+      communityReport: string;
+      yourRequest: string;
+      yourSuggestion: string;
+      achievement: string;
+      teamTask: string;
+      test: string;
+      other: string;
+    };
+    reasons: {
+      followedSeries: string;
+      staff: string;
+      yourActivity: string;
+      achievement: string;
+      team: string;
+      other: string;
+    };
+  };
+  notificationSettings: {
+    whatTitle: string;
+    whatHint: string;
+    seasonLabel: string;
+    seasonDesc: string;
+    airDayLabel: string;
+    airDayDesc: string;
+    contentLabel: string;
+    contentDesc: string;
+    reviewLabel: string;
+    reviewDesc: string;
+    commentReplyLabel: string;
+    commentReplyDesc: string;
+    achievementsLabel: string;
+    achievementsDesc: string;
+    followedSeriesHint: string;
+    followedSeriesLink: string;
+    adminTitle: string;
+    adminHint: string;
+    adminCommentsLabel: string;
+    adminCommentsDesc: string;
+    saveFailed: string;
   };
   offline: {
     message: string;
@@ -5917,6 +5979,72 @@ const es: TranslationShape = {
     clearAll: 'Borrar todas',
     cleared: 'Notificaciones borradas.',
     loginRequired: 'Iniciá sesión para ver tus notificaciones personales.',
+    filterAll: 'Todas ({count})',
+    filterUnread: 'Sin leer ({count})',
+    refresh: 'Refrescar',
+    emptyUnread: 'No tenés notificaciones sin leer.',
+    bucketToday: 'Hoy',
+    bucketYesterday: 'Ayer',
+    bucketThisWeek: 'Esta semana',
+    bucketEarlier: 'Antes',
+    manage: 'Elegir qué avisos recibir',
+    muteSeries: 'No avisarme más de esta serie',
+    mutedSeries: 'Listo: no te avisamos más de esa serie.',
+    muteFailed: 'No pudimos quitar los avisos de esa serie. Probá de nuevo.',
+    types: {
+      airDay: 'Día de estreno',
+      seasonAdded: 'Nueva temporada',
+      episodeAvailable: 'Video nuevo',
+      contentAdded: 'Nuevo contenido',
+      reviewPublished: 'Reseña',
+      newsPublished: 'Noticia',
+      commentThread: 'Respuesta',
+      adminComment: 'Moderación',
+      adminSuggestion: 'Sugerencia',
+      support: 'Soporte',
+      communityReport: 'Reporte',
+      yourRequest: 'Tu pedido',
+      yourSuggestion: 'Tu sugerencia',
+      achievement: 'Logro',
+      teamTask: 'Equipo',
+      test: 'Prueba',
+      other: 'Aviso',
+    },
+    reasons: {
+      followedSeries: 'Te llega porque seguís esta serie (campanita activada).',
+      staff: 'Te llega por ser parte de la moderación.',
+      yourActivity: 'Te llega por algo que publicaste o pediste.',
+      achievement: 'Te llega porque desbloqueaste un logro.',
+      team: 'Te llega por una tarea del equipo.',
+      other: 'Aviso general de MundoBL.',
+    },
+  },
+  notificationSettings: {
+    whatTitle: 'Qué avisos recibir',
+    whatHint: 'Aplica a la campana y al push del navegador',
+    seasonLabel: 'Nuevas temporadas y videos',
+    seasonDesc: 'Cuando una serie que seguís suma temporada o videos para ver',
+    airDayLabel: 'Día de estreno',
+    airDayDesc:
+      '"Hoy sale capítulo" de cada serie que seguís, una vez por semana',
+    contentLabel: 'Nuevo contenido',
+    contentDesc: 'Trailers, detrás de escena y links de series que seguís',
+    reviewLabel: 'Reseñas publicadas',
+    reviewDesc: 'Cuando alguien publica una reseña de una serie que seguís',
+    commentReplyLabel: 'Respuestas a comentarios',
+    commentReplyDesc:
+      'Cuando alguien responde en un hilo en el que participaste',
+    achievementsLabel: 'Logros',
+    achievementsDesc: 'Cuando desbloqueás un logro',
+    followedSeriesHint:
+      'Las series que seguís (campanita activada) se ven y se quitan en tu perfil.',
+    followedSeriesLink: 'Ver las series que sigo',
+    adminTitle: 'Administración',
+    adminHint: 'Alertas de moderación y actividad global',
+    adminCommentsLabel: 'Comentarios en la plataforma',
+    adminCommentsDesc:
+      'Cada comentario o respuesta pública de cualquier usuario',
+    saveFailed: 'No pudimos guardar la preferencia',
   },
   offline: {
     message: 'Estás sin conexión. Algunas funciones pueden no funcionar.',
@@ -10809,6 +10937,70 @@ const en: TranslationShape = {
     clearAll: 'Clear all',
     cleared: 'Notifications cleared.',
     loginRequired: 'Sign in to see your personal notifications.',
+    filterAll: 'All ({count})',
+    filterUnread: 'Unread ({count})',
+    refresh: 'Refresh',
+    emptyUnread: 'You have no unread notifications.',
+    bucketToday: 'Today',
+    bucketYesterday: 'Yesterday',
+    bucketThisWeek: 'This week',
+    bucketEarlier: 'Earlier',
+    manage: 'Choose which alerts you get',
+    muteSeries: 'Stop alerts for this series',
+    mutedSeries: 'Done: no more alerts for that series.',
+    muteFailed: 'We could not stop alerts for that series. Try again.',
+    types: {
+      airDay: 'Air day',
+      seasonAdded: 'New season',
+      episodeAvailable: 'New video',
+      contentAdded: 'New content',
+      reviewPublished: 'Review',
+      newsPublished: 'News',
+      commentThread: 'Reply',
+      adminComment: 'Moderation',
+      adminSuggestion: 'Suggestion',
+      support: 'Support',
+      communityReport: 'Report',
+      yourRequest: 'Your request',
+      yourSuggestion: 'Your suggestion',
+      achievement: 'Achievement',
+      teamTask: 'Team',
+      test: 'Test',
+      other: 'Notice',
+    },
+    reasons: {
+      followedSeries: 'You get this because you follow this series (bell on).',
+      staff: 'You get this because you are part of moderation.',
+      yourActivity:
+        'You get this because of something you posted or requested.',
+      achievement: 'You get this because you unlocked an achievement.',
+      team: 'You get this because of a team task.',
+      other: 'General MundoBL notice.',
+    },
+  },
+  notificationSettings: {
+    whatTitle: 'Which alerts to get',
+    whatHint: 'Applies to the bell and to browser push',
+    seasonLabel: 'New seasons and videos',
+    seasonDesc: 'When a series you follow adds a season or videos to watch',
+    airDayLabel: 'Air day',
+    airDayDesc: '"New episode today" for each series you follow, once a week',
+    contentLabel: 'New content',
+    contentDesc: 'Trailers, behind the scenes and links for series you follow',
+    reviewLabel: 'Published reviews',
+    reviewDesc: 'When someone publishes a review of a series you follow',
+    commentReplyLabel: 'Replies to comments',
+    commentReplyDesc: 'When someone replies in a thread you took part in',
+    achievementsLabel: 'Achievements',
+    achievementsDesc: 'When you unlock an achievement',
+    followedSeriesHint:
+      'The series you follow (bell on) are listed in your profile, where you can remove them.',
+    followedSeriesLink: 'See the series I follow',
+    adminTitle: 'Administration',
+    adminHint: 'Moderation alerts and site-wide activity',
+    adminCommentsLabel: 'Comments on the platform',
+    adminCommentsDesc: 'Every public comment or reply from any user',
+    saveFailed: 'We could not save the preference',
   },
   offline: {
     message: "You're offline. Some features may not work.",
