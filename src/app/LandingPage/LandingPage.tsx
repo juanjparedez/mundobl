@@ -12,7 +12,6 @@ import {
   BarChartOutlined,
   PlayCircleOutlined,
   GlobalOutlined,
-  ReadOutlined,
   EyeInvisibleOutlined,
   TranslationOutlined,
   LikeOutlined,
@@ -26,7 +25,6 @@ import {
   CalendarOutlined,
   AppstoreOutlined,
   SettingOutlined,
-  BgColorsOutlined,
   VideoCameraOutlined,
 } from '@ant-design/icons';
 import { signIn, useSession } from 'next-auth/react';
@@ -221,22 +219,18 @@ export function LandingPage({ stats }: LandingPageProps) {
     {
       value: episodesStat.value,
       label: episodesStat.label,
-      icon: <CheckCircleFilled />,
     },
     {
       value: stats.totalSeries,
       label: t('landing.statSeries'),
-      icon: <GlobalOutlined />,
     },
     {
       value: stats.watchableCount ?? 0,
       label: t('landing.statWatchable'),
-      icon: <VideoCameraOutlined />,
     },
     {
       value: stats.usersFollowing ?? 0,
       label: t('landing.statUsersFollowing'),
-      icon: <TeamOutlined />,
     },
   ];
 
@@ -359,9 +353,6 @@ export function LandingPage({ stats }: LandingPageProps) {
         </div>
 
         <div className="landing__hero-content">
-          <div className="landing__hero-badge">
-            <ReadOutlined /> {t('landing.heroBadge')}
-          </div>
           <h1 className="landing__title">MundoBL</h1>
           <p className="landing__subtitle">{t('landing.heroSubtitle')}</p>
           <p className="landing__description">{t('landing.description')}</p>
@@ -534,7 +525,6 @@ export function LandingPage({ stats }: LandingPageProps) {
         <div className="landing__stats-items">
           {statItems.map((item) => (
             <div key={item.label} className="landing__stat">
-              <span className="landing__stat-icon">{item.icon}</span>
               <span className="landing__stat-value">
                 {item.value.toLocaleString(locale)}
               </span>
@@ -583,9 +573,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       <section className="landing__narrative-section landing__personalize">
         <div className="landing__personalize-card">
           <header className="landing__section-head landing__section-head--start">
-            <span className="landing__section-eyebrow">
-              <BgColorsOutlined /> {t('landing.personalizeEyebrow')}
-            </span>
             <h2 className="landing__section-title">
               {t('landing.personalizeTitle')}
             </h2>
@@ -800,9 +787,6 @@ export function LandingPage({ stats }: LandingPageProps) {
         <div className="landing__tracker-inner">
           <div className="landing__tracker-content">
             <header className="landing__section-head landing__section-head--start">
-              <span className="landing__section-eyebrow">
-                ⏱️ {t('landing.trackerEyebrow')}
-              </span>
               <h2 className="landing__section-title">
                 {t('landing.trackerTitle')}
               </h2>
@@ -997,9 +981,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       {/* ── Cultural Glossary & Quiz ── */}
       <section className="landing__narrative-section landing__glossary">
         <header className="landing__section-head">
-          <span className="landing__section-eyebrow">
-            📖 {t('landing.glossaryEyebrow')}
-          </span>
           <h2 className="landing__section-title">
             {t('landing.glossaryTitle')}
           </h2>
@@ -1071,9 +1052,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       {stats.featuredReview && stats.featuredReview.series && (
         <section className="landing__review-spotlight">
           <header className="landing__section-head">
-            <span className="landing__section-eyebrow">
-              💬 {t('landing.reviewSpotlightEyebrow')}
-            </span>
             <h2 className="landing__section-title">
               {t('landing.reviewSpotlightTitle')}
             </h2>
@@ -1142,9 +1120,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       {stats.latestNews && stats.latestNews.length > 0 && (
         <section className="landing__narrative-section landing__news">
           <header className="landing__section-head">
-            <span className="landing__section-eyebrow">
-              📰 {t('landing.newsEyebrow')}
-            </span>
             <h2 className="landing__section-title">{t('landing.newsTitle')}</h2>
             <p className="landing__section-subtitle">
               {t('landing.newsSubtitle')}
@@ -1209,9 +1184,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       {/* ── Open Ecosystem & Collaborators ── */}
       <section className="landing__narrative-section landing__ecosystem">
         <header className="landing__section-head">
-          <span className="landing__section-eyebrow">
-            🤝 {t('landing.ecosystemEyebrow')}
-          </span>
           <h2 className="landing__section-title">
             {t('landing.ecosystemTitle')}
           </h2>

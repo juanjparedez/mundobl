@@ -37,7 +37,6 @@ import {
 import { CountryFlag } from '@/components/common/CountryFlag/CountryFlag';
 import {
   MediaCard,
-  PanelCard,
   EmptyState,
   SectionHeader,
   VirtualGrid,
@@ -485,13 +484,12 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
         }
       />
       <AboutContentNotice />
-      <PanelCard className="ver-discovery" padding="md" variant="flat">
-        <SectionHeader
-          as="h2"
-          size="sm"
-          title={t('discovery.filtersTitle')}
-          subtitle={t('discovery.filtersHint')}
-          actions={
+      <section
+        className="ver-discovery"
+        aria-label={t('discovery.filtersTitle')}
+      >
+        <div className="ver-control-bar">
+          <div className="ver-search-row">
             <Tooltip
               title={
                 searchOpen
@@ -512,22 +510,20 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
                 }
               />
             </Tooltip>
-          }
-        />
-        <div className="ver-control-bar">
-          {searchOpen && (
-            <Input
-              id="ver-search"
-              prefix={<SearchOutlined />}
-              placeholder={t('ver.searchPlaceholder')}
-              aria-label={t('ver.searchPlaceholder')}
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              allowClear
-              size="large"
-              className="ver-control-bar__search"
-            />
-          )}
+            {searchOpen && (
+              <Input
+                id="ver-search"
+                prefix={<SearchOutlined />}
+                placeholder={t('ver.searchPlaceholder')}
+                aria-label={t('ver.searchPlaceholder')}
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                allowClear
+                size="large"
+                className="ver-control-bar__search"
+              />
+            )}
+          </div>
           <div className="ver-control-bar__filters">
             <div className="ver-filter-field">
               <label htmlFor="ver-country">{t('quickPreview.country')}</label>
@@ -596,7 +592,7 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
             </Button>
           </div>
         )}
-      </PanelCard>
+      </section>
 
       <div className="ver-results-toolbar">
         <span className="ver-results-count" role="status" aria-live="polite">

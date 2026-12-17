@@ -11,29 +11,12 @@
 }
 
 /* La búsqueda y los filtros comparten superficie; la presentación queda al lado de los resultados. */
-.ver-discovery > .mb-panel-card__body {
+.ver-search-row {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
+  align-items: center;
+  gap: var(--spacing-sm);
 }
-
-.ver-discovery .mb-section-header {
-  margin-bottom: 0;
-  flex-direction: row;
-}
-
-.ver-discovery .mb-section-header__title {
-  color: var(--text-primary);
-  font-size: var(--font-size-base);
-  font-weight: 650;
-  text-transform: none;
-  letter-spacing: normal;
-}
-
-.ver-discovery .mb-section-header__actions {
-  width: auto;
-}
-
+.ver-discovery,
 .ver-control-bar {
   display: flex;
   flex-direction: column;
@@ -41,7 +24,8 @@
 }
 
 .ver-control-bar__search {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   border-radius: var(--border-radius-base);
 }
 

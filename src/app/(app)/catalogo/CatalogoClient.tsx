@@ -83,7 +83,6 @@ import {
 import {
   EmptyState,
   MediaCard,
-  PanelCard,
   SectionHeader,
   useQuickPreviewController,
 } from '@/components/design-system';
@@ -1885,11 +1884,10 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
         subtitle={t('catalogo.pageSubtitle')}
       />
       <AboutContentNotice />
-      <PanelCard className="catalogo-discovery" padding="md" variant="flat">
-        <div className="catalogo-discovery-heading">
-          <h2>{t('discovery.filtersTitle')}</h2>
-          <p>{t('discovery.filtersHint')}</p>
-        </div>
+      <section
+        className="catalogo-discovery"
+        aria-label={t('discovery.filtersTitle')}
+      >
         {/* Toolbar: búsqueda + acciones */}
         <div className="catalogo-toolbar">
           <div className="catalogo-toolbar-left">
@@ -2045,7 +2043,7 @@ export function CatalogoClient({ payload }: CatalogoClientProps) {
             })}
           </div>
         )}
-      </PanelCard>
+      </section>
 
       <div className="catalogo-results-toolbar">
         <span className="catalogo-count" role="status" aria-live="polite">
