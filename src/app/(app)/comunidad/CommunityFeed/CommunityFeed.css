@@ -58,7 +58,11 @@
   color: var(--text-secondary);
 }
 .community-feed__filters a[aria-current='page'] {
-  background: color-mix(in srgb, var(--color-community) 12%, var(--bg-container));
+  background: color-mix(
+    in srgb,
+    var(--color-community) 12%,
+    var(--bg-container)
+  );
   color: var(--color-community);
   border-color: var(--color-community);
 }
