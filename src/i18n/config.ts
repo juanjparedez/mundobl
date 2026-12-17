@@ -36,11 +36,11 @@ export const DEFAULT_LOCALE: SupportedLocale = 'es';
 export const LOCALE_STORAGE_KEY = 'app-locale';
 
 export const LOCALE_LABELS: Record<SupportedLocale, string> = {
-  es: 'Espanol',
+  es: 'Español',
   en: 'English',
   it: 'Italiano',
   de: 'Deutsch',
-  fr: 'Francais',
+  fr: 'Français',
   ja: '日本語',
   ko: '한국어',
   'zh-CN': '简体中文',

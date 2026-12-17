@@ -152,9 +152,12 @@
   --empty-gap: 8px;
   --empty-min-height: 200px;
 
-  /* Tipografía: stack por defecto (sistema) */
+  /* Tipografía: stack por defecto (sistema). Solo fuentes que existen en el
+   * equipo: ninguna se descarga. La fuente propia de la marca se elige en el
+   * rediseño visual (ver tokens de color/forma). */
   --font-family:
-    'Space Grotesk', 'Manrope', 'Avenir Next', 'Segoe UI', sans-serif;
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
   --font-size-base: 14px;
   --font-size-sm: 12px;
   --font-size-xs: 11px;

@@ -1,4 +1,10 @@
+import { theme as antdTheme } from 'antd';
 import type { ThemeConfig } from 'antd';
+
+/** antd lee la misma familia que el resto de la app (--font-family en
+ *  variables.css), asi la preferencia de fuente de Ajustes tambien llega a
+ *  botones, inputs y menus de antd. */
+const FONT_FAMILY_TOKEN = 'var(--font-family)';
 
 // ─── Accent presets ─────────────────────────────────────────────────────────
 
@@ -525,8 +531,7 @@ function buildCustomSkinTheme(
       colorFillTertiary: hexToRgba(primaryColor, 0.08),
       fontSize: 14,
       borderRadius: p.radius,
-      fontFamily:
-        "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      fontFamily: FONT_FAMILY_TOKEN,
     },
     components: {
       Layout: {
@@ -629,6 +634,21 @@ export function buildTheme(
   accent: AccentColors,
   skin: SkinKey = 'default'
 ): ThemeConfig {
+  const config = buildThemeTokens(mode, accent, skin);
+  // Sin el algoritmo oscuro, antd deriva su paleta interna (colores preset
+  // de Tag, Badge, Alert, etc.) como si fuera modo claro: los tags salian
+  // como cajas pastel sobre fondo oscuro. Los tokens explicitos de arriba
+  // siguen ganando; el algoritmo solo completa los que no fijamos.
+  return mode === 'dark'
+    ? { ...config, algorithm: antdTheme.darkAlgorithm }
+    : config;
+}
+
+function buildThemeTokens(
+  mode: 'light' | 'dark',
+  accent: AccentColors,
+  skin: SkinKey
+): ThemeConfig {
   // Una skin viste el modo activo: se elige su variante light o dark segun
   // el tema que el usuario tenga puesto, nunca al reves.
   const skinPalette = SKIN_PALETTES[skin];
@@ -646,8 +666,7 @@ export function buildTheme(
         colorError: '#ff4d4f',
         fontSize: 14,
         borderRadius: 12,
-        fontFamily:
-          "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+        fontFamily: FONT_FAMILY_TOKEN,
       },
       components: {
         Layout: {
@@ -696,8 +715,7 @@ export function buildTheme(
       colorFillTertiary: hexToRgba(accent.primary, 0.08),
       fontSize: 14,
       borderRadius: 12,
-      fontFamily:
-        "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      fontFamily: FONT_FAMILY_TOKEN,
     },
     components: {
       Layout: {

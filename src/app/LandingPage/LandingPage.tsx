@@ -248,7 +248,7 @@ export function LandingPage({ stats }: LandingPageProps) {
       badge: t('landing.pillarWatchBadge'),
       title: t('navSections.watch'),
       count: interpolateMessage(t('landing.offerSeriesCount'), {
-        n: (stats.watchableCount ?? 0).toLocaleString(),
+        n: (stats.watchableCount ?? 0).toLocaleString(locale),
       }),
       desc: t('landing.offerWatchDesc'),
       cta: t('landing.offerWatchCta'),
@@ -261,7 +261,7 @@ export function LandingPage({ stats }: LandingPageProps) {
       badge: t('landing.pillarCatalogBadge'),
       title: t('navSections.follow'),
       count: interpolateMessage(t('landing.offerSeriesCount'), {
-        n: stats.totalSeries.toLocaleString(),
+        n: stats.totalSeries.toLocaleString(locale),
       }),
       desc: t('landing.offerFollowDesc'),
       cta: t('landing.exploreCatalog'),
@@ -402,7 +402,7 @@ export function LandingPage({ stats }: LandingPageProps) {
             >
               {t('landing.offerWatchCta')}
               {(stats.watchableCount ?? 0) > 0
-                ? ` (${(stats.watchableCount ?? 0).toLocaleString()})`
+                ? ` (${(stats.watchableCount ?? 0).toLocaleString(locale)})`
                 : ''}
             </Button>
 
@@ -542,7 +542,7 @@ export function LandingPage({ stats }: LandingPageProps) {
             <div key={item.label} className="landing__stat">
               <span className="landing__stat-icon">{item.icon}</span>
               <span className="landing__stat-value">
-                {item.value.toLocaleString()}
+                {item.value.toLocaleString(locale)}
               </span>
               <span className="landing__stat-label">{item.label}</span>
             </div>
@@ -1192,7 +1192,9 @@ export function LandingPage({ stats }: LandingPageProps) {
                     {item.publishedAt && (
                       <span className="landing__news-card-date">
                         <CalendarOutlined />{' '}
-                        {new Date(item.publishedAt).toLocaleDateString()}
+                        {new Date(item.publishedAt).toLocaleDateString(locale, {
+                          timeZone: 'UTC',
+                        })}
                       </span>
                     )}
                     {item.sourceName && (

@@ -638,7 +638,7 @@ export function ImportarClient({
                       ) : null,
                   },
                   {
-                    title: 'Titulo',
+                    title: 'Título',
                     dataIndex: 'title',
                     render: (_val: string, row: PreviewEpisode, epIdx) => (
                       <div>

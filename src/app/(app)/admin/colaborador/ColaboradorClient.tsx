@@ -153,14 +153,14 @@ export function ColaboradorClient({ items: initial, stats }: Props) {
       ),
     },
     {
-      title: 'Titulo',
+      title: 'Título',
       dataIndex: 'title',
       render: (title: string, row) => (
         <Link href={`/admin/colaborador/${row.id}`}>{title}</Link>
       ),
     },
     {
-      title: 'Pais',
+      title: 'País',
       dataIndex: 'countryName',
       width: 140,
       render: (v: string | null) => v ?? '—',

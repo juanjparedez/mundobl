@@ -81,7 +81,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       const title = body.title.trim();
       if (!title) {
         return NextResponse.json(
-          { error: 'El titulo es requerido.' },
+          { error: 'El título es requerido.' },
           { status: 422 }
         );
       }

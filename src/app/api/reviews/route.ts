@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
     }
     if (!title) {
       return NextResponse.json(
-        { error: 'El titulo es requerido' },
+        { error: 'El título es requerido' },
         { status: 400 }
       );
     }
