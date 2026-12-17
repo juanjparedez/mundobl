@@ -252,7 +252,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       }),
       desc: t('landing.offerWatchDesc'),
       cta: t('landing.offerWatchCta'),
-      highlight: true,
     },
     {
       key: 'catalog',
@@ -265,7 +264,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       }),
       desc: t('landing.offerFollowDesc'),
       cta: t('landing.exploreCatalog'),
-      highlight: false,
     },
     {
       key: 'track',
@@ -276,7 +274,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       count: null,
       desc: t('landing.pillarTrackDesc'),
       cta: t('landing.pillarTrackCta'),
-      highlight: false,
     },
     {
       key: 'schedule',
@@ -287,7 +284,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       count: null,
       desc: t('landing.pillarScheduleDesc'),
       cta: t('landing.pillarScheduleCta'),
-      highlight: false,
     },
     {
       key: 'review',
@@ -298,7 +294,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       count: null,
       desc: t('landing.pillarReviewDesc'),
       cta: t('landing.pillarReviewCta'),
-      highlight: false,
     },
     {
       key: 'stats',
@@ -309,7 +304,6 @@ export function LandingPage({ stats }: LandingPageProps) {
       count: null,
       desc: t('landing.pillarStatsDesc'),
       cta: t('landing.pillarStatsCta'),
-      highlight: false,
     },
   ];
 
@@ -563,20 +557,13 @@ export function LandingPage({ stats }: LandingPageProps) {
             <Link
               key={pillar.key}
               href={pillar.href}
-              className={`landing__offer-card${
-                pillar.highlight ? ' landing__offer-card--watch' : ''
-              }`}
+              className={`landing__offer-card landing__offer-card--${pillar.key}`}
             >
               <div className="landing__offer-card-top">
                 <span className="landing__offer-icon" aria-hidden="true">
                   {pillar.icon}
                 </span>
-                <Tag
-                  color={pillar.highlight ? 'magenta' : 'default'}
-                  className="landing__offer-badge"
-                >
-                  {pillar.badge}
-                </Tag>
+                <Tag className="landing__offer-badge">{pillar.badge}</Tag>
               </div>
               <h3 className="landing__offer-card-title">{pillar.title}</h3>
               {pillar.count && (

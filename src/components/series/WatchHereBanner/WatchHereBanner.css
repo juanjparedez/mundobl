@@ -7,15 +7,15 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background: color-mix(in srgb, var(--primary-color) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--primary-color) 30%, transparent);
+  background: var(--color-free-soft);
+  border: 1px solid var(--color-free-line);
   border-radius: var(--border-radius-base);
-  color: var(--primary-color);
+  color: var(--color-free);
   font-size: var(--font-size-sm);
   text-decoration: none;
   transition: var(--transition-fast);
 }
 
 .watch-here-banner__link:hover {
-  background: color-mix(in srgb, var(--primary-color) 20%, transparent);
+  background: color-mix(in srgb, var(--color-free) 20%, transparent);
 }

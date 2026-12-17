@@ -13,7 +13,7 @@
 .recommendation-contents__rank {
   font-size: 24px;
   font-weight: 700;
-  color: var(--primary-color);
+  color: var(--color-community);
   min-width: 24px;
   padding-top: var(--spacing-sm);
 }

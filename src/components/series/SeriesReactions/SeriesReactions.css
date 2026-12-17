@@ -26,8 +26,8 @@
 }
 
 .series-reactions__badge--mine {
-  border-color: var(--primary-color);
-  color: var(--primary-color);
+  border-color: var(--color-community);
+  color: var(--color-community);
 }
 
 .series-reactions__choose.ant-btn {
@@ -68,12 +68,16 @@
 
 .series-reactions__option:hover,
 .series-reactions__option[aria-pressed='true'] {
-  border-color: var(--primary-color);
-  background: color-mix(in srgb, var(--primary-color) 12%, var(--bg-container));
+  border-color: var(--color-community);
+  background: color-mix(
+    in srgb,
+    var(--color-community) 12%,
+    var(--bg-container)
+  );
 }
 
 .series-reactions__option:focus-visible {
-  outline: 2px solid var(--primary-color);
+  outline: 2px solid var(--color-community);
   outline-offset: 2px;
 }
 

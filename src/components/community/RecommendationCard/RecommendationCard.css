@@ -6,7 +6,11 @@
   display: flex;
   height: 180px;
   gap: 3px;
-  background: color-mix(in srgb, var(--primary-color) 10%, var(--bg-container));
+  background: color-mix(
+    in srgb,
+    var(--color-community) 10%,
+    var(--bg-container)
+  );
   overflow: hidden;
 }
 .recommendation-card__covers > span {

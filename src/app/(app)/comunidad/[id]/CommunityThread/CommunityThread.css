@@ -15,7 +15,7 @@
 .community-thread__series {
   display: block;
   margin-top: var(--spacing-md);
-  color: var(--primary-color);
+  color: var(--color-community);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
