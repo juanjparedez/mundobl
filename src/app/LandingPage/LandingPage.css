@@ -64,25 +64,6 @@
   z-index: 1;
 }
 
-.landing__hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: var(--border-radius-pill);
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--primary-color) 18%, transparent),
-    color-mix(in srgb, var(--info-color) 18%, transparent)
-  );
-  border: 1px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
-  color: var(--primary-color);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .landing__hero-content {
   flex: 1;
   min-width: 0;
@@ -301,16 +282,15 @@
 }
 
 /* ── Stats band ── */
+/* Cifras en línea, sin caja ni íconos: se leen como un dato, no como un panel. */
 .landing__stats {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--spacing-md);
-  padding: var(--spacing-md) var(--spacing-lg);
-  background: color-mix(in srgb, var(--bg-container) 88%, transparent);
-  border: 1px solid var(--border-color-secondary);
-  border-radius: var(--border-radius-lg);
+  padding-block: var(--spacing-md);
+  border-block: 1px solid var(--border-color-secondary);
   max-width: var(--content-max-width);
   margin: 0 auto;
   width: calc(100% - var(--spacing-md) * 2);
@@ -319,36 +299,28 @@
 .landing__stats-items {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--spacing-lg);
+  column-gap: var(--spacing-xl);
+  row-gap: var(--spacing-sm);
   flex: 1;
 }
 
 .landing__stat {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  min-width: 110px;
-}
-
-.landing__stat-icon {
-  font-size: 16px;
-  color: var(--primary-color);
+  align-items: baseline;
+  gap: 6px;
 }
 
 .landing__stat-value {
-  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-  font-weight: 800;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
   color: var(--text-primary);
-  line-height: 1;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
 .landing__stat-label {
   font-size: var(--font-size-sm);
-  color: var(--text-tertiary);
-  text-align: center;
+  color: var(--text-secondary);
 }
 
 .landing__stats-cta {
@@ -381,17 +353,6 @@
   gap: 8px;
   align-items: flex-start;
   margin-bottom: var(--spacing-lg, 28px);
-}
-
-.landing__section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--primary-color);
 }
 
 .landing__section-title {
@@ -1459,7 +1420,6 @@ html[data-skin='premium'][data-theme='dark'] .landing__hero {
 
 html[data-skin='premium'][data-theme='dark'] .landing__offer-card,
 html[data-skin='premium'][data-theme='dark'] .landing__personalize-card,
-html[data-skin='premium'][data-theme='dark'] .landing__stat,
 html[data-skin='premium'][data-theme='dark'] .landing__series-card,
 html[data-skin='premium'][data-theme='dark'] .landing__featured-review,
 html[data-skin='premium'][data-theme='dark'] .landing__tracker-inner,
@@ -1513,7 +1473,7 @@ html[data-skin='premium'][data-theme='dark'] .landing__ecosystem-card:hover {
   }
 
   .landing__stats {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .landing__tracker-inner {

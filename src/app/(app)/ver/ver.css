@@ -10,28 +10,15 @@
   gap: var(--spacing-lg);
 }
 
-/* La búsqueda y los filtros comparten superficie; la presentación queda al lado de los resultados. */
-.ver-discovery > .mb-panel-card__body {
+/* Filtros sobre la página, sin tarjeta ni título; la lupa vive en la fila de filtros. */
+.ver-discovery {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
 }
 
-.ver-discovery .mb-section-header {
-  margin-bottom: 0;
-  flex-direction: row;
-}
-
-.ver-discovery .mb-section-header__title {
-  color: var(--text-primary);
-  font-size: var(--font-size-base);
-  font-weight: 650;
-  text-transform: none;
-  letter-spacing: normal;
-}
-
-.ver-discovery .mb-section-header__actions {
-  width: auto;
+.ver-search-toggle {
+  flex: 0 0 auto;
 }
 
 .ver-control-bar {

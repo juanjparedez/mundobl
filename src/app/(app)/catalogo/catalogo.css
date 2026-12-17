@@ -4,27 +4,12 @@
   margin-inline: auto;
 }
 
+/* Filtros sobre la página, sin tarjeta ni título: el buscador ya dice qué es. */
 .catalogo-discovery {
-  margin-block: var(--spacing-md);
-}
-
-.catalogo-discovery > .mb-panel-card__body {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
-}
-
-.catalogo-discovery-heading h2 {
-  margin: 0;
-  color: var(--text-primary);
-  font-size: var(--font-size-base);
-  font-weight: 650;
-}
-
-.catalogo-discovery-heading p {
-  margin: 4px 0 0;
-  color: var(--text-secondary);
-  font-size: var(--font-size-sm);
+  margin-block: var(--spacing-md);
 }
 
 .catalogo-toolbar,

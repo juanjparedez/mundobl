@@ -37,7 +37,6 @@ import {
 import { CountryFlag } from '@/components/common/CountryFlag/CountryFlag';
 import {
   MediaCard,
-  PanelCard,
   EmptyState,
   SectionHeader,
   VirtualGrid,
@@ -485,35 +484,10 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
         }
       />
       <AboutContentNotice />
-      <PanelCard className="ver-discovery" padding="md" variant="flat">
-        <SectionHeader
-          as="h2"
-          size="sm"
-          title={t('discovery.filtersTitle')}
-          subtitle={t('discovery.filtersHint')}
-          actions={
-            <Tooltip
-              title={
-                searchOpen
-                  ? t('ver.searchHideTooltip')
-                  : t('ver.searchShowTooltip')
-              }
-            >
-              <Button
-                icon={<SearchOutlined />}
-                type={searchOpen ? 'primary' : 'default'}
-                onClick={toggleSearch}
-                aria-expanded={searchOpen}
-                aria-controls="ver-search"
-                aria-label={
-                  searchOpen
-                    ? t('ver.searchHideTooltip')
-                    : t('ver.searchShowTooltip')
-                }
-              />
-            </Tooltip>
-          }
-        />
+      <section
+        className="ver-discovery"
+        aria-label={t('discovery.filtersTitle')}
+      >
         <div className="ver-control-bar">
           {searchOpen && (
             <Input
@@ -563,6 +537,27 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
             >
               {t('ver.onlyCuratedLabel')}
             </Checkbox>
+            <Tooltip
+              title={
+                searchOpen
+                  ? t('ver.searchHideTooltip')
+                  : t('ver.searchShowTooltip')
+              }
+            >
+              <Button
+                className="ver-search-toggle"
+                icon={<SearchOutlined />}
+                type={searchOpen ? 'primary' : 'default'}
+                onClick={toggleSearch}
+                aria-expanded={searchOpen}
+                aria-controls="ver-search"
+                aria-label={
+                  searchOpen
+                    ? t('ver.searchHideTooltip')
+                    : t('ver.searchShowTooltip')
+                }
+              />
+            </Tooltip>
           </div>
         </div>
         {isFiltering && (
@@ -596,7 +591,7 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
             </Button>
           </div>
         )}
-      </PanelCard>
+      </section>
 
       <div className="ver-results-toolbar">
         <span className="ver-results-count" role="status" aria-live="polite">
