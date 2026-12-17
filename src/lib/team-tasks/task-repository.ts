@@ -10,6 +10,7 @@ import {
   TASK_STAGES,
   stageForStatus,
   statusForStage,
+  taskKey,
   type PublicStatus,
   type TaskStage,
 } from './stages';
@@ -39,11 +40,15 @@ const TASK_CARD_SELECT = {
   official: true,
   discipline: true,
   githubUrl: true,
+  parentId: true,
   createdAt: true,
   updatedAt: true,
   user: { select: PERSON_SELECT },
   assignedTo: { select: PERSON_SELECT },
-  _count: { select: { comments: true, images: true, votes: true } },
+  parent: { select: { id: true, title: true } },
+  _count: {
+    select: { comments: true, images: true, votes: true, subtasks: true },
+  },
 } as const satisfies Prisma.FeatureRequestSelect;
 
 const TASK_DETAIL_SELECT = {
@@ -52,6 +57,17 @@ const TASK_DETAIL_SELECT = {
   acceptanceCriteria: true,
   aiContext: true,
   images: { select: { id: true, url: true }, orderBy: { id: 'asc' } },
+  subtasks: {
+    orderBy: { id: 'asc' },
+    select: {
+      id: true,
+      title: true,
+      type: true,
+      stage: true,
+      priority: true,
+      assignedTo: { select: PERSON_SELECT },
+    },
+  },
   comments: {
     orderBy: { createdAt: 'asc' },
     select: {
@@ -212,6 +228,35 @@ export function createTeamTaskRepository(db: AppPrismaClient) {
     });
   }
 
+  /** Epicas abiertas, para elegir a cual pertenece una tarea. */
+  async function listEpics() {
+    return db.featureRequest.findMany({
+      where: { type: 'epic', parentId: null, stage: { not: 'DISCARDED' } },
+      select: { id: true, title: true },
+      orderBy: { id: 'desc' },
+    });
+  }
+
+  /**
+   * Un solo nivel: solo se cuelga de una epica, la epica no puede ser subtarea de otra, una tarea con
+   * subtareas no puede colgar de otra, y nada cuelga de si mismo.
+   */
+  async function assertValidParent(taskId: number | null, parentId: number) {
+    if (taskId === parentId) throw new TeamTaskError(400, 'invalidParent');
+    const parent = await db.featureRequest.findUnique({
+      where: { id: parentId },
+      select: { parentId: true, type: true },
+    });
+    if (!parent || parent.type !== 'epic' || parent.parentId !== null)
+      throw new TeamTaskError(400, 'invalidParent');
+    if (taskId !== null) {
+      const children = await db.featureRequest.count({
+        where: { parentId: taskId },
+      });
+      if (children > 0) throw new TeamTaskError(400, 'invalidParent');
+    }
+  }
+
   async function isTeamMember(userId: string): Promise<boolean> {
     const user = await db.user.findUnique({
       where: { id: userId },
@@ -226,6 +271,7 @@ export function createTeamTaskRepository(db: AppPrismaClient) {
   ): Promise<TeamTaskDetail> {
     if (input.assignedToId && !(await isTeamMember(input.assignedToId)))
       throw new TeamTaskError(400, 'invalidAssignee');
+    if (input.parentId) await assertValidParent(null, input.parentId);
     const created = await db.featureRequest.create({
       data: {
         ...input,
@@ -269,10 +315,12 @@ export function createTeamTaskRepository(db: AppPrismaClient) {
         discipline: true,
         userId: true,
         assignedToId: true,
+        parentId: true,
         assignedTo: { select: { name: true, email: true } },
       },
     });
     if (!current) throw new TeamTaskError(404, 'notFound');
+    if (patch.parentId) await assertValidParent(id, patch.parentId);
 
     const { status, assignedToId, ...rest } = patch;
     const stage =
@@ -313,6 +361,12 @@ export function createTeamTaskRepository(db: AppPrismaClient) {
     if (patch.category) log('category', current.category, patch.category);
     if (patch.discipline !== undefined)
       log('discipline', current.discipline, patch.discipline);
+    if (patch.parentId !== undefined)
+      log(
+        'parent',
+        current.parentId ? taskKey(current.parentId) : null,
+        patch.parentId ? taskKey(patch.parentId) : null
+      );
     if (assignedToId !== undefined && assignedToId !== current.assignedToId)
       log('assignee', personName(current.assignedTo), personName(assignee));
     const details = (
@@ -386,13 +440,17 @@ export function createTeamTaskRepository(db: AppPrismaClient) {
     listBoardTasks,
     listTeamTasksPage,
     listTeamMembers,
+    listEpics,
     createTeamTask,
     updateTeamTask,
     addTeamTaskComment,
   };
 }
 
-export type TeamTaskErrorCode = 'notFound' | 'invalidAssignee';
+export type TeamTaskErrorCode =
+  | 'notFound'
+  | 'invalidAssignee'
+  | 'invalidParent';
 
 export class TeamTaskError extends Error {
   constructor(

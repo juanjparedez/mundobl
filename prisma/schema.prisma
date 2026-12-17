@@ -1399,6 +1399,10 @@ model FeatureRequest {
   aiContext          String?
   // PR, issue o rama de GitHub vinculada (opcional, secundario).
   githubUrl          String?
+  // Epica a la que pertenece (un solo nivel: una subtarea no tiene hijas).
+  parentId           Int?
+  parent             FeatureRequest?  @relation("TaskSubtasks", fields: [parentId], references: [id], onDelete: SetNull)
+  subtasks           FeatureRequest[] @relation("TaskSubtasks")
   createdAt   DateTime               @default(now())
   updatedAt   DateTime               @updatedAt
 
@@ -1416,6 +1420,7 @@ model FeatureRequest {
   @@index([userId])
   @@index([assignedToId])
   @@index([stage])
+  @@index([parentId])
 }
 
 model FeatureRequestImage {

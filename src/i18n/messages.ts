@@ -2808,7 +2808,6 @@ export type TranslationShape = {
     commentSuccess: string;
     commentError: string;
     adminBadge: string;
-    officialBadge: string;
     errorUploadImage: string;
     errorCreateRequest: string;
     imageAltAttachment: string;
@@ -4368,6 +4367,19 @@ export type TranslationShape = {
     typeIdea: string;
     typeTask: string;
     typeDecision: string;
+    typeEpic: string;
+    fieldParent: string;
+    noParent: string;
+    parentLocked: string;
+    partOf: string;
+    sectionSubtasks: string;
+    subtasksEmpty: string;
+    newSubtask: string;
+    subtaskProgress: string;
+    handOffTo: string;
+    activityParent: string;
+    teamAuthor: string;
+    parentError: string;
     disciplineQa: string;
     disciplineDesign: string;
     disciplineProduct: string;
@@ -7526,7 +7538,6 @@ const es: TranslationShape = {
     commentSuccess: 'Comentario enviado',
     commentError: 'Error al enviar el comentario',
     adminBadge: 'Admin',
-    officialBadge: 'Del equipo',
     errorUploadImage: 'Error al subir imagen',
     errorCreateRequest: 'Error al crear la solicitud',
     imageAltAttachment: 'Adjunto',
@@ -9220,6 +9231,22 @@ const es: TranslationShape = {
     typeIdea: 'Idea',
     typeTask: 'Tarea',
     typeDecision: 'Decisión',
+    typeEpic: 'Épica',
+    fieldParent: 'Épica',
+    noParent: 'Sin épica',
+    parentLocked:
+      'Esta tarea tiene subtareas, así que no puede estar dentro de otra épica.',
+    partOf: 'Parte de {key}',
+    sectionSubtasks: 'Subtareas',
+    subtasksEmpty:
+      'Todavía no tiene subtareas. Dividí la épica en pasos chicos, cada uno con su responsable.',
+    newSubtask: 'Nueva subtarea',
+    subtaskProgress: '{done} de {total} hechas',
+    handOffTo: 'Pasar a {name}',
+    activityParent: '{who} cambió la épica: {from} → {to}',
+    teamAuthor: 'Equipo MundoBL',
+    parentError:
+      'No se pudo mover a esa épica. Una épica no puede estar dentro de otra.',
     disciplineQa: 'QA',
     disciplineDesign: 'Diseño',
     disciplineProduct: 'Producto',
@@ -12359,7 +12386,6 @@ const en: TranslationShape = {
     commentSuccess: 'Comment sent',
     commentError: 'Error sending comment',
     adminBadge: 'Admin',
-    officialBadge: 'From the team',
     errorUploadImage: 'Error uploading image',
     errorCreateRequest: 'Error creating request',
     imageAltAttachment: 'Attachment',
@@ -14048,6 +14074,22 @@ const en: TranslationShape = {
     typeIdea: 'Idea',
     typeTask: 'Task',
     typeDecision: 'Decision',
+    typeEpic: 'Epic',
+    fieldParent: 'Epic',
+    noParent: 'No epic',
+    parentLocked:
+      'This task has subtasks, so it cannot sit inside another epic.',
+    partOf: 'Part of {key}',
+    sectionSubtasks: 'Subtasks',
+    subtasksEmpty:
+      'No subtasks yet. Split the epic into small steps, each with an owner.',
+    newSubtask: 'New subtask',
+    subtaskProgress: '{done} of {total} done',
+    handOffTo: 'Hand off to {name}',
+    activityParent: '{who} changed the epic: {from} → {to}',
+    teamAuthor: 'MundoBL team',
+    parentError:
+      'Could not move it to that epic. An epic cannot sit inside another one.',
     disciplineQa: 'QA',
     disciplineDesign: 'Design',
     disciplineProduct: 'Product',

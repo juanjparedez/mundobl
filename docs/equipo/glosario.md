@@ -3,6 +3,9 @@
 | Término                 | Qué es                                                                                 |
 | ----------------------- | -------------------------------------------------------------------------------------- |
 | Tarea / ticket          | Una unidad de trabajo en el tablero, con clave `MBL-<número>`.                         |
+| Épica                   | Un objetivo grande partido en subtareas, cada una con su responsable.                  |
+| Pasar a (hand-off)      | Darle la tarea a la otra persona cuando te toca esperar o ya hiciste tu parte.         |
+| Tarea interna           | Toda tarea creada por el equipo: solo la ven los admins, nunca sale en /feedback.      |
 | Backlog                 | Todo lo anotado que todavía no se empezó (columna "Pendiente").                        |
 | Criterios de aceptación | La lista de condiciones que tiene que cumplir algo para darlo por terminado.           |
 | Reproducir un bug       | Lograr que el error vuelva a pasar siguiendo pasos concretos.                          |

@@ -1,0 +1,76 @@
+.team-task-subtasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.team-task-subtasks__empty {
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+.team-task-subtasks__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.team-task-subtasks__progress > .ant-progress {
+  flex: 1;
+  margin: 0;
+}
+
+.team-task-subtasks__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-task-subtasks__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid var(--border-color-secondary);
+}
+
+.team-task-subtasks__item:last-child {
+  border-bottom: none;
+}
+
+.team-task-subtasks__key {
+  font-family: ui-monospace, monospace;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.team-task-subtasks__title {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-task-subtasks__title:hover {
+  color: var(--primary-color);
+}
+
+.team-task-subtasks__assignee {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .team-task-subtasks__item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .team-task-subtasks__assignee {
+    display: none;
+  }
+}

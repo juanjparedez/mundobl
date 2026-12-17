@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Avatar, Tooltip } from 'antd';
 import {
+  ApartmentOutlined,
   BugOutlined,
   BulbOutlined,
   CheckSquareOutlined,
@@ -31,6 +32,7 @@ export const TASK_TYPE_ICONS: Record<TaskType, ReactNode> = {
   idea: <BulbOutlined />,
   task: <CheckSquareOutlined />,
   decision: <NodeIndexOutlined />,
+  epic: <ApartmentOutlined />,
 };
 
 export interface TaskCardProps {
@@ -70,6 +72,12 @@ export function TaskCard({ task, dragging = false }: TaskCardProps) {
         {task.title}
       </Link>
 
+      {task.parent && (
+        <span className="team-task-card__parent" title={task.parent.title}>
+          {t('teamTasks.partOf', { key: taskKey(task.parent.id) })}
+        </span>
+      )}
+
       <div className="team-task-card__chips">
         <Chip size="sm" tone={PRIORITY_TONE[priority]}>
           {labels.priority[priority]}
@@ -100,6 +108,11 @@ export function TaskCard({ task, dragging = false }: TaskCardProps) {
         <span className="team-task-card__counts">
           {task.githubUrl && (
             <GithubOutlined aria-label={t('teamTasks.githubLinked')} />
+          )}
+          {task._count.subtasks > 0 && (
+            <span>
+              <ApartmentOutlined /> {task._count.subtasks}
+            </span>
           )}
           {task._count.votes > 0 && (
             <span>

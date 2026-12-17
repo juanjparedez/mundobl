@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth-helpers';
-import { getTeamTask, listTeamMembers } from '@/lib/database';
+import { getTeamTask, listEpics, listTeamMembers } from '@/lib/database';
 import { taskKey } from '@/lib/team-tasks/stages';
 import { TEAM_TASK_ROLES, parseTaskId } from '@/lib/team-tasks/task-http';
 import { toJson } from '@/lib/team-tasks/task-types';
@@ -24,10 +24,17 @@ export default async function AdminTaskPage({ params }: Params) {
   if (!auth.authorized) redirect('/');
   const id = parseTaskId((await params).id);
   if (!id) notFound();
-  const [task, members] = await Promise.all([
+  const [task, members, epics] = await Promise.all([
     getTeamTask(id),
     listTeamMembers(),
+    listEpics(),
   ]);
   if (!task) notFound();
-  return <TaskDetailClient initialTask={toJson(task)} members={members} />;
+  return (
+    <TaskDetailClient
+      initialTask={toJson(task)}
+      members={members}
+      epics={epics}
+    />
+  );
 }

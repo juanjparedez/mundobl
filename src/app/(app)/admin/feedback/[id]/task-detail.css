@@ -35,6 +35,23 @@
   overflow-wrap: anywhere;
 }
 
+.team-task-detail__parent {
+  width: fit-content;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.team-task-detail__parent:hover {
+  color: var(--primary-color);
+}
+
+.team-task-detail__handoff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
 .team-task-detail__chips {
   display: flex;
   flex-wrap: wrap;

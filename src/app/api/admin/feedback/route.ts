@@ -3,6 +3,7 @@ import { requireRole } from '@/lib/auth-helpers';
 import {
   createTeamTask,
   listBoardTasks,
+  listEpics,
   listTeamTasksPage,
 } from '@/lib/database';
 import { logAction } from '@/lib/access-log';
@@ -41,6 +42,9 @@ export async function GET(request: NextRequest) {
 
     const params = request.nextUrl.searchParams;
     const filters = filtersFrom(params);
+    if (params.get('view') === 'epics') {
+      return NextResponse.json({ epics: await listEpics() });
+    }
     if (params.get('view') === 'board') {
       return NextResponse.json({ tasks: await listBoardTasks(filters) });
     }

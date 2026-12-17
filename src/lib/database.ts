@@ -3569,6 +3569,7 @@ export const {
   listBoardTasks,
   listTeamTasksPage,
   listTeamMembers,
+  listEpics,
   createTeamTask,
   updateTeamTask,
   addTeamTaskComment,

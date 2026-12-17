@@ -2,10 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/database';
 import { requireAuth } from '@/lib/auth-helpers';
 import { checkFeatureRequestCommentRateLimit } from '@/lib/rate-limit';
-import { PUBLIC_TASK_TYPES } from '@/lib/team-tasks/stages';
+import { PUBLIC_REQUEST_WHERE } from '@/lib/team-tasks/stages';
 
 /** Las tareas internas del equipo (task/decision) no existen para /feedback. */
-const PUBLIC_REQUEST = { type: { in: [...PUBLIC_TASK_TYPES] } };
 
 export async function GET(
   _request: NextRequest,
@@ -19,7 +18,7 @@ export async function GET(
     }
 
     const featureRequest = await prisma.featureRequest.findFirst({
-      where: { id: requestId, ...PUBLIC_REQUEST },
+      where: { id: requestId, ...PUBLIC_REQUEST_WHERE },
       select: { id: true },
     });
 
@@ -103,7 +102,7 @@ export async function POST(
     }
 
     const featureRequest = await prisma.featureRequest.findFirst({
-      where: { id: requestId, ...PUBLIC_REQUEST },
+      where: { id: requestId, ...PUBLIC_REQUEST_WHERE },
       select: { userId: true, title: true },
     });
 
