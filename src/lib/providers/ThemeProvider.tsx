@@ -61,6 +61,8 @@ const STORAGE_KEYS = {
   motion: 'theme-motion',
   saver: 'theme-saver',
   skin: 'theme-skin',
+  /** Colores del acento ya resueltos; los lee el script del <head>. */
+  accentVars: 'theme-accent-vars',
 } as const;
 
 /** Claves de preferencias que ya no existen y se limpian al montar, para no
@@ -132,7 +134,19 @@ function applyAccentVars(
   // asi que cualquier CSS que pintara un fondo con --primary-color tenia que
   // adivinar el color del texto — y con acentos claros (gold, pastel)
   // adivinaba mal. Expuesto como token, deja de ser un problema de cada .css.
-  root.style.setProperty('--text-on-primary', readableTextOn(colors.primary));
+  const textOnPrimary = readableTextOn(colors.primary);
+  root.style.setProperty('--text-on-primary', textOnPrimary);
+  // Copia de los colores ya resueltos para el script del <head>
+  // (app/layout.tsx): asi el acento sale bien desde el primer pintado y no
+  // parpadea del acento por defecto al del usuario cuando hidrata React.
+  try {
+    localStorage.setItem(
+      STORAGE_KEYS.accentVars,
+      JSON.stringify({ ...colors, textOnPrimary })
+    );
+  } catch {
+    /* quota or private mode: silent */
+  }
 }
 
 function applyDataAttribute(name: string, value: string, defaultValue: string) {
