@@ -11,6 +11,6 @@
 }
 .community-work-link:hover,
 .community-work-link:focus-visible {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
+  color: var(--color-community);
+  border-color: var(--color-community);
 }

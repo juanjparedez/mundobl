@@ -478,13 +478,36 @@
     color-mix(in srgb, var(--primary-color) 14%, transparent);
 }
 
+/* Cada pilar con el color de lo que es: ver gratis (teal), comunidad
+ * (rosa); el resto usa el acento del usuario. */
 .landing__offer-card--watch {
-  border-color: color-mix(in srgb, var(--primary-color) 40%, transparent);
+  --offer-color: var(--color-free);
+  border-color: var(--color-free-line);
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--primary-color) 10%, var(--bg-container)) 0%,
+    color-mix(in srgb, var(--color-free) 10%, var(--bg-container)) 0%,
     var(--bg-container) 100%
   );
+}
+
+.landing__offer-card--review {
+  --offer-color: var(--color-community);
+}
+
+.landing__offer-card--watch .landing__offer-count,
+.landing__offer-card--review .landing__offer-count,
+.landing__offer-card--watch .landing__offer-icon,
+.landing__offer-card--review .landing__offer-icon,
+.landing__offer-card--watch .landing__offer-link,
+.landing__offer-card--review .landing__offer-link {
+  color: var(--offer-color);
+}
+
+.landing__offer-card--watch .landing__offer-badge,
+.landing__offer-card--review .landing__offer-badge {
+  color: var(--offer-color);
+  background: color-mix(in srgb, var(--offer-color) 12%, transparent);
+  border-color: color-mix(in srgb, var(--offer-color) 35%, transparent);
 }
 
 .landing__offer-card-top {
@@ -1450,7 +1473,7 @@ html[data-skin='premium'][data-theme='dark'] .landing__ecosystem-card {
 }
 
 html[data-skin='premium'][data-theme='dark'] .landing__offer-card--watch {
-  border-color: color-mix(in srgb, var(--primary-color) 40%, transparent);
+  border-color: var(--color-free-line);
 }
 
 html[data-skin='premium'][data-theme='dark'] .landing__offer-card:hover,

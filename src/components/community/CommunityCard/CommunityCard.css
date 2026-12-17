@@ -68,7 +68,7 @@
 }
 .community-card__footer a {
   font-weight: 600;
-  color: var(--primary-color);
+  color: var(--color-community);
 }
 @media (max-width: 600px) {
   .community-card__layout {

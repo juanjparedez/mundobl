@@ -47,6 +47,27 @@
   );
   --accent-color: var(--primary-color);
 
+  /* ─── Colores con funcion (no son el acento) ──────────────────────
+   * El acento (--primary-color) es tuyo y marca tu progreso y las acciones
+   * principales. Estos dos dicen QUE es algo, en cualquier acento o skin:
+   *   --color-free       se ve aca, gratis, en canal oficial
+   *   --color-community  comunidad, reacciones, lo que hacen otras personas
+   * Cada uno trae -soft (fondo) y -line (borde) ya mezclados. */
+  --color-free: #0f8c80;
+  --color-community: #d12e66;
+  --color-free-soft: color-mix(in srgb, var(--color-free) 12%, transparent);
+  --color-free-line: color-mix(in srgb, var(--color-free) 35%, transparent);
+  --color-community-soft: color-mix(
+    in srgb,
+    var(--color-community) 12%,
+    transparent
+  );
+  --color-community-line: color-mix(
+    in srgb,
+    var(--color-community) 35%,
+    transparent
+  );
+
   /* Colores de Estado */
   --success-color: #52c41a;
   --warning-color: #faad14;
@@ -218,20 +239,26 @@
   --primary-color-outline: rgba(246, 181, 30, 0.28);
   --text-on-primary: #1b1620;
 
-  --bg-base: #10101a;
-  --bg-layout: #090a12;
-  --bg-container: #141726;
-  --bg-elevated: #1b2031;
-  --bg-spotlight: #252b3f;
-  --bg-input: #1a2032;
+  --color-free: #3fd0c0;
+  --color-community: #ff6f9c;
 
-  --text-primary: rgba(246, 248, 255, 0.94);
-  --text-secondary: rgba(220, 228, 245, 0.78);
-  --text-tertiary: rgba(183, 195, 221, 0.58);
-  --text-disabled: rgba(183, 195, 221, 0.36);
+  /* Superficies ciruela (antes azul marino): son las mismas que ya usaba
+   * antd en buildTheme('dark'), asi CSS propio y antd no se ven de dos
+   * familias distintas. */
+  --bg-base: #15111b;
+  --bg-layout: #0e0b13;
+  --bg-container: #1b1622;
+  --bg-elevated: #221c2b;
+  --bg-spotlight: #2c2437;
+  --bg-input: #201a29;
 
-  --border-color: #313a54;
-  --border-color-secondary: #242c42;
+  --text-primary: rgba(250, 245, 252, 0.94);
+  --text-secondary: rgba(232, 222, 238, 0.78);
+  --text-tertiary: rgba(200, 186, 210, 0.58);
+  --text-disabled: rgba(200, 186, 210, 0.36);
+
+  --border-color: #3a3048;
+  --border-color-secondary: #2a2335;
 
   --box-shadow-base: 0 2px 8px rgba(0, 0, 0, 0.45);
   --box-shadow-card:

@@ -10,13 +10,13 @@
   background:
     radial-gradient(
       ellipse at top right,
-      color-mix(in srgb, var(--primary-color) 22%, transparent),
+      color-mix(in srgb, var(--color-community) 22%, transparent),
       transparent 70%
     ),
     var(--bg-container);
 }
 .community-feed__eyebrow {
-  color: var(--primary-color);
+  color: var(--color-community);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -58,9 +58,13 @@
   color: var(--text-secondary);
 }
 .community-feed__filters a[aria-current='page'] {
-  background: color-mix(in srgb, var(--primary-color) 12%, var(--bg-container));
-  color: var(--primary-color);
-  border-color: var(--primary-color);
+  background: color-mix(
+    in srgb,
+    var(--color-community) 12%,
+    var(--bg-container)
+  );
+  color: var(--color-community);
+  border-color: var(--color-community);
 }
 .community-feed__search {
   display: flex;

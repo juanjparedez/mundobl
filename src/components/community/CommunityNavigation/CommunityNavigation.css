@@ -12,9 +12,13 @@
   color: var(--text-secondary);
 }
 .community-navigation a[aria-current='page'] {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
-  background: color-mix(in srgb, var(--primary-color) 10%, var(--bg-container));
+  color: var(--color-community);
+  border-color: var(--color-community);
+  background: color-mix(
+    in srgb,
+    var(--color-community) 10%,
+    var(--bg-container)
+  );
 }
 
 @media (max-width: 600px) {

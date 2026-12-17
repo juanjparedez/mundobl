@@ -120,6 +120,30 @@
   color: var(--primary-color);
 }
 
+.catalogo-quick-chip--watchable:hover,
+.catalogo-quick-chip--watchable:focus-visible {
+  border-color: var(--color-free);
+  color: var(--color-free);
+}
+
+.catalogo-quick-chip--watchable.catalogo-quick-chip--active {
+  background: var(--color-free-soft);
+  border-color: var(--color-free);
+  color: var(--color-free);
+}
+
+.catalogo-quick-chip--popular:hover,
+.catalogo-quick-chip--popular:focus-visible {
+  border-color: var(--color-community);
+  color: var(--color-community);
+}
+
+.catalogo-quick-chip--popular.catalogo-quick-chip--active {
+  background: var(--color-community-soft);
+  border-color: var(--color-community);
+  color: var(--color-community);
+}
+
 .catalogo-quick-chip--featured:hover {
   border-color: var(--warning-color);
   color: var(--warning-color);
