@@ -37,7 +37,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   background: color-mix(in srgb, var(--tone) 14%, transparent);
   color: var(--tone);
   font-size: 16px;

@@ -1,0 +1,36 @@
+/* ─── Forma (preferencia del usuario en Ajustes) ─────────────────────
+ * html[data-shape] reescribe la escala de radios de variables.css y la de
+ * las skins (--mb-radius-*). Sin atributo = "Redondeado", la forma de
+ * siempre (o la de la skin activa).
+ *
+ * :root[data-shape] pesa mas que html[data-skin='x'], asi la forma elegida
+ * gana sobre los radios que propone cada skin. antd recibe el mismo radio
+ * por su token borderRadius (SHAPE_RADII en src/lib/theme.config.ts).
+ */
+:root[data-shape='soft'] {
+  --border-radius-xs: 4px;
+  --border-radius-sm: 6px;
+  --border-radius-base: 8px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 10px;
+  --border-radius-xl: 12px;
+  --border-radius-pill: 8px;
+  --mb-radius-sm: 6px;
+  --mb-radius-md: 8px;
+  --mb-radius-lg: 10px;
+  --mb-radius-xl: 12px;
+}
+
+:root[data-shape='square'] {
+  --border-radius-xs: 2px;
+  --border-radius-sm: 2px;
+  --border-radius-base: 3px;
+  --border-radius-md: 3px;
+  --border-radius-lg: 4px;
+  --border-radius-xl: 4px;
+  --border-radius-pill: 3px;
+  --mb-radius-sm: 2px;
+  --mb-radius-md: 3px;
+  --mb-radius-lg: 4px;
+  --mb-radius-xl: 4px;
+}

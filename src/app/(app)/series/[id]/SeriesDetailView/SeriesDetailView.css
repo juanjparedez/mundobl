@@ -44,7 +44,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   border: 1px solid var(--border-color-secondary);
   background: color-mix(in srgb, var(--bg-container) 90%, transparent);
   color: var(--text-secondary);

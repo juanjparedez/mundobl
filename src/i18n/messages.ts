@@ -1391,6 +1391,11 @@ export type TranslationShape = {
     toneWarm: string;
     toneCool: string;
     toneContrast: string;
+    shapeLabel: string;
+    shapeHint: string;
+    shapeRound: string;
+    shapeSoft: string;
+    shapeSquare: string;
     fontLabel: string;
     fontSystem: string;
     fontSerif: string;
@@ -5400,7 +5405,7 @@ const es: TranslationShape = {
       '¿Qué te pareció este capítulo? Escenas, momentos clave…',
     embedSectionTitle: '📺 Reproducción oficial (opcional)',
     embedHelpText:
-      'Pegá la URL de YouTube/Vimeo del canal oficial. Solo si la plataforma permite embeber legalmente. La plataforma se detecta automaticamente.',
+      'Pegá la URL de YouTube/Vimeo del canal oficial. Solo si la plataforma permite embeber legalmente. La plataforma se detecta automáticamente.',
     embedUrlLabel: 'URL del video',
     embedUrlInvalid: 'URL inválida',
     embedUrlPlaceholder: 'https://www.youtube.com/watch?v=...',
@@ -6094,7 +6099,7 @@ const es: TranslationShape = {
     themeDark: 'Oscuro',
     skinLabel: 'Skin (atmósfera visual)',
     skinHint:
-      'Cambia solo la atmosfera visual: colores, bordes y sombras. No modifica tu modo claro/oscuro ni el resto de tus ajustes.',
+      'Cambia solo la atmósfera visual: colores, bordes y sombras. No modifica tu modo claro/oscuro ni el resto de tus ajustes.',
     skinDefault: 'Predeterminado',
     skinDefaultDesc: 'Paleta base de MundoBL, equilibrada y neutra.',
     skinPremium: 'Dark Obsidian',
@@ -6117,6 +6122,11 @@ const es: TranslationShape = {
     toneWarm: 'Cálido',
     toneCool: 'Frío',
     toneContrast: 'Alto contraste',
+    shapeLabel: 'Forma',
+    shapeHint: 'Bordes de botones, campos, tarjetas y etiquetas.',
+    shapeRound: 'Redondeada',
+    shapeSoft: 'Suave',
+    shapeSquare: 'Cuadrada',
     fontLabel: 'Fuente',
     fontSystem: 'Sistema',
     fontSerif: 'Serif',
@@ -6903,8 +6913,8 @@ const es: TranslationShape = {
     cleanModalDaysAddon: 'días',
   },
   seriesForm: {
-    headerCreate: 'Nueva Serie/Pelicula',
-    headerEdit: 'Editar Serie/Pelicula',
+    headerCreate: 'Nueva Serie/Película',
+    headerEdit: 'Editar Serie/Película',
     favoriteButton: 'Favorito',
     addFavoriteButton: 'Agregar a Favoritos',
     cancelButton: 'Cancelar',
@@ -6981,7 +6991,7 @@ const es: TranslationShape = {
     hintProduction: 'Ej: GMMTV',
     hintLanguage: 'Ej: Tailandés',
     hintGenres: 'Agrega géneros como Drama, Romance, etc.',
-    hintSynopsis: 'Breve descripcion de la serie/pelicula',
+    hintSynopsis: 'Breve descripción de la serie/película',
     hintSoundtrack: 'Compositor o información de la BSO',
     hintRating: '8',
     hintObservations: 'Notas personales, comentarios, etc.',
@@ -11073,6 +11083,11 @@ const en: TranslationShape = {
     toneWarm: 'Warm',
     toneCool: 'Cool',
     toneContrast: 'High contrast',
+    shapeLabel: 'Shape',
+    shapeHint: 'Corners of buttons, fields, cards and tags.',
+    shapeRound: 'Rounded',
+    shapeSoft: 'Soft',
+    shapeSquare: 'Square',
     fontLabel: 'Font',
     fontSystem: 'System',
     fontSerif: 'Serif',

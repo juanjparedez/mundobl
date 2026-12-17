@@ -81,7 +81,7 @@
   justify-content: center;
   width: var(--widget-icon-size);
   height: var(--widget-icon-size);
-  border-radius: 6px;
+  border-radius: var(--border-radius-xs);
   background: color-mix(in srgb, var(--primary-color) 14%, transparent);
   color: var(--primary-color);
   font-size: calc(var(--widget-icon-size) * 0.55);

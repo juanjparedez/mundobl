@@ -82,7 +82,7 @@
 .series-info__carousel-button {
   width: 30px;
   height: 30px;
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   border: 1px solid var(--border-color-secondary);
   background: var(--bg-container);
   color: var(--text-secondary);

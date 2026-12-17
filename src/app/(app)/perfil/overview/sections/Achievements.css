@@ -41,7 +41,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--border-radius-xs);
   font-size: 16px;
 }
 
@@ -131,7 +131,7 @@
   margin-top: 3px;
   height: 3px;
   background: color-mix(in srgb, var(--text-tertiary) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   overflow: hidden;
 }
 
@@ -142,7 +142,7 @@
     var(--primary-color),
     color-mix(in srgb, var(--primary-color) 50%, transparent)
   );
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
 }
 
 .overview-achievements__board-link {
