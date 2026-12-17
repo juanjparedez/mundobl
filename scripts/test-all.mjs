@@ -60,6 +60,7 @@ const tsxTests = [
   'tracking-core',
   'notification-quality',
   'input-security',
+  'glossary-quiz',
 ];
 const trackingTests = [
   'tracking-backup',

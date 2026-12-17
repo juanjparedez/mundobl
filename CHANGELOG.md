@@ -8,6 +8,13 @@ Todas las versiones notables del proyecto se documentan aqui.
 > (`ChangelogItem`, `/admin/changelog`) quedo como fallback solo si este archivo
 > esta vacio.
 
+## 2026-12-17 — Trivia del glosario renovada y 16 logros nuevos
+
+### Features
+
+- **Trivia del glosario**: cada ronda mezcla cuatro tipos de pregunta (qué significa un término, qué término tiene un significado, de qué país viene y cómo se escribe en su idioma original). Las opciones incorrectas salen de la misma categoría, y después de cada respuesta se ve un dato breve y un link a la ficha del término.
+- **Logros**: 16 logros nuevos (64 en total). Nuevo grupo «Aprender» con rondas jugadas y rondas perfectas de la trivia; «Datos de la serie» completados en 10 y 50 series; «Idea hecha realidad» cuando el equipo hace un pedido tuyo de Feedback; y niveles más altos de capítulos, horas, racha, días activos, votos útiles, comentarios, temas, respuestas y listas públicas.
+
 ## 2026-12-16 — Series canceladas, más para ver y un glosario más grande
 
 ### Features

@@ -75,6 +75,10 @@ model User {
   // PATCH /api/user/glossary-quiz-score y GlosarioQuiz.tsx. Solo sube
   // (nunca se pisa con un puntaje menor).
   glossaryQuizBestScore Int?
+  // Rondas terminadas de la trivia (estando logueado) y cuantas fueron
+  // perfectas. Alimentan los logros de "Aprender".
+  glossaryQuizRounds        Int       @default(0)
+  glossaryQuizPerfectRounds Int       @default(0)
   // Cuando cerro (o salteo) el "que estas viendo?" del primer ingreso. Null =
   // todavia no se le mostro. Ver FirstVisitOnboarding.
   onboardingCompletedAt DateTime?

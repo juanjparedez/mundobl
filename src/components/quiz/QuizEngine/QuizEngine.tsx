@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Button } from 'antd';
 import {
   CheckCircleFilled,
@@ -16,6 +17,10 @@ export interface QuizQuestion {
   /** 4 opciones, ya shuffleadas por el caller. */
   options: string[];
   correctIndex: number;
+  /** Dato breve que se muestra despues de responder (acierto o error). */
+  explanation?: string;
+  /** Link para profundizar (ej. la ficha del termino). */
+  learnMoreHref?: string;
 }
 
 export interface QuizEngineLabels {
@@ -28,6 +33,8 @@ export interface QuizEngineLabels {
   finishTitle: string;
   playAgainButton: string;
   bestScoreLabel?: (score: number, total: number) => string;
+  /** Texto del link `learnMoreHref` de cada pregunta. */
+  learnMore?: string;
 }
 
 export interface QuizEngineProps {
@@ -157,6 +164,19 @@ export function QuizEngine({
               {labels.incorrectFeedbackPrefix}{' '}
               {question.options[question.correctIndex]}
             </span>
+          )}
+          {question.explanation && (
+            <p className="quiz-engine__explanation">{question.explanation}</p>
+          )}
+          {question.learnMoreHref && labels.learnMore && (
+            <Link
+              href={question.learnMoreHref}
+              className="quiz-engine__learn-more"
+              target="_blank"
+              rel="noopener"
+            >
+              {labels.learnMore}
+            </Link>
           )}
           <Button type="primary" onClick={handleAdvance}>
             {isLast ? labels.finishButton : labels.nextButton}

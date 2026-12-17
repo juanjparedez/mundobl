@@ -3,59 +3,59 @@
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLocale } from '@/lib/providers/LocaleProvider';
-import {
-  QuizEngine,
-  type QuizQuestion,
-} from '@/components/quiz/QuizEngine/QuizEngine';
+import { QuizEngine } from '@/components/quiz/QuizEngine/QuizEngine';
 import { useBestScore } from '@/components/quiz/useBestScore';
-import { shuffle } from '@/components/quiz/quiz-helpers';
 import type { TranslationKey } from '@/i18n/messages';
+import {
+  buildGlossaryQuiz,
+  type GlossaryQuizTerm,
+  type GlossaryQuizText,
+  type QuizOriginCountry,
+  type QuizQuestionKind,
+} from './glossary-quiz-questions';
 
-const QUIZ_LENGTH = 8;
+type Translate = (
+  key: TranslationKey,
+  params?: Record<string, string | number>
+) => string;
 
-interface GlosarioQuizTerm {
-  term: string;
-  transliteration: string | null;
-  meaning: string;
+const PROMPT_KEYS: Record<QuizQuestionKind, TranslationKey> = {
+  meaning: 'glosarioQuiz.promptTemplate',
+  term: 'glosarioQuiz.promptTermTemplate',
+  origin: 'glosarioQuiz.promptOriginTemplate',
+  script: 'glosarioQuiz.promptScriptTemplate',
+};
+
+const COUNTRY_KEYS: Record<QuizOriginCountry, TranslationKey> = {
+  thailand: 'glosario.countryThailand',
+  korea: 'glosario.countryKorea',
+  japan: 'glosario.countryJapan',
+  china: 'glosario.countryChina',
+};
+
+function quizText(t: Translate): GlossaryQuizText {
+  return {
+    prompt: (kind, values) => t(PROMPT_KEYS[kind], values),
+    countryLabel: (country) => t(COUNTRY_KEYS[country]),
+  };
 }
 
-function buildQuestions(
-  terms: GlosarioQuizTerm[],
-  t: (key: TranslationKey, params?: Record<string, string | number>) => string
-): QuizQuestion[] {
-  const pool = shuffle(terms).slice(0, Math.min(QUIZ_LENGTH, terms.length));
-
-  return pool.map((term, idx) => {
-    const distractors = shuffle(terms.filter((other) => other !== term))
-      .slice(0, 3)
-      .map((other) => other.meaning);
-    const options = shuffle([term.meaning, ...distractors]);
-
-    return {
-      id: `${term.term}-${idx}`,
-      prompt: t('glosarioQuiz.promptTemplate', {
-        term: term.transliteration ?? term.term,
-      }),
-      options,
-      correctIndex: options.indexOf(term.meaning),
-    };
-  });
-}
-
-/** Mini-trivia del Glosario: reusa el motor genérico QuizEngine con
- *  preguntas armadas al vuelo desde terminos publicados (significado del
- *  término + 3 significados de otros términos como distractores). Se
- *  monta tanto en la tab "Trivia" de /glosario como, potencialmente,
- *  linkeada desde /juegos — sin duplicar la mecánica. */
+/** Trivia del Glosario: reusa el motor genérico QuizEngine con preguntas
+ *  armadas al vuelo desde los términos publicados (ver
+ *  glossary-quiz-questions.ts: significado, término, origen y escritura).
+ *  Cada ronda terminada con sesión suma al contador de rondas del usuario
+ *  (logros de "Aprender"). */
 interface GlosarioQuizProps {
-  terms: GlosarioQuizTerm[];
+  terms: GlossaryQuizTerm[];
 }
 
 export function GlosarioQuiz({ terms }: GlosarioQuizProps) {
   const { t } = useLocale();
   const { status: sessionStatus } = useSession();
   const [roundKey, setRoundKey] = useState(0);
-  const [questions, setQuestions] = useState(() => buildQuestions(terms, t));
+  const [questions, setQuestions] = useState(() =>
+    buildGlossaryQuiz(terms, quizText(t))
+  );
   const { bestScore, reportScore } = useBestScore('glosario-quiz-best-score');
   // Mejor puntaje persistido en el server (por usuario, no por dispositivo)
   // — ver /api/user/glossary-quiz-score. Si no hay sesión, queda en null y
@@ -88,13 +88,13 @@ export function GlosarioQuiz({ terms }: GlosarioQuizProps) {
       key={roundKey}
       questions={questions}
       bestScore={effectiveBest}
-      onFinish={(score) => {
+      onFinish={(score, total) => {
         reportScore(score);
         if (sessionStatus !== 'authenticated') return;
         fetch('/api/user/glossary-quiz-score', {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ score }),
+          body: JSON.stringify({ score, total }),
         })
           .then((res) => (res.ok ? res.json() : null))
           .then((data: { glossaryQuizBestScore: number } | null) => {
@@ -105,7 +105,7 @@ export function GlosarioQuiz({ terms }: GlosarioQuizProps) {
           });
       }}
       onRestart={() => {
-        setQuestions(buildQuestions(terms, t));
+        setQuestions(buildGlossaryQuiz(terms, quizText(t)));
         setRoundKey((key) => key + 1);
       }}
       labels={{
@@ -121,6 +121,7 @@ export function GlosarioQuiz({ terms }: GlosarioQuizProps) {
         playAgainButton: t('glosarioQuiz.playAgainButton'),
         bestScoreLabel: (score, total) =>
           t('glosarioQuiz.bestScoreLabel', { score, total }),
+        learnMore: t('glosarioQuiz.learnMore'),
       }}
     />
   );

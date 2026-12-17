@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { requireAuth } from '@/lib/auth-helpers';
 import { prisma } from '@/lib/database';
+import { awardAchievementsAfterResponse } from '@/lib/achievement-store';
 import { isSameOriginRequest } from '@/lib/request-origin';
 import {
   FACT_EDITOR_ROLES,
@@ -93,7 +94,11 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     if (official === true)
       await setSeriesFactOverride(seriesId, authResult.userId, fact, nextValue);
-    else await setSeriesFactVote(seriesId, authResult.userId, fact, nextValue);
+    else {
+      await setSeriesFactVote(seriesId, authResult.userId, fact, nextValue);
+      if (nextValue !== null)
+        awardAchievementsAfterResponse(authResult.userId, ['seriesFacts']);
+    }
 
     const view = await getSeriesFacts(seriesId, authResult.userId);
     return NextResponse.json(view, { headers: noStore });

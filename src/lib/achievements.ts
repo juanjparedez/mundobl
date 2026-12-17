@@ -1,7 +1,8 @@
 // Logros del perfil. Todos salen de datos que la app ya registra (nada de
 // contadores cosmeticos): series terminadas, capitulos y horas marcados,
 // dias en que se abrio el sitio, opiniones publicadas, votos "util" que
-// recibieron, comunidad, series compartidas y aportes aprobados.
+// recibieron, comunidad, series compartidas, aportes aprobados y rondas de
+// la trivia del glosario.
 //
 // Es un modulo puro (sin React ni Prisma) para que lo usen el endpoint del
 // perfil, los widgets, el guardado (achievement-store.ts) y las pruebas con
@@ -47,7 +48,11 @@ export const ACHIEVEMENT_METRICS = [
   'sharedSeries',
   'approvedSuggestions',
   'glossaryTerms',
+  'seriesFacts',
+  'builtIdeas',
   'triviaScore',
+  'triviaRounds',
+  'triviaPerfect',
 ] as const;
 
 export type AchievementMetric = (typeof ACHIEVEMENT_METRICS)[number];
@@ -73,7 +78,8 @@ export type AchievementCategory =
   | 'opinions'
   | 'community'
   | 'sharing'
-  | 'contributions';
+  | 'contributions'
+  | 'learning';
 
 export type AchievementIcon =
   | 'check'
@@ -134,15 +140,21 @@ export interface AchievementStats {
   sharedSeries: number;
   approvedSuggestions: number;
   approvedGlossaryTerms: number;
+  /** Series distintas en las que voto "Datos de la serie". */
+  seriesFactSeries: number;
+  /** Pedidos propios de /feedback que el equipo marco como hechos. */
+  builtIdeas: number;
   glossaryQuizBestScore: number | null;
+  glossaryQuizRounds: number;
+  glossaryQuizPerfectRounds: number;
   completedByPlatform: Array<{ platform: string; count: number }>;
   /** Logros guardados (key → fecha ISO en que se obtuvo). */
   achievementUnlocks: AchievementUnlocks;
 }
 
-// Cantidad de preguntas de la trivia del Glosario Cultural. Debe coincidir
-// con QUIZ_LENGTH en GlosarioQuiz.tsx (no se importa: es un client component
-// con dependencias propias que no tiene sentido arrastrar hasta aca).
+// Cantidad de preguntas de la trivia del Glosario Cultural. La usan el
+// armado de rondas (glosario/GlosarioQuiz/glossary-quiz-questions.ts), el
+// endpoint que guarda las rondas y los logros.
 export const GLOSSARY_QUIZ_LENGTH = 8;
 
 export const ACHIEVEMENT_CATEGORIES: readonly AchievementCategory[] = [
@@ -152,6 +164,7 @@ export const ACHIEVEMENT_CATEGORIES: readonly AchievementCategory[] = [
   'community',
   'sharing',
   'contributions',
+  'learning',
 ];
 
 export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
@@ -246,6 +259,14 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     tone: 'gold',
   },
   {
+    key: 'episodes2500',
+    metric: 'episodes',
+    goal: 2500,
+    category: 'watching',
+    icon: 'play',
+    tone: 'gold',
+  },
+  {
     key: 'hours10',
     metric: 'hours',
     goal: 10,
@@ -265,6 +286,14 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     key: 'hours500',
     metric: 'hours',
     goal: 500,
+    category: 'watching',
+    icon: 'clock',
+    tone: 'gold',
+  },
+  {
+    key: 'hours1000',
+    metric: 'hours',
+    goal: 1000,
     category: 'watching',
     icon: 'clock',
     tone: 'gold',
@@ -311,6 +340,14 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     tone: 'red',
   },
   {
+    key: 'streak14',
+    metric: 'streak',
+    goal: 14,
+    category: 'habits',
+    icon: 'fire',
+    tone: 'purple',
+  },
+  {
     key: 'streak30',
     metric: 'streak',
     goal: 30,
@@ -338,6 +375,14 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     key: 'activeDays100',
     metric: 'activeDays',
     goal: 100,
+    category: 'habits',
+    icon: 'calendar',
+    tone: 'gold',
+  },
+  {
+    key: 'activeDays365',
+    metric: 'activeDays',
+    goal: 365,
     category: 'habits',
     icon: 'calendar',
     tone: 'gold',
@@ -416,6 +461,14 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     tone: 'gold',
   },
   {
+    key: 'helpful100',
+    metric: 'helpfulVotes',
+    goal: 100,
+    category: 'opinions',
+    icon: 'like',
+    tone: 'gold',
+  },
+  {
     key: 'featuredReview',
     metric: 'featuredReviews',
     goal: 1,
@@ -457,12 +510,28 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     tone: 'purple',
   },
   {
+    key: 'comments100',
+    metric: 'comments',
+    goal: 100,
+    category: 'community',
+    icon: 'comment',
+    tone: 'gold',
+  },
+  {
     key: 'firstTopic',
     metric: 'communityTopics',
     goal: 1,
     category: 'community',
     icon: 'team',
     tone: 'green',
+  },
+  {
+    key: 'topics5',
+    metric: 'communityTopics',
+    goal: 5,
+    category: 'community',
+    icon: 'team',
+    tone: 'purple',
   },
   {
     key: 'replies10',
@@ -473,9 +542,25 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     tone: 'blue',
   },
   {
+    key: 'replies50',
+    metric: 'communityReplies',
+    goal: 50,
+    category: 'community',
+    icon: 'team',
+    tone: 'gold',
+  },
+  {
     key: 'publicList',
     metric: 'publicLists',
     goal: 1,
+    category: 'community',
+    icon: 'ordered',
+    tone: 'purple',
+  },
+  {
+    key: 'publicLists3',
+    metric: 'publicLists',
+    goal: 3,
     category: 'community',
     icon: 'ordered',
     tone: 'purple',
@@ -538,12 +623,70 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     icon: 'book',
     tone: 'purple',
   },
+  // Datos de la serie (votos de la comunidad) y pedidos de /feedback hechos
+  {
+    key: 'seriesFacts10',
+    metric: 'seriesFacts',
+    goal: 10,
+    category: 'contributions',
+    icon: 'pushpin',
+    tone: 'blue',
+  },
+  {
+    key: 'seriesFacts50',
+    metric: 'seriesFacts',
+    goal: 50,
+    category: 'contributions',
+    icon: 'pushpin',
+    tone: 'gold',
+  },
+  {
+    key: 'ideaBuilt',
+    metric: 'builtIdeas',
+    goal: 1,
+    category: 'contributions',
+    icon: 'bulb',
+    tone: 'gold',
+  },
+  // Aprender: trivia del Glosario Cultural
   {
     key: 'triviaMaster',
     metric: 'triviaScore',
     goal: GLOSSARY_QUIZ_LENGTH,
-    category: 'contributions',
+    category: 'learning',
     icon: 'bulb',
+    tone: 'gold',
+  },
+  {
+    key: 'triviaRounds10',
+    metric: 'triviaRounds',
+    goal: 10,
+    category: 'learning',
+    icon: 'read',
+    tone: 'blue',
+  },
+  {
+    key: 'triviaRounds50',
+    metric: 'triviaRounds',
+    goal: 50,
+    category: 'learning',
+    icon: 'book',
+    tone: 'purple',
+  },
+  {
+    key: 'triviaPerfect5',
+    metric: 'triviaPerfect',
+    goal: 5,
+    category: 'learning',
+    icon: 'star',
+    tone: 'purple',
+  },
+  {
+    key: 'triviaPerfect20',
+    metric: 'triviaPerfect',
+    goal: 20,
+    category: 'learning',
+    icon: 'crown',
     tone: 'gold',
   },
 ];
@@ -591,8 +734,16 @@ export function achievementMetricValue(
       return stats.approvedSuggestions;
     case 'glossaryTerms':
       return stats.approvedGlossaryTerms;
+    case 'seriesFacts':
+      return stats.seriesFactSeries;
+    case 'builtIdeas':
+      return stats.builtIdeas;
     case 'triviaScore':
       return stats.glossaryQuizBestScore ?? 0;
+    case 'triviaRounds':
+      return stats.glossaryQuizRounds;
+    case 'triviaPerfect':
+      return stats.glossaryQuizPerfectRounds;
   }
 }
 

@@ -97,6 +97,8 @@ export interface ProfileData {
     heatmap: string[];
     approvedGlossaryTerms: number;
     glossaryQuizBestScore: number | null;
+    glossaryQuizRounds: number;
+    glossaryQuizPerfectRounds: number;
     countriesWatched: number;
     genresWatched: number;
     activeDays: number;
@@ -109,6 +111,8 @@ export interface ProfileData {
     publicLists: number;
     sharedSeries: number;
     approvedSuggestions: number;
+    seriesFactSeries: number;
+    builtIdeas: number;
     completedByPlatform: Array<{ platform: string; count: number }>;
     /** Logros guardados: key → fecha ISO en que se obtuvo. */
     achievementUnlocks: AchievementUnlocks;

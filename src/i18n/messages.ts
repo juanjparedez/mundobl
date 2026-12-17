@@ -1143,12 +1143,45 @@ export type TranslationShape = {
     firstSuggestionDesc: string;
     suggestions5Name: string;
     suggestions5Desc: string;
+    episodes2500Name: string;
+    episodes2500Desc: string;
+    hours1000Name: string;
+    hours1000Desc: string;
+    streak14Name: string;
+    streak14Desc: string;
+    activeDays365Name: string;
+    activeDays365Desc: string;
+    helpful100Name: string;
+    helpful100Desc: string;
+    comments100Name: string;
+    comments100Desc: string;
+    topics5Name: string;
+    topics5Desc: string;
+    replies50Name: string;
+    replies50Desc: string;
+    publicLists3Name: string;
+    publicLists3Desc: string;
+    seriesFacts10Name: string;
+    seriesFacts10Desc: string;
+    seriesFacts50Name: string;
+    seriesFacts50Desc: string;
+    ideaBuiltName: string;
+    ideaBuiltDesc: string;
+    triviaRounds10Name: string;
+    triviaRounds10Desc: string;
+    triviaRounds50Name: string;
+    triviaRounds50Desc: string;
+    triviaPerfect5Name: string;
+    triviaPerfect5Desc: string;
+    triviaPerfect20Name: string;
+    triviaPerfect20Desc: string;
     categoryWatching: string;
     categoryHabits: string;
     categoryOpinions: string;
     categoryCommunity: string;
     categorySharing: string;
     categoryContributions: string;
+    categoryLearning: string;
     boardSummary: string;
     boardHint: string;
     filterAll: string;
@@ -4083,6 +4116,10 @@ export type TranslationShape = {
     finishTitle: string;
     playAgainButton: string;
     bestScoreLabel: string;
+    promptTermTemplate: string;
+    promptOriginTemplate: string;
+    promptScriptTemplate: string;
+    learnMore: string;
   };
   airDayStatus: {
     today: string;
@@ -5758,12 +5795,45 @@ const es: TranslationShape = {
     firstSuggestionDesc: 'Que aprueben tu primera sugerencia a una ficha',
     suggestions5Name: 'Mano en el catálogo',
     suggestions5Desc: 'Que aprueben 5 sugerencias a fichas',
+    episodes2500Name: 'Dos mil quinientos',
+    episodes2500Desc: 'Marcar 2500 capítulos como vistos',
+    hours1000Name: 'Mil horas',
+    hours1000Desc: 'Acumular 1000 horas vistas',
+    streak14Name: 'Dos semanas',
+    streak14Desc: 'Marcar capítulos 14 días seguidos',
+    activeDays365Name: 'Un año en MundoBL',
+    activeDays365Desc: 'Entrar a MundoBL 365 días distintos',
+    helpful100Name: 'Referente',
+    helpful100Desc: 'Recibir 100 votos de "útil" en tus reseñas',
+    comments100Name: 'Charla infinita',
+    comments100Desc: 'Publicar 100 comentarios',
+    topics5Name: 'Anfitrión',
+    topics5Desc: 'Crear 5 temas en la comunidad',
+    replies50Name: 'Pilar de la comunidad',
+    replies50Desc: 'Responder 50 veces en la comunidad',
+    publicLists3Name: 'Curaduría fina',
+    publicLists3Desc: 'Publicar 3 listas de recomendaciones',
+    seriesFacts10Name: 'Dato certero',
+    seriesFacts10Desc: 'Completar "Datos de la serie" en 10 series',
+    seriesFacts50Name: 'Enciclopedia BL',
+    seriesFacts50Desc: 'Completar "Datos de la serie" en 50 series',
+    ideaBuiltName: 'Idea hecha realidad',
+    ideaBuiltDesc: 'Que el equipo haga realidad un pedido tuyo de Feedback',
+    triviaRounds10Name: 'Repaso constante',
+    triviaRounds10Desc: 'Terminar 10 rondas de la trivia del glosario',
+    triviaRounds50Name: 'Estudioso',
+    triviaRounds50Desc: 'Terminar 50 rondas de la trivia del glosario',
+    triviaPerfect5Name: 'Sin errores',
+    triviaPerfect5Desc: 'Hacer 5 rondas perfectas en la trivia del glosario',
+    triviaPerfect20Name: 'Erudito cultural',
+    triviaPerfect20Desc: 'Hacer 20 rondas perfectas en la trivia del glosario',
     categoryWatching: 'Ver series',
     categoryHabits: 'Constancia',
     categoryOpinions: 'Opiniones',
     categoryCommunity: 'Comunidad',
     categorySharing: 'Compartir',
     categoryContributions: 'Aportes',
+    categoryLearning: 'Aprender',
     boardSummary: '{unlocked} de {total} logros obtenidos',
     boardHint:
       'Todo sale de lo que hacés en MundoBL: series y capítulos marcados, opiniones publicadas, comunidad y aportes aprobados.',
@@ -8893,6 +8963,10 @@ const es: TranslationShape = {
     finishTitle: '¡Trivia completa!',
     playAgainButton: 'Jugar de nuevo',
     bestScoreLabel: 'Tu mejor puntaje: {score} de {total}',
+    promptTermTemplate: '¿Qué término significa "{meaning}"?',
+    promptOriginTemplate: '¿De qué país viene "{term}"?',
+    promptScriptTemplate: '¿Cómo se escribe "{term}" en su idioma original?',
+    learnMore: 'Ver en el glosario',
   },
   airDayStatus: {
     today: 'Hoy toca capítulo',
@@ -10613,12 +10687,45 @@ const en: TranslationShape = {
     firstSuggestionDesc: 'Get your first series suggestion approved',
     suggestions5Name: 'Catalog helper',
     suggestions5Desc: 'Get 5 series suggestions approved',
+    episodes2500Name: 'Twenty-five hundred',
+    episodes2500Desc: 'Mark 2500 episodes as watched',
+    hours1000Name: 'A thousand hours',
+    hours1000Desc: 'Reach 1000 hours watched',
+    streak14Name: 'Two weeks straight',
+    streak14Desc: 'Mark episodes 14 days in a row',
+    activeDays365Name: 'A year on MundoBL',
+    activeDays365Desc: 'Visit MundoBL on 365 different days',
+    helpful100Name: 'Go-to reviewer',
+    helpful100Desc: 'Get 100 "helpful" votes on your reviews',
+    comments100Name: 'Endless chat',
+    comments100Desc: 'Post 100 comments',
+    topics5Name: 'Host',
+    topics5Desc: 'Start 5 community topics',
+    replies50Name: 'Community pillar',
+    replies50Desc: 'Reply 50 times in the community',
+    publicLists3Name: 'Fine curation',
+    publicLists3Desc: 'Publish 3 recommendation lists',
+    seriesFacts10Name: 'Fact finder',
+    seriesFacts10Desc: 'Fill in "Series facts" for 10 series',
+    seriesFacts50Name: 'BL encyclopedia',
+    seriesFacts50Desc: 'Fill in "Series facts" for 50 series',
+    ideaBuiltName: 'Idea come true',
+    ideaBuiltDesc: 'Have the team build one of your Feedback requests',
+    triviaRounds10Name: 'Steady review',
+    triviaRounds10Desc: 'Finish 10 rounds of the glossary trivia',
+    triviaRounds50Name: 'Studious',
+    triviaRounds50Desc: 'Finish 50 rounds of the glossary trivia',
+    triviaPerfect5Name: 'Flawless',
+    triviaPerfect5Desc: 'Get 5 perfect rounds in the glossary trivia',
+    triviaPerfect20Name: 'Cultural scholar',
+    triviaPerfect20Desc: 'Get 20 perfect rounds in the glossary trivia',
     categoryWatching: 'Watching',
     categoryHabits: 'Consistency',
     categoryOpinions: 'Opinions',
     categoryCommunity: 'Community',
     categorySharing: 'Sharing',
     categoryContributions: 'Contributions',
+    categoryLearning: 'Learning',
     boardSummary: '{unlocked} of {total} achievements unlocked',
     boardHint:
       'Everything comes from what you do on MundoBL: series and episodes you mark, published opinions, community and approved contributions.',
@@ -13734,6 +13841,10 @@ const en: TranslationShape = {
     finishTitle: 'Trivia complete!',
     playAgainButton: 'Play again',
     bestScoreLabel: 'Your best score: {score} out of {total}',
+    promptTermTemplate: 'Which term means "{meaning}"?',
+    promptOriginTemplate: 'Which country does "{term}" come from?',
+    promptScriptTemplate: 'How is "{term}" written in its original language?',
+    learnMore: 'See it in the glossary',
   },
   airDayStatus: {
     today: 'New episode today',
