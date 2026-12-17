@@ -14,7 +14,7 @@ import {
 import { useSession } from 'next-auth/react';
 import { useLocale } from '@/lib/providers/LocaleProvider';
 import { useHasNovedades } from '@/hooks/useHasNovedades';
-import { SettingsPanel } from '../SettingsPanel/SettingsPanel';
+import { useSettingsPanel } from '@/lib/providers/SettingsPanelProvider';
 import {
   NAV_ITEMS,
   NAV_SECTIONS,
@@ -52,12 +52,11 @@ export function Sidebar({
   const [openSections, setOpenSections] = useState<string[]>([]);
   const { t } = useLocale();
   const { data: session } = useSession();
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const { openSettings } = useSettingsPanel();
   const hasNovedades = useHasNovedades();
 
   useEffect(() => {
     startTransition(() => {
-      setIsSettingsOpen(false);
       const active = NAV_ITEMS.find((item) => isNavItemActive(item, pathname));
       if (active && !active.primary) {
         setOpenSections((current) => [
@@ -204,7 +203,7 @@ export function Sidebar({
         {session?.user ? (
           <button
             className="sidebar-user-block"
-            onClick={() => setIsSettingsOpen(true)}
+            onClick={() => openSettings()}
             aria-label={t('bottomNav.settings')}
             aria-haspopup="dialog"
           >
@@ -242,7 +241,7 @@ export function Sidebar({
         ) : (
           <button
             className="sidebar-settings-trigger"
-            onClick={() => setIsSettingsOpen(true)}
+            onClick={() => openSettings()}
             aria-label={t('bottomNav.settings')}
             aria-haspopup="dialog"
           >
@@ -253,11 +252,6 @@ export function Sidebar({
           </button>
         )}
       </div>
-
-      <SettingsPanel
-        open={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-      />
     </Sider>
   );
 }

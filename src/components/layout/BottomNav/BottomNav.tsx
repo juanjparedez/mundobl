@@ -13,7 +13,7 @@ import {
 import { Avatar, Badge, Drawer } from 'antd';
 import { useSession, signIn, signOut } from 'next-auth/react';
 import { useLocale } from '@/lib/providers/LocaleProvider';
-import { SettingsPanel } from '@/components/layout/SettingsPanel/SettingsPanel';
+import { useSettingsPanel } from '@/lib/providers/SettingsPanelProvider';
 import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
 import { useHasNovedades } from '@/hooks/useHasNovedades';
 import {
@@ -48,14 +48,13 @@ export function BottomNav({
   const router = useRouter();
   const { t } = useLocale();
   const { data: session, status } = useSession();
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const { openSettings } = useSettingsPanel();
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const unreadCount = useUnreadNotifications();
   const hasNovedades = useHasNovedades();
 
   useEffect(() => {
     startTransition(() => {
-      setIsSettingsOpen(false);
       setIsMoreOpen(false);
     });
   }, [pathname]);
@@ -159,7 +158,7 @@ export function BottomNav({
       active: false,
       onClick: () => {
         setIsMoreOpen(false);
-        setIsSettingsOpen(true);
+        openSettings();
       },
     },
     ...(session?.user
@@ -243,11 +242,6 @@ export function BottomNav({
           {accountEntries.map(renderMoreItem)}
         </ul>
       </Drawer>
-
-      <SettingsPanel
-        open={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-      />
     </>
   );
 }

@@ -38,7 +38,7 @@ import type { AiringScheduleRow } from '@/lib/database';
 import { CountryFlag } from '@/components/common/CountryFlag/CountryFlag';
 import { LoggedInHomeRedirect } from '@/components/common/LoggedInHomeRedirect/LoggedInHomeRedirect';
 import { WatchableCarousel } from '@/components/common/WatchableCarousel/WatchableCarousel';
-import { SettingsPanel } from '@/components/layout/SettingsPanel/SettingsPanel';
+import { useSettingsPanel } from '@/lib/providers/SettingsPanelProvider';
 import { isDirectServedImageUrl, cardImageUrl } from '@/lib/image-helpers';
 import { LOCALE_LABELS, SUPPORTED_LOCALES } from '@/i18n/config';
 import type { TranslationKey } from '@/i18n/messages';
@@ -196,7 +196,7 @@ export function LandingPage({ stats }: LandingPageProps) {
   const { enabled: spoilerFree, setEnabled: setSpoilerFree } = useSpoilerFree();
   const scheduleLabels = useWeeklyScheduleLabels();
 
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const { openSettings } = useSettingsPanel();
   const [startPage, setStartPage] = useState<StartPageOption>(() =>
     getStartPagePreference()
   );
@@ -756,10 +756,7 @@ export function LandingPage({ stats }: LandingPageProps) {
                 </div>
               </div>
 
-              <Button
-                icon={<SettingOutlined />}
-                onClick={() => setSettingsOpen(true)}
-              >
+              <Button icon={<SettingOutlined />} onClick={() => openSettings()}>
                 {t('landing.personalizeOpenAll')}
               </Button>
             </div>
@@ -1295,11 +1292,6 @@ export function LandingPage({ stats }: LandingPageProps) {
           </Button>
         </div>
       </section>
-
-      <SettingsPanel
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-      />
     </div>
   );
 }
