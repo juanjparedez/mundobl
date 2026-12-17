@@ -45,7 +45,11 @@ const EMPTY: AchievementStats = {
   sharedSeries: 0,
   approvedSuggestions: 0,
   approvedGlossaryTerms: 0,
+  seriesFactSeries: 0,
+  builtIdeas: 0,
   glossaryQuizBestScore: null,
+  glossaryQuizRounds: 0,
+  glossaryQuizPerfectRounds: 0,
   completedByPlatform: [],
   achievementUnlocks: {},
 };
@@ -148,6 +152,15 @@ function definitionCases() {
     'firstComment',
     'comments10',
   ]);
+  assert.deepEqual(
+    achievementKeysMet({ triviaRounds: 10, triviaPerfect: 5, builtIdeas: 1 }),
+    ['ideaBuilt', 'triviaRounds10', 'triviaPerfect5']
+  );
+  assert.ok(
+    ACHIEVEMENTS.some(
+      (a) => a.key === 'triviaMaster' && a.category === 'learning'
+    )
+  );
   assert.deepEqual(
     achievementKeysMet({}, [{ platform: 'YouTube', count: 5 }]),
     ['patch:youtube:bronze', 'patch:youtube:silver']
@@ -310,6 +323,45 @@ async function main() {
       data: [day(0), day(1)].map((d) => ({ userId, day: d })),
     });
 
+    // Datos de la serie: dos datos de A cuentan una serie; B otra.
+    await prisma.seriesFactVote.createMany({
+      data: [
+        { userId, seriesId: a.id, fact: 'ending', value: 'happy' },
+        { userId, seriesId: a.id, fact: 'kiss', value: 'yes' },
+        { userId, seriesId: b.id, fact: 'ending', value: 'happy' },
+        { userId: other.id, seriesId: c.id, fact: 'ending', value: 'sad' },
+      ],
+    });
+    // Pedidos de /feedback: solo cuenta el propio, hecho y no interno.
+    await prisma.featureRequest.createMany({
+      data: [
+        { userId, title: 'Hecho', type: 'feature', status: 'COMPLETED' },
+        { userId, title: 'Abierto', type: 'feature' },
+        {
+          userId,
+          title: 'Interno',
+          type: 'feature',
+          status: 'COMPLETED',
+          official: true,
+        },
+        {
+          userId: other.id,
+          title: 'Ajeno',
+          type: 'feature',
+          status: 'COMPLETED',
+        },
+      ],
+    });
+    // Trivia: 10 rondas, 2 perfectas.
+    await prisma.user.update({
+      where: { id: userId },
+      data: {
+        glossaryQuizRounds: 10,
+        glossaryQuizPerfectRounds: 2,
+        glossaryQuizBestScore: 8,
+      },
+    });
+
     assert.equal(await recordSeriesShare(userId, a.id, 'copy'), true);
     assert.equal(await recordSeriesShare(userId, a.id, 'whatsapp'), true);
     assert.equal(await recordSeriesShare(userId, b.id, 'native'), true);
@@ -341,6 +393,8 @@ async function main() {
         publicLists: 1,
         sharedSeries: 2,
         approvedSuggestions: 1,
+        seriesFactSeries: 2,
+        builtIdeas: 1,
         completedByPlatform: undefined,
       }
     );
@@ -358,10 +412,13 @@ async function main() {
       'firstStep',
       'firstSuggestion',
       'firstTopic',
+      'ideaBuilt',
       'patch:viki:bronze',
       'patch:youtube:bronze',
       'publicList',
       'streak3',
+      'triviaMaster',
+      'triviaRounds10',
     ]);
     assert.equal(
       await prisma.notification.count({ where: { userId } }),
@@ -410,7 +467,10 @@ async function main() {
       'firstShare',
       'firstSuggestion',
       'firstTopic',
+      'ideaBuilt',
       'publicList',
+      'triviaMaster',
+      'triviaRounds10',
     ]);
     console.log('achievements: ok');
   } finally {

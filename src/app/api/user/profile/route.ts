@@ -111,6 +111,8 @@ export async function GET(request: NextRequest) {
           createdAt: true,
           socials: true,
           glossaryQuizBestScore: true,
+          glossaryQuizRounds: true,
+          glossaryQuizPerfectRounds: true,
         },
       }),
 
@@ -472,6 +474,8 @@ export async function GET(request: NextRequest) {
       heatmap: heatmapDates,
       approvedGlossaryTerms: approvedGlossaryTermsCount,
       glossaryQuizBestScore: user?.glossaryQuizBestScore ?? null,
+      glossaryQuizRounds: user?.glossaryQuizRounds ?? 0,
+      glossaryQuizPerfectRounds: user?.glossaryQuizPerfectRounds ?? 0,
       // Antes del slice(topN): los logros cuentan todos los paises/generos.
       countriesWatched: topCountriesRaw.length,
       genresWatched: topGenresRaw.length,

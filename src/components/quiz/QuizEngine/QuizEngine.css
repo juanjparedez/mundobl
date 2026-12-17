@@ -90,6 +90,19 @@
   color: var(--error-color);
 }
 
+.quiz-engine__explanation {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.quiz-engine__learn-more {
+  font-size: 0.85rem;
+  color: var(--primary-color);
+}
+
 .quiz-engine--finished {
   align-items: center;
   text-align: center;

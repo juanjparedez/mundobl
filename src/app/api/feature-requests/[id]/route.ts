@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/database';
 import { requireRole } from '@/lib/auth-helpers';
 import { notifyFeatureRequestStatus } from '@/lib/notifications';
+import { awardAchievementsAfterResponse } from '@/lib/achievement-store';
 import {
   isPublicStatus,
   isTaskPriority,
@@ -100,6 +101,15 @@ export async function PUT(
       }).catch(() => {
         /* never block the main op */
       });
+    }
+
+    // Logro "Idea hecha realidad" para quien pidio el caso.
+    if (
+      previous.userId &&
+      previous.status !== 'COMPLETED' &&
+      updated.status === 'COMPLETED'
+    ) {
+      awardAchievementsAfterResponse(previous.userId, ['builtIdeas']);
     }
 
     const { votes, ...rest } = updated;

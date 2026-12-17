@@ -73,6 +73,41 @@ async function publishedReviewTotals(userId: string) {
   };
 }
 
+/** Series distintas en las que la cuenta voto algun dato de "Datos de la
+ *  serie" (varios datos de la misma serie cuentan una vez). */
+function countSeriesFactSeries(userId: string): Promise<number> {
+  return countDistinct(prisma.$queryRaw`
+    SELECT COUNT(DISTINCT "seriesId") AS count
+    FROM "SeriesFactVote"
+    WHERE "userId" = ${userId}
+  `);
+}
+
+/** Pedidos propios de /feedback que el equipo dio por hechos. Las tareas
+ *  internas del equipo (official) no cuentan. */
+function countBuiltIdeas(userId: string): Promise<number> {
+  return prisma.featureRequest.count({
+    where: { userId, official: false, status: 'COMPLETED' },
+  });
+}
+
+/** Mejor puntaje, rondas jugadas y rondas perfectas de la trivia. */
+async function glossaryQuizTotals(userId: string) {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      glossaryQuizBestScore: true,
+      glossaryQuizRounds: true,
+      glossaryQuizPerfectRounds: true,
+    },
+  });
+  return {
+    glossaryQuizBestScore: user?.glossaryQuizBestScore ?? null,
+    glossaryQuizRounds: user?.glossaryQuizRounds ?? 0,
+    glossaryQuizPerfectRounds: user?.glossaryQuizPerfectRounds ?? 0,
+  };
+}
+
 /** Series terminadas con link oficial en cada plataforma con parche. */
 async function loadCompletedByPlatform(
   userId: string
@@ -168,13 +203,14 @@ const METRIC_LOADERS: Record<
     prisma.seriesSuggestion.count({ where: { userId, status: 'APPROVED' } }),
   glossaryTerms: (userId) =>
     prisma.glossarySuggestion.count({ where: { userId, status: 'APPROVED' } }),
-  triviaScore: async (userId) => {
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-      select: { glossaryQuizBestScore: true },
-    });
-    return user?.glossaryQuizBestScore ?? 0;
-  },
+  seriesFacts: countSeriesFactSeries,
+  builtIdeas: countBuiltIdeas,
+  triviaScore: async (userId) =>
+    (await glossaryQuizTotals(userId)).glossaryQuizBestScore ?? 0,
+  triviaRounds: async (userId) =>
+    (await glossaryQuizTotals(userId)).glossaryQuizRounds,
+  triviaPerfect: async (userId) =>
+    (await glossaryQuizTotals(userId)).glossaryQuizPerfectRounds,
 };
 
 export interface AchievementCounts {
@@ -190,6 +226,8 @@ export interface AchievementCounts {
   publicLists: number;
   sharedSeries: number;
   approvedSuggestions: number;
+  seriesFactSeries: number;
+  builtIdeas: number;
   completedByPlatform: PlatformCompletions;
 }
 
@@ -208,6 +246,8 @@ export async function getAchievementCounts(
     publicLists,
     sharedSeries,
     approvedSuggestions,
+    seriesFactSeries,
+    builtIdeas,
     completedByPlatform,
   ] = await Promise.all([
     METRIC_LOADERS.activeDays(userId),
@@ -219,6 +259,8 @@ export async function getAchievementCounts(
     METRIC_LOADERS.publicLists(userId),
     METRIC_LOADERS.sharedSeries(userId),
     METRIC_LOADERS.approvedSuggestions(userId),
+    countSeriesFactSeries(userId),
+    countBuiltIdeas(userId),
     loadCompletedByPlatform(userId),
   ]);
   return {
@@ -232,6 +274,8 @@ export async function getAchievementCounts(
     publicLists,
     sharedSeries,
     approvedSuggestions,
+    seriesFactSeries,
+    builtIdeas,
     completedByPlatform,
   };
 }

@@ -3,6 +3,7 @@ import { requireRole } from '@/lib/auth-helpers';
 import { getTeamTask, updateTeamTask } from '@/lib/database';
 import { logAction } from '@/lib/access-log';
 import { runAfterResponse } from '@/lib/after-response';
+import { awardAchievementsAfterResponse } from '@/lib/achievement-store';
 import { parseTaskPatch } from '@/lib/team-tasks/task-input';
 import { notifyTaskChange } from '@/lib/team-tasks/task-notifications';
 import {
@@ -43,6 +44,14 @@ export async function PATCH(request: NextRequest, { params }: Params) {
 
     const change = await updateTeamTask(id, patch, auth.userId);
     runAfterResponse(() => notifyTaskChange(change, auth.userId));
+    // Logro "Idea hecha realidad" para quien pidio el caso.
+    if (
+      change.previous.userId &&
+      change.previous.status !== 'COMPLETED' &&
+      change.task.status === 'COMPLETED'
+    ) {
+      awardAchievementsAfterResponse(change.previous.userId, ['builtIdeas']);
+    }
     logAction('UPDATE', request.nextUrl.pathname, 'PATCH', auth.userId);
     return NextResponse.json(change.task);
   } catch (error) {

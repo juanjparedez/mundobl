@@ -31,6 +31,7 @@ const CATEGORY_LABELS: Record<AchievementCategory, TranslationKey> = {
   community: 'achievements.categoryCommunity',
   sharing: 'achievements.categorySharing',
   contributions: 'achievements.categoryContributions',
+  learning: 'achievements.categoryLearning',
 };
 
 const TIER_LABELS: Record<PatchTier, TranslationKey> = {
