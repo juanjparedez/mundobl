@@ -2,6 +2,7 @@ import webpush from 'web-push';
 import { prisma } from './database';
 import { countInChunks } from './d1-lists';
 import { runAfterResponse } from './after-response';
+import { isTypeAllowedByPrefs } from './notification-types';
 
 const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY;
@@ -139,21 +140,7 @@ export async function isUserAllowedToReceivePush(
   if (!prefs) return true;
   if (!prefs.pushEnabled) return false;
 
-  // Mapeo type → flag.
-  // El aviso de capitulo disponible y el de dia de estreno van con el mismo
-  // interruptor que "nueva temporada": quien silencio las novedades de sus
-  // series no tiene que empezar a recibir estas, que son mas frecuentes.
-  if (
-    (type === 'season_added' ||
-      type === 'episode_available' ||
-      type === 'air_day') &&
-    !prefs.notifySeasonAdded
-  )
-    return false;
-  if (type === 'content_added' && !prefs.notifyContentAdded) return false;
-  if (type === 'review_published' && !prefs.notifyReviewPublished) return false;
-  if (type === 'comment_thread' && !prefs.notifyCommentReply) return false;
-  if (type === 'admin_comment' && !prefs.notifyAdminComments) return false;
+  if (!isTypeAllowedByPrefs(prefs, type)) return false;
 
   // Quiet hours: si esta en la ventana, omitimos push (pero el caller
   // puede seguir creando la notificacion in-app).
@@ -177,21 +164,7 @@ export async function isUserAllowedToReceiveInApp(
     where: { userId },
   });
   if (!prefs) return true;
-  // El aviso de capitulo disponible y el de dia de estreno van con el mismo
-  // interruptor que "nueva temporada": quien silencio las novedades de sus
-  // series no tiene que empezar a recibir estas, que son mas frecuentes.
-  if (
-    (type === 'season_added' ||
-      type === 'episode_available' ||
-      type === 'air_day') &&
-    !prefs.notifySeasonAdded
-  )
-    return false;
-  if (type === 'content_added' && !prefs.notifyContentAdded) return false;
-  if (type === 'review_published' && !prefs.notifyReviewPublished) return false;
-  if (type === 'comment_thread' && !prefs.notifyCommentReply) return false;
-  if (type === 'admin_comment' && !prefs.notifyAdminComments) return false;
-  return true;
+  return isTypeAllowedByPrefs(prefs, type);
 }
 
 function parseHHMM(value: string): number | null {
