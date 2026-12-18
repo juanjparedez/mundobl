@@ -125,6 +125,10 @@ async function main() {
             ...entry,
             title: `${title} split`,
             targetSeriesId: null,
+            alternative: {
+              platform: 'Viki',
+              url: 'https://www.viki.com/tv/37454c-light-on-me',
+            },
             expectedTitle: null,
             episodes: ids.slice(1).map((videoId, i) => ({
               ...entry.episodes[0],
@@ -135,6 +139,13 @@ async function main() {
           },
         ],
       };
+      const invalid = structuredClone(batch);
+      invalid.series[1].alternative!.url =
+        'https://www.viki.com.example.org/tv/37454c';
+      assert.throws(
+        () => validateWatchContentBatch(invalid, channels, probes, probes),
+        /Invalid alternative/
+      );
       const dry = await importWatchContentBatch(
         tx,
         batch,
@@ -213,6 +224,13 @@ async function main() {
       assert.equal(
         await tx.seriesRevision.count({ where: { seriesId: existing.id } }),
         1
+      );
+      assert.deepEqual(
+        await tx.watchLink.findMany({
+          where: { seriesId: applied[1].seriesId! },
+          select: { platform: true, url: true, official: true },
+        }),
+        [{ ...batch.series[1].alternative, official: true }]
       );
       const rejected = structuredClone(batch);
       rejected.series[1].episodes.pop();
