@@ -17,6 +17,7 @@ import { verifyYouTubeVideosOfficial } from '../src/lib/channel-fetcher';
 import { probeViaApi, type PlaybackProbe } from '../src/lib/playability';
 import { parseEpisodeSource } from '../src/lib/episode-platforms';
 import { verifyExternalEpisode } from '../src/lib/external-episode-source';
+import { D1_PARAMETERS, findInChunks } from '../src/lib/d1-lists';
 
 const sha = (value: string) => createHash('sha256').update(value).digest('hex');
 const MAX_EVIDENCE_AGE_MS = 60 * 60_000;
@@ -138,22 +139,32 @@ async function main() {
     // importWatchContentBatch only writes with apply=true, and the plan's
     // snapshot hash stops an apply if production changed since the review.
     const result = await inSequence(async (tx) => {
-      const snapshot = await tx.series.findMany({
-        where: {
-          OR: batch.series.map((s) =>
-            s.targetSeriesId
-              ? { id: s.targetSeriesId }
-              : { title: { in: caseVariants(s.title) } }
-          ),
-        },
-        include: {
-          seasons: {
+      // Each title can bind three case variants. Keep the snapshot stable
+      // even if the same record matches more than one chunk.
+      const rows = await findInChunks(
+        batch.series,
+        (entries) =>
+          tx.series.findMany({
+            where: {
+              OR: entries.map((s) =>
+                s.targetSeriesId
+                  ? { id: s.targetSeriesId }
+                  : { title: { in: caseVariants(s.title) } }
+              ),
+            },
+            include: {
+              seasons: {
+                orderBy: { id: 'asc' },
+                include: { episodes: { orderBy: { id: 'asc' } } },
+              },
+            },
             orderBy: { id: 'asc' },
-            include: { episodes: { orderBy: { id: 'asc' } } },
-          },
-        },
-        orderBy: { id: 'asc' },
-      });
+          }),
+        Math.floor(D1_PARAMETERS / 3)
+      );
+      const snapshot = [
+        ...new Map(rows.map((row) => [row.id, row])).values(),
+      ].sort((a, b) => a.id - b.id);
       const snapshotHash = sha(JSON.stringify(snapshot));
       const target = `d1/${PRODUCTION_D1}`;
       if (apply) {

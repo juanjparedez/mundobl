@@ -1,3 +1,4 @@
+import international from './ver-content-2026-12-18.json';
 import asia from './ver-content-2026-12-17.json';
 import yoyo from './ver-content-2026-12-17-yoyo.json';
 import step from './ver-content-2026-12-15-step.json';
@@ -30,6 +31,17 @@ function playbackOf(value: unknown): WatchBatchPlayback | undefined {
 
 /** Each release verifies and applies only its own videos. */
 export const VER_BATCHES = {
+  '2026-12-18': {
+    videos: 52,
+    build: (): WatchContentBatch => ({
+      ...international,
+      series: international.series.map((s) => {
+        if (s.type !== 'serie' && s.type !== 'corto')
+          throw new Error('Invalid type: ' + s.type);
+        return { ...s, type: s.type };
+      }),
+    }),
+  },
   '2026-12-17-yoyo': {
     videos: 45,
     build: (): WatchContentBatch => yoyo,

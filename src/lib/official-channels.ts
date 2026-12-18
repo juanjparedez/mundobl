@@ -34,6 +34,49 @@ export interface OfficialChannel {
 // 2026-09-21; el titulo real de cada canal coincidio con la productora.
 export const OFFICIAL_CHANNELS: OfficialChannel[] = [
   {
+    name: 'Lotus Visual Productions',
+    handle: 'lotusvisualpro',
+    channelId: 'UCsK_KJjewKb31H66MhLMN2g',
+    country: '🇮🇳',
+  },
+  {
+    name: 'Gay Mean Girls',
+    handle: 'gaymeangirls',
+    channelId: 'UCD72nCQC6DAM-1JcHusRh4A',
+    country: '🇨🇦',
+  },
+  {
+    name: 'Brian Jordan Alvarez',
+    handle: 'brianjordanalvarez',
+    channelId: 'UC0bBXn_fmXlleQAdRH6wHQw',
+    country: '🇺🇸',
+  },
+  {
+    name: 'Lombada Filmes',
+    handle: 'lombadafilmes',
+    channelId: 'UCV8mguPOiErmD8v7V-m1c-Q',
+    country: '🇧🇷',
+  },
+  {
+    name: 'KIS KIS - keep it short',
+    handle: 'kiskiskeepitshort',
+    channelId: 'UCW6NyJ6oFLPTnx7iGRZXDDg',
+    country: '🇩🇪',
+  },
+  {
+    name: 'AnyOther. Productions',
+    handle: 'anyother.productions',
+    channelId: 'UCOMHC4Oa-deG4JjO3tLBoqQ',
+    country: '🇬🇧',
+  },
+  {
+    name: 'NQVmedia',
+    handle: 'nqvmedia',
+    channelId: 'UC6wYl6Lth92brXiEktrLLtg',
+    country: '🇬🇧',
+  },
+
+  {
     name: 'GMMTV',
     handle: 'gmmtv',
     channelId: 'UC8BzJM6_VbZTdiNLD4R1jxQ',

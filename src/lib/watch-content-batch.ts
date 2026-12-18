@@ -1,3 +1,4 @@
+import { externalWatchLinks } from './external-watch-links';
 import type { Prisma } from '@prisma/client';
 import { D1_LIST_CHUNK, findInChunks } from './d1-lists';
 import { caseVariants, sameText, sameTextCandidates } from './text-match';
@@ -83,6 +84,8 @@ export interface WatchBatchSeries {
   year: number;
   channelId: string;
   playlistUrl: string;
+  /** Official external viewing option for a new title only. */
+  alternative?: { platform: string; url: string };
   episodes: WatchBatchEpisode[];
 }
 
@@ -122,6 +125,14 @@ export function validateWatchContentBatch(
       (platform === 'YouTube' && !isOfficialChannelId(series.channelId))
     ) {
       throw new Error(`Unverified series/channel: ${series.title}`);
+    }
+    if (
+      series.alternative &&
+      (series.targetSeriesId !== null ||
+        !externalWatchLinks([{ ...series.alternative, id: 0, official: true }])
+          .length)
+    ) {
+      throw new Error('Invalid alternative: ' + series.title);
     }
     const chapters = new Map<number, WatchBatchEpisode[]>();
     for (const ep of series.episodes) {
@@ -341,6 +352,15 @@ export async function importWatchContentBatch(
               type: entry.type ?? 'serie',
               countryId: country.id,
               catalogScope: 'WATCHABLE_ONLY',
+              watchLinks: entry.alternative
+                ? {
+                    create: {
+                      platform: entry.alternative.platform,
+                      url: entry.alternative.url,
+                      official: true,
+                    },
+                  }
+                : undefined,
               imageUrl:
                 entry.imageUrl ??
                 (platform === 'YouTube'
