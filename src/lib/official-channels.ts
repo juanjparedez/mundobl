@@ -208,6 +208,49 @@ export const OFFICIAL_CHANNELS: OfficialChannel[] = [
     channelId: 'UCsUA4U9lr2G229dc5EtlLaQ',
     country: '🇨🇳',
   },
+  // Identidad y obras verificadas el 17/12/2026. Ver docs/ampliacion-ver-2026-12-17.md.
+  {
+    name: 'YoYo Spanish Channel',
+    handle: 'yoyospanish',
+    channelId: 'UCI8ub2NalFcgzNG5kv8vlXw',
+    country: '🇨🇳',
+  },
+  {
+    name: 'Jupiter Entertainment',
+    handle: 'jptentertain',
+    channelId: 'UCWIQiFaql8FHbUtBWj66WDg',
+    country: '🇭🇰',
+  },
+  {
+    name: 'CorneX Station',
+    handle: 'cornexstation',
+    channelId: 'UCqq2q-7AsCzwvAw3hJaMd_Q',
+    country: '🇰🇭',
+  },
+  {
+    name: 'JoJo Miracle',
+    handle: 'jojomiracle',
+    channelId: 'UCOFTwIBQuverkd9k2tY4GyQ',
+    country: '🇱🇦',
+  },
+  {
+    name: 'MCA Entertainment',
+    handle: 'mcaentertainmentofficial',
+    channelId: 'UCxKitk3hiqxIDvqD6Ef4-1g',
+    country: '🇲🇲',
+  },
+  {
+    name: 'Telescope Studios',
+    handle: 'telescopestudios',
+    channelId: 'UCLOJlJXzU34AyhbFTEkMQvQ',
+    country: '🇸🇬',
+  },
+  {
+    name: 'Dear Straight People',
+    handle: 'dearstraightpeople',
+    channelId: 'UCKMjsToE5N2WNLMHwACouVg',
+    country: '🇸🇬',
+  },
   // Productoras BL de otros paises, verificadas con la YouTube Data API el
   // 2026-10-17. Algunos videos son solo para miembros: el audit de
   // reproducibilidad los deja fuera de /ver.

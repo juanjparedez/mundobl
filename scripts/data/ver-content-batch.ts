@@ -1,3 +1,5 @@
+import asia from './ver-content-2026-12-17.json';
+import yoyo from './ver-content-2026-12-17-yoyo.json';
 import step from './ver-content-2026-12-15-step.json';
 import decemberC from './ver-content-2026-12-15.json';
 import initial from './ver-content-2026-10-24.json';
@@ -28,6 +30,14 @@ function playbackOf(value: unknown): WatchBatchPlayback | undefined {
 
 /** Each release verifies and applies only its own videos. */
 export const VER_BATCHES = {
+  '2026-12-17-yoyo': {
+    videos: 45,
+    build: (): WatchContentBatch => yoyo,
+  },
+  '2026-12-17': {
+    videos: 41,
+    build: (): WatchContentBatch => asia,
+  },
   '2026-10-24': {
     videos: 115,
     build: (): WatchContentBatch => ({
