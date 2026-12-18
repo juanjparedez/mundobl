@@ -1,0 +1,75 @@
+import type { WatchProvider } from '../../src/lib/external-watch-links';
+export const platformLinks: [number, string, number, WatchProvider, string][] =
+  [
+    [
+      375,
+      'Light on me',
+      2021,
+      'Viki',
+      'https://www.viki.com/tv/37454c-light-on-me',
+    ],
+    [
+      503,
+      'Love in the air',
+      2022,
+      'Viki',
+      'https://www.viki.com/tv/38885c-love-in-the-air-series',
+    ],
+    [811, 'Unknown', 2024, 'Viki', 'https://www.viki.com/tv/40478c-unknown'],
+    [
+      962,
+      'The Sparkle in Your Eye',
+      2025,
+      'Viki',
+      'https://www.viki.com/tv/41149c-the-sparkle-in-your-eye',
+    ],
+    [
+      806,
+      'Yu and Rachel',
+      2014,
+      'GagaOOLala',
+      'https://www.gagaoolala.com/en/videos/141/yu-and-rachel-2014',
+    ],
+    [
+      424,
+      'To my shore',
+      2026,
+      'GagaOOLala',
+      'https://www.gagaoolala.com/en/videos/6027/to-my-shore-2025-e01',
+    ],
+    [
+      941,
+      'Stay still',
+      2023,
+      'GagaOOLala',
+      'https://www.gagaoolala.com/en/videos/4428/stay-still-2023',
+    ],
+    [
+      961,
+      'Getaway',
+      2022,
+      'GagaOOLala',
+      'https://www.gagaoolala.com/en/videos/3667/getaway-2022-e01',
+    ],
+    [
+      475,
+      'Love Algorithm',
+      2026,
+      'WeTV',
+      'https://wetv.vip/en/album/62ae399nhptatmm',
+    ],
+    [
+      528,
+      'Love Mechanics',
+      2022,
+      'WeTV',
+      'https://wetv.vip/en/album/7msgna7s8cg12hn',
+    ],
+    [
+      546,
+      'Manner of Death',
+      2020,
+      'WeTV',
+      'https://wetv.vip/en/album/bi3mcnv6qg0os9k',
+    ],
+  ];

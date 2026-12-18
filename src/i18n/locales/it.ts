@@ -79,6 +79,9 @@ const it = {
     statsRecentReviews: 'Recensioni pubblicate (30g)',
   },
   playerRecovery: {
+    browseExternal: "Esplora il catalogo per piattaforma",
+    externalNotice: "Anche su altre piattaforme. L’accesso dipende dal paese e può richiedere un abbonamento.",
+    vimeoConnection: "Se Vimeo non riesce a verificare la connessione, apri il video su Vimeo e completa la verifica.",
     cancel: 'Annulla',
     title: "Il video non si vede?",
     description: "Prova a ricaricare il lettore. Se resta vuoto, controlla i dati locali o ripristina la riproduzione.",

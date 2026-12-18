@@ -2,6 +2,7 @@
 
 import { updateNavigationUrl } from '@/lib/navigation-history';
 import { useHistoryScroll } from '@/hooks/useHistoryScroll';
+import { WATCH_PROVIDERS } from '@/lib/external-watch-links';
 
 import {
   startTransition,
@@ -593,6 +594,18 @@ export function VerPage({ items: sourceItems }: VerPageProps) {
           </div>
         )}
       </section>
+
+      <nav
+        className="ver-provider-links"
+        aria-label={t('playerRecovery.browseExternal')}
+      >
+        <span>{t('playerRecovery.browseExternal')}</span>
+        {WATCH_PROVIDERS.map((name) => (
+          <Link key={name} prefetch={false} href={`/catalogo?platform=${name}`}>
+            {name}
+          </Link>
+        ))}
+      </nav>
 
       <div className="ver-results-toolbar">
         <span className="ver-results-count" role="status" aria-live="polite">

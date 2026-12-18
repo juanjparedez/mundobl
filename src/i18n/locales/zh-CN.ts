@@ -76,6 +76,9 @@ const zhCN = {
     statsRecentReviews: '已发布剧评 (30天)',
   },
   playerRecovery: {
+    browseExternal: "按平台浏览片库",
+    externalNotice: "也可在其他平台观看。能否观看取决于所在地区，可能需要订阅。",
+    vimeoConnection: "如果 Vimeo 无法验证你的连接，请在 Vimeo 上打开视频并完成验证。",
     cancel: '取消',
     title: "视频没有显示？",
     description: "请尝试重新加载播放器。如果仍为空白，请检查本地数据或重置播放。",
