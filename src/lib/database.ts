@@ -1113,6 +1113,11 @@ export async function getVerAdminRows(
 }
 
 const watchableInclude = Prisma.validator<Prisma.SeriesInclude>()({
+  watchLinks: {
+    where: { official: true, ...LISTED_WATCH_LINK_WHERE },
+    select: { id: true, platform: true, url: true, official: true },
+    orderBy: { id: 'asc' },
+  },
   country: true,
   universe: true,
   productionCompany: {

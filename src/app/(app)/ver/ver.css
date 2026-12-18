@@ -1,3 +1,21 @@
+.ver-provider-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs) var(--spacing-md);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.ver-provider-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .ver-page {
   width: 100%;
   max-width: var(--content-max-width);

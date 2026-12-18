@@ -56,7 +56,12 @@ import { TrackingPanel } from '@/components/series/TrackingPanel/TrackingPanel';
 import { WatchedToggle } from '@/components/series/WatchedToggle/WatchedToggle';
 import { ActivityPulse } from '@/components/series/ActivityPulse/ActivityPulse';
 import { recordSeriesActivity, recordSeriesVisit } from '@/lib/activity-beacon';
-import { outboundRel, withOutboundUtm } from '@/lib/outbound-links';
+import {
+  outboundRel,
+  withOutboundUtm,
+  recordWatchLinkClick,
+} from '@/lib/outbound-links';
+import type { ExternalWatchLink } from '@/lib/external-watch-links';
 import type { YouTubeWatchEvent } from '@/hooks/useYouTubeWatchTime';
 import { DismissibleNotice } from '@/components/design-system';
 import { RatingSection } from '@/components/series/RatingSection';
@@ -97,6 +102,7 @@ interface Season {
 
 interface SeriesInfo {
   id: number;
+  alternatives: ExternalWatchLink[];
   title: string;
   originalTitle: string | null;
   year: number | null;
@@ -952,6 +958,32 @@ export function VerSerieClient({ series, seasons }: VerSerieClientProps) {
           />
         </div>
       )}
+
+      {!ageGated &&
+        (series.alternatives.length > 0 ||
+          active.embedPlatform === 'Vimeo') && (
+          <aside className="ver-serie__alternatives">
+            {active.embedPlatform === 'Vimeo' && (
+              <span>{t('playerRecovery.vimeoConnection')}</span>
+            )}
+            {series.alternatives.length > 0 && (
+              <>
+                <span>{t('playerRecovery.externalNotice')}</span>
+                {series.alternatives.map((link) => (
+                  <Button
+                    key={link.id}
+                    href={withOutboundUtm(link.url, true)}
+                    target="_blank"
+                    rel={outboundRel(true)}
+                    onClick={() => recordWatchLinkClick(link.id, 'series')}
+                  >
+                    {t('episodeSource.openOn', { platform: link.platform })}
+                  </Button>
+                ))}
+              </>
+            )}
+          </aside>
+        )}
 
       {/* Lo que se hace al terminar un video, pegado al reproductor. */}
       <div className="ver-serie__nav">

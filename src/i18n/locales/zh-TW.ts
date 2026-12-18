@@ -76,6 +76,9 @@ const zhTW = {
     statsRecentReviews: '已發布劇評 (30天)',
   },
   playerRecovery: {
+    browseExternal: "依平台瀏覽片庫",
+    externalNotice: "也可在其他平台觀看。能否觀看取決於所在地區，可能需要訂閱。",
+    vimeoConnection: "如果 Vimeo 無法驗證你的連線，請在 Vimeo 上開啟影片並完成驗證。",
     cancel: '取消',
     title: "影片沒有顯示？",
     description: "請嘗試重新載入播放器。如果仍為空白，請檢查本機資料或重設播放。",

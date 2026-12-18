@@ -3,6 +3,7 @@ import { ContentGate } from '@/components/content/ContentGate/ContentGate';
 import { ContentNotice } from '@/components/content/ContentNotice/ContentNotice';
 import { hasContentConsent } from '@/lib/content-consent';
 import { getPublicWriterCredits } from '@/lib/database';
+import { externalWatchLinks } from '@/lib/external-watch-links';
 import { WriterCredits } from '@/components/series/WriterCredits/WriterCredits';
 import { notFound, redirect } from 'next/navigation';
 import { BackToCatalogButton } from '@/components/series/BackToCatalogButton/BackToCatalogButton';
@@ -116,6 +117,7 @@ export async function VerSerieView({
           <VerSerieClient
             series={{
               id: serie.id,
+              alternatives: externalWatchLinks(serie.watchLinks),
               title: serie.title,
               originalTitle: serie.originalTitle,
               year: serie.year,

@@ -164,7 +164,7 @@ export function recordSeriesRevision(
   tx: AppTransactionClient,
   current: SeriesForSave,
   userId: string | null,
-  source: 'admin-form' | 'collaborator'
+  source: 'admin-form' | 'collaborator' | 'platform-links'
 ) {
   return tx.seriesRevision.create({
     data: {

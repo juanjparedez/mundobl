@@ -66,6 +66,9 @@ export type TranslationShape = {
     statsRecentReviews: string;
   };
   playerRecovery: {
+    browseExternal: string;
+    externalNotice: string;
+    vimeoConnection: string;
     cancel: string;
     title: string;
     description: string;
@@ -4678,6 +4681,11 @@ const es: TranslationShape = {
     statsRecentReviews: 'Reseñas publicadas (30d)',
   },
   playerRecovery: {
+    browseExternal: 'Explorá el catálogo por plataforma',
+    externalNotice:
+      'También en otras plataformas. El acceso depende de tu país y puede requerir una suscripción.',
+    vimeoConnection:
+      'Si Vimeo no puede verificar tu conexión, abrí el video en Vimeo y completá la verificación allí.',
     cancel: 'Cancelar',
     title: '¿No se ve el video?',
     description:
@@ -9671,6 +9679,11 @@ const en: TranslationShape = {
     statsRecentReviews: 'Published reviews (30d)',
   },
   playerRecovery: {
+    browseExternal: 'Browse the catalog by platform',
+    externalNotice:
+      'Also on other platforms. Access depends on your region and may require a subscription.',
+    vimeoConnection:
+      'If Vimeo cannot verify your connection, open the video on Vimeo and complete verification there.',
     cancel: 'Cancel',
     title: 'Video not showing?',
     description:

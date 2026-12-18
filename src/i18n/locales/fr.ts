@@ -79,6 +79,9 @@ const fr = {
     statsRecentReviews: 'Critiques publiées (30j)',
   },
   playerRecovery: {
+    browseExternal: "Explorer le catalogue par plateforme",
+    externalNotice: "Aussi sur d’autres plateformes. L’accès varie selon le pays et peut nécessiter un abonnement.",
+    vimeoConnection: "Si Vimeo ne peut pas vérifier votre connexion, ouvrez la vidéo sur Vimeo pour terminer la vérification.",
     cancel: 'Annuler',
     title: "La vidéo ne s’affiche pas ?",
     description: "Essayez de recharger le lecteur. S’il reste vide, vérifiez les données locales ou réinitialisez la lecture.",

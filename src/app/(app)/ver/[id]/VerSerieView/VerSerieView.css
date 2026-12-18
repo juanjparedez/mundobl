@@ -1,3 +1,16 @@
+.ver-serie__alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.ver-serie__alternatives > span {
+  flex: 1 1 24rem;
+}
+
 .ver-serie-page {
   /* padding intencional: es el respiro interno de esta card (border+bg),
    * no un duplicado del padding de .app-content. */

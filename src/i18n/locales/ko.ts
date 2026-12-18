@@ -78,6 +78,9 @@ const ko = {
     statsRecentReviews: '게시된 리뷰 (30일)',
   },
   playerRecovery: {
+    browseExternal: "플랫폼별로 작품 찾기",
+    externalNotice: "다른 플랫폼의 이용 가능 여부는 지역에 따라 다르며 구독이 필요할 수 있습니다.",
+    vimeoConnection: "Vimeo에서 연결을 확인할 수 없다면 Vimeo에서 동영상을 열고 인증을 완료하세요.",
     cancel: '취소',
     title: "동영상이 표시되지 않나요?",
     description: "플레이어를 새로고침해 보세요. 계속 비어 있다면 로컬 데이터를 확인하거나 재생을 초기화하세요.",

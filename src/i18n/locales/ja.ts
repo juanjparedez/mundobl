@@ -79,6 +79,9 @@ const ja = {
     statsRecentReviews: '公開レビュー (30日)',
   },
   playerRecovery: {
+    browseExternal: "配信サービス別に作品を探す",
+    externalNotice: "他の配信サービスでも視聴できます。地域によっては利用できない場合や、登録が必要な場合があります。",
+    vimeoConnection: "Vimeo が接続を確認できない場合は、Vimeo で動画を開いて確認を完了してください。",
     cancel: 'キャンセル',
     title: "動画が表示されませんか？",
     description: "プレーヤーを再読み込みしてください。空白のままの場合は、ローカルデータを確認するか再生をリセットしてください。",
