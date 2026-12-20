@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { prisma } from '@/lib/database';
@@ -6,12 +7,12 @@ import { Card, Tag } from 'antd';
 import { YoutubeOutlined, LinkOutlined } from '@/lib/client-icons';
 import './creditos.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Créditos y Fuentes',
   description:
     'Canales y plataformas oficiales desde donde reproducimos contenido legalmente embebido en MundoBL.',
-  alternates: { canonical: '/creditos' },
-};
+  path: '/creditos',
+});
 
 export const revalidate = 604800;
 

@@ -80,9 +80,11 @@ export function TagPageClient({ tag }: TagPageClientProps) {
     <div className="tag-page">
       <Card>
         <div className="tag-page__header">
-          <Tag color="blue" className="tag-page__tag">
-            {tag.name}
-          </Tag>
+          <h1 className="tag-page__title">
+            <Tag color="blue" className="tag-page__tag">
+              {tag.name}
+            </Tag>
+          </h1>
           {tag.category && (
             <span className="tag-page__category">{tag.category}</span>
           )}

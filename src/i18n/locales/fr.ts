@@ -439,6 +439,12 @@ const fr = {
     "catalogDescription": "Fiche du catalogue avec informations et suivi personnel.",
     "watchTitle": "Épisodes à regarder",
     "watchDescription": "Découvrez les épisodes accessibles depuis cette page. La disponibilité et les sous-titres dépendent de chaque source.",
+    "watchPageTitle": "Regarder {title} en ligne : {count} épisodes",
+    "watchPageTitleSingle": "Regarder {title} en ligne",
+    "watchPageLead": "Regardez les {count} épisodes de {title} depuis {source}.",
+    "watchPageLeadSingle": "Regardez {title} depuis {source}.",
+    "watchSourceChannel": "la chaîne officielle de {channel}",
+    "watchSourceGeneric": "sa chaîne officielle",
     "collectionTitle": "Séries BL et GL à regarder",
     "collectionDescription": "Découvrez des séries BL et GL avec des épisodes accessibles par lien. La disponibilité, les langues et le nombre d’épisodes varient selon la source."
 },

@@ -94,6 +94,19 @@ export function resolveContentCategory(
   return category || 'other';
 }
 
+/**
+ * Nombre de canal para mostrar en textos: YouTube deja pasar caracteres
+ * invisibles y algunos canales cargan el pedido de la app en el nombre
+ * ("YOUKU English-Get APP now", "GMMTV OFFICIAL").
+ */
+export function channelDisplayName(name: string | null | undefined): string {
+  return (name ?? '')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\s*-\s*Get\b.*$/i, '')
+    .replace(/\s+official$/i, '')
+    .trim();
+}
+
 export const PLATFORM_COLORS: Record<string, string> = {
   YouTube: 'red',
   Bilibili: 'blue',

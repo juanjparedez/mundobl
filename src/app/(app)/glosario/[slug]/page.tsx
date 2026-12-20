@@ -5,7 +5,7 @@ import type { DefinedTerm } from 'schema-dts';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { GlossaryTermDetail } from '@/components/glosario/GlossaryTermDetail/GlossaryTermDetail';
-import { metaDescription } from '@/lib/content-metadata';
+import { metaDescription, pageMetadata } from '@/lib/content-metadata';
 import { getPublishedGlossaryTermBySlug } from '@/lib/database';
 
 export const revalidate = 86400;
@@ -34,22 +34,7 @@ export async function generateMetadata({
     metaDescription(term.meaning) ?? term.meaning.slice(0, 158);
   const canonical = `/glosario/${term.slug}`;
 
-  return {
-    title,
-    description,
-    alternates: { canonical },
-    openGraph: {
-      type: 'article',
-      title,
-      description,
-      url: canonical,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
-  };
+  return pageMetadata({ title, description, path: canonical, type: 'article' });
 }
 
 export default async function GlosarioTermPage({ params }: PageProps) {

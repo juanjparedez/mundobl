@@ -1,5 +1,6 @@
 import { loadLocaleMessages } from '@/i18n/messages';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import type { CollectionPage } from 'schema-dts';
@@ -11,18 +12,11 @@ import '../ver.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const labels = (await loadLocaleMessages('es')).contentMetadata;
-  return {
+  return pageMetadata({
     title: labels.collectionTitle,
     description: labels.collectionDescription,
-    alternates: { canonical: '/ver' },
-    openGraph: {
-      type: 'website',
-      title: `${labels.collectionTitle} | MundoBL`,
-      description: labels.collectionDescription,
-      url: '/ver',
-      siteName: 'MundoBL',
-    },
-  };
+    path: '/ver',
+  });
 }
 
 // Mismo criterio que /catalogo: getWatchableSeries trae el listado entero

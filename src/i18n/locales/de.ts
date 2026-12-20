@@ -439,6 +439,12 @@ const de = {
     "catalogDescription": "Katalogeintrag mit Informationen und persönlichem Fortschritt.",
     "watchTitle": "Episoden ansehen",
     "watchDescription": "Entdecke die auf dieser Seite verlinkten Episoden. Verfügbarkeit und Untertitel hängen von der jeweiligen Quelle ab.",
+    "watchPageTitle": "{title} online ansehen: {count} Folgen",
+    "watchPageTitleSingle": "{title} online ansehen",
+    "watchPageLead": "Alle {count} Folgen von {title} auf {source} ansehen.",
+    "watchPageLeadSingle": "{title} auf {source} ansehen.",
+    "watchSourceChannel": "dem offiziellen Kanal von {channel}",
+    "watchSourceGeneric": "dem offiziellen Kanal",
     "collectionTitle": "BL- und GL-Serien ansehen",
     "collectionDescription": "Entdecke BL- und GL-Serien mit verlinkten Episoden. Verfügbarkeit, Sprachen und Episodenzahl variieren je nach Quelle."
 },

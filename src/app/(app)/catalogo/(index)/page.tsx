@@ -3,6 +3,7 @@ export const revalidate = 21600;
 import { unstable_cache } from 'next/cache';
 
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import type { CollectionPage } from 'schema-dts';
@@ -12,20 +13,11 @@ import { SERIES_LISTINGS_TAG } from '@/lib/revalidate-series';
 const CATALOGO_DESCRIPTION =
   'Explora el catálogo completo de series BL (Boys Love), GL (Girls Love), películas y doramas asiáticos. Filtra por país, año, género y calificación.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Catálogo de Series BL y GL',
   description: CATALOGO_DESCRIPTION,
-  alternates: {
-    canonical: '/catalogo',
-  },
-  openGraph: {
-    type: 'website',
-    title: 'Catálogo de Series BL y GL | MundoBL',
-    description: CATALOGO_DESCRIPTION,
-    url: '/catalogo',
-    siteName: 'MundoBL',
-  },
-};
+  path: '/catalogo',
+});
 import { CatalogoClient } from '../CatalogoClient';
 import { CatalogLandingLinks } from '@/components/catalogo/CatalogLandingLinks/CatalogLandingLinks';
 import { packCatalog } from '../catalogTransport';

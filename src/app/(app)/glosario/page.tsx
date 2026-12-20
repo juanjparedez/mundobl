@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import type { DefinedTermSet } from 'schema-dts';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getPublishedGlossaryTerms, prisma } from '@/lib/database';
@@ -16,11 +17,11 @@ const GLOSSARY_DESCRIPTION =
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Glosario Cultural BL & GL | Términos, Honoríficos y Traducción',
   description: GLOSSARY_DESCRIPTION,
-  alternates: { canonical: '/glosario' },
-};
+  path: '/glosario',
+});
 
 export default async function GlosarioPage() {
   const [rawTerms, resources] = await Promise.all([

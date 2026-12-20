@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { unstable_cache } from 'next/cache';
 import { getStreamingPlatforms } from '@/lib/database';
 import { STREAMING_PLATFORMS_TAG } from '@/lib/revalidate-platforms';
@@ -6,14 +7,12 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { PlataformasClient } from './PlataformasClient';
 import './plataformas.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Comparador de plataformas y precios para ver BL y GL',
   description:
     'Guía de plataformas para ver BL con precios de referencia, fecha de consulta, alcance regional y enlaces a fuentes oficiales. Verificá las condiciones antes de contratar.',
-  alternates: {
-    canonical: '/plataformas',
-  },
-};
+  path: '/plataformas',
+});
 
 export const revalidate = 21600;
 

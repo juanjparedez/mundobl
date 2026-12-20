@@ -8,6 +8,7 @@ export function generateStaticParams(): { id: string }[] {
 }
 
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
@@ -34,17 +35,12 @@ export async function generateMetadata({
   const description = `Series, películas y especiales con la etiqueta "${tag.name}". ${seriesCount} título${seriesCount === 1 ? '' : 's'} en MundoBL.`;
 
   return {
-    title: `${tag.name} | Series BL con este tag (${seriesCount} título${seriesCount === 1 ? '' : 's'})`,
-    description,
-    robots: seriesCount >= 2 ? undefined : { index: false, follow: true },
-    alternates: {
-      canonical: `/tags/${tag.id}`,
-    },
-    openGraph: {
-      title: tag.name,
+    ...pageMetadata({
+      title: `${tag.name} | Series BL con este tag (${seriesCount} título${seriesCount === 1 ? '' : 's'})`,
       description,
-      url: `/tags/${tag.id}`,
-    },
+      path: `/tags/${tag.id}`,
+    }),
+    robots: seriesCount >= 2 ? undefined : { index: false, follow: true },
   };
 }
 

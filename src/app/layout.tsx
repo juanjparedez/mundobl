@@ -9,6 +9,11 @@ import { ServiceWorkerRegistrar } from '@/components/ServiceWorkerRegistrar/Serv
 import { NavigationGuard } from '@/components/layout/NavigationGuard/NavigationGuard';
 import { FirstVisitOnboarding } from '@/components/common/FirstVisitOnboarding/FirstVisitOnboarding';
 import { JsonLd } from '@/components/seo/JsonLd';
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+} from '@/lib/content-metadata';
 import type { WebSite, Organization } from 'schema-dts';
 import { CloudflareWebAnalytics } from '@/components/common/CloudflareWebAnalytics/CloudflareWebAnalytics';
 import 'flag-icons/css/flag-icons.min.css';
@@ -20,11 +25,10 @@ import '@/styles/dark-mode-fixes.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://mundobl.com.ar'),
   title: {
-    default: 'MundoBL - Catálogo de Series BL',
+    default: SITE_TITLE,
     template: '%s | MundoBL',
   },
-  description:
-    'Catálogo de series BL. Reseñas, calificaciones, episodios y seguimiento de series.',
+  description: SITE_DESCRIPTION,
   keywords: [
     'series BL',
     'Boys Love',
@@ -52,24 +56,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_LA',
     siteName: 'MundoBL',
-    title: 'MundoBL - Catálogo de Series BL',
-    description:
-      'Catálogo de series BL. Reseñas, calificaciones y seguimiento.',
-    images: [
-      {
-        url: '/images/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'MundoBL - Catálogo de Series BL',
-      },
-    ],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_SOCIAL_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MundoBL - Catálogo de Series BL',
-    description:
-      'Catálogo de series BL. Reseñas, calificaciones y seguimiento.',
-    images: ['/images/og-image.png'],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_SOCIAL_IMAGE.url],
   },
   appleWebApp: {
     capable: true,

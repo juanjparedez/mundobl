@@ -429,6 +429,12 @@ const zhTW = {
     "catalogDescription": "查看作品資訊並管理個人觀看紀錄的目錄頁面。",
     "watchTitle": "可觀看的劇集",
     "watchDescription": "探索此頁面連結的劇集。可用性和字幕取決於各個來源。",
+    "watchPageTitle": "線上看{title}：共{count}集",
+    "watchPageTitleSingle": "線上看{title}",
+    "watchPageLead": "透過{source}觀看{title}全部{count}集。",
+    "watchPageLeadSingle": "透過{source}觀看{title}。",
+    "watchSourceChannel": "{channel}官方頻道",
+    "watchSourceGeneric": "官方頻道",
     "collectionTitle": "可觀看的BL和GL系列",
     "collectionDescription": "探索提供劇集連結的BL和GL系列。可用性、語言和集數因來源而異。"
 },

@@ -1,17 +1,18 @@
 import { ContentPrivacy } from '@/components/content/ContentPrivacy/ContentPrivacy';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { ActivityOptOutToggle } from '@/components/common/ActivityOptOutToggle/ActivityOptOutToggle';
 import { CommunityAliasOptIn } from '@/components/common/CommunityAliasOptIn/CommunityAliasOptIn';
 import './privacidad.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Qué guardamos y cómo borrarlo',
   description:
     'Transparencia sobre qué datos almacena MundoBL, cómo se usan y cómo podés exportarlos o borrarlos completamente.',
-  alternates: { canonical: '/privacidad' },
-};
+  path: '/privacidad',
+});
 
 export default function PrivacidadPage() {
   return (

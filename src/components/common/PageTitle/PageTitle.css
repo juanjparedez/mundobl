@@ -3,6 +3,8 @@
 }
 
 .page-title-text {
+  /* El tamaño que tenía como h2, ahora que es h1 por defecto. */
+  font-size: 1.5em;
   margin: 0 0 var(--spacing-xs) 0;
   color: var(--text-primary);
   font-weight: 600;

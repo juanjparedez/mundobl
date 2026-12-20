@@ -1,4 +1,12 @@
-import { adultMetadata, metaDescription } from '@/lib/content-metadata';
+import {
+  adultMetadata,
+  metaDescription,
+  socialMetadata,
+} from '@/lib/content-metadata';
+import { channelDisplayName } from '@/lib/embed-helpers';
+import { interpolateMessage } from '@/lib/i18n-format';
+import { countChapters } from '@/lib/tracking-core';
+import { isWatchableEpisode } from '@/lib/watchable';
 import { loadLocaleMessages } from '@/i18n/messages';
 import type { Metadata } from 'next';
 import { getVerUrl, parseIdFromSlug } from '@/lib/slug';
@@ -34,16 +42,36 @@ export async function generateMetadata({
   if (serie.contentRating === 'ADULT18') return adultMetadata();
   const labels = (await loadLocaleMessages('es')).contentMetadata;
 
-  const origTitle =
-    serie.originalTitle && serie.originalTitle.trim() !== serie.title.trim()
-      ? ` (${serie.originalTitle.trim()})`
-      : '';
-  const yearPart = serie.year ? ` (${serie.year})` : '';
+  // Los mismos capítulos que cuenta la página: sin trailers y con las partes
+  // agrupadas.
+  const seasons = serie.seasons
+    .map((s) => ({
+      seasonNumber: s.seasonNumber,
+      episodes: s.episodes.filter(isWatchableEpisode),
+    }))
+    .filter((s) => s.episodes.length > 0);
+  const count = countChapters(seasons);
+  const channel = mostFrequent(
+    seasons.flatMap((s) =>
+      s.episodes.map((e) => channelDisplayName(e.embedChannelName))
+    )
+  );
 
-  const title = `${serie.title}${origTitle}${yearPart} | ${labels.watchTitle} | MundoBL`;
+  const name = `${serie.title}${serie.year ? ` (${serie.year})` : ''}`;
+  const source = channel
+    ? interpolateMessage(labels.watchSourceChannel, { channel })
+    : labels.watchSourceGeneric;
+  const many = count > 1;
+  const title = interpolateMessage(
+    many ? labels.watchPageTitle : labels.watchPageTitleSingle,
+    { title: name, count }
+  );
+  const lead = interpolateMessage(
+    many ? labels.watchPageLead : labels.watchPageLeadSingle,
+    { title: serie.title, count, source }
+  );
   const description =
-    metaDescription(serie.synopsis) ??
-    `${serie.title}. ${labels.watchDescription}`;
+    metaDescription(`${lead} ${serie.synopsis ?? ''}`) ?? lead;
 
   const canonicalUrl = getVerUrl(serie.id, serie.title);
 
@@ -52,23 +80,34 @@ export async function generateMetadata({
   ) as string[];
 
   return {
-    title: { absolute: title },
+    title,
     description,
     keywords,
     alternates: { canonical: canonicalUrl },
-    openGraph: {
+    ...socialMetadata({
       title,
       description,
-      url: canonicalUrl,
-      ...(serie.imageUrl && { images: [{ url: serie.imageUrl }] }),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      ...(serie.imageUrl && { images: [serie.imageUrl] }),
-    },
+      path: canonicalUrl,
+      image: serie.imageUrl,
+      imageAlt: serie.title,
+      type: 'video.tv_show',
+    }),
   };
+}
+
+/** El valor que más se repite, ignorando los vacíos. */
+function mostFrequent(values: string[]): string | null {
+  const counts = new Map<string, number>();
+  for (const v of values) if (v) counts.set(v, (counts.get(v) ?? 0) + 1);
+  let best: string | null = null;
+  let bestCount = 0;
+  for (const [v, n] of counts) {
+    if (n > bestCount) {
+      best = v;
+      bestCount = n;
+    }
+  }
+  return best;
 }
 
 export default async function VerSeriePage({ params }: PageProps) {

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { requireAuth } from '@/lib/auth-helpers';
 import { getRecommendationList } from '@/lib/database';
 import { RecommendationPage } from '@/components/community/RecommendationPage/RecommendationPage';
+import { pageMetadata } from '@/lib/content-metadata';
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({
   params,
@@ -14,11 +15,11 @@ export async function generateMetadata({
     : null;
   if (!list || !('editorial' in list) || !list.editorial)
     return { robots: { index: false, follow: true } };
-  return {
+  return pageMetadata({
     title: list.title,
     description: list.description,
-    alternates: { canonical: `/comunidad/listas/${id}` },
-  };
+    path: `/comunidad/listas/${id}`,
+  });
 }
 export default async function ListPage({
   params,

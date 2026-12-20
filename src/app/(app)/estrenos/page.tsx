@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import type { CollectionPage } from 'schema-dts';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
@@ -14,11 +15,11 @@ export const revalidate = 21600;
 const DESCRIPTION =
   'Qué serie BL sale cada día de la semana: parrilla de emisión de las series asiáticas que están al aire, con su día de estreno.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Estrenos de la semana — series BL en emisión',
   description: DESCRIPTION,
-  alternates: { canonical: '/estrenos' },
-};
+  path: '/estrenos',
+});
 
 export default async function EstrenosPage() {
   const rows = await getAiringSchedule();

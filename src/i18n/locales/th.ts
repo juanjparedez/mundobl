@@ -433,6 +433,12 @@ const th = {
     "catalogDescription": "หน้ารายการสำหรับดูข้อมูลและจัดการบันทึกการรับชมส่วนตัว",
     "watchTitle": "ตอนสำหรับรับชม",
     "watchDescription": "สำรวจตอนที่เชื่อมโยงจากหน้านี้ ความพร้อมในการรับชมและคำบรรยายขึ้นอยู่กับแต่ละแหล่ง",
+    "watchPageTitle": "ดู {title} ออนไลน์: {count} ตอน",
+    "watchPageTitleSingle": "ดู {title} ออนไลน์",
+    "watchPageLead": "ดู {title} ครบทั้ง {count} ตอนจาก{source}",
+    "watchPageLeadSingle": "ดู {title} จาก{source}",
+    "watchSourceChannel": "ช่องทางการของ {channel}",
+    "watchSourceGeneric": "ช่องทางการ",
     "collectionTitle": "ซีรีส์ BL และ GL สำหรับรับชม",
     "collectionDescription": "สำรวจซีรีส์ BL และ GL ที่มีลิงก์ตอนไว้ให้รับชม ความพร้อม ภาษา และจำนวนตอนแตกต่างกันตามแหล่งที่มา"
 },

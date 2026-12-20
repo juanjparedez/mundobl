@@ -1,15 +1,15 @@
 export const revalidate = 900;
 
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { getPublicStats } from '@/lib/public-stats';
 import { PublicStatsClient } from './PublicStatsClient';
 
-export const metadata: Metadata = {
-  title: 'Estadisticas Globales',
-  description:
-    'Metricas anonimas y agregadas de actividad en la plataforma MundoBL.',
-  alternates: { canonical: '/estadisticas' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Estadísticas globales',
+  description: 'Métricas anónimas y agregadas de actividad en MundoBL.',
+  path: '/estadisticas',
+});
 
 // Antes esta pagina era un shell client-side: PublicStatsClient pedia
 // /api/stats/public recien en un useEffect tras el mount, asi que el primer
