@@ -2,15 +2,16 @@ import { getWritersIndex } from '@/lib/database';
 import { loadLocaleMessages } from '@/i18n/messages';
 import { isIndexablePerson } from '@/lib/person-completeness';
 import { PeopleIndexShell } from '../actores/PeopleIndexShell';
+import { pageMetadata } from '@/lib/content-metadata';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
   const { writerProfile } = await loadLocaleMessages('es');
-  return {
+  return pageMetadata({
     title: writerProfile.indexTitle,
     description: writerProfile.indexDescription,
-    alternates: { canonical: '/guionistas' },
-  };
+    path: '/guionistas',
+  });
 }
 export default async function WritersPage() {
   const writers = await getWritersIndex();

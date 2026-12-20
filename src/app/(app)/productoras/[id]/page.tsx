@@ -10,7 +10,7 @@ export function generateStaticParams(): { id: string }[] {
 }
 
 import type { Metadata } from 'next';
-import { metaDescription } from '@/lib/content-metadata';
+import { metaDescription, socialMetadata } from '@/lib/content-metadata';
 import { notFound } from 'next/navigation';
 import type { Organization } from 'schema-dts';
 import { getProductionCompanyById } from '@/lib/database';
@@ -54,20 +54,12 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `/productoras/${company.id}` },
     robots: indexable ? undefined : { index: false, follow: true },
-    openGraph: {
+    ...socialMetadata({
       title: company.name,
       description,
-      url: `/productoras/${company.id}`,
-      ...(company.imageUrl && {
-        images: [{ url: company.imageUrl, alt: company.name }],
-      }),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: company.name,
-      description,
-      ...(company.imageUrl && { images: [company.imageUrl] }),
-    },
+      path: `/productoras/${company.id}`,
+      image: company.imageUrl,
+    }),
   };
 }
 

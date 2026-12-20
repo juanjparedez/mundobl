@@ -436,6 +436,12 @@ const ja = {
     "catalogDescription": "作品情報の確認と個人の視聴記録に使えるカタログページです。",
     "watchTitle": "視聴できるエピソード",
     "watchDescription": "このページからリンクされたエピソードを探せます。視聴可否と字幕は配信元によって異なります。",
+    "watchPageTitle": "{title}をオンラインで見る：全{count}話",
+    "watchPageTitleSingle": "{title}をオンラインで見る",
+    "watchPageLead": "{source}から{title}の全{count}話を視聴できます。",
+    "watchPageLeadSingle": "{source}から{title}を視聴できます。",
+    "watchSourceChannel": "{channel}の公式チャンネル",
+    "watchSourceGeneric": "公式チャンネル",
     "collectionTitle": "視聴できるBL・GL作品",
     "collectionDescription": "エピソードへのリンクがあるBL・GL作品を探せます。視聴可否、言語、エピソード数は配信元によって異なります。"
 },

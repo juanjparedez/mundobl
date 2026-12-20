@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import './legal.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Aviso legal y derechos de autor',
   description:
     'Aviso legal sobre el uso de contenido embebido en MundoBL: créditos, derechos y procedimiento de baja (takedown).',
-  alternates: { canonical: '/legal' },
-};
+  path: '/legal',
+});
 
 export default function LegalPage() {
   return (

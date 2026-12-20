@@ -8,7 +8,9 @@ interface PageTitleProps {
   subtitle?: string;
 }
 
-export function PageTitle({ title, level = 2, subtitle }: PageTitleProps) {
+// h1 por defecto: es el título de la página. Con h2, /estrenos, /novedades y
+// /noticias quedaban sin h1 para los buscadores.
+export function PageTitle({ title, level = 1, subtitle }: PageTitleProps) {
   const HeadingTag = `h${level}` as React.ElementType;
 
   return (

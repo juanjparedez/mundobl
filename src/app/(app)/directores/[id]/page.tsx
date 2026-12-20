@@ -10,7 +10,7 @@ export function generateStaticParams(): { id: string }[] {
 }
 
 import type { Metadata } from 'next';
-import { metaDescription } from '@/lib/content-metadata';
+import { metaDescription, socialMetadata } from '@/lib/content-metadata';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
@@ -51,14 +51,13 @@ export async function generateMetadata({
       canonical: `/directores/${director.id}`,
     },
     robots: indexable ? undefined : { index: false, follow: true },
-    openGraph: {
+    ...socialMetadata({
       title: director.name,
       description,
-      url: `/directores/${director.id}`,
-      ...(director.imageUrl && {
-        images: [{ url: director.imageUrl, alt: director.name }],
-      }),
-    },
+      path: `/directores/${director.id}`,
+      image: director.imageUrl,
+      type: 'profile',
+    }),
   };
 }
 

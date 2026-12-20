@@ -4,6 +4,7 @@ import { getWriterById } from '@/lib/database';
 import { loadLocaleMessages } from '@/i18n/messages';
 import { isIndexablePerson } from '@/lib/person-completeness';
 import { WriterProfile } from './WriterProfile/WriterProfile';
+import { metaDescription, pageMetadata } from '@/lib/content-metadata';
 
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ id: string }> };
@@ -18,10 +19,16 @@ const readWriter = cache(async (raw: string) => {
 export async function generateMetadata({ params }: Props) {
   const writer = await readWriter((await params).id);
   const { writerProfile } = await loadLocaleMessages('es');
+  const title = `${writer.name} · ${writerProfile.role}`;
   return {
-    title: `${writer.name} · ${writerProfile.role}`,
-    description: writer.biography?.slice(0, 160),
-    alternates: { canonical: `/guionistas/${writer.id}` },
+    ...pageMetadata({
+      title,
+      description: metaDescription(writer.biography) ?? title,
+      path: `/guionistas/${writer.id}`,
+      image: writer.imageUrl,
+      imageAlt: writer.name,
+      type: 'profile',
+    }),
     robots: isIndexablePerson({ ...writer, creditCount: writer.series.length })
       ? undefined
       : { index: false, follow: true },

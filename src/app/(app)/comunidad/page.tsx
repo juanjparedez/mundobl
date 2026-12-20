@@ -9,6 +9,7 @@ import {
 import { COMMUNITY_KINDS } from '@/types/community';
 import { loadLocaleMessages } from '@/i18n/messages';
 import { CommunityFeed } from './CommunityFeed/CommunityFeed';
+import { pageMetadata } from '@/lib/content-metadata';
 
 // Public review visibility must be checked for each request.
 export const dynamic = 'force-dynamic';
@@ -38,12 +39,12 @@ export async function generateMetadata(props: CommunityPageProps) {
   const { page, search, view } = await readPage(props);
   const { community } = await loadLocaleMessages('es');
   return {
-    title: community.title,
+    ...pageMetadata({
+      title: community.title,
+      description: community.description,
+      path: getCommunityUrl(page, search, view),
+    }),
     ...(search ? { robots: { index: false, follow: true } } : {}),
-    description: community.description,
-    alternates: {
-      canonical: getCommunityUrl(page, search, view),
-    },
   };
 }
 export default async function CommunityPage(props: CommunityPageProps) {

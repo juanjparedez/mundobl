@@ -438,6 +438,12 @@ const it = {
     "catalogDescription": "Scheda del catalogo con informazioni e monitoraggio personale.",
     "watchTitle": "Episodi da guardare",
     "watchDescription": "Esplora gli episodi collegati da questa pagina. Disponibilità e sottotitoli dipendono dalla fonte.",
+    "watchPageTitle": "Guarda {title} online: {count} episodi",
+    "watchPageTitleSingle": "Guarda {title} online",
+    "watchPageLead": "Guarda i {count} episodi di {title} dal {source}.",
+    "watchPageLeadSingle": "Guarda {title} dal {source}.",
+    "watchSourceChannel": "canale ufficiale di {channel}",
+    "watchSourceGeneric": "suo canale ufficiale",
     "collectionTitle": "Serie BL e GL da guardare",
     "collectionDescription": "Esplora serie BL e GL con episodi collegati da guardare. Disponibilità, lingue e numero di episodi variano in base alla fonte."
 },

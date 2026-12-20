@@ -429,6 +429,12 @@ const zhCN = {
     "catalogDescription": "查看作品信息并管理个人观看记录的目录页面。",
     "watchTitle": "可观看的剧集",
     "watchDescription": "探索此页面链接的剧集。可用性和字幕取决于各个来源。",
+    "watchPageTitle": "在线观看{title}：共{count}集",
+    "watchPageTitleSingle": "在线观看{title}",
+    "watchPageLead": "通过{source}观看{title}全部{count}集。",
+    "watchPageLeadSingle": "通过{source}观看{title}。",
+    "watchSourceChannel": "{channel}官方频道",
+    "watchSourceGeneric": "官方频道",
     "collectionTitle": "可观看的BL和GL系列",
     "collectionDescription": "探索提供剧集链接的BL和GL系列。可用性、语言和集数因来源而异。"
 },

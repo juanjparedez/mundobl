@@ -3,17 +3,18 @@
 export const revalidate = 604800;
 
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { getDirectorsIndex, getPeopleNationalities } from '@/lib/database';
 import { isIndexablePerson } from '@/lib/person-completeness';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { PeopleIndexShell } from '../actores/PeopleIndexShell';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Directores | Catálogo BL',
   description:
     'Directores de las series del catálogo de MundoBL, ordenados por cantidad de títulos dirigidos.',
-  alternates: { canonical: '/directores' },
-};
+  path: '/directores',
+});
 
 export default async function DirectoresPage() {
   const [directors, nationalities] = await Promise.all([

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { unstable_cache } from 'next/cache';
 import { prisma } from '@/lib/database';
 import { getAutoThumbnailUrl, type Platform } from '@/lib/embed-helpers';
@@ -12,12 +13,12 @@ import './novedades.css';
 
 export const revalidate = 21600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Novedades',
   description:
     'Series recién agregadas, nuevas temporadas y cambios recientes en MundoBL.',
-  alternates: { canonical: '/novedades' },
-};
+  path: '/novedades',
+});
 
 const RECENT_DAYS = 30;
 

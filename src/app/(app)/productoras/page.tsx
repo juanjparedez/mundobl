@@ -3,17 +3,18 @@
 export const revalidate = 604800;
 
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { getProductionCompaniesIndex } from '@/lib/database';
 import { isIndexableCompany } from '@/lib/person-completeness';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { PeopleIndexShell } from '../actores/PeopleIndexShell';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Productoras | Estudios del catálogo',
   description:
     'Las productoras y estudios detrás de las series del catálogo de MundoBL, con su catálogo completo.',
-  alternates: { canonical: '/productoras' },
-};
+  path: '/productoras',
+});
 
 export default async function ProductorasPage() {
   const companies = await getProductionCompaniesIndex();

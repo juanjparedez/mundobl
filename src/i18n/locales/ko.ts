@@ -435,6 +435,12 @@ const ko = {
     "catalogDescription": "작품 정보를 확인하고 개인 시청 기록을 관리하는 카탈로그 페이지입니다.",
     "watchTitle": "시청할 에피소드",
     "watchDescription": "이 페이지에 연결된 에피소드를 살펴보세요. 시청 가능 여부와 자막은 출처에 따라 다릅니다.",
+    "watchPageTitle": "{title} 온라인으로 보기: {count}개 에피소드",
+    "watchPageTitleSingle": "{title} 온라인으로 보기",
+    "watchPageLead": "{source}에서 {title}의 {count}개 에피소드를 시청하세요.",
+    "watchPageLeadSingle": "{source}에서 {title}을(를) 시청하세요.",
+    "watchSourceChannel": "{channel} 공식 채널",
+    "watchSourceGeneric": "공식 채널",
     "collectionTitle": "시청할 BL·GL 시리즈",
     "collectionDescription": "에피소드 링크가 있는 BL·GL 시리즈를 찾아보세요. 시청 가능 여부, 언어, 에피소드 수는 출처에 따라 다릅니다."
 },

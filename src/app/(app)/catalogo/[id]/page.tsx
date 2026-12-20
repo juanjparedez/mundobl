@@ -1,7 +1,7 @@
 import { ContentGate } from '@/components/content/ContentGate/ContentGate';
 import { ContentNotice } from '@/components/content/ContentNotice/ContentNotice';
 import { hasContentConsent } from '@/lib/content-consent';
-import { adultMetadata } from '@/lib/content-metadata';
+import { adultMetadata, socialMetadata } from '@/lib/content-metadata';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -48,14 +48,13 @@ export async function generateMetadata({
     alternates: {
       canonical: getSeriesUrl(serie.id, serie.title),
     },
-    openGraph: {
+    ...socialMetadata({
       title: `${serie.title}${year}`,
       description: synopsis,
-      url: getSeriesUrl(serie.id, serie.title),
-      ...(serie.imageUrl && {
-        images: [{ url: serie.imageUrl, alt: serie.title }],
-      }),
-    },
+      path: getSeriesUrl(serie.id, serie.title),
+      image: serie.imageUrl,
+      type: 'video.tv_show',
+    }),
   };
 }
 

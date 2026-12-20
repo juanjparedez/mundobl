@@ -11,6 +11,14 @@
   gap: var(--spacing-md);
 }
 
+/* El h1 envuelve el chip del tag sin cambiar cómo se ve. */
+.tag-page__title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
 .tag-page__tag {
   font-size: 1.1em;
   padding: 4px 12px;

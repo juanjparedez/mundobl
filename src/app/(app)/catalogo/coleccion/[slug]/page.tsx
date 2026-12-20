@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { notFound } from 'next/navigation';
 import type { CollectionPage } from 'schema-dts';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
@@ -26,23 +27,11 @@ export async function generateMetadata({
   if (!def) return {};
 
   const canonical = `/catalogo/coleccion/${def.slug}`;
-  return {
+  return pageMetadata({
     title: def.seoTitle,
     description: def.description,
-    alternates: { canonical },
-    openGraph: {
-      type: 'website',
-      title: `${def.seoTitle} | MundoBL`,
-      description: def.description,
-      url: canonical,
-      siteName: 'MundoBL',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${def.seoTitle} | MundoBL`,
-      description: def.description,
-    },
-  };
+    path: canonical,
+  });
 }
 
 export default async function CollectionLandingPage({ params }: PageProps) {

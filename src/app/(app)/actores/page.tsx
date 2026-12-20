@@ -3,17 +3,18 @@
 export const revalidate = 604800;
 
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { getActorsIndex, getPeopleNationalities } from '@/lib/database';
 import { isIndexablePerson } from '@/lib/person-completeness';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs/Breadcrumbs';
 import { PeopleIndexShell } from './PeopleIndexShell';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Actores | Reparto del catálogo',
   description:
     'Todos los actores del catálogo de MundoBL, ordenados por cantidad de títulos. Explorá la filmografía completa de cada intérprete.',
-  alternates: { canonical: '/actores' },
-};
+  path: '/actores',
+});
 
 export default async function ActoresPage() {
   const [actors, nationalities] = await Promise.all([

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
+import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/content-metadata';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'MundoBL - Catálogo de Series BL',
+    name: SITE_TITLE,
     short_name: 'MundoBL',
-    description:
-      'Catálogo de series BL. Reseñas, calificaciones y seguimiento.',
+    description: SITE_DESCRIPTION,
     // `id` fijo: si algun dia cambia start_url, Chrome sigue reconociendo
     // la app instalada como la misma en vez de ofrecer instalar otra.
     id: '/',

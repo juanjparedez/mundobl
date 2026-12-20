@@ -417,6 +417,12 @@ export type TranslationShape = {
     catalogDescription: string;
     watchTitle: string;
     watchDescription: string;
+    watchPageTitle: string;
+    watchPageTitleSingle: string;
+    watchPageLead: string;
+    watchPageLeadSingle: string;
+    watchSourceChannel: string;
+    watchSourceGeneric: string;
     collectionTitle: string;
     collectionDescription: string;
   };
@@ -5097,6 +5103,12 @@ const es: TranslationShape = {
     watchTitle: 'Episodios para ver',
     watchDescription:
       'Explorá los episodios enlazados desde esta página. La disponibilidad y los subtítulos dependen de cada fuente.',
+    watchPageTitle: 'Ver {title} online: {count} episodios',
+    watchPageTitleSingle: 'Ver {title} online',
+    watchPageLead: 'Mirá los {count} episodios de {title} desde {source}.',
+    watchPageLeadSingle: 'Mirá {title} desde {source}.',
+    watchSourceChannel: 'el canal oficial de {channel}',
+    watchSourceGeneric: 'su canal oficial',
     collectionTitle: 'Series BL y GL para ver',
     collectionDescription:
       'Explorá series BL y GL con episodios enlazados para ver. La disponibilidad, los idiomas y la cantidad de episodios varían según la fuente.',
@@ -10080,6 +10092,12 @@ const en: TranslationShape = {
     watchTitle: 'Episodes to watch',
     watchDescription:
       'Explore the episodes linked from this page. Availability and subtitles depend on each source.',
+    watchPageTitle: 'Watch {title} online: {count} episodes',
+    watchPageTitleSingle: 'Watch {title} online',
+    watchPageLead: 'Watch all {count} episodes of {title} from {source}.',
+    watchPageLeadSingle: 'Watch {title} from {source}.',
+    watchSourceChannel: "{channel}'s official channel",
+    watchSourceGeneric: 'its official channel',
     collectionTitle: 'BL and GL series to watch',
     collectionDescription:
       'Explore BL and GL series with linked episodes to watch. Availability, languages and episode counts vary by source.',

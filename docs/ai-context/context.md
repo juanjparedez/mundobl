@@ -517,6 +517,8 @@ Soporta 5 plataformas para reproducir/parsear:
 
 ### SEO (JSON-LD + Breadcrumbs + sitemap segmentado + robots)
 
+**Metadata y redes (2026-12-20):** toda página pública arma su metadata con `pageMetadata` o `socialMetadata` de [src/lib/content-metadata.ts](../../src/lib/content-metadata.ts). Next reemplaza el `openGraph` del layout entero: una página con `openGraph` propio sin `images` se compartía sin imagen, y una sin `openGraph` salía con el título de la home. `PageTitle` es h1 por defecto. `/ver/[id]` titula con los capítulos reales (sin trailers, partes agrupadas con `countChapters`) y el canal (`channelDisplayName`); no promete subtítulos porque no los tenemos cargados.
+
 **JSON-LD** ([src/components/seo/JsonLd.tsx](../../src/components/seo/JsonLd.tsx) helper):
 
 - Layout/home: `WebSite` + `Organization`

@@ -1,4 +1,9 @@
 import type { Metadata } from 'next';
+import {
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  socialMetadata,
+} from '@/lib/content-metadata';
 import { LandingPage } from './LandingPage/LandingPage';
 import { getAiringSchedule, prisma } from '@/lib/database';
 import { getAutoThumbnailUrl, type Platform } from '@/lib/embed-helpers';
@@ -12,9 +17,14 @@ import {
 export const revalidate = 21600;
 
 export const metadata: Metadata = {
-  alternates: {
-    canonical: '/',
-  },
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: '/' },
+  ...socialMetadata({
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    path: '/',
+  }),
 };
 
 const PUBLIC_CURATED_SERIES = {

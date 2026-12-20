@@ -1,4 +1,8 @@
-import { adultMetadata, metaDescription } from '@/lib/content-metadata';
+import {
+  adultMetadata,
+  metaDescription,
+  socialMetadata,
+} from '@/lib/content-metadata';
 import { loadLocaleMessages } from '@/i18n/messages';
 import type { Metadata } from 'next';
 import { getSeriesUrl, parseIdFromSlug } from '@/lib/slug';
@@ -70,21 +74,14 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
-    openGraph: {
+    ...socialMetadata({
       title: `${serie.title}${origTitle}${year}`,
       description: synopsis,
+      path: canonicalUrl,
+      image: serie.imageUrl,
+      imageAlt: serie.title,
       type: 'video.tv_show',
-      url: canonicalUrl,
-      ...(serie.imageUrl && {
-        images: [{ url: serie.imageUrl, alt: serie.title }],
-      }),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${serie.title}${origTitle}${year}`,
-      description: synopsis,
-      ...(serie.imageUrl && { images: [serie.imageUrl] }),
-    },
+    }),
   };
 }
 

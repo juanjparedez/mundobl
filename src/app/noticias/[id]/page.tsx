@@ -1,5 +1,6 @@
 import { NewsBody } from '@/components/news/NewsBody/NewsBody';
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/content-metadata';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -80,22 +81,14 @@ export async function generateMetadata({
     alternates: {
       canonical: `/noticias/${item.id}`,
     },
-    openGraph: {
+    ...socialMetadata({
+      title: item.title,
+      description,
+      path: `/noticias/${item.id}`,
+      image: item.imageUrl,
       type: 'article',
-      title: item.title,
-      description,
-      url: `/noticias/${item.id}`,
       publishedTime: item.publishedAt?.toISOString(),
-      ...(item.imageUrl && {
-        images: [{ url: item.imageUrl, alt: item.title }],
-      }),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: item.title,
-      description,
-      ...(item.imageUrl && { images: [item.imageUrl] }),
-    },
+    }),
   };
 }
 

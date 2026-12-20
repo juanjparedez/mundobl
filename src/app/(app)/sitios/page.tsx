@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content-metadata';
 import { prisma } from '@/lib/database';
 import { JsonLd } from '@/components/seo/JsonLd';
 import type { CollectionPage } from 'schema-dts';
@@ -9,13 +10,11 @@ export const revalidate = 86400;
 const SITIOS_DESCRIPTION =
   'Lista de sitios y plataformas recomendadas para ver series BL (Boys Love), GL y doramas asiáticos online.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Sitios Recomendados para Ver Series BL',
   description: SITIOS_DESCRIPTION,
-  alternates: {
-    canonical: '/sitios',
-  },
-};
+  path: '/sitios',
+});
 
 export default async function Sitios() {
   const sites = await prisma.recommendedSite.findMany({

@@ -10,7 +10,7 @@ export function generateStaticParams(): { id: string }[] {
 }
 
 import type { Metadata } from 'next';
-import { metaDescription } from '@/lib/content-metadata';
+import { metaDescription, socialMetadata } from '@/lib/content-metadata';
 import { notFound } from 'next/navigation';
 import type { Person } from 'schema-dts';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -110,14 +110,13 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `/actores/${actor.id}` },
     robots: indexable ? undefined : { index: false, follow: true },
-    openGraph: {
+    ...socialMetadata({
       title: displayName,
       description,
-      url: `/actores/${actor.id}`,
-      ...(actor.imageUrl && {
-        images: [{ url: actor.imageUrl, alt: displayName }],
-      }),
-    },
+      path: `/actores/${actor.id}`,
+      image: actor.imageUrl,
+      type: 'profile',
+    }),
   };
 }
 
