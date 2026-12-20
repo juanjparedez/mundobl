@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireRole } from '@/lib/auth-helpers';
-import { translateNewsToSpanish, reviewNews } from '@/lib/news-translation';
+import { prepareNews } from '@/lib/news-translation';
 import { GeminiError } from '@/lib/gemini';
 import { logCriticalAction } from '@/lib/access-log';
 
@@ -70,14 +70,13 @@ export async function POST(request: NextRequest) {
     }
 
     const inputs = [{ title: input.sourceName.trim(), summary: articleText }];
-    const drafts = await translateNewsToSpanish(inputs);
-    const [approved] = await reviewNews(inputs, drafts);
-    if (!approved)
+    const [draft] = await prepareNews(inputs);
+    if (!draft)
       return NextResponse.json(
         { error: 'INSUFFICIENT_EDITORIAL_EVIDENCE' },
         { status: 422 }
       );
-    const [{ title: suggestedTitle, summary }] = drafts;
+    const { title: suggestedTitle, summary } = draft;
     return NextResponse.json({ summary, suggestedTitle });
   } catch (error) {
     if (error instanceof GeminiError) {

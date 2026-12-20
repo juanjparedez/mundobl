@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 let output;
+const queue = [];
+const calls = [];
 const state = { failure: null };
 function load(path, mocks = {}) {
   const code = ts.transpileModule(readFileSync(path, 'utf8'), {
@@ -17,12 +19,15 @@ function load(path, mocks = {}) {
   }, exports);
   return exports;
 }
-const { translateNewsToSpanish, reviewNews } = load(
+const { translateNewsToSpanish, reviewNews, prepareNews } = load(
   'src/lib/news-translation.ts',
   {
     './gemini': {
       stripJsonFences: (s) => s,
       generateText: async (options) => {
+        calls.push(options);
+        assert.ok(options.responseJsonSchema);
+        assert(!options.prompt.includes('PRIVATE'));
         assert(options.signal instanceof AbortSignal);
         assert.equal(options.responseMimeType, 'application/json');
         for (const item of JSON.parse(options.prompt).items) {
@@ -32,7 +37,7 @@ const { translateNewsToSpanish, reviewNews } = load(
           );
         }
         if (state.failure) throw state.failure;
-        return JSON.stringify(output);
+        return JSON.stringify(queue.shift() ?? output);
       },
     },
   }
@@ -78,6 +83,66 @@ assert.deepEqual(await reviewNews(inputs, [draft, draft]), [true, false]);
 assert.deepEqual(await reviewNews(inputs, [row(0), draft]), [false, false]);
 output = { reviews: [{ id: 0, approved: true }] };
 await assert.rejects(reviewNews(inputs, [draft, draft]), /Incomplete/);
+calls.length = 0;
+const good = { ...row(0), ...draft };
+queue.push(
+  {
+    items: [
+      good,
+      { ...good, id: 1 },
+      { ...good, id: 2 },
+      { ...row(3), title: '', summary: '' },
+    ],
+  },
+  {
+    reviews: [
+      { id: 0, approved: true, fix: 'none' },
+      { id: 1, approved: false, fix: 'none' },
+      { id: 2, approved: false, fix: 'repetition' },
+    ],
+  },
+  { items: [good] },
+  { reviews: [{ id: 0, approved: true, fix: 'none' }] }
+);
+assert.deepEqual(await prepareNews([...inputs, ...inputs]), [
+  draft,
+  null,
+  draft,
+  null,
+]);
+assert.equal(calls.length, 4);
+assert.deepEqual(
+  calls.map((c) => JSON.parse(c.prompt).items.length),
+  [4, 3, 1, 1]
+);
+assert.match(calls[2].systemInstruction, /repetition/);
+assert.equal(JSON.parse(calls[2].prompt).items[0].title, inputs[0].title);
+output = { reviews: [{ id: 0, approved: true, fix: 'none' }] };
+for (const invalid of [
+  { ...draft, title: 'A punto de…' },
+  {
+    ...draft,
+    summary: draft.summary.replace('anunció', 'https://example.org'),
+  },
+  {
+    ...draft,
+    summary: draft.summary
+      .split('\n\n')
+      .slice(0, 1)
+      .concat(draft.summary.split('\n\n')[0])
+      .join('\n\n'),
+  },
+  { ...draft, summary: 'Breve.\n\n' + draft.summary },
+])
+  assert.deepEqual(await reviewNews([inputs[0]], [invalid]), [false]);
+queue.push(
+  { items: [good] },
+  { reviews: [{ id: 0, approved: false, fix: 'style' }] },
+  { items: [good] },
+  { reviews: [{ id: 0, approved: false, fix: 'style' }] }
+);
+assert.deepEqual(await prepareNews([inputs[0]]), [null]);
+assert.equal(queue.length, 0);
 state.failure = new Error('Timeout');
 await assert.rejects(translateNewsToSpanish(inputs), /Timeout/);
 assert.deepEqual(await translateNewsToSpanish([]), []);
@@ -101,6 +166,8 @@ for (const title of [
   'Love 3회 예고',
   'Love OST teaser',
   'Interview',
+  'Trailer 24 | Episode preview',
+  'Teaser Happy New Year',
 ])
   assert(!isSeriesTrailer(title), title);
 console.warn(

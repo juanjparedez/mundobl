@@ -1,0 +1,22 @@
+.news-body {
+  max-width: var(--reading-max-width);
+  margin-inline: auto;
+  color: var(--text-primary);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.news-body p {
+  margin: 0;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.news-body p + p {
+  margin-top: var(--spacing-md);
+}
+.news-body p:first-child:not(:only-child) {
+  font-size: 1.1em;
+  line-height: 1.5;
+  font-weight: 550;
+  border-inline-start: 3px solid var(--primary-color);
+  padding-inline-start: var(--spacing-md);
+}

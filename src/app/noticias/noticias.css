@@ -105,6 +105,8 @@
 }
 
 .noticias-card__title {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   font-size: 1.18rem;
   font-weight: 700;
   line-height: 1.35;
@@ -113,6 +115,8 @@
 }
 
 .noticias-card__summary {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;

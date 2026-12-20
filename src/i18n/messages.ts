@@ -5,7 +5,6 @@ export type TranslationShape = {
     viewLabel: string;
     viewList: string;
     filtersTitle: string;
-    filtersHint: string;
     workFilters: string;
     libraryFilters: string;
     detailFilters: string;
@@ -2462,7 +2461,6 @@ export type TranslationShape = {
     signIn: string;
     description: string;
     goToProfile: string;
-    heroBadge: string;
     ctaPrimary: string;
     ctaGoWatching: string;
     heroChipTracking: string;
@@ -2504,7 +2502,6 @@ export type TranslationShape = {
     latestSeriesTitle: string;
     latestSeriesCta: string;
     latestSeriesThisWeek: string;
-    reviewSpotlightEyebrow: string;
     reviewSpotlightTitle: string;
     featuresTitle: string;
     featureCatalogTitle: string;
@@ -2521,7 +2518,6 @@ export type TranslationShape = {
     featureStatsDesc: string;
     footerCtaText: string;
 
-    trackerEyebrow: string;
     trackerTitle: string;
     trackerSubtitle: string;
     trackerFeature1Title: string;
@@ -2538,7 +2534,6 @@ export type TranslationShape = {
     trackerMockNoteTitle: string;
     trackerMockNoteText: string;
 
-    glossaryEyebrow: string;
     glossaryTitle: string;
     glossarySubtitle: string;
     glossaryTermOfTheDay: string;
@@ -2547,7 +2542,6 @@ export type TranslationShape = {
     glossaryQuizCardCta: string;
     glossaryExploreCta: string;
 
-    ecosystemEyebrow: string;
     ecosystemTitle: string;
     ecosystemPillar1Title: string;
     ecosystemPillar1Desc: string;
@@ -2555,7 +2549,6 @@ export type TranslationShape = {
     ecosystemPillar3Desc: string;
     ecosystemCta: string;
 
-    newsEyebrow: string;
     newsTitle: string;
     newsSubtitle: string;
     newsCta: string;
@@ -2598,7 +2591,6 @@ export type TranslationShape = {
     pillarStatsTitle: string;
     pillarStatsDesc: string;
     pillarStatsCta: string;
-    personalizeEyebrow: string;
     personalizeTitle: string;
     personalizeSubtitle: string;
     personalizeOpenAll: string;
@@ -3182,6 +3174,8 @@ export type TranslationShape = {
     saveChangesButton: string;
     createNewsButton: string;
     aiGeneratorModalTitle: string;
+    rewrite: string;
+    savedVersion: string;
     aiDisclaimer: string;
     aiUrlLabel: string;
     aiUrlRequired: string;
@@ -4612,7 +4606,6 @@ const es: TranslationShape = {
     viewLabel: 'Cómo querés explorar',
     viewList: 'Lista',
     filtersTitle: 'Encontrá tu próxima historia',
-    filtersHint: 'Combiná filtros y ajustalos cuando quieras.',
     workFilters: 'La historia',
     libraryFilters: 'Tu biblioteca',
     detailFilters: 'Afinar la búsqueda',
@@ -7263,7 +7256,6 @@ const es: TranslationShape = {
     description:
       'Mirás capítulos completos gratis desde canales oficiales, llevás al día por qué capítulo vas, calificás tus favoritas y compartís reseñas sin spoilers.',
     goToProfile: 'Mi Perfil',
-    heroBadge: 'Catálogo · Streaming oficial · Seguimiento y Comunidad',
     ctaPrimary: 'Ir a mi seguimiento',
     ctaGoWatching: 'Ir a mis series',
     heroChipTracking: 'Marcá tu progreso',
@@ -7314,7 +7306,6 @@ const es: TranslationShape = {
     latestSeriesTitle: 'Series recién agregadas',
     latestSeriesCta: 'Ver todas las novedades',
     latestSeriesThisWeek: '{n} series nuevas esta semana',
-    reviewSpotlightEyebrow: 'De la comunidad',
     reviewSpotlightTitle: 'Una reseña que te recomendamos',
     featuresTitle: '¿Qué podés hacer?',
     featureCatalogTitle: 'Catálogo completo',
@@ -7337,7 +7328,6 @@ const es: TranslationShape = {
       'Descubrí cuántas horas viste, tus géneros preferidos y tus rachas de actividad.',
     footerCtaText: 'Empezá a explorar el catálogo ahora.',
 
-    trackerEyebrow: 'Tu Espacio Personal',
     trackerTitle: 'Llevá el control exacto de lo que ves, a tu ritmo',
     trackerSubtitle:
       'Tu progreso, tus notas y tus momentos favoritos en un solo lugar, sin desorden ni spoilers accidentales.',
@@ -7359,7 +7349,6 @@ const es: TranslationShape = {
     trackerMockNoteText:
       '«La escena en el búnker resignifica toda la dinámica entre ambos. Volver a ver.»',
 
-    glossaryEyebrow: 'Cultura & Lenguaje',
     glossaryTitle: 'Entendé los matices detrás de cada historia',
     glossarySubtitle:
       'El BL asiático está lleno de códigos culturales propios: honoríficos familiares, jerga romántica y tradiciones que merecen entenderse bien.',
@@ -7370,7 +7359,6 @@ const es: TranslationShape = {
     glossaryQuizCardCta: 'Jugar al Mini-Quiz',
     glossaryExploreCta: 'Explorar glosario completo',
 
-    ecosystemEyebrow: 'Comunidad Abierta',
     ecosystemTitle: 'Una plataforma construida por y para fans',
     ecosystemPillar1Title: 'Canales Oficiales Primero',
     ecosystemPillar1Desc:
@@ -7380,7 +7368,6 @@ const es: TranslationShape = {
       'Reportá links caídos, proponé títulos faltantes y votá reseñas útiles para que la comunidad destaque lo mejor.',
     ecosystemCta: 'Quiero colaborar con la comunidad',
 
-    newsEyebrow: 'Actualidad & Rodajes',
     newsTitle: 'Noticias del género curadas sin relleno',
     newsSubtitle:
       'Enterate de nuevos rodajes, trailers oficiales, cancelaciones y adaptaciones de novelas sin clickbaits.',
@@ -7437,7 +7424,6 @@ const es: TranslationShape = {
     pillarStatsDesc:
       'Aprendé términos culturales BL con mini-quiz y sumá tu actividad anónima en estadísticas públicas para pedir más series oficiales.',
     pillarStatsCta: 'Ver estadísticas públicas',
-    personalizeEyebrow: 'A tu medida',
     personalizeTitle:
       'Probá en vivo los temas, skins, colores y el modo sin spoilers',
     personalizeSubtitle:
@@ -8044,6 +8030,8 @@ const es: TranslationShape = {
     saveChangesButton: 'Guardar cambios',
     createNewsButton: 'Crear noticia',
     aiGeneratorModalTitle: 'Generar noticia con IA',
+    rewrite: 'Reescribir desde la fuente',
+    savedVersion: 'Versión guardada',
     aiDisclaimer:
       'La IA genera un resumen basado en el texto que pegues. El resultado siempre incluye el crédito a la fuente original. Revisá antes de publicar.',
     aiUrlLabel: 'URL del artículo original',
@@ -9611,7 +9599,6 @@ const en: TranslationShape = {
     viewLabel: 'How you want to explore',
     viewList: 'List',
     filtersTitle: 'Find your next story',
-    filtersHint: 'Combine filters and adjust them whenever you like.',
     workFilters: 'The story',
     libraryFilters: 'Your library',
     detailFilters: 'Refine your search',
@@ -12233,7 +12220,6 @@ const en: TranslationShape = {
     description:
       'Watch full episodes for free from official channels, track which episode you are on, rate your favorites, and share spoiler-free reviews.',
     goToProfile: 'My Profile',
-    heroBadge: 'Catalog · Official Streaming · Tracking & Community',
     ctaPrimary: 'Go to my tracker',
     ctaGoWatching: 'Go to my series',
     heroChipTracking: 'Track your progress',
@@ -12284,7 +12270,6 @@ const en: TranslationShape = {
     latestSeriesTitle: 'Recently added series',
     latestSeriesCta: 'See all updates',
     latestSeriesThisWeek: '{n} new series this week',
-    reviewSpotlightEyebrow: 'From the community',
     reviewSpotlightTitle: 'A review we recommend',
     featuresTitle: 'What can you do?',
     featureCatalogTitle: 'Full catalog',
@@ -12307,7 +12292,6 @@ const en: TranslationShape = {
       'Discover how many hours you have watched, your favorite genres and your activity streaks.',
     footerCtaText: 'Start exploring the catalog now.',
 
-    trackerEyebrow: 'Your Personal Space',
     trackerTitle: 'Keep track of what you watch, at your own pace',
     trackerSubtitle:
       'Your progress, notes, and favorite moments in one place, clutter-free and spoiler-free.',
@@ -12329,7 +12313,6 @@ const en: TranslationShape = {
     trackerMockNoteText:
       '“The scene in the bunker completely shifts their dynamic. Must rewatch.”',
 
-    glossaryEyebrow: 'Culture & Language',
     glossaryTitle: 'Understand the nuances behind every story',
     glossarySubtitle:
       'Asian BL is full of unique cultural codes: honorifics, romantic slang, and traditions that deserve to be understood.',
@@ -12340,7 +12323,6 @@ const en: TranslationShape = {
     glossaryQuizCardCta: 'Take the Mini-Quiz',
     glossaryExploreCta: 'Explore full glossary',
 
-    ecosystemEyebrow: 'Open Community',
     ecosystemTitle: 'A platform built by and for fans',
     ecosystemPillar1Title: 'Official Channels First',
     ecosystemPillar1Desc:
@@ -12350,7 +12332,6 @@ const en: TranslationShape = {
       'Report broken links, submit missing titles, and vote on helpful reviews to keep the catalog fresh.',
     ecosystemCta: 'Become a collaborator',
 
-    newsEyebrow: 'Current Affairs & Production',
     newsTitle: 'Curated industry news without clickbait',
     newsSubtitle:
       'Stay updated on new shoots, official trailers, announcements, and novel adaptations without noise.',
@@ -12407,7 +12388,6 @@ const en: TranslationShape = {
     pillarStatsDesc:
       'Learn BL cultural terms with our mini-quiz and add your anonymous activity to public metrics to help request official series.',
     pillarStatsCta: 'View public statistics',
-    personalizeEyebrow: 'Make it yours',
     personalizeTitle:
       'Try themes, skins, accent colors & spoiler-free mode live',
     personalizeSubtitle:
@@ -13013,6 +12993,8 @@ const en: TranslationShape = {
     saveChangesButton: 'Save changes',
     createNewsButton: 'Create news',
     aiGeneratorModalTitle: 'Generate news with AI',
+    rewrite: 'Rewrite from source',
+    savedVersion: 'Saved version',
     aiDisclaimer:
       'AI generates a summary based on the text you paste. The result always includes credit to the original source. Review before publishing.',
     aiUrlLabel: 'Original article URL',

@@ -38,7 +38,12 @@ const { ingestNews } = load('src/lib/news-ingest.ts', {
   './database': {
     prisma: {
       recommendedSite: { findMany: async () => sites },
-      series: { findMany: async () => [] },
+      series: {
+        findMany: async () => [
+          { title: 'Boyfriend', id: 84 },
+          { title: 'First Love', id: 764 },
+        ],
+      },
       news: { findMany: async () => [] },
     },
   },
@@ -47,7 +52,7 @@ const { ingestNews } = load('src/lib/news-ingest.ts', {
   './channel-sweep': { titleTokens: (s) => s.split(' ') },
   './cron-runs': {},
   './news-translation': {
-    translateNewsToSpanish: () => {
+    prepareNews: () => {
       throw Error('must not translate in dry run');
     },
   },
@@ -76,6 +81,35 @@ try {
   r = await ingestNews({ dryRun: true });
   assert.equal(r.failedSources, 1);
   assert.equal(r.sources, 2);
+  sites = [{ name: 'Example', url: 'https://example.org' }];
+  const titles = [
+    'Actor and boyfriend announce breakup',
+    'They rekindle their first love',
+    'Season two of “First Love” announced',
+    'New Thai BL series releases its cast',
+  ];
+  response =
+    '<rss><channel>' +
+    titles
+      .map(
+        (t, i) =>
+          '<item><title>' +
+          t +
+          '</title><link>https://example.org/' +
+          i +
+          '</link><pubDate>' +
+          new Date().toUTCString() +
+          '</pubDate><description>' +
+          'Long article. '.repeat(12) +
+          '</description></item>'
+      )
+      .join('') +
+    '</channel></rss>';
+  r = await ingestNews({ dryRun: true });
+  assert.deepEqual(
+    r.preview.map((p) => p.seriesId),
+    [764, null]
+  );
   console.log('News source policy and feed validation passed');
 } finally {
   globalThis.fetch = realFetch;

@@ -14,6 +14,7 @@ import { CloudflareWebAnalytics } from '@/components/common/CloudflareWebAnalyti
 import 'flag-icons/css/flag-icons.min.css';
 import '@/styles/globals.css';
 import { SettingsPanelProvider } from '@/lib/providers/SettingsPanelProvider';
+import { ANTD_VARS_BOOT_SCRIPT } from '@/lib/antd-theme-vars';
 import '@/styles/dark-mode-fixes.css';
 
 export const metadata: Metadata = {
@@ -128,7 +129,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://img.youtube.com" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var d=document.documentElement;var ls=window.localStorage;function s(k,v,def){var raw=ls.getItem(k);if(raw&&v.indexOf(raw)>-1&&raw!==def){d.setAttribute('data-'+k.replace('theme-',''),raw)}}var t=ls.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);s('theme-tone',['default','warm','cool','contrast'],'default');s('theme-font',['system','serif','mono','dyslexic'],'system');s('theme-scale',['sm','md','lg','xl'],'md');s('theme-density',['compact','comfortable','spacious'],'comfortable');s('theme-motion',['auto','reduce'],'auto');s('theme-saver',['off','on'],'off');s('theme-shape',['round','soft','square'],'round');var sk=ls.getItem('theme-skin');if(sk&&['default','premium','sakura','midnight','journal','neon'].indexOf(sk)>-1)d.setAttribute('data-skin',sk);var av=JSON.parse(ls.getItem('theme-accent-vars')||'null');if(av&&typeof av.primary==='string'){var st=d.style;st.setProperty('--primary-color',av.primary);st.setProperty('--primary-color-hover',av.hover);st.setProperty('--primary-color-active',av.active);st.setProperty('--primary-color-outline',av.outline);st.setProperty('--text-on-primary',av.textOnPrimary)}}catch(e){}})()`,
+            __html: `(function(){try{var d=document.documentElement;var ls=window.localStorage;function s(k,v,def){var raw=ls.getItem(k);if(raw&&v.indexOf(raw)>-1&&raw!==def){d.setAttribute('data-'+k.replace('theme-',''),raw)}}var t=ls.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);s('theme-tone',['default','warm','cool','contrast'],'default');s('theme-font',['system','serif','mono','dyslexic'],'system');s('theme-scale',['sm','md','lg','xl'],'md');s('theme-density',['compact','comfortable','spacious'],'comfortable');s('theme-motion',['auto','reduce'],'auto');s('theme-saver',['off','on'],'off');s('theme-shape',['round','soft','square'],'round');var sk=ls.getItem('theme-skin');if(sk&&['default','premium','sakura','midnight','journal','neon'].indexOf(sk)>-1)d.setAttribute('data-skin',sk);var av=JSON.parse(ls.getItem('theme-accent-vars')||'null');if(av&&typeof av.primary==='string'){var st=d.style;st.setProperty('--primary-color',av.primary);st.setProperty('--primary-color-hover',av.hover);st.setProperty('--primary-color-active',av.active);st.setProperty('--primary-color-outline',av.outline);st.setProperty('--text-on-primary',av.textOnPrimary)}}catch(e){}})();${ANTD_VARS_BOOT_SCRIPT}`,
           }}
         />
         <JsonLd<WebSite>

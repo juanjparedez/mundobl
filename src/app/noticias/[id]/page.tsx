@@ -1,3 +1,4 @@
+import { NewsBody } from '@/components/news/NewsBody/NewsBody';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -220,7 +221,9 @@ export default async function NoticiaDetailPage({ params }: PageProps) {
           </div>
         )}
 
-        <div className="noticia-detail__content">{item.summary}</div>
+        <div className="noticia-detail__content">
+          <NewsBody summary={item.summary} />
+        </div>
 
         {item.relatedSeries && (
           <div className="noticia-detail__series-box">

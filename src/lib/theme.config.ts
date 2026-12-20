@@ -1,5 +1,9 @@
 import { theme as antdTheme } from 'antd';
 import type { ThemeConfig } from 'antd';
+import {
+  DEFAULT_THEME_CSS_VAR_KEY,
+  USER_THEME_CSS_VAR_KEY,
+} from './antd-theme-vars';
 
 /** antd lee la misma familia que el resto de la app (--font-family en
  *  variables.css), asi la preferencia de fuente de Ajustes tambien llega a
@@ -645,7 +649,12 @@ export function buildTheme(
   skin: SkinKey = 'default',
   shape: ShapeKey = 'round'
 ): ThemeConfig {
-  const config = withShape(buildThemeTokens(mode, accent, skin), shape);
+  const config: ThemeConfig = {
+    ...withShape(buildThemeTokens(mode, accent, skin), shape),
+    // Clave fija para que ThemeProvider encuentre las variables y las guarde
+    // para el primer pintado de la proxima carga (lib/antd-theme-vars.ts).
+    cssVar: { key: USER_THEME_CSS_VAR_KEY },
+  };
   // Sin el algoritmo oscuro, antd deriva su paleta interna (colores preset
   // de Tag, Badge, Alert, etc.) como si fuera modo claro: los tags salian
   // como cajas pastel sobre fondo oscuro. Los tokens explicitos de arriba
@@ -854,14 +863,11 @@ export function buildDefaultTheme(): ThemeConfig {
     ),
     // antd define los tokens como variables CSS bajo `.css-var-<key>`. Sin
     // key fija la saca de useId, que en la hoja estatica da otra cosa que en
-    // el HTML: los botones salian sin color hasta hidratar. Solo el tema por
-    // defecto la fija; los demas usan la automatica y antd los inyecta en el
-    // cliente sin pisarse con la hoja.
+    // el HTML: los botones salian sin color hasta hidratar. Los demas temas
+    // usan otra key (USER_THEME_CSS_VAR_KEY) para no pisarse con la hoja.
     cssVar: { key: DEFAULT_THEME_CSS_VAR_KEY },
   };
 }
-
-const DEFAULT_THEME_CSS_VAR_KEY = 'mb-default';
 
 /** El usuario no cambio modo, skin ni acento: se usa buildDefaultTheme. */
 export function isDefaultThemeSelection(
