@@ -22,6 +22,7 @@ import {
   PlusOutlined,
   RobotOutlined,
 } from '@ant-design/icons';
+import { NewsBody } from '@/components/news/NewsBody/NewsBody';
 import { AdminPageHero } from '@/components/admin/AdminPageHero/AdminPageHero';
 import { AdminTableToolbar } from '@/components/admin/AdminTableToolbar/AdminTableToolbar';
 import { AdminNav } from '../AdminNav';
@@ -125,10 +126,26 @@ export function NoticiasClient() {
   const [isSaving, setIsSaving] = useState(false);
 
   // AI panel
+  const [aiTarget, setAiTarget] = useState<NewsRow | null>(null);
   const [isAiOpen, setIsAiOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [aiForm] = Form.useForm<AiPanelValues>();
   const [mainForm] = Form.useForm<FormValues>();
+
+  const liveTitle = Form.useWatch('title', mainForm);
+  const liveBody = Form.useWatch('summary', mainForm);
+
+  const startAi = (row: NewsRow | null) => {
+    setAiTarget(row);
+    setPreviewRow(null);
+    aiForm.resetFields();
+    if (row)
+      aiForm.setFieldsValue({
+        url: row.originalUrl,
+        sourceName: row.sourceName,
+      });
+    setIsAiOpen(true);
+  };
 
   // ─── Data loading ───────────────────────────────────────────────────────────
 
@@ -236,6 +253,7 @@ export function NoticiasClient() {
   };
 
   const openEditForm = (row: NewsRow) => {
+    mainForm.resetFields();
     setEditingRow(row);
     mainForm.setFieldsValue({
       title: row.title,
@@ -323,19 +341,18 @@ export function NoticiasClient() {
         suggestedTitle: string | null;
       };
 
-      // Pasar resultado al form de creación
+      // Keep the existing record, associations, review status and private notes.
       setIsAiOpen(false);
       aiForm.resetFields();
+      if (aiTarget) openEditForm(aiTarget);
+      else openCreateForm();
       mainForm.setFieldsValue({
         summary: data.summary,
-        title: data.suggestedTitle ?? undefined,
+        title: data.suggestedTitle ?? aiTarget?.title,
         originalUrl: values.url,
         sourceName: values.sourceName,
-        status: 'DRAFT',
         aiGenerated: true,
       });
-      setEditingRow(null);
-      setIsFormOpen(true);
       message.success(t('newsAdmin.aiSummarySuccess'));
     } catch (error) {
       const msg =
@@ -505,10 +522,7 @@ export function NoticiasClient() {
             }}
             rightActions={
               <Space>
-                <Button
-                  icon={<RobotOutlined />}
-                  onClick={() => setIsAiOpen(true)}
-                >
+                <Button icon={<RobotOutlined />} onClick={() => startAi(null)}>
                   {t('newsAdmin.generateWithAiButton')}
                 </Button>
                 <Button
@@ -544,7 +558,7 @@ export function NoticiasClient() {
             open={!!previewRow}
             onClose={() => setPreviewRow(null)}
             footer={
-              <Space>
+              <Space wrap>
                 <Tag
                   color={
                     previewRow ? STATUS_COLOR[previewRow.status] : 'default'
@@ -562,6 +576,16 @@ export function NoticiasClient() {
                     {t('newsAdmin.viewSourceButton')}
                   </Button>
                 )}
+                {previewRow &&
+                  ['DRAFT', 'REVIEW'].includes(previewRow.status) && (
+                    <Button
+                      size="small"
+                      icon={<RobotOutlined />}
+                      onClick={() => startAi(previewRow)}
+                    >
+                      {t('newsAdmin.rewrite')}
+                    </Button>
+                  )}
                 <Button onClick={() => setPreviewRow(null)}>
                   {t('newsAdmin.closeButton')}
                 </Button>
@@ -592,7 +616,7 @@ export function NoticiasClient() {
                   )}
                 </p>
                 <div className="noticias-admin__preview-body">
-                  {previewRow.summary}
+                  <NewsBody summary={previewRow.summary} />
                 </div>
                 {previewRow.tags.length > 0 && (
                   <div className="noticias-admin__preview-tags">
@@ -653,6 +677,23 @@ export function NoticiasClient() {
                 />
               </Form.Item>
 
+              {liveBody && (
+                <details className="noticias-admin__comparison">
+                  <summary>{t('newsAdmin.previewModalTitle')}</summary>
+                  <h3>{liveTitle}</h3>
+                  <NewsBody summary={liveBody} />
+                  {editingRow &&
+                    (editingRow.summary !== liveBody ||
+                      editingRow.title !== liveTitle) && (
+                      <>
+                        <hr />
+                        <strong>{t('newsAdmin.savedVersion')}</strong>
+                        <h3>{editingRow.title}</h3>
+                        <NewsBody summary={editingRow.summary} />
+                      </>
+                    )}
+                </details>
+              )}
               <div className="noticias-admin__form-row">
                 <Form.Item
                   label={t('newsAdmin.originalUrlLabel')}
@@ -783,13 +824,24 @@ export function NoticiasClient() {
             title={t('newsAdmin.aiGeneratorModalTitle')}
             size="md"
             open={isAiOpen}
-            onClose={() => setIsAiOpen(false)}
+            onClose={() => {
+              if (!isGenerating) setIsAiOpen(false);
+            }}
             footer={null}
             destroyOnHidden
           >
             <p className="noticias-admin__ai-disclaimer">
               {t('newsAdmin.aiDisclaimer')}
             </p>
+            {aiTarget && (
+              <Button
+                href={aiTarget.originalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('newsAdmin.viewSourceButton')}
+              </Button>
+            )}
             <Form form={aiForm} layout="vertical" onFinish={handleAiGenerate}>
               <Form.Item
                 label={t('newsAdmin.aiUrlLabel')}
@@ -798,7 +850,7 @@ export function NoticiasClient() {
                   { required: true, message: t('newsAdmin.aiUrlRequired') },
                 ]}
               >
-                <Input placeholder="https://…" />
+                <Input readOnly={!!aiTarget} placeholder="https://…" />
               </Form.Item>
               <Form.Item
                 label={t('newsAdmin.aiSourceNameLabel')}
@@ -824,11 +876,16 @@ export function NoticiasClient() {
               >
                 <Input.TextArea
                   rows={8}
+                  maxLength={8000}
+                  showCount
                   placeholder={t('newsAdmin.aiArticleTextPlaceholder')}
                 />
               </Form.Item>
               <div className="noticias-admin__form-actions">
-                <Button onClick={() => setIsAiOpen(false)}>
+                <Button
+                  disabled={isGenerating}
+                  onClick={() => setIsAiOpen(false)}
+                >
                   {t('newsAdmin.cancelButton')}
                 </Button>
                 <Button

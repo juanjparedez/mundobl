@@ -3198,6 +3198,8 @@ const ko = {
     "saveChangesButton": "변경 사항 저장",
     "createNewsButton": "뉴스 생성",
     "aiGeneratorModalTitle": "AI로 뉴스 생성",
+    "rewrite": "원문을 바탕으로 다시 쓰기",
+    "savedVersion": "저장된 버전",
     "aiDisclaimer": "AI가 붙여넣은 텍스트를 기반으로 요약을 생성합니다. 결과에는 항상 원본 출처에 대한 크레딧이 포함됩니다. 게시하기 전에 검토하세요.",
     "aiUrlLabel": "원본 기사 URL",
     "aiUrlRequired": "URL을 입력해주세요",

@@ -3202,6 +3202,8 @@ const de = {
     "saveChangesButton": "Änderungen speichern",
     "createNewsButton": "Nachricht erstellen",
     "aiGeneratorModalTitle": "Nachricht mit KI generieren",
+    "rewrite": "Aus Quelle neu verfassen",
+    "savedVersion": "Gespeicherte Version",
     "aiDisclaimer": "KI generiert eine Zusammenfassung basierend auf dem von Ihnen eingefügten Text. Das Ergebnis enthält immer eine Quellenangabe. Vor der Veröffentlichung überprüfen.",
     "aiUrlLabel": "Originalartikel-URL",
     "aiUrlRequired": "URL ist erforderlich",

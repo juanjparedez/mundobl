@@ -405,11 +405,11 @@ PROJECT_SUPABASE_URL
 
 ---
 
-## Noticias en revisión (2026-12-15)
+## Noticias en revisión (2026-12-18)
 
-La ingesta usa primero el contenido del feed, hasta 2800 caracteres. Selecciona un máximo de diez novedades con material suficiente. `src/lib/news-translation.ts` redacta y después contrasta cada nota con su extracto mediante dos llamadas por lote. `NEWS_GEMINI_MODELS` permite elegir modelos para noticias sin cambiar otros asistentes. El orden predeterminado es gemini-3.1-flash-lite y gemini-flash-latest. Requiere una clave válida de Gemini Developer API en GEMINI_API_KEY.
+La ingesta filtra avances de episodios, canales generalistas y coincidencias ambiguas antes de enviar hasta diez novedades de 3800 caracteres por lote. En `src/lib/news-translation.ts`, Gemini 3.5 Flash-Lite redacta y 3.1 Flash-Lite contrasta con la fuente. Se puede cambiar el orden con NEWS_GEMINI_MODELS y NEWS_REVIEW_GEMINI_MODELS. Si solo se configura la primera lista rige para ambos pasos. La corrección automática admite hasta tres notas por tanda, con una sola reescritura y un nuevo control. El rechazo por falta de evidencia no habilita un reintento. Un fallo al corregir conserva las aprobadas del primer pase.
 
-Las notas aceptadas quedan en REVIEW. El generador manual reutiliza ambos pasos y abre un borrador. Ninguno publica. Se conservan fuente y atribución fuera del cuerpo. Una respuesta incompleta interrumpe la tanda antes de escribir. Los rechazos no se guardan y pueden volver a evaluarse si siguen entre las novedades. La revisión automática se limita a la fuente recibida y requiere control humano. No se reescriben notas anteriores.
+Las aceptadas quedan en REVIEW. En la vista previa de DRAFT o REVIEW, «Reescribir desde la fuente» pide pegar el original y permite comparar antes de guardar. No hay publicación automática ni cambios masivos. La IA recibe solo el material de la fuente. Para medir calidad y consumo sin tocar la base usar `node --env-file=.env --import tsx scripts/news-editorial-preview.ts` con GEMINI_API_KEY válida. El ensayo usa ejemplos ficticios y consume cuota. Las tarifas estándar de texto usadas para la estimación están en [Google AI Studio](https://aistudio.google.com/docs/pricing).
 
 ## Integraciones Externas
 

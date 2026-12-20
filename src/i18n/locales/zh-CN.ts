@@ -3192,6 +3192,8 @@ const zhCN = {
     "saveChangesButton": "保存更改",
     "createNewsButton": "创建新闻",
     "aiGeneratorModalTitle": "用 AI 生成新闻",
+    "rewrite": "根据来源重写",
+    "savedVersion": "已保存的版本",
     "aiDisclaimer": "AI 会根据您粘贴的文本生成摘要。结果始终包含对原始来源的引用。发布前请审核。",
     "aiUrlLabel": "原始文章网址",
     "aiUrlRequired": "网址为必填项",

@@ -3192,6 +3192,8 @@ const zhTW = {
     "saveChangesButton": "儲存變更",
     "createNewsButton": "建立新聞",
     "aiGeneratorModalTitle": "使用 AI 生成新聞",
+    "rewrite": "根據來源改寫",
+    "savedVersion": "已儲存的版本",
     "aiDisclaimer": "AI 會根據您貼上的文字生成摘要。結果始終包含對原始來源的引用。發布前請先審閱。",
     "aiUrlLabel": "原始文章網址",
     "aiUrlRequired": "網址為必填項",

@@ -45,9 +45,7 @@
 }
 
 .noticias-admin__preview-body {
-  white-space: pre-wrap;
-  line-height: 1.7;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .noticias-admin__preview-tags {
@@ -90,4 +88,19 @@
   font-size: 0.875rem;
   color: var(--text-secondary, #666);
   margin-bottom: 6px;
+}
+
+.noticias-admin__comparison {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+}
+.noticias-admin__comparison summary {
+  color: var(--primary-color);
+  cursor: pointer;
+}
+.noticias-admin__comparison h3 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }

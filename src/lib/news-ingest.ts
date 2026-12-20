@@ -4,9 +4,8 @@ import { findInChunks } from './d1-lists';
 import { caseVariants } from './text-match';
 import { OFFICIAL_CHANNELS } from './official-channels';
 import { fetchYouTubeChannel } from './channel-fetcher';
-import { titleTokens } from './channel-sweep';
 import { runCronJob } from './cron-runs';
-import { reviewNews, translateNewsToSpanish } from './news-translation';
+import { prepareNews } from './news-translation';
 import { isSeriesTrailer } from './news-topics';
 import { newsSourcePauseReason } from './news-source-policy';
 
@@ -37,12 +36,30 @@ const EXCLUDED_CHANNELS = new Set([
   'huacetvenglish',
   'ticket2me',
   'regalentertainmentinc',
+  // General short-film channels, not dedicated BL/GL news sources.
+  'kiskiskeepitshort',
+  'brianjordanalvarez',
+  'lombadafilmes',
 ]);
 // El avance de una serie, no el del proximo capitulo ("EP.3") ni el de una
 // cancion ("Ost.").
 // Sitio dedicado a BL/GL, o nota que habla de eso. De un sitio general
 // (K-pop, cine) entra solo lo que nombra una serie del catalogo o esto.
-const BL_TOPIC = /\b(bl|gl)\b|boys'? ?love|girls'? ?love|\byaoi\b|\byuri\b/i;
+// Un canal puede publicar episodios oficiales sin especializarse en BL o GL.
+const DEDICATED = new Set([
+  'iqiyiunlabeled',
+  'revengedlove',
+  'gaymeangirls',
+  'gagaoolalaofficial',
+  'nooto-bl',
+  'queerdeep',
+  'strongberrykr',
+  'lotusvisualpro',
+  'dearstraightpeople',
+  'nqvmedia',
+]);
+const BL_TOPIC =
+  /\b(bl|gl|lgbtq?|queer|yaoi)\b|boys['’]? ?love|girls['’]? ?love|ซีรีส์วาย|ซีรีส์ยูริ|ボーイズラブ|百合|耽美/i;
 
 interface Candidate {
   title: string;
@@ -117,10 +134,21 @@ function stripHtml(html: string): string {
     .trim();
 }
 
-function excerpt(value: string, max = 2800): string {
+function excerpt(raw: string, max = 3800): string {
+  const value = raw
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/(?:^|\s)[#@][\p{L}\p{N}_.-]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (value.length <= max) return value;
   const cut = value.slice(0, max);
-  return `${cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : max)}…`;
+  const boundary = Math.max(
+    ...['. ', '! ', '? ', '。', '！', '？'].map((end) => cut.lastIndexOf(end))
+  );
+  if (boundary > max / 2) return cut.slice(0, boundary + 1);
+  return (
+    cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : max) + '…'
+  );
 }
 
 function parseDate(value: string): Date | null {
@@ -291,7 +319,9 @@ async function fromOfficialTrailers(): Promise<{
               originalUrl: video.videoUrl,
               sourceName: video.channelName,
               imageUrl: video.thumbnailUrl || null,
-              blSource: true,
+              blSource:
+                DEDICATED.has(channel.handle.toLowerCase()) ||
+                BL_TOPIC.test(video.description),
               publishedAt: parseDate(video.publishedAt),
             })
           )
@@ -319,18 +349,31 @@ async function loadSeriesMatcher(): Promise<(title: string) => number | null> {
     where: { origin: 'CURATED', visibility: 'VISIBLE' },
     select: { id: true, title: true },
   });
+  const wordsOf = (title: string) =>
+    title
+      .toLowerCase()
+      .normalize('NFC')
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean);
   const entries = series
-    .map((s) => ({ id: s.id, tokens: titleTokens(s.title) }))
-    .filter(({ tokens }) =>
-      tokens.length === 1 ? tokens[0].length >= 6 : tokens.join('').length >= 8
-    )
+    .map((s) => ({ id: s.id, tokens: wordsOf(s.title) }))
+    .filter(({ tokens }) => tokens.join('').length >= 3)
     // Los mas largos primero: "Bad Buddy Series 2" gana a "Bad Buddy".
     .sort((a, b) => b.tokens.length - a.tokens.length);
   return (title) => {
-    const words = ` ${titleTokens(title).join(' ')} `;
+    const words = ` ${wordsOf(title).join(' ')} `;
+    const quoted = Array.from(
+      title.matchAll(/[“「『«"]([^”」』»"]+)[”」』»"]/gu),
+      (m) => wordsOf(m[1]).join(' ')
+    );
     return (
-      entries.find(({ tokens }) => words.includes(` ${tokens.join(' ')} `))
-        ?.id ?? null
+      entries.find(
+        ({ tokens }) =>
+          quoted.includes(tokens.join(' ')) ||
+          (tokens.length >= 3 &&
+            tokens.join('').length >= 10 &&
+            words.includes(` ${tokens.join(' ')} `))
+      )?.id ?? null
     );
   };
 }
@@ -393,13 +436,14 @@ export async function ingestNews({ dryRun = false } = {}) {
         text: c.summary,
       }),
     }));
-    const drafts = await translateNewsToSpanish(inputs);
-    const approved = await reviewNews(inputs, drafts);
+    const drafts = await prepareNews(inputs);
     const titles = new Set<string>();
     const rows = fresh.flatMap((c, index) => {
-      const { title, summary } = drafts[index];
+      const draft = drafts[index];
+      if (!draft) return [];
+      const { title, summary } = draft;
       const key = title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-      if (!approved[index] || !key || titles.has(key)) return [];
+      if (!key || titles.has(key)) return [];
       titles.add(key);
       return [
         {

@@ -3199,6 +3199,8 @@ const ja = {
     "saveChangesButton": "変更を保存",
     "createNewsButton": "ニュースを作成",
     "aiGeneratorModalTitle": "AIでニュースを生成",
+    "rewrite": "出典から書き直す",
+    "savedVersion": "保存済みの内容",
     "aiDisclaimer": "AIは貼り付けたテキストに基づいて要約を生成します。結果には常に元のソースへのクレジットが含まれます。公開前に確認してください。",
     "aiUrlLabel": "元の記事のURL",
     "aiUrlRequired": "URLは必須です",

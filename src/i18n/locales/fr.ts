@@ -3202,6 +3202,8 @@ const fr = {
     "saveChangesButton": "Enregistrer les modifications",
     "createNewsButton": "Créer une actualité",
     "aiGeneratorModalTitle": "Générer une actualité avec l'IA",
+    "rewrite": "Réécrire à partir de la source",
+    "savedVersion": "Version enregistrée",
     "aiDisclaimer": "L'IA génère un résumé basé sur le texte que vous collez. Le résultat inclut toujours le crédit de la source originale. Vérifiez avant de publier.",
     "aiUrlLabel": "URL de l'article original",
     "aiUrlRequired": "L'URL est requise",

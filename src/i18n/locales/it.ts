@@ -3201,6 +3201,8 @@ const it = {
     "saveChangesButton": "Salva modifiche",
     "createNewsButton": "Crea notizia",
     "aiGeneratorModalTitle": "Genera notizia con AI",
+    "rewrite": "Riscrivi dalla fonte",
+    "savedVersion": "Versione salvata",
     "aiDisclaimer": "L'AI genera un riepilogo basato sul testo che incolli. Il risultato include sempre il credito alla fonte originale. Rivedi prima di pubblicare.",
     "aiUrlLabel": "URL articolo originale",
     "aiUrlRequired": "L'URL è obbligatorio",

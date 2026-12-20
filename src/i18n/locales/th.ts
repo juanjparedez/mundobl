@@ -3196,6 +3196,8 @@ const th = {
     "saveChangesButton": "บันทึกการเปลี่ยนแปลง",
     "createNewsButton": "สร้างข่าว",
     "aiGeneratorModalTitle": "สร้างข่าวด้วย AI",
+    "rewrite": "เขียนใหม่จากต้นฉบับ",
+    "savedVersion": "ฉบับที่บันทึกไว้",
     "aiDisclaimer": "AI สร้างสรุปจากข้อความที่คุณวาง ผลลัพธ์จะรวมเครดิตแหล่งที่มาต้นฉบับเสมอ ตรวจสอบก่อนเผยแพร่",
     "aiUrlLabel": "URL บทความต้นฉบับ",
     "aiUrlRequired": "ต้องระบุ URL",

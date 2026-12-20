@@ -3182,6 +3182,8 @@ export type TranslationShape = {
     saveChangesButton: string;
     createNewsButton: string;
     aiGeneratorModalTitle: string;
+    rewrite: string;
+    savedVersion: string;
     aiDisclaimer: string;
     aiUrlLabel: string;
     aiUrlRequired: string;
@@ -8044,6 +8046,8 @@ const es: TranslationShape = {
     saveChangesButton: 'Guardar cambios',
     createNewsButton: 'Crear noticia',
     aiGeneratorModalTitle: 'Generar noticia con IA',
+    rewrite: 'Reescribir desde la fuente',
+    savedVersion: 'Versión guardada',
     aiDisclaimer:
       'La IA genera un resumen basado en el texto que pegues. El resultado siempre incluye el crédito a la fuente original. Revisá antes de publicar.',
     aiUrlLabel: 'URL del artículo original',
@@ -13013,6 +13017,8 @@ const en: TranslationShape = {
     saveChangesButton: 'Save changes',
     createNewsButton: 'Create news',
     aiGeneratorModalTitle: 'Generate news with AI',
+    rewrite: 'Rewrite from source',
+    savedVersion: 'Saved version',
     aiDisclaimer:
       'AI generates a summary based on the text you paste. The result always includes credit to the original source. Review before publishing.',
     aiUrlLabel: 'Original article URL',

@@ -37,6 +37,11 @@ interface GeminiCandidate {
 }
 
 interface GeminiResponse {
+  usageMetadata?: {
+    promptTokenCount?: number;
+    candidatesTokenCount?: number;
+    thoughtsTokenCount?: number;
+  };
   candidates?: GeminiCandidate[];
   promptFeedback?: { blockReason?: string };
 }
@@ -102,6 +107,8 @@ interface GenerateOptions {
   thinkingBudget?: number;
   // 'application/json' fuerza JSON mode (Gemini garantiza JSON sintacticamente
   // valido — evita stripJsonFences). Default 'text/plain'.
+  onUsage?: (model: string, input: number, output: number) => void;
+  responseJsonSchema?: Record<string, unknown>;
   responseMimeType?: 'text/plain' | 'application/json';
   // Tools de Gemini 2.5. El uso mas comun: grounding via Google Search,
   // permite al modelo consultar web para responder con info actualizada
@@ -129,7 +136,8 @@ async function callOnce(
   model: string,
   apiKey: string,
   payload: Record<string, unknown>,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  onUsage?: GenerateOptions['onUsage']
 ): Promise<{ text?: string; error?: GeminiError }> {
   const res = await fetch(`${endpointFor(model)}?key=${apiKey}`, {
     method: 'POST',
@@ -185,6 +193,13 @@ async function callOnce(
   }
 
   const data = (await res.json()) as GeminiResponse;
+  const usage = data.usageMetadata;
+  if (usage)
+    onUsage?.(
+      model,
+      usage.promptTokenCount ?? 0,
+      (usage.candidatesTokenCount ?? 0) + (usage.thoughtsTokenCount ?? 0)
+    );
   if (data.promptFeedback?.blockReason) {
     return {
       error: new GeminiError(
@@ -242,6 +257,8 @@ export async function generateText({
   temperature = 0.4,
   maxOutputTokens = 2048,
   thinkingBudget,
+  onUsage,
+  responseJsonSchema,
   responseMimeType = 'text/plain',
   tools,
   images,
@@ -283,6 +300,7 @@ export async function generateText({
       temperature,
       maxOutputTokens,
       responseMimeType,
+      ...(responseJsonSchema && { responseJsonSchema }),
       ...(thinkingBudget !== undefined && {
         thinkingConfig: { thinkingBudget },
       }),
@@ -304,7 +322,13 @@ export async function generateText({
   let lastError: GeminiError | null = null;
   for (const model of models) {
     signal?.throwIfAborted();
-    const { text, error } = await callOnce(model, apiKey, payload, signal);
+    const { text, error } = await callOnce(
+      model,
+      apiKey,
+      payload,
+      signal,
+      onUsage
+    );
     if (text) return text;
     lastError = error ?? lastError;
     if (!error || !shouldFallback(error.status, error.googleStatus)) {

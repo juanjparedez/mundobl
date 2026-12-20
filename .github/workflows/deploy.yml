@@ -59,6 +59,8 @@ jobs:
           EMAIL_REPLY_TO: ${{ secrets.EMAIL_REPLY_TO }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODELS: ${{ secrets.GEMINI_MODELS }}
+          NEWS_GEMINI_MODELS: ${{ secrets.NEWS_GEMINI_MODELS }}
+          NEWS_REVIEW_GEMINI_MODELS: ${{ secrets.NEWS_REVIEW_GEMINI_MODELS }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
