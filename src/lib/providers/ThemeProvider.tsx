@@ -1,6 +1,14 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import { usePathname } from 'next/navigation';
 import { ConfigProvider } from 'antd';
 import type { Locale } from 'antd/es/locale';
 import esES from 'antd/locale/es_ES';
@@ -35,6 +43,13 @@ import type {
   ShapeKey,
 } from '@/types/theme.types';
 import { useLocale } from './LocaleProvider';
+import {
+  ANTD_VARS_STORAGE_KEY,
+  clearAntdThemeVars,
+  readThemeSignature,
+  removeAntdThemeBoot,
+  saveAntdThemeVars,
+} from '../antd-theme-vars';
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
@@ -65,6 +80,8 @@ const STORAGE_KEYS = {
   shape: 'theme-shape',
   /** Colores del acento ya resueltos; los lee el script del <head>. */
   accentVars: 'theme-accent-vars',
+  /** Variables del tema de antd ya resueltas; tambien las lee el <head>. */
+  antdVars: ANTD_VARS_STORAGE_KEY,
 } as const;
 
 /** Claves de preferencias que ya no existen y se limpian al montar, para no
@@ -178,10 +195,13 @@ const DEFAULTS: Omit<ThemeState, 'mounted'> = {
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const { locale } = useLocale();
+  const pathname = usePathname();
   const [state, setState] = useState<ThemeState>({
     ...DEFAULTS,
     mounted: false,
   });
+  /** Firma de las preferencias con las que esta pestaña guardo el tema. */
+  const savedSignature = useRef<string | null>(null);
 
   useEffect(() => {
     const get = (key: string) => localStorage.getItem(key);
@@ -377,8 +397,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   // Antes de montar se dibuja con el tema por defecto: el script del <head>
   // (app/layout.tsx) ya aplico los atributos del usuario, asi que las
-  // variables CSS salen bien desde el primer pintado; solo los tokens de
-  // antd se ajustan cuando el efecto lee las preferencias. Devolver null
+  // variables CSS salen bien desde el primer pintado, y tambien las de antd
+  // si hay copia guardada (lib/antd-theme-vars.ts). Devolver null
   // aca dejaba el HTML de todas las paginas vacio (Google y primer pintado).
 
   const accentColors = resolveAccentColors(
@@ -389,15 +409,60 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   );
   // El tema por defecto tiene que salir identico al de public/antd.css
   // (scripts/generate-antd-css.ts), key de variables CSS incluida.
-  const currentTheme = isDefaultThemeSelection(
+  const isDefaultTheme = isDefaultThemeSelection(
     state.theme,
     state.skin,
     state.accent,
     state.customAccent,
     state.shape
-  )
+  );
+  const currentTheme = isDefaultTheme
     ? buildDefaultTheme()
     : buildTheme(state.theme, accentColors, state.skin, state.shape);
+  const themeSelection = [
+    state.theme,
+    state.skin,
+    state.accent,
+    state.customAccent,
+    state.shape,
+  ].join('|');
+
+  // Las variables de antd que puso el script del <head> sobran en cuanto rige
+  // el tema real. Layout effect: corre en el mismo commit en que antd inyecta
+  // el tema del usuario, antes de pintar, sin un cuadro con el por defecto.
+  useLayoutEffect(() => {
+    if (state.mounted) removeAntdThemeBoot();
+  }, [state.mounted]);
+
+  // Un cambio de tema reemplaza la copia guardada para la proxima carga.
+  useEffect(() => {
+    if (!state.mounted) return;
+    savedSignature.current = readThemeSignature();
+    if (isDefaultTheme) clearAntdThemeVars();
+    else saveAntdThemeVars(savedSignature.current, false);
+  }, [state.mounted, isDefaultTheme, themeSelection]);
+
+  // Cada pagina monta componentes distintos: sus variables se suman despues
+  // de navegar (con margen, la pagina puede llegar despues de loading.tsx) y
+  // al salir de la pestaña.
+  useEffect(() => {
+    if (!state.mounted || isDefaultTheme) return;
+    const merge = () => {
+      const signature = readThemeSignature();
+      // Otra pestaña cambio las preferencias: este tema ya no es el elegido.
+      if (signature !== savedSignature.current) return;
+      saveAntdThemeVars(signature, true);
+    };
+    const timer = window.setTimeout(merge, 3000);
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') merge();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onHide);
+    };
+  }, [state.mounted, isDefaultTheme, pathname]);
 
   const antdLocaleMap: Record<string, Locale> = {
     es: esES,
