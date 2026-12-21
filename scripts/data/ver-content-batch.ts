@@ -1,3 +1,7 @@
+import gmmtvA from './ver-content-2026-12-20-a.json';
+import gmmtvB from './ver-content-2026-12-20-b.json';
+import gmmtvC from './ver-content-2026-12-20-c.json';
+import mixedD from './ver-content-2026-12-20-d.json';
 import international from './ver-content-2026-12-18.json';
 import asia from './ver-content-2026-12-17.json';
 import yoyo from './ver-content-2026-12-17-yoyo.json';
@@ -29,8 +33,55 @@ function playbackOf(value: unknown): WatchBatchPlayback | undefined {
   return found;
 }
 
+interface JsonBatch {
+  id: string;
+  verifiedAt: string;
+  series: Array<
+    Omit<WatchContentBatch['series'][number], 'episodes'> & {
+      episodes: Array<
+        Omit<
+          WatchContentBatch['series'][number]['episodes'][number],
+          'playback'
+        > & {
+          playback?: string;
+        }
+      >;
+    }
+  >;
+}
+
+/** Narrows each episode's playback text to the declared states. */
+function withPlayback(batch: JsonBatch): WatchContentBatch {
+  return {
+    ...batch,
+    series: batch.series.map((series) => ({
+      ...series,
+      episodes: series.episodes.map((ep) => ({
+        ...ep,
+        playback: playbackOf(ep.playback),
+      })),
+    })),
+  };
+}
+
 /** Each release verifies and applies only its own videos. */
 export const VER_BATCHES = {
+  '2026-12-20-a': {
+    videos: 428,
+    build: (): WatchContentBatch => withPlayback(gmmtvA),
+  },
+  '2026-12-20-b': {
+    videos: 416,
+    build: (): WatchContentBatch => withPlayback(gmmtvB),
+  },
+  '2026-12-20-c': {
+    videos: 440,
+    build: (): WatchContentBatch => withPlayback(gmmtvC),
+  },
+  '2026-12-20-d': {
+    videos: 408,
+    build: (): WatchContentBatch => withPlayback(mixedD),
+  },
   '2026-12-18': {
     videos: 52,
     build: (): WatchContentBatch => ({

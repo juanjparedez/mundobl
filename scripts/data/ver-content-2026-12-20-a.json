@@ -1,0 +1,3540 @@
+{
+  "id": "ver-2026-12-20-a",
+  "verifiedAt": "2026-12-20",
+  "series": [
+    {
+      "title": "Still 2gether",
+      "targetSeriesId": 7,
+      "expectedTitle": "Still 2gether",
+      "countryCode": "th",
+      "year": 2020,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI5IaD5Xx96dy4VWjmr65JhY",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ATzhEdfss10",
+          "publishedAt": "2020-08-14T14:32:16Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "0tZYjHMX7b4",
+          "publishedAt": "2020-08-14T14:52:10Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "IeVUnzf7FRs",
+          "publishedAt": "2020-08-14T15:11:38Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "muQtZeogtjE",
+          "publishedAt": "2020-08-14T15:24:12Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "uHXMM9yxzmg",
+          "publishedAt": "2020-08-21T14:31:39Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "fbdcVlkhcGc",
+          "publishedAt": "2020-08-21T14:54:53Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "RTqhazboD5s",
+          "publishedAt": "2020-08-21T15:07:11Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "MSEeorHrRyE",
+          "publishedAt": "2020-08-21T15:25:51Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "3EaptRTi_ko",
+          "publishedAt": "2020-08-28T14:32:10Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "2kYlQHg5udM",
+          "publishedAt": "2020-08-28T14:49:37Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "axfiKSNPTM4",
+          "publishedAt": "2020-08-28T15:02:57Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "qEVP83nWNuI",
+          "publishedAt": "2020-08-28T15:28:34Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "R_8NCb-YYsg",
+          "publishedAt": "2020-09-04T14:29:51Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "CeT6JQJBndc",
+          "publishedAt": "2020-09-04T14:52:10Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "BnQSDcbEotE",
+          "publishedAt": "2020-09-04T15:07:27Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "jD2HmWSTpco",
+          "publishedAt": "2020-09-04T15:19:30Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Vy-AkxDEoBI",
+          "publishedAt": "2020-09-11T14:31:45Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.5 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ol_9FZJYzus",
+          "publishedAt": "2020-09-11T14:48:41Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.5 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "NGi2Y47L5SY",
+          "publishedAt": "2020-09-11T15:03:39Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.5 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "zHqg_3Jj3T0",
+          "publishedAt": "2020-09-11T15:23:52Z",
+          "sourceTitle": "[Eng Sub] เพราะเรา(ยัง)คู่กัน Still 2gether | EP.5 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Baker boys",
+      "targetSeriesId": 50,
+      "expectedTitle": "Baker boys",
+      "countryCode": "th",
+      "year": 2021,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI7PdVuBP7pX1dWYCqnWpAUi",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "d21YRPK336Q",
+          "publishedAt": "2021-11-24T13:45:11Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "vci8-TGMIJM",
+          "publishedAt": "2021-11-24T14:00:11Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "mBENk4l1XrA",
+          "publishedAt": "2021-11-24T14:15:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "p1wQ1Z0nnHU",
+          "publishedAt": "2021-11-24T14:30:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "lBAHpVPHJxQ",
+          "publishedAt": "2021-11-25T13:45:11Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "_-cVhRtCd34",
+          "publishedAt": "2021-11-25T14:00:10Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "B-SbcHJpo_Y",
+          "publishedAt": "2021-11-25T14:15:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "l5ZisR6Z7i8",
+          "publishedAt": "2021-11-25T14:30:11Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "rAbb9jCUwAk",
+          "publishedAt": "2021-12-01T13:45:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "K78qlVanVBo",
+          "publishedAt": "2021-12-01T14:00:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "U9xV0DWoNrs",
+          "publishedAt": "2021-12-01T14:15:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "GGooSbuL5ZM",
+          "publishedAt": "2021-12-01T14:30:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ZnO42vEca7w",
+          "publishedAt": "2021-12-02T13:45:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "YSnVHHCcBnI",
+          "publishedAt": "2021-12-02T14:00:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "m0ozuYHXG7A",
+          "publishedAt": "2021-12-02T14:15:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "a6rvhwGsLRQ",
+          "publishedAt": "2021-12-02T14:30:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "afeyWiKP404",
+          "publishedAt": "2021-12-08T13:45:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "dJbjtOAXbAE",
+          "publishedAt": "2021-12-08T14:00:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "pZ3CJCcz8vY",
+          "publishedAt": "2021-12-08T14:15:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "VmQ_Z9__CQ0",
+          "publishedAt": "2021-12-08T14:30:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "n2tsyidyCks",
+          "publishedAt": "2021-12-09T13:45:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "QkNFMUOAKSA",
+          "publishedAt": "2021-12-09T14:00:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "HOU0RvlGqCo",
+          "publishedAt": "2021-12-09T14:15:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "1JjTvrlM6wE",
+          "publishedAt": "2021-12-09T14:30:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "4-_YH9UYEwo",
+          "publishedAt": "2021-12-15T13:45:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "_ER_YVXSDtk",
+          "publishedAt": "2021-12-15T14:00:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "vb8bMK3TWsI",
+          "publishedAt": "2021-12-15T14:15:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "JOhMhRjxOK8",
+          "publishedAt": "2021-12-15T14:30:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "RHLLJUcf31E",
+          "publishedAt": "2021-12-16T13:45:14Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "B86-yJWbQ9A",
+          "publishedAt": "2021-12-16T14:00:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "HXaXG5GK3BI",
+          "publishedAt": "2021-12-16T14:15:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "JJ41v8F_bhU",
+          "publishedAt": "2021-12-16T14:30:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "2eq8Lw8JbVA",
+          "publishedAt": "2021-12-22T13:45:08Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "-t5IrD_bftg",
+          "publishedAt": "2021-12-22T14:00:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "yt8f24L1gRw",
+          "publishedAt": "2021-12-22T14:15:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "yHGojAzRzI0",
+          "publishedAt": "2021-12-22T14:30:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "tmeJbY_e3tI",
+          "publishedAt": "2021-12-23T13:45:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "3IKZNOpx6aE",
+          "publishedAt": "2021-12-23T14:00:14Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "tssBZ3AjNYM",
+          "publishedAt": "2021-12-23T14:15:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "vcUUTxQNTkI",
+          "publishedAt": "2021-12-23T14:30:11Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.10 [4/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "AjTSdYjgFi0",
+          "publishedAt": "2021-12-29T13:45:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.11 [1/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "DC5MUreNWfM",
+          "publishedAt": "2021-12-29T14:00:14Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.11 [2/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "l-LudbaJaUA",
+          "publishedAt": "2021-12-29T14:15:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.11 [3/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "VJ_MhwQ8N1w",
+          "publishedAt": "2021-12-29T14:30:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.11 [4/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "-uFRRViTfEY",
+          "publishedAt": "2021-12-30T13:45:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.12 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "F_EPi06QaVg",
+          "publishedAt": "2021-12-30T14:00:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.12 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ixjQKkpXRdI",
+          "publishedAt": "2021-12-30T14:15:12Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.12 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "1wEgsbupF3o",
+          "publishedAt": "2021-12-30T14:30:13Z",
+          "sourceTitle": "[Eng Sub] Baker Boys รักของผม...ขนมของคุณ | EP.12 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Be my favorite",
+      "targetSeriesId": 58,
+      "expectedTitle": "Be my favorite",
+      "countryCode": "th",
+      "year": 2023,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI7mPOL-pRbSFVLZyhCPcKix",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "MeIOqeyKBqI",
+          "publishedAt": "2023-05-26T13:35:07Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "0oUr6xhja6g",
+          "publishedAt": "2023-05-26T13:55:07Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "1o-3Qrn51MM",
+          "publishedAt": "2023-05-26T14:10:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "XrrGQy3a6Rg",
+          "publishedAt": "2023-05-26T14:25:09Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Om75g_6jB94",
+          "publishedAt": "2023-06-02T13:35:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "4-KomGh56bE",
+          "publishedAt": "2023-06-02T13:55:07Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "3d_UYMH2oXc",
+          "publishedAt": "2023-06-02T14:10:08Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "5SlwD9Nn9bk",
+          "publishedAt": "2023-06-02T14:25:09Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "B3V_XoUPPls",
+          "publishedAt": "2023-06-09T13:35:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "BESmrr3xhlo",
+          "publishedAt": "2023-06-09T13:55:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "a0RWjEFjx90",
+          "publishedAt": "2023-06-09T14:15:12Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "q66q5VYeRVI",
+          "publishedAt": "2023-06-09T14:25:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "eDdMSYSmXYg",
+          "publishedAt": "2023-06-16T13:35:12Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "SHF_DA4-Aos",
+          "publishedAt": "2023-06-16T13:55:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "sX5yElj-NxQ",
+          "publishedAt": "2023-06-16T14:05:07Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "xgFJh8L2Ubg",
+          "publishedAt": "2023-06-16T14:20:09Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "M4M8IkEMQqo",
+          "publishedAt": "2023-06-23T13:35:09Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "lYTPKPAcyDI",
+          "publishedAt": "2023-06-23T13:55:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "FrpP1NWMAeE",
+          "publishedAt": "2023-06-23T14:10:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "w4Ed8MZJOU0",
+          "publishedAt": "2023-06-23T14:25:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "6AWeyn1xZb4",
+          "publishedAt": "2023-06-30T13:35:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "em4KDztWlsQ",
+          "publishedAt": "2023-06-30T14:00:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "NFBHQyqSkc8",
+          "publishedAt": "2023-06-30T14:15:12Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "hQgpdz7geg4",
+          "publishedAt": "2023-06-30T14:25:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "o71U74w23rA",
+          "publishedAt": "2023-07-07T13:37:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ELgeRmZ3YLE",
+          "publishedAt": "2023-07-07T13:55:09Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "s_0H1lY-Oes",
+          "publishedAt": "2023-07-07T14:10:09Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "s8KmBmuaRms",
+          "publishedAt": "2023-07-07T14:25:12Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "xNcQupk4PaU",
+          "publishedAt": "2023-07-14T13:35:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "eyD_iiLYV2M",
+          "publishedAt": "2023-07-14T13:55:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "j9AV3OSJrxs",
+          "publishedAt": "2023-07-14T14:10:09Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "xvF5z4SVRN4",
+          "publishedAt": "2023-07-14T14:25:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "d4oz2SDRapo",
+          "publishedAt": "2023-07-21T13:35:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "cYxVoYYlL_Y",
+          "publishedAt": "2023-07-21T14:00:08Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "WU0ppBdfslA",
+          "publishedAt": "2023-07-21T14:15:12Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "JUs65sp7dxI",
+          "publishedAt": "2023-07-21T14:25:11Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "4raCqvhXDl8",
+          "publishedAt": "2023-07-28T13:40:09Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "tbI1tmj0728",
+          "publishedAt": "2023-07-28T14:05:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "QhGB6N_7iJ4",
+          "publishedAt": "2023-07-28T14:22:20Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "tw227z3s5pE",
+          "publishedAt": "2023-07-28T14:37:12Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.10 [4/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "yXac2g7iY_I",
+          "publishedAt": "2023-08-04T13:35:08Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.11 [1/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "obM8Gx0hz_Q",
+          "publishedAt": "2023-08-04T13:55:07Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.11 [2/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "dzj0qMh0V5E",
+          "publishedAt": "2023-08-04T14:15:07Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.11 [3/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "xhqlVRJoGPA",
+          "publishedAt": "2023-08-04T14:25:07Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.11 [4/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "1ppjMArMuBg",
+          "publishedAt": "2023-08-11T13:40:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.12 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "gF7PbRTdXjs",
+          "publishedAt": "2023-08-11T13:55:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.12 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "aAChl0mySak",
+          "publishedAt": "2023-08-11T14:15:08Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.12 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "tSIzn8UGguE",
+          "publishedAt": "2023-08-11T14:25:10Z",
+          "sourceTitle": "[Eng Sub] บทกวีของปีแสง Be My Favorite | EP.12 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Boys in love",
+      "targetSeriesId": 87,
+      "expectedTitle": "Boys in love",
+      "countryCode": "th",
+      "year": 2025,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI4h6YjZzDZGh8eiDm_DeLfu",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "qUGbwUQ5jeQ",
+          "publishedAt": "2025-04-20T13:35:51Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Fqy7gPVTluo",
+          "publishedAt": "2025-04-20T13:58:02Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "BgY1g4Xp2GI",
+          "publishedAt": "2025-04-20T14:15:26Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "GaiZ_ZhW__c",
+          "publishedAt": "2025-04-20T14:23:31Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "5gnMJcS4cVk",
+          "publishedAt": "2025-04-27T13:36:25Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "1tIR1XQoktU",
+          "publishedAt": "2025-04-27T13:52:46Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "tbuPDCsGgGk",
+          "publishedAt": "2025-04-27T14:08:46Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "gXH9sXX9oHc",
+          "publishedAt": "2025-04-27T14:23:06Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "6DdflkMRoqU",
+          "publishedAt": "2025-05-04T13:35:21Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "IqbYs6O_HJ4",
+          "publishedAt": "2025-05-04T13:51:26Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "juQDM2CrKFI",
+          "publishedAt": "2025-05-04T14:10:11Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "5tvazPJWv34",
+          "publishedAt": "2025-05-04T14:21:26Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "lbOejWYPl28",
+          "publishedAt": "2025-05-11T13:32:40Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "AKjaSlNCkT0",
+          "publishedAt": "2025-05-11T13:47:21Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "RP1PX6evknk",
+          "publishedAt": "2025-05-11T14:06:40Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "1j9QHQBTpV8",
+          "publishedAt": "2025-05-11T14:26:11Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "tiibHPfxVps",
+          "publishedAt": "2025-05-18T13:38:51Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "bTa7H5rRVGo",
+          "publishedAt": "2025-05-18T13:56:16Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "APijQXd8Qzw",
+          "publishedAt": "2025-05-18T14:07:53Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "4a7uEEfXx6c",
+          "publishedAt": "2025-05-18T14:19:36Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "76TiSenCATY",
+          "publishedAt": "2025-05-25T13:34:46Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ANvA4qOHAIE",
+          "publishedAt": "2025-05-25T13:49:31Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Csou4xffcPo",
+          "publishedAt": "2025-05-25T14:05:01Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "c17Rjbyr1SY",
+          "publishedAt": "2025-05-25T14:19:21Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "V3ZuB3llRD4",
+          "publishedAt": "2025-06-01T13:37:06Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "rM7GuYIsRTU",
+          "publishedAt": "2025-06-01T13:54:21Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "rC8amxVQ3lQ",
+          "publishedAt": "2025-06-01T14:10:56Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "pPuONS-wSKQ",
+          "publishedAt": "2025-06-01T14:35:08Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "nj-X3pb_afk",
+          "publishedAt": "2025-06-08T13:34:23Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "TvPJobNzku4",
+          "publishedAt": "2025-06-08T13:51:41Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "R_KJefHoLMk",
+          "publishedAt": "2025-06-08T14:08:47Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "OK2bIzwu8Cc",
+          "publishedAt": "2025-06-08T14:19:06Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "rQqMGGOwQD0",
+          "publishedAt": "2025-06-15T13:38:16Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "OFi99e00tN8",
+          "publishedAt": "2025-06-15T13:55:22Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "UQGBYMqsUnE",
+          "publishedAt": "2025-06-15T14:11:46Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "61LSrWtCnW8",
+          "publishedAt": "2025-06-15T14:27:36Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "VsM41pWGZEU",
+          "publishedAt": "2025-06-22T13:35:44Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "qnqM0BkTazI",
+          "publishedAt": "2025-06-22T13:52:36Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "s24HlAfU_a4",
+          "publishedAt": "2025-06-22T14:07:26Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "DG8ytGy2WL4",
+          "publishedAt": "2025-06-22T14:18:27Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.10 [4/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "vmx44Rt8gaQ",
+          "publishedAt": "2025-06-29T13:34:26Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.11 [1/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "7DEvfxverlE",
+          "publishedAt": "2025-06-29T13:50:26Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.11 [2/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "xvkO8_e8BXE",
+          "publishedAt": "2025-06-29T14:05:26Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.11 [3/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "6fhnE-w_j2Y",
+          "publishedAt": "2025-06-29T14:22:16Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.11 [4/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "1CYlOvRqNhE",
+          "publishedAt": "2025-07-06T13:32:52Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.12 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "s39HstgwZ_k",
+          "publishedAt": "2025-07-06T13:49:41Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.12 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "bqpm739fY-s",
+          "publishedAt": "2025-07-06T13:59:46Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.12 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "ckiuYfMlsxw",
+          "publishedAt": "2025-07-06T14:21:41Z",
+          "sourceTitle": "[Eng Sub] เปิดเทอมใหม่ หัวใจหัดรัก Boys in love | EP.12 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Cat for cash",
+      "targetSeriesId": 102,
+      "expectedTitle": "Cat for cash",
+      "countryCode": "th",
+      "year": 2026,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI5WpQxIaeCGSKl7G1Px_U0c",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ntXYYP_iHR0",
+          "publishedAt": "2026-01-20T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "PAOzXYMIv4g",
+          "publishedAt": "2026-01-20T14:00:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "2avoan8zzGI",
+          "publishedAt": "2026-01-20T14:10:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "M_h58t1RQp0",
+          "publishedAt": "2026-01-20T14:20:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "o1mhNxyPxGE",
+          "publishedAt": "2026-01-27T14:27:28Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "yOysrrlrB7I",
+          "publishedAt": "2026-01-27T14:27:30Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "AJFav0OMNjs",
+          "publishedAt": "2026-01-27T14:27:34Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "2cPVUFwA1Pc",
+          "publishedAt": "2026-01-27T14:28:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "AWqc7G7XxOQ",
+          "publishedAt": "2026-02-03T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "U7ILOfA8bFI",
+          "publishedAt": "2026-02-03T13:55:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "irN9K1CJY1U",
+          "publishedAt": "2026-02-03T14:10:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "1CkTWWBhpgw",
+          "publishedAt": "2026-02-03T14:23:07Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Hp5WaMXSwlA",
+          "publishedAt": "2026-02-10T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "m_s23Y-JY-Q",
+          "publishedAt": "2026-02-10T13:50:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "GWh4Fe1mTEY",
+          "publishedAt": "2026-02-10T14:08:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "tXKLvc9yHhM",
+          "publishedAt": "2026-02-10T14:19:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "W-RsbPPdng0",
+          "publishedAt": "2026-02-17T13:35:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Q752vrNFke8",
+          "publishedAt": "2026-02-17T14:08:56Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "h1rxcKq8-Ck",
+          "publishedAt": "2026-02-17T14:20:32Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "_mEDLG1cyTE",
+          "publishedAt": "2026-02-17T14:35:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "rBYKn9Ygylk",
+          "publishedAt": "2026-02-24T13:40:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "_TI-ZPf9I2w",
+          "publishedAt": "2026-02-24T13:55:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "v_Yvumw8gNY",
+          "publishedAt": "2026-02-24T14:15:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "cBn5xeQHgF8",
+          "publishedAt": "2026-02-24T14:27:36Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "uMzs4lccpzs",
+          "publishedAt": "2026-03-03T13:36:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "BlKiZuJ5M34",
+          "publishedAt": "2026-03-03T13:55:31Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "arxEzhLzzQ8",
+          "publishedAt": "2026-03-03T14:09:01Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "TrFVzFybtWA",
+          "publishedAt": "2026-03-03T14:25:07Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "RpA3RH81s-g",
+          "publishedAt": "2026-03-10T13:40:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "7hc9_c1g9mo",
+          "publishedAt": "2026-03-10T14:00:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Qi_O8Gwx79g",
+          "publishedAt": "2026-03-10T14:10:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "1poyy4nG93E",
+          "publishedAt": "2026-03-10T14:23:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "FYB5QChCQaU",
+          "publishedAt": "2026-03-17T13:40:07Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "7eJgy9j1uNg",
+          "publishedAt": "2026-03-17T13:55:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "nuwOAyJUI90",
+          "publishedAt": "2026-03-17T14:12:07Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "aw9jHSlMJhk",
+          "publishedAt": "2026-03-17T14:25:07Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "V_U_unqjHws",
+          "publishedAt": "2026-03-24T13:35:07Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.10 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "1syMgHrGiIQ",
+          "publishedAt": "2026-03-24T13:50:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.10 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ug3kMkkbSZU",
+          "publishedAt": "2026-03-24T14:08:07Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.10 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "vtBorDgEp2s",
+          "publishedAt": "2026-03-24T14:20:06Z",
+          "sourceTitle": "[Eng Sub] เปย์รักด้วยแมวเลี้ยง Cat For Cash | EP.10 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Dangerous romance",
+      "targetSeriesId": 144,
+      "expectedTitle": "Dangerous romance",
+      "countryCode": "th",
+      "year": 2023,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI7QyGiCA7TElLdmnolBWs85",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "FpdR__cjxbk",
+          "publishedAt": "2023-08-18T13:37:07Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "DDPn0B3CY28",
+          "publishedAt": "2023-08-18T14:00:12Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "itfMbmpUANY",
+          "publishedAt": "2023-08-18T14:15:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "ntUL4uyLaOA",
+          "publishedAt": "2023-08-18T14:25:09Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ttIHfAm3pJI",
+          "publishedAt": "2023-08-25T13:35:09Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Is5bS-mNPrk",
+          "publishedAt": "2023-08-25T13:55:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "WrJu_ybNNXA",
+          "publishedAt": "2023-08-25T13:14:32Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "42tvq6_OqEY",
+          "publishedAt": "2023-08-25T14:30:09Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "xSFMQPNcMnE",
+          "publishedAt": "2023-09-01T13:35:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "7hiYgrI63EA",
+          "publishedAt": "2023-09-01T14:00:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "zhTkSIBCFUM",
+          "publishedAt": "2023-09-01T14:15:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "eaexxwxJ-Ps",
+          "publishedAt": "2023-09-01T14:25:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Gcr_hgMrt6k",
+          "publishedAt": "2023-09-08T13:35:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "r6xYHWsHoP0",
+          "publishedAt": "2023-09-08T14:00:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "6v9kN3q6nBo",
+          "publishedAt": "2023-09-08T14:15:09Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "lDGKeYMzk1A",
+          "publishedAt": "2023-09-08T14:30:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "CzcP7jw6rK4",
+          "publishedAt": "2023-09-15T13:35:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "kkmaHVLn5yc",
+          "publishedAt": "2023-09-15T13:55:09Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "2p3HYcfVdqw",
+          "publishedAt": "2023-09-15T14:15:08Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "KmtQqn4LNwk",
+          "publishedAt": "2023-09-15T14:25:12Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "H2A6iAy-2OA",
+          "publishedAt": "2023-09-22T13:35:09Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Fs9WX97mDLM",
+          "publishedAt": "2023-09-22T13:55:09Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "6C3Sia0SDS4",
+          "publishedAt": "2023-09-22T14:15:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "oy3letOMmUc",
+          "publishedAt": "2023-09-22T14:25:09Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "y_PYQTA0gpU",
+          "publishedAt": "2023-09-29T13:35:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "3pmMTaTMQlY",
+          "publishedAt": "2023-09-29T13:55:07Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "-M2-drMGDI8",
+          "publishedAt": "2023-09-29T14:15:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "z9KRFh65Zx4",
+          "publishedAt": "2023-09-29T14:25:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "XYTiqcflIX8",
+          "publishedAt": "2023-10-06T13:35:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "hl00tX7w1BQ",
+          "publishedAt": "2023-10-06T14:00:12Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "bD8HbwT02hI",
+          "publishedAt": "2023-10-06T14:15:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "7vjY5_3Hipk",
+          "publishedAt": "2023-10-06T14:30:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "rpFrEuhqf8s",
+          "publishedAt": "2023-10-13T13:40:08Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "x1sqCpkl-hI",
+          "publishedAt": "2023-10-13T14:00:06Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "WeouOov-t7M",
+          "publishedAt": "2023-10-13T14:15:07Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "C3a1yp8Cyu8",
+          "publishedAt": "2023-10-13T14:30:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "vZBuZqzjbdM",
+          "publishedAt": "2023-10-20T13:35:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Js0RpzZQZlM",
+          "publishedAt": "2023-10-20T14:05:08Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "QDsNe7F7OaA",
+          "publishedAt": "2023-10-20T14:20:07Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "J6WsytvcBXQ",
+          "publishedAt": "2023-10-20T14:30:08Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.10 [4/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "cpmMCEWxDnA",
+          "publishedAt": "2023-10-27T13:35:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.11 [1/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "2Qy4M0v79eQ",
+          "publishedAt": "2023-10-27T13:55:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.11 [2/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Jk76gUenbmc",
+          "publishedAt": "2023-10-27T14:10:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.11 [3/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "QnESWNM8OFI",
+          "publishedAt": "2023-10-27T14:20:11Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.11 [4/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "f8j15uQX6B4",
+          "publishedAt": "2023-11-03T13:35:09Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.12 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "S8UML9DcMYk",
+          "publishedAt": "2023-11-03T14:00:08Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.12 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "cahx8oZ9Psw",
+          "publishedAt": "2023-11-03T14:15:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.12 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "JU5u-LuKqM8",
+          "publishedAt": "2023-11-03T14:30:10Z",
+          "sourceTitle": "[Eng Sub] หัวใจในสายลม Dangerous Romance | EP.12 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Dare you to death",
+      "targetSeriesId": 148,
+      "expectedTitle": "Dare you to death",
+      "countryCode": "th",
+      "year": 2026,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI4HDTrZOtopY4rGhBiPF4gR",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "HKWZwAslBkA",
+          "publishedAt": "2026-04-27T14:30:11Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "4kuEvJjy2Z4",
+          "publishedAt": "2026-04-27T14:30:03Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "CRXE4yyjJOw",
+          "publishedAt": "2026-04-27T14:30:07Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "TH3UwzVTU20",
+          "publishedAt": "2026-04-27T14:30:22Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "mcj2oTMOKj8",
+          "publishedAt": "2026-04-27T14:30:40Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "mE-xpJ371VY",
+          "publishedAt": "2026-04-27T14:30:30Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "gtH2SieXmeg",
+          "publishedAt": "2026-04-27T14:30:35Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "caju4mxeGOE",
+          "publishedAt": "2026-04-27T14:30:29Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Mc4U9szJJt8",
+          "publishedAt": "2026-04-27T14:30:15Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "7Sr3uiToqxA",
+          "publishedAt": "2026-04-27T14:30:05Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "DG4JCoYak4k",
+          "publishedAt": "2026-04-27T14:30:10Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "wuzSqyjI9ag",
+          "publishedAt": "2026-04-27T14:30:52Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "5HWvhMBQzAE",
+          "publishedAt": "2026-04-27T14:30:05Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "joL9LLyiFN8",
+          "publishedAt": "2026-04-27T14:30:38Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "9B_qsFakp_M",
+          "publishedAt": "2026-04-27T14:30:08Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "5vUWhccItdc",
+          "publishedAt": "2026-04-27T14:30:05Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "_2FLVMv_Yz4",
+          "publishedAt": "2026-04-27T14:30:33Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "pDBvfdTEN_U",
+          "publishedAt": "2026-04-27T14:30:42Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "5cbGonnMHW0",
+          "publishedAt": "2026-04-27T14:30:03Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "Fei6LvCSpYc",
+          "publishedAt": "2026-04-27T14:30:10Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "nNP9bkl0PlQ",
+          "publishedAt": "2026-04-27T14:30:39Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "lNYVAU_GorQ",
+          "publishedAt": "2026-04-27T14:30:37Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "hVGU4I9soMY",
+          "publishedAt": "2026-04-27T14:30:26Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "HS49NcW76BY",
+          "publishedAt": "2026-04-27T14:30:26Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "lb2QSJ7Kxiw",
+          "publishedAt": "2026-04-27T14:30:37Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "dRD4iGFil9E",
+          "publishedAt": "2026-04-27T14:30:26Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "23Bj13BxtEo",
+          "publishedAt": "2026-04-27T14:30:02Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "bWNQ6JVpGvU",
+          "publishedAt": "2026-04-27T14:30:33Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "gkDYvMi12Cc",
+          "publishedAt": "2026-04-27T14:30:36Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "d6tBQAEmRZk",
+          "publishedAt": "2026-04-27T14:30:36Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "kJZa6AfqQRg",
+          "publishedAt": "2026-04-27T14:30:41Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "nrOJ2cGFv-4",
+          "publishedAt": "2026-04-27T14:30:41Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "W8N0WydEnUU",
+          "publishedAt": "2026-04-27T14:30:33Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "J5SOdWhcpZY",
+          "publishedAt": "2026-04-27T14:30:12Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "g3u4DecSNZk",
+          "publishedAt": "2026-04-27T14:30:27Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "uEIuWQg1d-8",
+          "publishedAt": "2026-04-27T14:30:46Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "6T6cZFrYvXg",
+          "publishedAt": "2026-04-27T14:30:04Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.10 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "-G1sjI8zMuM",
+          "publishedAt": "2026-04-27T14:30:00Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.10 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "6FPrpvOJZcU",
+          "publishedAt": "2026-04-27T14:30:08Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.10 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "YvE6BltOp4I",
+          "publishedAt": "2026-04-27T14:30:22Z",
+          "sourceTitle": "[Eng Sub] Dare you to death ไขคดีเป็น เห็นคดีตาย | EP.10 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Enchanté",
+      "targetSeriesId": 177,
+      "expectedTitle": "Enchanté",
+      "countryCode": "th",
+      "year": 2022,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI6cpA0Q4_1ifJY6WFw75wQc",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "dNs3kYoFm5I",
+          "publishedAt": "2022-01-28T13:45:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ylnfA3FZfpU",
+          "publishedAt": "2022-01-28T14:05:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "1mV0ZxEGxoo",
+          "publishedAt": "2022-01-28T14:25:11Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "IMc84-HWONw",
+          "publishedAt": "2022-01-28T14:45:11Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "8Aj2qRPLKb4",
+          "publishedAt": "2022-02-04T13:45:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "pYoawol7SNU",
+          "publishedAt": "2022-02-04T14:00:14Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "v-0kKdnDGy8",
+          "publishedAt": "2022-02-04T14:15:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "rXIIWmKxCG4",
+          "publishedAt": "2022-02-04T14:30:11Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "eUzmntzNiGk",
+          "publishedAt": "2022-02-11T13:45:34Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "enEGIWFz11k",
+          "publishedAt": "2022-02-11T14:00:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "nMODDisqoV4",
+          "publishedAt": "2022-02-11T14:15:11Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "hp5sVG7Sy5M",
+          "publishedAt": "2022-02-11T14:30:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "scZ2Zq-WlXU",
+          "publishedAt": "2022-02-18T13:45:09Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "yNwYCQuVXUk",
+          "publishedAt": "2022-02-18T14:05:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "--ZVtlqUlxc",
+          "publishedAt": "2022-02-18T14:20:11Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "A28sxEkDyK0",
+          "publishedAt": "2022-02-18T14:35:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "2lsYDD1MYsw",
+          "publishedAt": "2022-02-25T13:45:14Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "oqP6gMIgzRU",
+          "publishedAt": "2022-02-25T14:00:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "WvEKiOBvYAw",
+          "publishedAt": "2022-02-25T14:15:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "u3rW1VfWDgg",
+          "publishedAt": "2022-02-25T14:30:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "X4AHfFVLN2c",
+          "publishedAt": "2022-03-04T13:45:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "-V8kpMI4qkQ",
+          "publishedAt": "2022-03-04T14:00:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Vl4i0AnAOCM",
+          "publishedAt": "2022-03-04T14:15:14Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "NqPh3qeZsMM",
+          "publishedAt": "2022-03-04T14:30:14Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ZsDC9eQQTuA",
+          "publishedAt": "2022-03-11T13:45:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "N_5oEqC3akE",
+          "publishedAt": "2022-03-11T14:05:14Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "b3yJRk44wFI",
+          "publishedAt": "2022-03-11T14:25:10Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "8ri5lofZV2k",
+          "publishedAt": "2022-03-11T14:40:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "AmtEEvaSCXY",
+          "publishedAt": "2022-03-18T13:45:09Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "R-SyvTKufRY",
+          "publishedAt": "2022-03-18T14:05:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "1oX39lFbRIU",
+          "publishedAt": "2022-03-18T14:20:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "wd-q5Ns09WE",
+          "publishedAt": "2022-03-18T14:35:23Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "xUS6aT8Ls2Q",
+          "publishedAt": "2022-03-25T13:45:12Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "xTfZdIWqWaA",
+          "publishedAt": "2022-03-25T14:05:10Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "14kXKq4f0OY",
+          "publishedAt": "2022-03-25T14:20:11Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "Xvnwmd0v3sg",
+          "publishedAt": "2022-03-25T14:40:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "tMc9tvkEMx4",
+          "publishedAt": "2022-04-01T13:45:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.10 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "DQBCWNuuMfg",
+          "publishedAt": "2022-04-01T14:05:11Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.10 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "UyMfvWEqD0Y",
+          "publishedAt": "2022-04-01T14:25:10Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.10 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "xBVoX9bNhF4",
+          "publishedAt": "2022-04-01T14:40:13Z",
+          "sourceTitle": "[Eng Sub] ใครคืออองชองเต | Enchanté | EP.10 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Fish upon the sky",
+      "targetSeriesId": 205,
+      "expectedTitle": "Fish upon the sky",
+      "countryCode": "th",
+      "year": 2021,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI4rYdmvANDXm4Dx6_xi4Xfi",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "6p22a14oj_0",
+          "publishedAt": "2021-04-09T13:30:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "MbRy7mdlgLM",
+          "publishedAt": "2021-04-09T14:00:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "XIGFbg_LBps",
+          "publishedAt": "2021-04-09T14:15:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "9XI3nSpcAuo",
+          "publishedAt": "2021-04-09T14:30:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "6S9UkrrFIHM",
+          "publishedAt": "2021-04-16T14:07:05Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "x_Uy-raiJHA",
+          "publishedAt": "2021-04-16T14:30:14Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "zemCI3SJjo8",
+          "publishedAt": "2021-04-16T14:45:12Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "NVTTpNUPGHk",
+          "publishedAt": "2021-04-16T15:00:15Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "IYEFEOm4ga4",
+          "publishedAt": "2021-04-23T13:30:17Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "P9F_DKIz4Vg",
+          "publishedAt": "2021-04-23T13:45:15Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "MMqTbGItGbw",
+          "publishedAt": "2021-04-23T14:00:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "3wrLITRxQ9k",
+          "publishedAt": "2021-04-23T14:15:17Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "P7bchuWbxbw",
+          "publishedAt": "2021-04-30T13:30:17Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "tJQje1KQ4pw",
+          "publishedAt": "2021-04-30T13:45:14Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "E7wPsTq70dk",
+          "publishedAt": "2021-04-30T14:00:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "ShUpvR0S-YI",
+          "publishedAt": "2021-04-30T14:15:14Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ccOs8MkYIcY",
+          "publishedAt": "2021-05-07T13:30:18Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "f6FfMmh-b6g",
+          "publishedAt": "2021-05-07T13:45:15Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "fU7pkyy07Xs",
+          "publishedAt": "2021-05-07T14:00:14Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "pHztTDfEQnU",
+          "publishedAt": "2021-05-07T14:15:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "E0ad6sqgPcw",
+          "publishedAt": "2021-05-14T13:30:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "FUYpkeEaJ1Y",
+          "publishedAt": "2021-05-14T13:45:14Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "7MftiHoK6U4",
+          "publishedAt": "2021-05-14T14:00:18Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "XyC9v6_tI3A",
+          "publishedAt": "2021-05-14T14:45:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "w36RrOOeoVo",
+          "publishedAt": "2021-05-21T13:30:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Zb6uRRvKOA4",
+          "publishedAt": "2021-05-21T13:45:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "I14vMJgRqAs",
+          "publishedAt": "2021-05-21T14:00:15Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "hmQuE1e3XWU",
+          "publishedAt": "2021-05-21T14:15:16Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "_mloDkXqFJ8",
+          "publishedAt": "2021-05-28T13:30:35Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "tw9RIE6UUnY",
+          "publishedAt": "2021-05-28T13:45:14Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "_tlx_TPbF70",
+          "publishedAt": "2021-05-28T14:00:13Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "C2NnK1jDQ5M",
+          "publishedAt": "2021-05-28T14:15:14Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "6xRXTXn31PI",
+          "publishedAt": "2021-06-04T13:30:13Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "HoptGvX3mBg",
+          "publishedAt": "2021-06-04T13:45:13Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "BqjU6GwK9ho",
+          "publishedAt": "2021-06-04T14:00:13Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "aL0iqMkVi7c",
+          "publishedAt": "2021-06-04T14:15:09Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "tZvMXw3YaOQ",
+          "publishedAt": "2021-06-11T13:30:13Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "OFAGHGzyMnI",
+          "publishedAt": "2021-06-11T13:45:13Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Rtp_DOq-jKM",
+          "publishedAt": "2021-06-11T14:00:12Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "gMRNUfOhJgE",
+          "publishedAt": "2021-06-11T14:15:12Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.10 [4/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "3JayQqHmhKM",
+          "publishedAt": "2021-06-18T13:30:15Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.11 [1/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "TiLLvnUmb24",
+          "publishedAt": "2021-06-18T13:45:11Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.11 [2/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "leGMDI0XKlQ",
+          "publishedAt": "2021-06-19T08:24:21Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.11 [3/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "wWK9UxcZMZw",
+          "publishedAt": "2021-06-18T14:15:13Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.11 [4/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "6Qq6vPg38Vo",
+          "publishedAt": "2021-06-25T13:30:14Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.12 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "8IG2ERu2nfI",
+          "publishedAt": "2021-06-25T13:45:11Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.12 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "1kRT1ZUOXc4",
+          "publishedAt": "2021-06-25T14:00:13Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.12 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "awjUYWQ2acY",
+          "publishedAt": "2021-06-25T14:15:10Z",
+          "sourceTitle": "[Eng Sub] ปลาบนฟ้า Fish upon the sky | EP.12 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Head 2 head",
+      "targetSeriesId": 242,
+      "expectedTitle": "Head 2 head",
+      "countryCode": "th",
+      "year": 2026,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI4HRwD1wzag844Ig0ZGT_Pl",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "NIS5Ma6zhfQ",
+          "publishedAt": "2025-10-26T13:35:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Ap-BcBqdteo",
+          "publishedAt": "2025-10-26T14:05:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "-XwCGlMns_M",
+          "publishedAt": "2025-10-26T14:20:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "b3eR9QYp7Aw",
+          "publishedAt": "2025-10-26T14:30:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "fbjnSqo0x8o",
+          "publishedAt": "2025-11-02T13:40:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "rgCiJ4KGOTI",
+          "publishedAt": "2025-11-02T13:55:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "DLTugllhTFQ",
+          "publishedAt": "2025-11-02T14:10:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "zRnUdeqri00",
+          "publishedAt": "2025-11-02T14:20:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "3z6CFY0LsGc",
+          "publishedAt": "2025-11-09T13:40:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "u0plu9585To",
+          "publishedAt": "2025-11-09T13:55:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "fl2geDN9b4E",
+          "publishedAt": "2025-11-09T14:10:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "NbSzGK7t4jk",
+          "publishedAt": "2025-11-09T14:20:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "4h9QQeiJV0E",
+          "publishedAt": "2025-11-16T13:35:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "SMMyuaJmRmk",
+          "publishedAt": "2025-11-16T13:55:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "x-GU-76D47E",
+          "publishedAt": "2025-11-16T14:10:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "faI9fQLvtK0",
+          "publishedAt": "2025-11-16T14:20:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "y9DHRZ01X7g",
+          "publishedAt": "2025-11-23T13:35:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "h8UI8-i_9PE",
+          "publishedAt": "2025-11-23T13:55:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "IpyG9-x2cpc",
+          "publishedAt": "2025-11-23T14:10:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "4qbS2QMPfJc",
+          "publishedAt": "2025-11-23T14:20:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "S69ezobaPeM",
+          "publishedAt": "2025-11-30T13:35:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ZHv58q-FfJo",
+          "publishedAt": "2025-11-30T13:55:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "GozH4WqFkf4",
+          "publishedAt": "2025-11-30T14:10:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "PlPVPOTeU-E",
+          "publishedAt": "2025-11-30T14:20:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ZQWOcaRn5JY",
+          "publishedAt": "2025-12-07T13:35:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "mqfLUdaYIds",
+          "publishedAt": "2025-12-07T13:55:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "f98eNi4C7DE",
+          "publishedAt": "2025-12-07T14:10:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "SK6uAr6D2cY",
+          "publishedAt": "2025-12-07T14:20:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "kujM5-OxUts",
+          "publishedAt": "2025-12-14T13:35:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "9xPdVVi1fYU",
+          "publishedAt": "2025-12-14T14:05:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "bdFwgKpWY58",
+          "publishedAt": "2025-12-14T14:20:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "74Fop--fGPM",
+          "publishedAt": "2025-12-14T14:30:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "kdHh25YOle8",
+          "publishedAt": "2025-12-21T13:40:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "UTkdTm1KJQY",
+          "publishedAt": "2025-12-21T14:00:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ejG8gSYAy-o",
+          "publishedAt": "2025-12-21T14:15:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "F9e_-WhsEfw",
+          "publishedAt": "2025-12-21T14:25:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "O39R2TDrYAY",
+          "publishedAt": "2025-12-28T13:38:26Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "vxa1Oy5HHsw",
+          "publishedAt": "2025-12-28T13:55:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "uK2cVG_1nYw",
+          "publishedAt": "2025-12-28T14:10:07Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "JovBeD6Rzmw",
+          "publishedAt": "2025-12-28T14:20:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.10 [4/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "MqEnU4aufsc",
+          "publishedAt": "2026-01-04T13:35:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.11 [1/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "jX9K7ArOG5E",
+          "publishedAt": "2026-01-04T13:55:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.11 [2/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "VKFZSQcMtDk",
+          "publishedAt": "2026-01-04T14:10:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.11 [3/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "BQG69at-gkk",
+          "publishedAt": "2026-01-04T14:20:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.11 [4/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "TLUrJzsD7ww",
+          "publishedAt": "2026-01-11T13:40:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.12 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "_dwI0Sonvjs",
+          "publishedAt": "2026-01-11T13:55:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.12 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "tbPLjK159Ys",
+          "publishedAt": "2026-01-11T14:10:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.12 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "qbDHjBEUMEo",
+          "publishedAt": "2026-01-11T14:20:06Z",
+          "sourceTitle": "[Eng Sub] ไหนใครว่าพวกมันไม่ถูกกัน Head 2 Head | EP.12 [4/4] | ตอนจบ"
+        }
+      ]
+    }
+  ]
+}
