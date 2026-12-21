@@ -101,6 +101,13 @@ Catalogo personal de series asiaticas (BL/GL y otros generos). Aplicacion full-s
   - Perfil (`/perfil`): header en grilla de 2 filas con avatar de 48px y atajo rápido a Ajustes; pestañas con desplazamiento horizontal táctil; Heatmap de 26 semanas con scroll horizontal; tooltip del WorldMap estático sin tapar mapas; medallas de logros en 3 columnas proporcionales; suscripciones con scroll interno.
   - Portada y Mi biblioteca: banner hero en 16:9 y selectores de acento de 36px; corrección del padding superior de títulos en `WatchingSeriesCard` (+44px de área útil).
 
+## Cuatro lotes de /ver: 45 fichas existentes (2026-12-20)
+
+- `ver-content-2026-12-20-{a,b,c,d}.json`: 45 títulos / 1.692 videos, todos sobre fichas del catálogo sin videos. 31 de GMMTV (cuatro partes por capítulo); el resto de Huace, Mandee, Regal, Mind Trio, Wayufilm, Kongthup, GTV Drama, CHANGE2561 y MFlow. Sin canales nuevos ni migración.
+- Cruce por título contenido en el nombre de la playlist (no igualdad): así aparecieron Not Me, Only Friends, SOTUS y otras que los cruces anteriores no veían.
+- Lotes de ≤450 videos para que la evidencia anónima (~3,5 s por página) entre en la hora de validez. `withPlayback` en `ver-content-batch.ts` tipa el `playback` del JSON.
+- Detalle, avisos y excluidos: [ampliación del 20/12](../ampliacion-ver-2026-12-20.md).
+
 ## Videos oficiales verificados el 15/12/2026
 
 Dos lotes independientes en `scripts/data/ver-content-batch.ts`. El lote `2026-12-15` agrega My magic prophecy y Pluto. El lote `2026-12-15-step` recupera Step by step en la ficha 676. Ver [ensayo y condiciones de publicación](../ampliacion-ver-2026-12-15.md). El merge por sí solo no carga datos.

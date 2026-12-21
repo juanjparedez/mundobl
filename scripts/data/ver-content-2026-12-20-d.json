@@ -1,0 +1,3491 @@
+{
+  "id": "ver-2026-12-20-d",
+  "verifiedAt": "2026-12-20",
+  "series": [
+    {
+      "title": "SOTUS",
+      "targetSeriesId": 927,
+      "expectedTitle": "SOTUS",
+      "countryCode": "th",
+      "year": 2017,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI5tID5gmStSvLef-eKcZxO-",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "TWRpfNqQHHg",
+          "publishedAt": "2016-09-19T17:00:02Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "lvG1XaJa0Iw",
+          "publishedAt": "2016-09-19T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "8qlm2E0FKvw",
+          "publishedAt": "2016-09-19T17:00:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "9CBXgceFL9A",
+          "publishedAt": "2016-09-19T17:00:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "vQLjvNLf5GE",
+          "publishedAt": "2016-09-26T17:00:06Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "gWDyW0KBQr4",
+          "publishedAt": "2016-09-26T17:00:03Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "jcACij5a9So",
+          "publishedAt": "2016-09-26T17:00:02Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "1RphKUsUCb8",
+          "publishedAt": "2016-09-26T17:00:00Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "adp3sm5hKyo",
+          "publishedAt": "2016-10-03T17:00:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "BbHV4d4JV1k",
+          "publishedAt": "2016-10-03T17:00:00Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "IGL7oZ8Hrvk",
+          "publishedAt": "2016-10-03T17:00:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "tmAIQLzy0Eg",
+          "publishedAt": "2016-10-03T17:00:03Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "qOYum6-7_p4",
+          "publishedAt": "2016-10-10T17:00:06Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Cty08jOYyk8",
+          "publishedAt": "2016-10-10T17:00:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "FAdE-L0VbeE",
+          "publishedAt": "2016-10-10T17:00:00Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "IgWdJGCPyQ8",
+          "publishedAt": "2016-10-10T17:00:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "AgH2KsqBL2M",
+          "publishedAt": "2016-11-21T17:00:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "3G9SboY8F80",
+          "publishedAt": "2016-11-21T17:00:00Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "eV3SovlRdZA",
+          "publishedAt": "2016-11-21T17:00:02Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "s7sk5WHVmUA",
+          "publishedAt": "2016-11-21T17:00:05Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "90flmSejjUU",
+          "publishedAt": "2016-11-28T17:00:00Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "mpL-VJyKhWc",
+          "publishedAt": "2016-11-28T17:00:05Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "r33XOhnlpPs",
+          "publishedAt": "2016-11-28T17:00:03Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "r_aAV17IOn0",
+          "publishedAt": "2016-11-28T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "kg5RDhm6sXY",
+          "publishedAt": "2016-12-05T17:00:03Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "fQCKeRwjqi4",
+          "publishedAt": "2016-12-05T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "eeTfAxyxnE4",
+          "publishedAt": "2016-12-05T17:00:07Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "7s-hWjbXBR8",
+          "publishedAt": "2016-12-05T17:00:00Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "cIHSwWjKd5c",
+          "publishedAt": "2016-12-12T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "pCifnT0Xpvw",
+          "publishedAt": "2016-12-12T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "oHQISaAJl8k",
+          "publishedAt": "2016-12-12T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "fzlN2jiuWeg",
+          "publishedAt": "2016-12-12T17:00:05Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "we6XG0JzYYs",
+          "publishedAt": "2016-12-19T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "5eR3ceSO_mQ",
+          "publishedAt": "2016-12-19T17:00:00Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "bgrVHIecNQ4",
+          "publishedAt": "2016-12-19T17:00:03Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "IIEztV2agdU",
+          "publishedAt": "2016-12-19T17:00:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "pNNHlAL3_yA",
+          "publishedAt": "2016-12-26T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "1q-c-W3v2A8",
+          "publishedAt": "2016-12-26T17:00:00Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "imepGkCzSv8",
+          "publishedAt": "2016-12-26T17:00:05Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "jymnpe1_eBA",
+          "publishedAt": "2016-12-26T17:00:03Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.10 [4/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "PG-ikmUl5co",
+          "publishedAt": "2017-01-02T17:00:08Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.11 [1/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "4Q7D-uYAcjg",
+          "publishedAt": "2017-01-02T17:00:00Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.11 [2/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "vqx6APYPKEY",
+          "publishedAt": "2017-01-02T17:00:07Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.11 [3/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "JiypFbt6d_M",
+          "publishedAt": "2017-01-02T17:00:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.11 [4/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "H83XvAC-ZIQ",
+          "publishedAt": "2017-01-09T17:01:01Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.12 [1/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "wUpc3bzrqLA",
+          "publishedAt": "2017-01-09T17:00:06Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.12 [2/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "wtqvLHt3ZAI",
+          "publishedAt": "2017-01-09T17:00:07Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.12 [3/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "URcL2iJWwHg",
+          "publishedAt": "2017-01-09T17:00:03Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.12 [4/4]"
+        },
+        {
+          "chapter": 13,
+          "part": 1,
+          "parts": 4,
+          "videoId": "rJ6efHQazxY",
+          "publishedAt": "2017-01-16T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.13 [1/4]"
+        },
+        {
+          "chapter": 13,
+          "part": 2,
+          "parts": 4,
+          "videoId": "gL5tcT3VJkM",
+          "publishedAt": "2017-01-16T17:00:05Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.13 [2/4]"
+        },
+        {
+          "chapter": 13,
+          "part": 3,
+          "parts": 4,
+          "videoId": "VHbB-xW9AvE",
+          "publishedAt": "2017-01-16T17:00:02Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.13 [3/4]"
+        },
+        {
+          "chapter": 13,
+          "part": 4,
+          "parts": 4,
+          "videoId": "MPCXjluxYt4",
+          "publishedAt": "2017-01-16T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.13 [4/4]"
+        },
+        {
+          "chapter": 14,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Ygtg0G3zmdI",
+          "publishedAt": "2017-01-23T17:00:04Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.14 [1/4]"
+        },
+        {
+          "chapter": 14,
+          "part": 2,
+          "parts": 4,
+          "videoId": "p2110RvK_lg",
+          "publishedAt": "2017-01-23T17:00:06Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.14 [2/4]"
+        },
+        {
+          "chapter": 14,
+          "part": 3,
+          "parts": 4,
+          "videoId": "NJcvTnsZQBw",
+          "publishedAt": "2017-01-23T17:00:06Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.14 [3/4]"
+        },
+        {
+          "chapter": 14,
+          "part": 4,
+          "parts": 4,
+          "videoId": "saszJetG_78",
+          "publishedAt": "2017-01-23T17:00:31Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.14 [4/4]"
+        },
+        {
+          "chapter": 15,
+          "part": 1,
+          "parts": 4,
+          "videoId": "MOxRDy9BVDs",
+          "publishedAt": "2017-02-06T17:00:02Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.15 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 15,
+          "part": 2,
+          "parts": 4,
+          "videoId": "KZPGhKOliWA",
+          "publishedAt": "2017-02-06T17:00:02Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.15 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 15,
+          "part": 3,
+          "parts": 4,
+          "videoId": "IlZ0Ue0grMQ",
+          "publishedAt": "2017-02-06T17:00:02Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.15 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 15,
+          "part": 4,
+          "parts": 4,
+          "videoId": "TW_ZUxTeDkc",
+          "publishedAt": "2017-02-06T17:00:02Z",
+          "sourceTitle": "[Eng Sub] SOTUS The Series พี่ว้ากตัวร้ายกับนายปีหนึ่ง | EP.15 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "SOTUS S",
+      "targetSeriesId": 929,
+      "expectedTitle": "SOTUS S",
+      "countryCode": "th",
+      "year": 2018,
+      "channelId": "UC8BzJM6_VbZTdiNLD4R1jxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLszepnkojZI5tID5gmStSvLef-eKcZxO-",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "tKH5mGQA_dA",
+          "publishedAt": "2018-01-08T16:00:07Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "9Tb12-ig7FU",
+          "publishedAt": "2018-01-08T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "1tcaNngV6nY",
+          "publishedAt": "2018-01-08T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "NxqSIc4l6Eg",
+          "publishedAt": "2018-01-08T16:00:03Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "sCXP9A4e4FE",
+          "publishedAt": "2018-01-15T16:00:03Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "SDdy99KfXCY",
+          "publishedAt": "2018-01-15T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "D_wI_UOTVoQ",
+          "publishedAt": "2018-01-15T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "GehFBiOWI3c",
+          "publishedAt": "2018-01-15T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Iwd1Cd39mUg",
+          "publishedAt": "2018-01-22T16:00:03Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "J5uvPgfTVFU",
+          "publishedAt": "2018-01-22T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ftahChdlwLE",
+          "publishedAt": "2018-01-22T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "PVOU8sj_kbA",
+          "publishedAt": "2018-01-22T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "yM5gnFFMZw0",
+          "publishedAt": "2018-01-29T16:00:05Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "HCZc845XPAg",
+          "publishedAt": "2018-01-29T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "bHH-K6iUbsA",
+          "publishedAt": "2018-01-29T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "LxmiAAt8iHQ",
+          "publishedAt": "2018-01-29T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "AW58MOZ0_9c",
+          "publishedAt": "2018-02-12T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "AVodZU55-8A",
+          "publishedAt": "2018-02-12T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "WrCdTVGyJIY",
+          "publishedAt": "2018-02-12T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "49mVoMAajfc",
+          "publishedAt": "2018-02-12T16:00:00Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "PQB8fp7YZ_Y",
+          "publishedAt": "2018-02-19T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "7DKpd_m5SoA",
+          "publishedAt": "2018-02-19T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "pAqD4eVcc-A",
+          "publishedAt": "2018-02-19T16:00:09Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "iDnkAuUvcQ8",
+          "publishedAt": "2018-02-19T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "z47CH5PFXjI",
+          "publishedAt": "2018-02-26T16:00:04Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "AcQwg7cRRuA",
+          "publishedAt": "2018-02-26T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "KSp6MPzg-90",
+          "publishedAt": "2018-02-26T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "c9sTBfwOL8w",
+          "publishedAt": "2018-02-26T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "3zghwN8p1FM",
+          "publishedAt": "2018-03-05T16:00:00Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ROgdpqfpQ0g",
+          "publishedAt": "2018-03-05T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ZfX3Ruom97s",
+          "publishedAt": "2018-03-05T16:00:06Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "zuEw3_5V4RA",
+          "publishedAt": "2018-03-05T16:00:05Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "heA3HcQz5y0",
+          "publishedAt": "2018-03-12T16:00:07Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "7m9xc_S0yZg",
+          "publishedAt": "2018-03-12T16:00:00Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "sIXxXh2_9BA",
+          "publishedAt": "2018-03-12T16:00:04Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "co9h4JKqZ7k",
+          "publishedAt": "2018-03-12T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "m8l5Py3JCtQ",
+          "publishedAt": "2018-03-19T16:00:03Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "h_019jx-z8c",
+          "publishedAt": "2018-03-19T16:00:04Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "O7nIpuzdU34",
+          "publishedAt": "2018-03-19T16:00:04Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "uc4WC2I2Rv4",
+          "publishedAt": "2018-03-19T16:00:06Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.10 [4/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "PvsOrxftV8Y",
+          "publishedAt": "2018-03-26T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.11 [1/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ltsp56_eJcc",
+          "publishedAt": "2018-03-26T16:00:08Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.11 [2/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "e0e-SWjFju0",
+          "publishedAt": "2018-03-26T16:00:04Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.11 [3/4]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "HIBePb9DWLM",
+          "publishedAt": "2018-03-26T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.11 [4/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "oVc3u3_aNqk",
+          "publishedAt": "2018-04-02T16:00:06Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.12 [1/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "k9Z-ZyWL9hA",
+          "publishedAt": "2018-04-02T16:00:05Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.12 [2/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "BzrjkEaDNKs",
+          "publishedAt": "2018-04-02T16:00:01Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.12 [3/4]"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "f91lI-WL87Y",
+          "publishedAt": "2018-04-02T16:00:08Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.12 [4/4]"
+        },
+        {
+          "chapter": 13,
+          "part": 1,
+          "parts": 4,
+          "videoId": "ucNYBHSOPC4",
+          "publishedAt": "2018-04-09T16:00:04Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.13 [1/4] | ตอนจบ"
+        },
+        {
+          "chapter": 13,
+          "part": 2,
+          "parts": 4,
+          "videoId": "TJ-zTAPbpbA",
+          "publishedAt": "2018-04-09T16:00:03Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.13 [2/4] | ตอนจบ"
+        },
+        {
+          "chapter": 13,
+          "part": 3,
+          "parts": 4,
+          "videoId": "LRiX1_P9TxM",
+          "publishedAt": "2018-04-09T16:00:02Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.13 [3/4] | ตอนจบ"
+        },
+        {
+          "chapter": 13,
+          "part": 4,
+          "parts": 4,
+          "videoId": "5z_A5D-UZQY",
+          "publishedAt": "2018-04-09T16:00:00Z",
+          "sourceTitle": "[Eng Sub] Sotus S The Series | EP.13 [4/4] | ตอนจบ"
+        }
+      ]
+    },
+    {
+      "title": "Advance Bravely",
+      "targetSeriesId": 30,
+      "expectedTitle": "Advance Bravely",
+      "countryCode": "cn",
+      "year": 2018,
+      "channelId": "UCcLEMsxL1UYqz_CI8Y6Wrvg",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLiL-CuIBxVwP9HJ3g-mnxKpDjWjoB0-3B",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "julMDh-pQZE",
+          "publishedAt": "2024-11-05T11:00:51Z",
+          "sourceTitle": "[BL] Advance Bravely EP1 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "jjh7yzwf1AM",
+          "publishedAt": "2024-11-05T11:15:04Z",
+          "sourceTitle": "[BL] Advance Bravely EP2 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "MspXDyWft8o",
+          "publishedAt": "2024-11-06T11:00:23Z",
+          "sourceTitle": "[BL] Advance Bravely EP3 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "LJriwD0XFio",
+          "publishedAt": "2024-11-06T11:15:02Z",
+          "sourceTitle": "[BL] Advance Bravely EP4 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "ppJzn4qKh2w",
+          "publishedAt": "2024-11-07T11:01:03Z",
+          "sourceTitle": "[BL] Advance Bravely EP5 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "4ubNqqblOks",
+          "publishedAt": "2024-11-07T11:15:01Z",
+          "sourceTitle": "[BL] Advance Bravely EP6 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "7WfLSI9gwzM",
+          "publishedAt": "2024-11-08T11:00:08Z",
+          "sourceTitle": "[BL] Advance Bravely EP7 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 1,
+          "videoId": "TCAwWTlN_cY",
+          "publishedAt": "2024-11-08T11:15:02Z",
+          "sourceTitle": "[BL] Advance Bravely EP8 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 1,
+          "videoId": "VFeMtFkR8pg",
+          "publishedAt": "2024-11-09T11:00:40Z",
+          "sourceTitle": "[BL] Advance Bravely EP9 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 1,
+          "videoId": "mxv-hhx3v5s",
+          "publishedAt": "2024-11-09T11:15:03Z",
+          "sourceTitle": "[BL] Advance Bravely EP10 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 1,
+          "videoId": "AqZHgkKrIxY",
+          "publishedAt": "2024-11-10T11:00:10Z",
+          "sourceTitle": "[BL] Advance Bravely EP11 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 1,
+          "videoId": "nLnPCjgAIds",
+          "publishedAt": "2024-11-10T11:15:04Z",
+          "sourceTitle": "[BL] Advance Bravely EP12 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 13,
+          "part": 1,
+          "parts": 1,
+          "videoId": "j1SgeSYhSBc",
+          "publishedAt": "2024-11-11T11:00:51Z",
+          "sourceTitle": "[BL] Advance Bravely EP13 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 14,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Ijqum_pk-0U",
+          "publishedAt": "2024-11-11T11:15:02Z",
+          "sourceTitle": "[BL] Advance Bravely EP14 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 15,
+          "part": 1,
+          "parts": 1,
+          "videoId": "SHjvSYdzP1w",
+          "publishedAt": "2024-11-12T11:00:26Z",
+          "sourceTitle": "[BL] Advance Bravely EP15 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 16,
+          "part": 1,
+          "parts": 1,
+          "videoId": "-Y-7506Ive4",
+          "publishedAt": "2024-11-12T11:15:00Z",
+          "sourceTitle": "[BL] Advance Bravely EP16 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 17,
+          "part": 1,
+          "parts": 1,
+          "videoId": "YuEaZGT38Lk",
+          "publishedAt": "2024-11-13T11:00:44Z",
+          "sourceTitle": "[BL] Advance Bravely EP17 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 18,
+          "part": 1,
+          "parts": 1,
+          "videoId": "UbeX825bLng",
+          "publishedAt": "2024-11-13T11:15:02Z",
+          "sourceTitle": "[BL] Advance Bravely EP18 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 19,
+          "part": 1,
+          "parts": 1,
+          "videoId": "zS4wBu24gRs",
+          "publishedAt": "2024-11-14T11:01:10Z",
+          "sourceTitle": "[BL] Advance Bravely EP19 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 20,
+          "part": 1,
+          "parts": 1,
+          "videoId": "wCho4UypQyA",
+          "publishedAt": "2024-11-14T11:15:09Z",
+          "sourceTitle": "[BL] Advance Bravely EP20 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 21,
+          "part": 1,
+          "parts": 1,
+          "videoId": "V0PQkQishJY",
+          "publishedAt": "2024-11-15T11:00:38Z",
+          "sourceTitle": "[BL] Advance Bravely EP21 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 22,
+          "part": 1,
+          "parts": 1,
+          "videoId": "py3AtTgwsUs",
+          "publishedAt": "2024-11-15T11:15:03Z",
+          "sourceTitle": "[BL] Advance Bravely EP22 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 23,
+          "part": 1,
+          "parts": 1,
+          "videoId": "SbDH3QIXX_w",
+          "publishedAt": "2024-11-16T11:00:32Z",
+          "sourceTitle": "[BL] Advance Bravely EP23 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 24,
+          "part": 1,
+          "parts": 1,
+          "videoId": "u6j3rRYI4ec",
+          "publishedAt": "2024-11-16T11:15:03Z",
+          "sourceTitle": "[BL] Advance Bravely EP24 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 25,
+          "part": 1,
+          "parts": 1,
+          "videoId": "4qF55m8TqgA",
+          "publishedAt": "2024-11-17T11:00:04Z",
+          "sourceTitle": "[BL] Advance Bravely EP25 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 26,
+          "part": 1,
+          "parts": 1,
+          "videoId": "PvJe_usyEZc",
+          "publishedAt": "2024-11-17T11:15:02Z",
+          "sourceTitle": "[BL] Advance Bravely EP26 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 27,
+          "part": 1,
+          "parts": 1,
+          "videoId": "LpFkiE-dD_0",
+          "publishedAt": "2024-11-18T11:00:23Z",
+          "sourceTitle": "[BL] Advance Bravely EP27 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 28,
+          "part": 1,
+          "parts": 1,
+          "videoId": "td4s1Oa8DHQ",
+          "publishedAt": "2024-11-18T11:15:06Z",
+          "sourceTitle": "[BL] Advance Bravely EP28 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 29,
+          "part": 1,
+          "parts": 1,
+          "videoId": "B-mCsREwxrw",
+          "publishedAt": "2024-11-19T11:00:12Z",
+          "sourceTitle": "[BL] Advance Bravely EP29 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        },
+        {
+          "chapter": 30,
+          "part": 1,
+          "parts": 1,
+          "videoId": "fPJGVkBVnsI",
+          "publishedAt": "2024-11-19T11:15:01Z",
+          "sourceTitle": "[BL] Advance Bravely EP30 | Starring: Gong Jun, Xu Feng | ENG SUB"
+        }
+      ]
+    },
+    {
+      "title": "Bed Friend",
+      "targetSeriesId": 60,
+      "expectedTitle": "Bed Friend",
+      "countryCode": "th",
+      "year": 2023,
+      "channelId": "UC_HtEPrXQYKJ9Pihwg0u1Rw",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLcTibKbv20S6wwHg1H4qo1hdQpC60Hif1",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "7f5dofcPdm4",
+          "publishedAt": "2023-02-18T16:35:10Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "TL82MYSwkeQ",
+          "publishedAt": "2023-02-18T16:50:05Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Cool-KUZ7vQ",
+          "publishedAt": "2023-02-18T17:06:50Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.1 [3/4]",
+          "playback": "AGE_RESTRICTED"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "OLSS-CYAiQY",
+          "publishedAt": "2023-02-18T17:16:06Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "qX1vaFgOmdI",
+          "publishedAt": "2023-02-25T16:40:10Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "BTF4SCNfybU",
+          "publishedAt": "2023-02-25T16:58:13Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "QP7NihdUZ3o",
+          "publishedAt": "2023-02-25T17:09:48Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "U6PaZTiRhr0",
+          "publishedAt": "2023-02-25T17:20:55Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "NwUxC_yF480",
+          "publishedAt": "2023-03-10T07:19:01Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.3 [1/4]",
+          "playback": "AGE_RESTRICTED"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "00y66eixU2A",
+          "publishedAt": "2023-03-04T17:00:19Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "hHy94DYHy9g",
+          "publishedAt": "2023-03-04T17:15:51Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.3 [3/4]",
+          "playback": "AGE_RESTRICTED"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "AKnNT9dHjXE",
+          "publishedAt": "2023-03-04T17:29:32Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "9n71JX9QYdE",
+          "publishedAt": "2023-03-11T16:40:08Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "GeVpMHmpn4s",
+          "publishedAt": "2023-03-11T17:00:08Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.4 [2/4]",
+          "playback": "AGE_RESTRICTED"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "72555ZKQG00",
+          "publishedAt": "2023-03-11T17:18:15Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "7tp8XqtM5Ek",
+          "publishedAt": "2023-03-11T17:28:18Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "_m33723a3vo",
+          "publishedAt": "2023-03-18T16:40:11Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "FIDG0ny1ZOk",
+          "publishedAt": "2023-03-18T17:00:31Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "HcNNdEF6o8A",
+          "publishedAt": "2023-03-18T17:13:25Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "kA_D4P4oAFk",
+          "publishedAt": "2023-03-18T17:24:31Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "vJhXGlnzJpA",
+          "publishedAt": "2023-03-25T16:40:09Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "S0N7f87U6go",
+          "publishedAt": "2023-03-25T17:03:04Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.6 [2/4]",
+          "playback": "AGE_RESTRICTED"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "x0D2ZLTBkRs",
+          "publishedAt": "2023-03-25T17:12:48Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "kReBkB_eR00",
+          "publishedAt": "2023-03-25T17:25:33Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "iSdloWWBPzQ",
+          "publishedAt": "2023-04-01T16:40:11Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "D1PDErqNtWE",
+          "publishedAt": "2023-04-01T16:56:31Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "eNELpYr0JPo",
+          "publishedAt": "2023-04-01T17:08:11Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "pcoP8j5jJ94",
+          "publishedAt": "2023-04-01T17:19:39Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "f6X6m71IrGA",
+          "publishedAt": "2023-04-08T16:40:10Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.8 [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "cFnP6rqBKLw",
+          "publishedAt": "2023-04-08T17:05:07Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.8 [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "OIRgkVXpEEg",
+          "publishedAt": "2023-04-08T17:16:07Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.8 [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "sAFD_JyWLdA",
+          "publishedAt": "2023-04-08T17:27:38Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.8 [4/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "J200hV2WGHk",
+          "publishedAt": "2023-04-15T16:15:11Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.9 [1/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "wf00dR0scK4",
+          "publishedAt": "2023-04-15T16:34:49Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.9 [2/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "X_72lcyYpkk",
+          "publishedAt": "2023-04-15T16:45:50Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.9 [3/4]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "7exmyHqx91Q",
+          "publishedAt": "2023-04-15T16:57:33Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.9 [4/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "dVaIxVX7cKo",
+          "publishedAt": "2023-04-22T16:40:11Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.10 [1/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "s6qDz9y2Q9E",
+          "publishedAt": "2023-04-22T16:55:27Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.10 [2/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "OppkPwXwsI4",
+          "publishedAt": "2023-04-22T17:04:48Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.10 [3/4]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "_NL_x8LI2O8",
+          "publishedAt": "2023-04-22T17:17:06Z",
+          "sourceTitle": "อย่าเล่นกับอนล I Bed Friend Series EP.10 [4/4]"
+        }
+      ]
+    },
+    {
+      "title": "The middleman's Love",
+      "targetSeriesId": 61,
+      "expectedTitle": "The middleman's Love",
+      "countryCode": "th",
+      "year": 2023,
+      "channelId": "UC_HtEPrXQYKJ9Pihwg0u1Rw",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLcTibKbv20S76J6BfuT81tO3gbUIvog1g",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "tGtW2Nn3VbQ",
+          "publishedAt": "2023-11-10T16:10:11Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.1 [1/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "vdCDFSm0MiY",
+          "publishedAt": "2023-11-10T16:24:40Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.1 [2/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "5L9UOYZydLk",
+          "publishedAt": "2023-11-10T16:40:06Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.1 [3/4]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "Y9Eh-lI50c8",
+          "publishedAt": "2023-11-10T16:50:30Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.1 [4/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "SRCFHzs-Pc0",
+          "publishedAt": "2023-11-17T16:10:12Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.2 [1/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "XncJvNYatL0",
+          "publishedAt": "2023-11-17T16:29:38Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.2 [2/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "03syn8ksShM",
+          "publishedAt": "2023-11-17T16:39:28Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.2 [3/4]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "P4NzYDqjCoY",
+          "publishedAt": "2023-11-17T16:53:33Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.2 [4/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "aUjkKqsJM-A",
+          "publishedAt": "2023-11-24T16:10:12Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.3 [1/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "Brg1e9RnCCA",
+          "publishedAt": "2023-11-24T16:27:54Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.3 [2/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Ukz4IwmH_Og",
+          "publishedAt": "2023-11-24T16:40:16Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.3 [3/4]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "U8VbKln0z5k",
+          "publishedAt": "2023-11-24T16:57:26Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.3 [4/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "EK6jz4cVjss",
+          "publishedAt": "2023-12-01T16:10:10Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.4 [1/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "dqcW1x1rE7o",
+          "publishedAt": "2023-12-01T16:25:42Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.4 [2/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "LVro6uwcwho",
+          "publishedAt": "2023-12-01T16:34:59Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.4 [3/4]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "EWk9mtVbzYc",
+          "publishedAt": "2023-12-01T16:48:58Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.4 [4/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "2kcOeZC8xiQ",
+          "publishedAt": "2023-12-08T16:10:09Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.5 [1/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "qyeVLNVzUyw",
+          "publishedAt": "2023-12-08T16:27:15Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.5 [2/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "UDSIJmw4p6k",
+          "publishedAt": "2023-12-08T16:46:56Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.5 [3/4]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "FiBBMqXl8C8",
+          "publishedAt": "2023-12-08T17:01:30Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.5 [4/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "DVfZq_l8468",
+          "publishedAt": "2023-12-15T16:10:21Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.6 [1/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "wnv-oS9c4I8",
+          "publishedAt": "2023-12-15T16:26:23Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.6 [2/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "8GNMIp6gRCg",
+          "publishedAt": "2023-12-15T16:35:43Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.6 [3/4]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "FVwZ0SiAKDA",
+          "publishedAt": "2023-12-15T16:54:39Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.6 [4/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Z7ozZ9HmTdk",
+          "publishedAt": "2023-12-22T16:10:12Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.7 [1/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "aRlgxrpyTgk",
+          "publishedAt": "2023-12-22T16:29:01Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.7 [2/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "yI7VO6ILhxI",
+          "publishedAt": "2023-12-22T16:41:06Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.7 [3/4]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "VyklQcbh7dI",
+          "publishedAt": "2023-12-22T16:58:24Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.7 [4/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "_syLcgbjyU8",
+          "publishedAt": "2023-12-29T16:10:09Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.8 (Final) [1/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "PJkAy7GgJ24",
+          "publishedAt": "2023-12-29T16:27:10Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.8 (Final) [2/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "bd0Fay3ttnU",
+          "publishedAt": "2023-12-29T16:42:31Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.8 (Final) [3/4]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "bfQxYMf1bTM",
+          "publishedAt": "2023-12-29T16:55:32Z",
+          "sourceTitle": "พี่เจตคนกลาง | The Middleman’s Love Series EP.8 (Final) [4/4]"
+        }
+      ]
+    },
+    {
+      "title": "Ben X Jim",
+      "targetSeriesId": 65,
+      "expectedTitle": "Ben X Jim",
+      "countryCode": "ph",
+      "year": 2020,
+      "channelId": "UC69I8egELqWywoX5wrh2KxQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PL7SneaZWMW0qWbAp-SrXVa97weaM3Lpc7",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "SNYPL0ose5s",
+          "publishedAt": "2020-10-15T12:00:13Z",
+          "sourceTitle": "BEN X JIM | Episode 01 FULL [ENG SUB] | Regal Entertainment Inc."
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "S6Tirr6g_W0",
+          "publishedAt": "2020-10-22T12:00:12Z",
+          "sourceTitle": "BEN X JIM | Episode 02 FULL [ENG SUB] | Regal Entertainment Inc."
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "M0R5LPyUYWw",
+          "publishedAt": "2020-10-29T12:00:11Z",
+          "sourceTitle": "BEN X JIM | Episode 03 FULL [ENG SUB] | Regal Entertainment Inc."
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "d8XVDhA5ug8",
+          "publishedAt": "2020-11-05T12:00:11Z",
+          "sourceTitle": "BEN X JIM | Episode 04 FULL [ENG SUB] | Regal Entertainment Inc."
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "MefT5B9SJfk",
+          "publishedAt": "2020-11-13T11:15:36Z",
+          "sourceTitle": "BEN X JIM | Episode 05 FULL [ENG SUB] | Regal Entertainment Inc."
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "0fGJiyVci64",
+          "publishedAt": "2020-11-19T12:00:14Z",
+          "sourceTitle": "BEN X JIM | Episode 06 FULL [ENG SUB] | Regal Entertainment Inc."
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "2WNUItWOVEY",
+          "publishedAt": "2020-11-26T12:45:12Z",
+          "sourceTitle": "BEN X JIM | Episode 07 - Season Finale FULL [ENG SUB] | Regal Entertainment Inc."
+        }
+      ]
+    },
+    {
+      "title": "Calculating love",
+      "targetSeriesId": 94,
+      "expectedTitle": "Calculating love",
+      "countryCode": "th",
+      "year": 2020,
+      "channelId": "UC71MEdCI6-LS3pXHr2K8Bkw",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLHWvrNIJL6cWVVgEnK7ZSpXe2i2UjRRxn",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "xqrDdYSo6Fg",
+          "publishedAt": "2020-07-18T13:00:05Z",
+          "sourceTitle": "Calculating Love Ep.1 [Eng Sub] | Sineข้ามฉาก Tanข้ามชิด Ep.1"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Kcwz9cCvOVo",
+          "publishedAt": "2020-08-08T13:00:14Z",
+          "sourceTitle": "Calculating Love Ep.2 [Eng Sub] | Sineข้ามฉาก Tanข้ามชิด Ep.2"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "xAAD2Mm6HgY",
+          "publishedAt": "2020-10-24T11:00:14Z",
+          "sourceTitle": "Calculating Love Ep.3 [Eng Sub] | Sineข้ามฉาก Tanข้ามชิด Ep.3"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "4m9cF4LZkrE",
+          "publishedAt": "2020-11-07T11:00:10Z",
+          "sourceTitle": "Calculating Love Ep.4 [Eng Sub] | Sineข้ามฉาก Tanข้ามชิด Ep.4"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "negcxl5W21U",
+          "publishedAt": "2020-11-21T11:00:11Z",
+          "sourceTitle": "Calculating Love Ep.5 [Eng Sub] | Sineข้ามฉาก Tanข้ามชิด Ep.5"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "_IQmg9-3i9Q",
+          "publishedAt": "2020-12-12T11:00:11Z",
+          "sourceTitle": "Calculating Love Ep.6 [Eng Sub]  | Sineข้ามฉาก Tanข้ามชิด Ep.6"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "geH3_ftuNQk",
+          "publishedAt": "2020-12-12T11:30:11Z",
+          "sourceTitle": "Calculating Love Ep.7 (Final) [Eng Sub]  | Sineข้ามฉาก Tanข้ามชิด Ep.6 (ตอนจบ)"
+        }
+      ]
+    },
+    {
+      "title": "Dirty rainbows",
+      "targetSeriesId": 161,
+      "expectedTitle": "Dirty rainbows",
+      "countryCode": "th",
+      "year": 2025,
+      "channelId": "UCxbc63usV8rbF-fVY9J9HKQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLOA6_oQmuXGAht-V35bLGSi9uN5XF-HUh",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "40LTnDLFKVI",
+          "publishedAt": "2025-06-18T12:00:11Z",
+          "sourceTitle": "Dirty Rainbows รุ้งเปื้อน  EP.1 | This Hand Shakes for You Only [ละครสั้น BL] ENG SUB | คู่จิ้น Gay"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "SC_wOF9D5zo",
+          "publishedAt": "2025-06-25T12:00:06Z",
+          "sourceTitle": "Dirty Rainbows รุ้งเปื้อน EP.2 | Just Feel It [ละครสั้น BL] ENG SUB | คู่จิ้น Gay"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "XAjtMP42N9c",
+          "publishedAt": "2025-07-02T12:01:13Z",
+          "sourceTitle": "Dirty Rainbows รุ้งเปื้อน EP.3 | Still Shaking, Still Yours [ละครสั้น BL] ENG SUB | คู่จิ้น Gay"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "3W80tRp-HGE",
+          "publishedAt": "2025-07-09T12:00:06Z",
+          "sourceTitle": "Dirty Rainbows รุ้งเปื้อน EP.4 | Still Hands, Shaking Heart [ละครสั้น BL] ENG SUB | คู่จิ้น Gay"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "ZHJqSWMvCg0",
+          "publishedAt": "2025-07-16T12:00:06Z",
+          "sourceTitle": "Dirty Rainbows รุ้งเปื้อน EP.5 | STILLNESS HURTS [ละครสั้น BL] ENG SUB | คู่จิ้น Gay"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Ffeefa7vrFI",
+          "publishedAt": "2025-07-23T12:00:34Z",
+          "sourceTitle": "Dirty Rainbows รุ้งเปื้อน EP.6 | THE NEW ONE [ละครสั้น BL] ENG SUB | คู่จิ้น Gay"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Be3gsOFCmMw",
+          "publishedAt": "2025-07-30T12:00:06Z",
+          "sourceTitle": "Dirty Rainbows รุ้งเปื้อน EP.7 | When Hands Can’t Lie [ละครสั้น BL] ENG SUB | คู่จิ้น Gay"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 1,
+          "videoId": "rtDbequsN8E",
+          "publishedAt": "2025-08-06T12:01:48Z",
+          "sourceTitle": "Dirty Rainbows รุ้งเปื้อน EP.8 | When Hands Can’t Lie [ละครสั้น BL] ENG SUB | คู่จิ้น Gay"
+        }
+      ]
+    },
+    {
+      "title": "Doctor's mine",
+      "targetSeriesId": 163,
+      "expectedTitle": "Doctor's mine",
+      "countryCode": "th",
+      "year": 2025,
+      "channelId": "UC7In87_3Y2Ja1b8kl-3uXUA",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PL-3lmw1GIQMlSdcuyEce37vWwb5N-2Xrh",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "b_6IR1YkXRg",
+          "publishedAt": "2025-07-20T16:00:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.1 [1/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "F6axhU8ntLw",
+          "publishedAt": "2025-07-20T16:14:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.1 [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "qHp1lTKDyGA",
+          "publishedAt": "2025-07-20T16:27:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.1 [3/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "UKjC9mkG1tg",
+          "publishedAt": "2025-07-20T16:41:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.1 [4/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "qkeGZDAqJ84",
+          "publishedAt": "2025-07-27T16:00:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.2 [1/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "wFbMUU3QtAY",
+          "publishedAt": "2025-07-27T16:09:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.2 [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "C-gHO7NztcE",
+          "publishedAt": "2025-07-27T16:20:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.2 [3/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "96hlKSdrCBQ",
+          "publishedAt": "2025-07-27T16:33:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.2 [4/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "gDh6SJohJTk",
+          "publishedAt": "2025-08-03T15:59:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.3 [1/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "VrwprPsSjSI",
+          "publishedAt": "2025-08-03T16:13:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.3 [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "gIPyt5S2bYw",
+          "publishedAt": "2025-08-03T16:28:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.3 [3/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "eO6p7MZDceA",
+          "publishedAt": "2025-08-03T16:44:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.3 [4/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "tZIFSbQcR_M",
+          "publishedAt": "2025-08-10T16:00:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.4 [1/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "39hrIdIwa6M",
+          "publishedAt": "2025-08-10T16:13:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.4 [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "cirCsYI0w-U",
+          "publishedAt": "2025-08-10T16:27:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.4 [3/4]",
+          "playback": "AGE_RESTRICTED"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "fJE3qCtzjy8",
+          "publishedAt": "2025-08-10T16:42:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.4 [4/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "fzlMQNfNIhA",
+          "publishedAt": "2025-08-17T16:00:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.5 [1/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "BvwzJCXw6oI",
+          "publishedAt": "2025-08-17T16:13:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.5 [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "hBKnXZRscoM",
+          "publishedAt": "2025-08-17T16:27:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.5 [3/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "3G4dvm5ylN4",
+          "publishedAt": "2025-08-17T16:39:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม  l  EP.5 [4/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "cNmAl6f-GFQ",
+          "publishedAt": "2025-08-24T16:00:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.6 [1/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "qWCH8oSPvCU",
+          "publishedAt": "2025-08-24T16:14:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.6 [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "AwaKCGB1n5s",
+          "publishedAt": "2025-08-24T16:29:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.6 [3/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "5jSrhNr-tfA",
+          "publishedAt": "2025-08-24T16:44:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.6 [4/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "C2h0X-HCAqo",
+          "publishedAt": "2025-08-31T16:00:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.7 [1/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "naMVjSLiXeI",
+          "publishedAt": "2025-08-31T16:14:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.7 [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "bsv25jstRig",
+          "publishedAt": "2025-08-31T16:29:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.7 [3/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "QjEnOoH14E0",
+          "publishedAt": "2025-08-31T16:46:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.7 [4/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "Gp4PxrKF0tk",
+          "publishedAt": "2025-09-07T16:00:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.8 [1/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "jNNHdjMh-z4",
+          "publishedAt": "2025-09-07T16:13:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.8 [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "xdl3_UJOwLQ",
+          "publishedAt": "2025-09-07T16:29:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.8 [3/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "8yd7wcpGSPA",
+          "publishedAt": "2025-09-07T16:43:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.8 [4/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "xjGo0uz3L0M",
+          "publishedAt": "2025-09-14T16:00:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.9 [1/4]",
+          "playback": "AGE_RESTRICTED"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "vDb-OgDCECc",
+          "publishedAt": "2025-09-14T16:14:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.9 [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "JIi_fegtQ6k",
+          "publishedAt": "2025-09-14T16:30:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.9 [3/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "Xt4y6AqYlR0",
+          "publishedAt": "2025-09-14T16:42:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.9 [4/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "MghfVa-WMxA",
+          "publishedAt": "2025-09-21T16:00:18Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.10 Final Episode [1/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "NP3aSdsDhsk",
+          "publishedAt": "2025-09-21T16:17:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.10 Final Episode [2/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "sM5Cw91OOuI",
+          "publishedAt": "2025-09-21T16:34:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.10 Final Episode [3/4]",
+          "playback": "GEO_BLOCKED"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "8auvRG6ee9Q",
+          "publishedAt": "2025-09-21T16:53:06Z",
+          "sourceTitle": "DOCTOR'S MINE หมอน่ารักคนนี้เป็นของผม l EP.10 Final Episode [4/4]",
+          "playback": "GEO_BLOCKED"
+        }
+      ]
+    },
+    {
+      "title": "Eternal butler",
+      "targetSeriesId": 178,
+      "expectedTitle": "Eternal butler",
+      "countryCode": "tw",
+      "year": 2025,
+      "channelId": "UCZ2EoLNz4EzAnAIKCGhiRzQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLk2gvyPpHLRejzBX9QR8lb5NAr8TYDrVK",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "510uZvi2wxs",
+          "publishedAt": "2024-12-20T12:30:07Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP01 從現在起他歸你管 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "sNB0vyqzXHs",
+          "publishedAt": "2024-12-20T13:01:10Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP02 乖乖聽話或者硬槓 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Iz2POlU2s6I",
+          "publishedAt": "2024-12-27T12:30:24Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP03 必要時刻你是我的 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "KoxTh6mRMV0",
+          "publishedAt": "2026-10-22T10:01:04Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP04 這種後果我來負責 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "mgTQ_QfKoeg",
+          "publishedAt": "2026-10-22T10:01:09Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP05 是誰把誰怎樣了 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "10Ksm-GaM5s",
+          "publishedAt": "2026-10-22T10:01:12Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP06 我是你獨特的存在 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "R9bklDHFyKg",
+          "publishedAt": "2026-10-22T10:01:20Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP07 你到哪我就到哪 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 1,
+          "videoId": "S2D1KvE7cCQ",
+          "publishedAt": "2026-10-22T10:01:24Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP08 你是獨一無二的存在 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 1,
+          "videoId": "RbSG1WUBoSI",
+          "publishedAt": "2026-10-22T10:01:33Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP09 付出的代價值得嗎? [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Or33wMRKu4g",
+          "publishedAt": "2026-10-22T10:01:38Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP10 怎麼樣我都不會讓你有事 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 1,
+          "videoId": "meSYjZta9q4",
+          "publishedAt": "2026-10-22T10:01:44Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP11 我一定是你的 [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩⋰游大慶⋰王盈堯｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 1,
+          "videoId": "McDCn8F0XHk",
+          "publishedAt": "2026-10-22T10:01:48Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《全面管控 Eternal Butler》EP12 幸福很好 你說 是不是?(FINALE) [MULTI SUB]｜張哲偉⋰陳峻廷⋰洪言翔⋰羅章恩｜GTV DRAMA 八大劇樂部"
+        }
+      ]
+    },
+    {
+      "title": "Fight for you",
+      "targetSeriesId": 195,
+      "expectedTitle": "Fight for you",
+      "countryCode": "tw",
+      "year": 2025,
+      "channelId": "UCZ2EoLNz4EzAnAIKCGhiRzQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLk2gvyPpHLRfpXSJXx8s0HSSf-t6OjUnV",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "-yjaxnCRHP4",
+          "publishedAt": "2025-03-28T12:30:01Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP01 從同居開始的關係 [MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "CRFJm2vbBk4",
+          "publishedAt": "2025-03-28T13:03:24Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP02 成為你的自己人 [MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "IITQD_XuWic",
+          "publishedAt": "2025-04-04T12:29:51Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP03 漏洞百出的雙面生活 [MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "gR_QzGs4FfA",
+          "publishedAt": "2026-10-29T09:58:13Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP04 關係開始變得不一樣了[MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "F2H-LPiaCyQ",
+          "publishedAt": "2026-10-29T09:58:18Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP05 演著演著到底是真是假[MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "JIodrAjmoSs",
+          "publishedAt": "2026-10-29T09:58:22Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP06 我們這樣算不算在一起？[MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "sHUPFz79-8g",
+          "publishedAt": "2026-10-29T09:58:26Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP07 遇見你，是緣，還是虐？[MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 1,
+          "videoId": "t57WXgrwC1c",
+          "publishedAt": "2026-10-29T09:58:32Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP08 說謊，是我保護你的方式[MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 1,
+          "videoId": "YV0c_RYBB8k",
+          "publishedAt": "2026-10-29T09:58:35Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP09 一切都是假的 [MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 1,
+          "videoId": "dDr8dbOvnJY",
+          "publishedAt": "2026-10-29T09:58:40Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP10 我不會放棄你 [MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 1,
+          "videoId": "71_p8hd00j4",
+          "publishedAt": "2026-10-29T09:58:44Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP11 愛是你來我往心甘情願 [MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 1,
+          "videoId": "MhEkOI-yJRk",
+          "publishedAt": "2026-10-29T09:58:53Z",
+          "sourceTitle": "♥︎𝐁𝐋♥︎《對立而已 Fight For You》EP12 未來是身邊有你的日子 [MULTI SUB]｜葛兆恩⋰紀成澔⋰夏和熙⋰林輝瑝｜GTV DRAMA 八大劇樂部"
+        }
+      ]
+    },
+    {
+      "title": "Goddess bless you from death",
+      "targetSeriesId": 225,
+      "expectedTitle": "Goddess bless you from death",
+      "countryCode": "th",
+      "year": 2026,
+      "channelId": "UCISGtaTLXAEliMLp1VJZsSg",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLc3B9DM2kKP6MJ1pw3yBXkEqlEdRWBGkA",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "ujomc9Gjri0",
+          "publishedAt": "2026-05-29T12:00:06Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.1 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "6_7J4-nGWmY",
+          "publishedAt": "2026-05-29T12:00:14Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.2 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "t0gmKi5VH9M",
+          "publishedAt": "2026-05-29T12:00:18Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.3 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "t4BSAWM3ruw",
+          "publishedAt": "2026-05-29T12:00:08Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.4 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "adko59lYbNY",
+          "publishedAt": "2026-05-29T12:00:07Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.5 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "napz65E-zkE",
+          "publishedAt": "2026-05-29T12:00:03Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.6 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "St0OWSwCaRs",
+          "publishedAt": "2026-05-29T12:00:23Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.7 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 1,
+          "videoId": "fVaHRIikv18",
+          "publishedAt": "2026-05-29T12:00:36Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.8 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Mr_42BBTfgk",
+          "publishedAt": "2026-05-29T12:00:30Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.9 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 1,
+          "videoId": "IxpVFnUpDzU",
+          "publishedAt": "2026-05-29T12:00:14Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.10 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 1,
+          "videoId": "iyq-_mPpxIM",
+          "publishedAt": "2026-05-29T12:00:13Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.11 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 1,
+          "videoId": "cd4Ttax1GD4",
+          "publishedAt": "2026-05-29T12:00:19Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.12 [UNCUT VERSION]"
+        },
+        {
+          "chapter": 13,
+          "part": 1,
+          "parts": 1,
+          "videoId": "h3qYw4JPsW4",
+          "publishedAt": "2026-05-29T12:00:06Z",
+          "sourceTitle": "สิงสาลาตาย Goddess Bless You From Death | EP.13 [UNCUT VERSION]"
+        }
+      ]
+    },
+    {
+      "title": "Knot",
+      "targetSeriesId": 456,
+      "expectedTitle": "Knot",
+      "countryCode": "th",
+      "year": 2026,
+      "channelId": "UCvMb_oSnpYLzCRAKPn1VuSg",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLAvXrP4tNODXNbcxdAA2IMAzw6ZaXykTQ",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "c7DMgjf-UGE",
+          "publishedAt": "2026-07-02T16:00:15Z",
+          "sourceTitle": "EP.1 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "pGOKJ7ua8kI",
+          "publishedAt": "2026-07-02T16:01:38Z",
+          "sourceTitle": "EP.1 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ogWHUapDd-M",
+          "publishedAt": "2026-07-02T16:02:37Z",
+          "sourceTitle": "EP.1 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "dGMhdRftGhM",
+          "publishedAt": "2026-07-02T16:03:16Z",
+          "sourceTitle": "EP.1 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "5ov6LrmCti8",
+          "publishedAt": "2026-07-09T16:00:24Z",
+          "sourceTitle": "EP.2 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "kCHnDnkJ120",
+          "publishedAt": "2026-07-09T16:01:33Z",
+          "sourceTitle": "EP.2 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Kd__jKsvgVw",
+          "publishedAt": "2026-07-09T16:02:39Z",
+          "sourceTitle": "EP.2 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "iNxi76jzfv0",
+          "publishedAt": "2026-07-09T16:03:32Z",
+          "sourceTitle": "EP.2 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "nQ_rbdh0cAI",
+          "publishedAt": "2026-07-16T16:00:05Z",
+          "sourceTitle": "EP.3 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "VwN7j2Y4o4w",
+          "publishedAt": "2026-07-16T16:01:15Z",
+          "sourceTitle": "EP.3 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "ar8zYQu9C3c",
+          "publishedAt": "2026-07-16T16:02:34Z",
+          "sourceTitle": "EP.3 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "-t0yiunMk7A",
+          "publishedAt": "2026-07-16T16:03:13Z",
+          "sourceTitle": "EP.3 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "8cI-MRxugEc",
+          "publishedAt": "2026-07-23T16:00:19Z",
+          "sourceTitle": "EP.4 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "ltlt0D_q1mA",
+          "publishedAt": "2026-07-23T16:01:34Z",
+          "sourceTitle": "EP.4 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "t7DvVvu_rdU",
+          "publishedAt": "2026-07-23T16:02:00Z",
+          "sourceTitle": "EP.4 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "sb9tGLXuOcI",
+          "publishedAt": "2026-07-23T16:03:11Z",
+          "sourceTitle": "EP.4 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "7Y8vYzcYi_g",
+          "publishedAt": "2026-07-30T16:00:24Z",
+          "sourceTitle": "EP.5 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "eCwY7I4lbo4",
+          "publishedAt": "2026-07-30T16:01:27Z",
+          "sourceTitle": "EP.5 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "yN-sbSNuDbE",
+          "publishedAt": "2026-07-30T16:02:11Z",
+          "sourceTitle": "EP.5 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "de0ZjtYOE_k",
+          "publishedAt": "2026-07-30T16:03:13Z",
+          "sourceTitle": "EP.5 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "8y8rjHgdZ78",
+          "publishedAt": "2026-08-06T16:00:22Z",
+          "sourceTitle": "EP.6 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "TAmWFLMjoO8",
+          "publishedAt": "2026-08-06T16:01:06Z",
+          "sourceTitle": "EP.6 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "L_C6aLXSa40",
+          "publishedAt": "2026-08-06T16:02:09Z",
+          "sourceTitle": "EP.6 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "fJYyhHoKs5E",
+          "publishedAt": "2026-08-06T16:03:13Z",
+          "sourceTitle": "EP.6 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "QCQuifY4T8g",
+          "publishedAt": "2026-08-13T16:00:29Z",
+          "sourceTitle": "EP.7 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "MOnztC1m5lw",
+          "publishedAt": "2026-08-13T16:01:05Z",
+          "sourceTitle": "EP.7 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "FUWtGBrJpUc",
+          "publishedAt": "2026-08-13T16:02:31Z",
+          "sourceTitle": "EP.7 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "Al8AHD5nHRg",
+          "publishedAt": "2026-08-13T16:03:10Z",
+          "sourceTitle": "EP.7 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "9EVkeC6exmY",
+          "publishedAt": "2026-08-20T16:00:29Z",
+          "sourceTitle": "EP.8 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "J6ULe9kxFhg",
+          "publishedAt": "2026-08-20T16:01:11Z",
+          "sourceTitle": "EP.8 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "IJfaYqL6xh8",
+          "publishedAt": "2026-08-20T16:02:39Z",
+          "sourceTitle": "EP.8 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "FFwoVXjV36o",
+          "publishedAt": "2026-08-20T16:03:57Z",
+          "sourceTitle": "EP.8 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 4,
+          "videoId": "HE185Jo5E7c",
+          "publishedAt": "2026-08-27T16:00:35Z",
+          "sourceTitle": "EP.9 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 9,
+          "part": 2,
+          "parts": 4,
+          "videoId": "_ypq7wTG1VQ",
+          "publishedAt": "2026-08-27T16:01:26Z",
+          "sourceTitle": "EP.9 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 9,
+          "part": 3,
+          "parts": 4,
+          "videoId": "Fg16dD0SZOI",
+          "publishedAt": "2026-08-27T16:02:32Z",
+          "sourceTitle": "EP.9 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 9,
+          "part": 4,
+          "parts": 4,
+          "videoId": "ACdA86nDpFc",
+          "publishedAt": "2026-08-27T16:03:10Z",
+          "sourceTitle": "EP.9 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 4,
+          "videoId": "JkxR1e7F7MY",
+          "publishedAt": "2026-09-03T16:00:16Z",
+          "sourceTitle": "EP.10 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 10,
+          "part": 2,
+          "parts": 4,
+          "videoId": "WiXpsCOAKNg",
+          "publishedAt": "2026-09-03T16:01:10Z",
+          "sourceTitle": "EP.10 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 10,
+          "part": 3,
+          "parts": 4,
+          "videoId": "6mKHbq5IqSY",
+          "publishedAt": "2026-09-03T16:02:18Z",
+          "sourceTitle": "EP.10 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 10,
+          "part": 4,
+          "parts": 4,
+          "videoId": "nLtG2ciDCnE",
+          "publishedAt": "2026-09-03T16:03:12Z",
+          "sourceTitle": "EP.10 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 4,
+          "videoId": "febxzsIeK8o",
+          "publishedAt": "2026-09-10T16:00:38Z",
+          "sourceTitle": "EP.11 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 11,
+          "part": 2,
+          "parts": 4,
+          "videoId": "hPdd5CacA0o",
+          "publishedAt": "2026-09-10T16:01:26Z",
+          "sourceTitle": "EP.11 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 11,
+          "part": 3,
+          "parts": 4,
+          "videoId": "YS8tvV-NFVA",
+          "publishedAt": "2026-09-10T16:02:05Z",
+          "sourceTitle": "EP.11 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 11,
+          "part": 4,
+          "parts": 4,
+          "videoId": "u3EoBf_Pahg",
+          "publishedAt": "2026-09-10T16:03:20Z",
+          "sourceTitle": "EP.11 [4/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 4,
+          "videoId": "n2PhPcaAx08",
+          "publishedAt": "2026-09-17T16:00:26Z",
+          "sourceTitle": "EP.12 [1/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 12,
+          "part": 2,
+          "parts": 4,
+          "videoId": "6kmQ_TePD_8",
+          "publishedAt": "2026-09-17T16:01:23Z",
+          "sourceTitle": "EP.12 [2/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 12,
+          "part": 3,
+          "parts": 4,
+          "videoId": "MkNixHSsCE4",
+          "publishedAt": "2026-09-17T16:02:21Z",
+          "sourceTitle": "EP.12 [3/4] KNOT [ENG Subtitle CC]"
+        },
+        {
+          "chapter": 12,
+          "part": 4,
+          "parts": 4,
+          "videoId": "ZzoCZTwEFbg",
+          "publishedAt": "2026-09-17T16:03:04Z",
+          "sourceTitle": "EP.12 [4/4] KNOT [ENG Subtitle CC]"
+        }
+      ]
+    },
+    {
+      "title": "Class crush crisis",
+      "targetSeriesId": 608,
+      "expectedTitle": "Class crush crisis",
+      "countryCode": "th",
+      "year": 2026,
+      "channelId": "UCISGtaTLXAEliMLp1VJZsSg",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLO4i4-nhgUBE",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 4,
+          "videoId": "oVKBn6sw6AA",
+          "publishedAt": "2026-12-10T11:00:24Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.1 [1/4] | ENG SUB"
+        },
+        {
+          "chapter": 1,
+          "part": 2,
+          "parts": 4,
+          "videoId": "mMnFMeQ6M2E",
+          "publishedAt": "2026-12-10T11:00:32Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.1 [2/4] | ENG SUB"
+        },
+        {
+          "chapter": 1,
+          "part": 3,
+          "parts": 4,
+          "videoId": "hLHgi8rdqO0",
+          "publishedAt": "2026-12-10T11:00:26Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.1 [3/4] | ENG SUB"
+        },
+        {
+          "chapter": 1,
+          "part": 4,
+          "parts": 4,
+          "videoId": "sKAS3sLa8Y0",
+          "publishedAt": "2026-12-10T11:00:27Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.1 [4/4] | ENG SUB"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 4,
+          "videoId": "d65o8MDbA7Y",
+          "publishedAt": "2026-12-10T11:00:23Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.2 [1/4] | ENG SUB"
+        },
+        {
+          "chapter": 2,
+          "part": 2,
+          "parts": 4,
+          "videoId": "CIB2l8FZ9QQ",
+          "publishedAt": "2026-12-10T11:00:23Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.2 [2/4] | ENG SUB"
+        },
+        {
+          "chapter": 2,
+          "part": 3,
+          "parts": 4,
+          "videoId": "_bQGEfnluhg",
+          "publishedAt": "2026-12-10T11:00:29Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.2 [3/4] | ENG SUB"
+        },
+        {
+          "chapter": 2,
+          "part": 4,
+          "parts": 4,
+          "videoId": "jFO4fJkvdYY",
+          "publishedAt": "2026-12-10T11:00:37Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.2 [4/4] | ENG SUB"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 4,
+          "videoId": "zdLVQcipBuM",
+          "publishedAt": "2026-12-10T11:00:39Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.3 [1/4] | ENG SUB"
+        },
+        {
+          "chapter": 3,
+          "part": 2,
+          "parts": 4,
+          "videoId": "j0LHF-9uRPc",
+          "publishedAt": "2026-12-10T11:00:11Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.3 [2/4] | ENG SUB"
+        },
+        {
+          "chapter": 3,
+          "part": 3,
+          "parts": 4,
+          "videoId": "PbOBBvzjy_M",
+          "publishedAt": "2026-12-10T11:00:16Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.3 [3/4] | ENG SUB"
+        },
+        {
+          "chapter": 3,
+          "part": 4,
+          "parts": 4,
+          "videoId": "iByc9kTmDag",
+          "publishedAt": "2026-12-10T11:00:38Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.3 [4/4] | ENG SUB"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 4,
+          "videoId": "FBCxOrtsAeM",
+          "publishedAt": "2026-12-10T11:00:18Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.4 [1/4] | ENG SUB"
+        },
+        {
+          "chapter": 4,
+          "part": 2,
+          "parts": 4,
+          "videoId": "86UKqQaxf1w",
+          "publishedAt": "2026-12-10T11:00:19Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.4 [2/4] | ENG SUB"
+        },
+        {
+          "chapter": 4,
+          "part": 3,
+          "parts": 4,
+          "videoId": "k6_rMZBS5zo",
+          "publishedAt": "2026-12-10T11:00:25Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.4 [3/4] | ENG SUB"
+        },
+        {
+          "chapter": 4,
+          "part": 4,
+          "parts": 4,
+          "videoId": "kQc4sQJd8Rk",
+          "publishedAt": "2026-12-10T11:00:21Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.4 [4/4] | ENG SUB"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 4,
+          "videoId": "nt3dMCBi0FM",
+          "publishedAt": "2026-12-10T11:00:22Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.5 [1/4] | ENG SUB"
+        },
+        {
+          "chapter": 5,
+          "part": 2,
+          "parts": 4,
+          "videoId": "JJ3i9n-CFrc",
+          "publishedAt": "2026-12-10T11:00:19Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.5 [2/4] | ENG SUB"
+        },
+        {
+          "chapter": 5,
+          "part": 3,
+          "parts": 4,
+          "videoId": "aPWgjk51D_c",
+          "publishedAt": "2026-12-10T11:00:01Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.5 [3/4] | ENG SUB"
+        },
+        {
+          "chapter": 5,
+          "part": 4,
+          "parts": 4,
+          "videoId": "vdap4-UY53o",
+          "publishedAt": "2026-12-10T11:00:26Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.5 [4/4] | ENG SUB"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 4,
+          "videoId": "am0Yl0amFFc",
+          "publishedAt": "2026-12-10T11:00:27Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.6 [1/4] | ENG SUB"
+        },
+        {
+          "chapter": 6,
+          "part": 2,
+          "parts": 4,
+          "videoId": "du2LdChks0k",
+          "publishedAt": "2026-12-10T11:00:18Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.6 [2/4] | ENG SUB"
+        },
+        {
+          "chapter": 6,
+          "part": 3,
+          "parts": 4,
+          "videoId": "huqz_J856Sk",
+          "publishedAt": "2026-12-10T11:00:28Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.6 [3/4] | ENG SUB"
+        },
+        {
+          "chapter": 6,
+          "part": 4,
+          "parts": 4,
+          "videoId": "_qOpLL3d2k8",
+          "publishedAt": "2026-12-10T11:00:22Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.6 [4/4] | ENG SUB"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 4,
+          "videoId": "RK7VEYcfiTU",
+          "publishedAt": "2026-12-10T11:00:08Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.7 [1/4] | ENG SUB"
+        },
+        {
+          "chapter": 7,
+          "part": 2,
+          "parts": 4,
+          "videoId": "meBpnZENm5k",
+          "publishedAt": "2026-12-10T11:00:09Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.7 [2/4] | ENG SUB"
+        },
+        {
+          "chapter": 7,
+          "part": 3,
+          "parts": 4,
+          "videoId": "fZ1My0WoWMM",
+          "publishedAt": "2026-12-10T11:00:24Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.7 [3/4] | ENG SUB"
+        },
+        {
+          "chapter": 7,
+          "part": 4,
+          "parts": 4,
+          "videoId": "uc7GgrQcpNM",
+          "publishedAt": "2026-12-10T11:00:10Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.7 [4/4] | ENG SUB"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 4,
+          "videoId": "7AI5hNN_klY",
+          "publishedAt": "2026-12-10T11:00:35Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.8 [1/4] | ENG SUB"
+        },
+        {
+          "chapter": 8,
+          "part": 2,
+          "parts": 4,
+          "videoId": "SL_xdvS_WCQ",
+          "publishedAt": "2026-12-10T11:00:26Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.8 [2/4] | ENG SUB"
+        },
+        {
+          "chapter": 8,
+          "part": 3,
+          "parts": 4,
+          "videoId": "q-wwsDtRWLU",
+          "publishedAt": "2026-12-10T11:00:23Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.8 [3/4] | ENG SUB"
+        },
+        {
+          "chapter": 8,
+          "part": 4,
+          "parts": 4,
+          "videoId": "0IantgOSGzc",
+          "publishedAt": "2026-12-10T11:00:16Z",
+          "sourceTitle": "CLASS CRUSH CRISIS เพื่อนสนิทระวังคิดไม่ซื่อ | EP.8 [4/4] | ENG SUB"
+        }
+      ]
+    },
+    {
+      "title": "Pit Babe",
+      "targetSeriesId": 796,
+      "expectedTitle": "Pit Babe",
+      "countryCode": "th",
+      "year": 2024,
+      "channelId": "UCISGtaTLXAEliMLp1VJZsSg",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLc3B9DM2kKP4RGCS9G44eTSum16L0Mfwk",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "3d50dTT_lHk",
+          "publishedAt": "2024-10-18T02:00:02Z",
+          "sourceTitle": "PIT BABE The Series EP.1 [FULL]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "34KryJmmk88",
+          "publishedAt": "2024-10-18T02:00:01Z",
+          "sourceTitle": "PIT BABE The Series EP.2 [FULL]"
+        },
+        {
+          "chapter": 3,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Vdmx8JtiFN0",
+          "publishedAt": "2024-10-18T02:00:27Z",
+          "sourceTitle": "PIT BABE The Series EP.3 [FULL]"
+        },
+        {
+          "chapter": 4,
+          "part": 1,
+          "parts": 1,
+          "videoId": "BN1U9GrZDe8",
+          "publishedAt": "2024-10-18T02:00:06Z",
+          "sourceTitle": "PIT BABE The Series EP.4 [FULL]"
+        },
+        {
+          "chapter": 5,
+          "part": 1,
+          "parts": 1,
+          "videoId": "MAS9sC1JC9E",
+          "publishedAt": "2024-10-18T02:00:12Z",
+          "sourceTitle": "PIT BABE The Series EP.5 [FULL]"
+        },
+        {
+          "chapter": 6,
+          "part": 1,
+          "parts": 1,
+          "videoId": "6s-jlYpbzDg",
+          "publishedAt": "2024-10-18T02:00:05Z",
+          "sourceTitle": "PIT BABE The Series EP.6 [FULL]"
+        },
+        {
+          "chapter": 7,
+          "part": 1,
+          "parts": 1,
+          "videoId": "vNWWTedE9GY",
+          "publishedAt": "2024-10-18T02:00:36Z",
+          "sourceTitle": "PIT BABE The Series EP.7 [FULL]"
+        },
+        {
+          "chapter": 8,
+          "part": 1,
+          "parts": 1,
+          "videoId": "CM4glRnll4M",
+          "publishedAt": "2024-10-18T02:00:14Z",
+          "sourceTitle": "PIT BABE The Series EP.8 [FULL]"
+        },
+        {
+          "chapter": 9,
+          "part": 1,
+          "parts": 1,
+          "videoId": "V1frHiCE8V0",
+          "publishedAt": "2024-10-18T02:00:16Z",
+          "sourceTitle": "PIT BABE The Series EP.9 [FULL]"
+        },
+        {
+          "chapter": 10,
+          "part": 1,
+          "parts": 1,
+          "videoId": "qt3x8CYXaTo",
+          "publishedAt": "2024-10-18T02:00:23Z",
+          "sourceTitle": "PIT BABE The Series EP.10 [FULL]"
+        },
+        {
+          "chapter": 11,
+          "part": 1,
+          "parts": 1,
+          "videoId": "LMypFn4YsYo",
+          "publishedAt": "2024-10-18T02:00:09Z",
+          "sourceTitle": "PIT BABE The Series EP.11 [FULL]"
+        },
+        {
+          "chapter": 12,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Dx5uPpi0yBc",
+          "publishedAt": "2024-10-18T02:00:06Z",
+          "sourceTitle": "PIT BABE The Series EP.12 [FULL]"
+        },
+        {
+          "chapter": 13,
+          "part": 1,
+          "parts": 1,
+          "videoId": "2iAhRWVLmG0",
+          "publishedAt": "2024-10-18T02:00:03Z",
+          "sourceTitle": "PIT BABE The Series EP.13 [FULL] THE END"
+        }
+      ]
+    },
+    {
+      "title": "Rainbow lagoon",
+      "targetSeriesId": 846,
+      "expectedTitle": "Rainbow lagoon",
+      "countryCode": "th",
+      "year": 2022,
+      "channelId": "UCxbc63usV8rbF-fVY9J9HKQ",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLOA6_oQmuXGCABg9A8xdz4Ge4HUF179Qz",
+      "episodes": [
+        {
+          "chapter": 1,
+          "part": 1,
+          "parts": 1,
+          "videoId": "Z1pHPpllm5E",
+          "publishedAt": "2022-07-04T12:00:13Z",
+          "sourceTitle": "Rainbow lagoon ห้วยตึงเฒ่า EP.1/2 (ENG SUB) เด็กช่างแมนๆ ตั้งใจมาเมา แต่ดันพบรักกับคู่อริ [BL]"
+        },
+        {
+          "chapter": 2,
+          "part": 1,
+          "parts": 1,
+          "videoId": "P1jE4uX45bM",
+          "publishedAt": "2022-07-11T12:00:12Z",
+          "sourceTitle": "Rainbow lagoon ห้วยตึงเฒ่า EP.2/2 END (ENG SUB) เด็กช่างแมนๆ กินกันเองเพราะอ่อนไหวแต่ไม่อ่อนแอ [BL]"
+        }
+      ]
+    }
+  ]
+}
